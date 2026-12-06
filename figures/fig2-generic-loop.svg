@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The generic problem: keep a tested model of the organization, and use it</title><desc id="d">A loop. Evidence from the organization goes through discovery into the brain. The brain serves engineering and inquiry. Their results flow back to discovery and to the organization.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="600" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">The generic problem: keep a tested model of the organization, and use it</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<rect x="40" y="190" width="220" height="250" rx="10" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.8"/>
+<text x="150.0" y="262.655" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">The organization</text>
+<text x="150.0" y="281.79499999999996" font-size="14.5" fill="#2B2B28" text-anchor="middle"></text>
+<text x="150.0" y="300.93499999999995" font-size="14.5" fill="#2B2B28" text-anchor="middle">systems and data</text>
+<text x="150.0" y="320.075" font-size="14.5" fill="#2B2B28" text-anchor="middle">code and logs</text>
+<text x="150.0" y="339.215" font-size="14.5" fill="#2B2B28" text-anchor="middle">documents</text>
+<text x="150.0" y="358.35499999999996" font-size="14.5" fill="#2B2B28" text-anchor="middle">people</text>
+<text x="150.0" y="377.495" font-size="14.5" fill="#2B2B28" text-anchor="middle">machines (in a factory)</text>
+<rect x="345" y="260" width="170" height="110" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="430.0" y="300.935" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Discover</text>
+<text x="430.0" y="320.075" font-size="14.5" fill="#2B2B28" text-anchor="middle">fill and repair</text>
+<text x="430.0" y="339.21500000000003" font-size="14.5" fill="#2B2B28" text-anchor="middle">the model</text>
+<rect x="590" y="235" width="200" height="160" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="690.0" y="289.735" font-size="15.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">The brain</text>
+<text x="690.0" y="310.195" font-size="15.5" fill="#FFFFFF" text-anchor="middle">tested statements</text>
+<text x="690.0" y="330.65500000000003" font-size="15.5" fill="#FFFFFF" text-anchor="middle">about the</text>
+<text x="690.0" y="351.115" font-size="15.5" fill="#FFFFFF" text-anchor="middle">organization</text>
+<rect x="860" y="150" width="205" height="115" rx="10" fill="#EEF0D8" stroke="#6B7A2A" stroke-width="1.8"/>
+<text x="962.5" y="193.435" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Engineer</text>
+<text x="962.5" y="212.575" font-size="14.5" fill="#2B2B28" text-anchor="middle">known work:</text>
+<text x="962.5" y="231.715" font-size="14.5" fill="#2B2B28" text-anchor="middle">build, fix, automate</text>
+<rect x="860" y="365" width="205" height="115" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="962.5" y="408.435" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Inquire</text>
+<text x="962.5" y="427.575" font-size="14.5" fill="#2B2B28" text-anchor="middle">open questions:</text>
+<text x="962.5" y="446.71500000000003" font-size="14.5" fill="#2B2B28" text-anchor="middle">explain, explore, decide</text>
+<line x1="260" y1="315" x2="343" y2="315" stroke="#2B2B28" stroke-width="1.8" marker-end="url(#a0)"/>
+<text x="302" y="305" font-size="13" fill="#5C6157" text-anchor="middle">evidence</text>
+<line x1="515" y1="315" x2="588" y2="315" stroke="#2B2B28" stroke-width="1.8" marker-end="url(#a0)"/>
+<text x="551" y="305" font-size="13" fill="#5C6157" text-anchor="middle">writes</text>
+<line x1="790" y1="285" x2="858" y2="220" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<line x1="790" y1="345" x2="858" y2="412" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<text x="962" y="286" font-size="13" fill="#5C6157" text-anchor="middle">result: a built thing, pass or fail</text>
+<text x="962" y="501" font-size="13" fill="#5C6157" text-anchor="middle">result: a finding, and how sure</text>
+<path d="M 962 512 L 962 540 L 430 540 L 430 372" fill="none" stroke="#4F7942" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+<text x="696" y="532" font-size="13" fill="#4F7942" text-anchor="middle" font-weight="700">failures and findings propose new statements</text>
+<path d="M 962 150 L 962 116 L 150 116 L 150 188" fill="none" stroke="#6B7A2A" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a3)"/>
+<text x="556" y="108" font-size="13" fill="#6B7A2A" text-anchor="middle" font-weight="700">engineering changes the systems</text>
+<text x="550" y="578" font-size="15" fill="#2B2B28" text-anchor="middle" font-weight="700">Goal: more work done right, and more unknowns reduced, per unit of cost.</text>
+</svg>

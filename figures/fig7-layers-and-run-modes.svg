@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Six data layers and three run modes</title><desc id="d">A stack of six layers from source data up to run records, beside a grid showing which layers the build, task and improve modes read and write.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="640" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">Six data layers and three run modes</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<text x="735" y="108" font-size="16" fill="#2B2B28" text-anchor="middle" font-weight="700">Build</text>
+<text x="735" y="127" font-size="12.5" fill="#5C6157" text-anchor="middle">before any ticket</text>
+<text x="865" y="108" font-size="16" fill="#2B2B28" text-anchor="middle" font-weight="700">Task</text>
+<text x="865" y="127" font-size="12.5" fill="#5C6157" text-anchor="middle">one ticket, sealed</text>
+<text x="995" y="108" font-size="16" fill="#2B2B28" text-anchor="middle" font-weight="700">Improve</text>
+<text x="995" y="127" font-size="12.5" fill="#5C6157" text-anchor="middle">after the runs</text>
+<rect x="40" y="146" width="610" height="62" rx="8" fill="#ECEFDF" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="58" y="173" font-size="15.5" fill="#2B2B28" text-anchor="start" font-weight="700">L5 Runs</text>
+<text x="58" y="193" font-size="13" fill="#5C6157" text-anchor="start">traces, verdicts, cost, failure labels</text>
+<line x1="723" y1="177" x2="747" y2="177" stroke="#A9AEA2" stroke-width="1.4"/>
+<rect x="815" y="160" width="100" height="34" rx="17" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="865" y="182" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">writes</text>
+<rect x="945" y="160" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="995" y="182" font-size="13.5" fill="#2B2B28" text-anchor="middle">reads*</text>
+<rect x="40" y="216" width="610" height="62" rx="8" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.6"/>
+<text x="58" y="243" font-size="15.5" fill="#2B2B28" text-anchor="start" font-weight="700">L4 Context</text>
+<text x="58" y="263" font-size="13" fill="#5C6157" text-anchor="start">index, cards and briefs built for one run</text>
+<line x1="723" y1="247" x2="747" y2="247" stroke="#A9AEA2" stroke-width="1.4"/>
+<rect x="815" y="230" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="865" y="252" font-size="13.5" fill="#2B2B28" text-anchor="middle">reads</text>
+<line x1="983" y1="247" x2="1007" y2="247" stroke="#A9AEA2" stroke-width="1.4"/>
+<rect x="40" y="286" width="610" height="62" rx="8" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.6"/>
+<text x="58" y="313" font-size="15.5" fill="#FFFFFF" text-anchor="start" font-weight="700">L3 Brain</text>
+<text x="58" y="333" font-size="13" fill="#DDE8DF" text-anchor="start">statements, each with evidence and a test</text>
+<rect x="685" y="300" width="100" height="34" rx="17" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="735" y="322" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">writes</text>
+<rect x="815" y="300" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="865" y="322" font-size="13.5" fill="#2B2B28" text-anchor="middle">reads</text>
+<rect x="945" y="300" width="100" height="34" rx="17" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="995" y="322" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">writes</text>
+<rect x="40" y="356" width="610" height="62" rx="8" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.6"/>
+<text x="58" y="383" font-size="15.5" fill="#2B2B28" text-anchor="start" font-weight="700">L2 Evidence</text>
+<text x="58" y="403" font-size="13" fill="#5C6157" text-anchor="start">profiles, lineage, value overlaps (regenerable)</text>
+<rect x="685" y="370" width="100" height="34" rx="17" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="735" y="392" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">writes</text>
+<line x1="853" y1="387" x2="877" y2="387" stroke="#A9AEA2" stroke-width="1.4"/>
+<rect x="945" y="370" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="995" y="392" font-size="13.5" fill="#2B2B28" text-anchor="middle">reads</text>
+<rect x="40" y="426" width="610" height="62" rx="8" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.6"/>
+<text x="58" y="453" font-size="15.5" fill="#2B2B28" text-anchor="start" font-weight="700">L1 Transformation code</text>
+<text x="58" y="473" font-size="13" fill="#5C6157" text-anchor="start">the shipped dbt project; one copy per trial</text>
+<rect x="685" y="440" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="735" y="462" font-size="13.5" fill="#2B2B28" text-anchor="middle">reads</text>
+<rect x="815" y="440" width="100" height="34" rx="17" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="865" y="462" font-size="13.5" fill="#FFFFFF" text-anchor="middle" font-weight="700">writes</text>
+<line x1="983" y1="457" x2="1007" y2="457" stroke="#A9AEA2" stroke-width="1.4"/>
+<rect x="40" y="496" width="610" height="62" rx="8" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.6"/>
+<text x="58" y="523" font-size="15.5" fill="#2B2B28" text-anchor="start" font-weight="700">L0 Source data</text>
+<text x="58" y="543" font-size="13" fill="#5C6157" text-anchor="start">the warehouse file, read-only</text>
+<rect x="685" y="510" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="735" y="532" font-size="13.5" fill="#2B2B28" text-anchor="middle">reads</text>
+<rect x="815" y="510" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="865" y="532" font-size="13.5" fill="#2B2B28" text-anchor="middle">reads</text>
+<rect x="945" y="510" width="100" height="34" rx="17" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="995" y="532" font-size="13.5" fill="#2B2B28" text-anchor="middle">reads</text>
+<text x="40" y="590" font-size="13.5" fill="#2B2B28" text-anchor="start">* development tasks only. Held-out results never reach the improve mode.</text>
+<text x="40" y="612" font-size="13.5" fill="#2B2B28" text-anchor="start" font-weight="700">Sealed off from the build and improve modes: every task's reference solution and its tests.</text>
+</svg>

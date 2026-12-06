@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch"
+    ],
+    "deny": [
+      "mcp__claude_ai_Firecrawl",
+      "mcp__claude_ai_Firecrawl__*",
+      "mcp__firecrawl",
+      "mcp__firecrawl__*"
+    ]
+  }
+}

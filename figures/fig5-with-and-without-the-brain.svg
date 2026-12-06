@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">With and without the brain</title><desc id="d">Three stages. With no brain the agent explores the raw warehouse on every task. Discovery then builds the brain from data, code and documents. With the brain, engineering and open discovery start from tested statements, and their results return as new statements.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="580" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">With and without the brain</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<rect x="40" y="120" width="320" height="300" rx="12" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.8"/>
+<text x="200" y="156" font-size="17" fill="#2B2B28" text-anchor="middle" font-weight="700">1. No brain</text>
+<line x1="64" y1="172" x2="336" y2="172" stroke="#7E8378" stroke-width="1.4"/>
+<text x="200" y="206.0" font-size="14.5" fill="#2B2B28" text-anchor="middle">The agent explores the raw</text>
+<text x="200" y="226.59" font-size="14.5" fill="#2B2B28" text-anchor="middle">warehouse on every task.</text>
+<text x="200" y="247.18" font-size="14.5" fill="#2B2B28" text-anchor="middle"></text>
+<text x="200" y="267.77" font-size="14.5" fill="#2B2B28" text-anchor="middle">It pays the same search</text>
+<text x="200" y="288.36" font-size="14.5" fill="#2B2B28" text-anchor="middle">cost each time.</text>
+<text x="200" y="308.95" font-size="14.5" fill="#2B2B28" text-anchor="middle"></text>
+<text x="200" y="329.53999999999996" font-size="14.5" fill="#2B2B28" text-anchor="middle">A wrong join gives a</text>
+<text x="200" y="350.13" font-size="14.5" fill="#2B2B28" text-anchor="middle">confident wrong answer.</text>
+<rect x="390" y="120" width="320" height="300" rx="12" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="550" y="156" font-size="17" fill="#2B2B28" text-anchor="middle" font-weight="700">2. Building the brain</text>
+<line x1="414" y1="172" x2="686" y2="172" stroke="#1E4D2B" stroke-width="1.4"/>
+<text x="550" y="206.0" font-size="14.5" fill="#2B2B28" text-anchor="middle">Discovery reads the data,</text>
+<text x="550" y="226.59" font-size="14.5" fill="#2B2B28" text-anchor="middle">the code and the documents.</text>
+<text x="550" y="247.18" font-size="14.5" fill="#2B2B28" text-anchor="middle"></text>
+<text x="550" y="267.77" font-size="14.5" fill="#2B2B28" text-anchor="middle">It writes statements,</text>
+<text x="550" y="288.36" font-size="14.5" fill="#2B2B28" text-anchor="middle">each with a test.</text>
+<text x="550" y="308.95" font-size="14.5" fill="#2B2B28" text-anchor="middle"></text>
+<text x="550" y="329.53999999999996" font-size="14.5" fill="#2B2B28" text-anchor="middle">Only statements that pass</text>
+<text x="550" y="350.13" font-size="14.5" fill="#2B2B28" text-anchor="middle">their test are kept.</text>
+<rect x="740" y="120" width="320" height="300" rx="12" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="900" y="156" font-size="17" fill="#2B2B28" text-anchor="middle" font-weight="700">3. With the brain</text>
+<line x1="764" y1="172" x2="1036" y2="172" stroke="#4F7942" stroke-width="1.4"/>
+<text x="900" y="206.0" font-size="14.5" fill="#2B2B28" text-anchor="middle">Engineering starts from the</text>
+<text x="900" y="226.59" font-size="14.5" fill="#2B2B28" text-anchor="middle">right tables and rules.</text>
+<text x="900" y="247.18" font-size="14.5" fill="#2B2B28" text-anchor="middle"></text>
+<text x="900" y="267.77" font-size="14.5" fill="#2B2B28" text-anchor="middle">Open discovery has a vocabulary</text>
+<text x="900" y="288.36" font-size="14.5" fill="#2B2B28" text-anchor="middle">and a record of beliefs.</text>
+<text x="900" y="308.95" font-size="14.5" fill="#2B2B28" text-anchor="middle"></text>
+<text x="900" y="329.53999999999996" font-size="14.5" fill="#2B2B28" text-anchor="middle">Results come back as</text>
+<text x="900" y="350.13" font-size="14.5" fill="#2B2B28" text-anchor="middle">new statements.</text>
+<line x1="362" y1="270" x2="388" y2="270" stroke="#2B2B28" stroke-width="1.8" marker-end="url(#a0)"/>
+<line x1="712" y1="270" x2="738" y2="270" stroke="#2B2B28" stroke-width="1.8" marker-end="url(#a0)"/>
+<path d="M 900 422 L 900 460 L 550 460 L 550 424" fill="none" stroke="#4F7942" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a2)"/>
+<text x="725" y="452" font-size="13" fill="#4F7942" text-anchor="middle" font-weight="700">failures and findings propose statements</text>
+<rect x="40" y="492" width="1020" height="58" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.4"/>
+<text x="550.0" y="526.25" font-size="15" fill="#2B2B28" text-anchor="middle">What the experiments compare: stage 1 against stage 3, with the brain written by hand or by discovery.</text>
+</svg>

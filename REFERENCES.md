@@ -1,0 +1,152 @@
+# References and benchmark guide
+
+Last updated: 2026-12-06. This file says what each benchmark and source is, what we can learn
+from it, and how far we have actually read it.
+
+**Read status** appears on every entry:
+*read* (whole thing), *read in part* (sections named), *abstract only*, *listing only*
+(a repository description or a search summary), *from memory* (not looked at this time).
+Nothing here has been run.
+
+## 1. Benchmarks we need to understand well
+
+### 1.1 data-eng-bench — proposed first environment
+Snowflake Labs with Bespoke Labs. https://github.com/Snowflake-Labs/data-eng-bench ·
+Apache-2.0 · *read in part: README, blog post, two task statements, one runner config, the
+file listing. Solutions and tests deliberately not opened.*
+
+- **What it is.** One retail warehouse in a single DuckDB file of about 489 MB: 579 source tables, 19 schemas, about 8,000 columns (publisher's figures). It ships a dbt project with 1,526 staging, 41 intermediate and 786 mart SQL files (our count from the listing). Source folders include sap, sfdc, wms, pos, procurement and inventory.
+- **What a task looks like.** A ticket in plain language with an objective, background, file paths and the required output columns. A sealed sandbox. A hidden check. A reference solution. There are 103 tasks: 65 analytics, 16 fixes, 9 dimensional modeling and snapshots, 13 data engineering.
+- **How it is scored.** A test suite builds the agent's models and compares the resulting tables with a reference, using 10 to 50 assertions per task. A task counts only if every assertion passes. The share of assertions passed is reported as well.
+- **How it runs.** Through the Harbor runner, one config file per agent. The default is 3 attempts per task and 4 tasks at once. Each task asks for 2 CPUs, 8 GB of memory and 10 GB of storage, with a 3-hour limit. The agent's web tools are switched off during a run.
+- **How we could hand an agent a brain.** Every task image starts from one shared base image. A base image with a brain folder added would reach every task with no task edited. Not tested.
+- **What it teaches us.** Cost belongs beside accuracy. One shared warehouse makes a brain reusable across tasks. A hidden check keeps scoring honest.
+- **What to check before trusting it.**
+  - *How much the ticket already tells the agent.* In the two statements we read, the output columns are given exactly, and one statement names its source table. If most tickets do this, finding the right table is not the hard part here, and a brain can only help through meaning and rules.
+  - *Who measured.* The published results come from Snowflake, and Snowflake's own agent ranks first.
+  - *The data.* Whether it is synthetic, and whether it holds personal data, is not checked.
+  - *Exposure.* It is public. Its files carry a marker asking that they not be used for training.
+
+### 1.2 ADE-bench — the one we first had in mind
+dbt Labs with Benn Stancil. https://github.com/dbt-labs/ade-bench · Apache-2.0 · *read in
+part: README, the design post, the file listing.*
+
+- **What it is.** Ten dbt projects of 2 to 57 models each on shared DuckDB databases, with 65 tasks: fix a bug, update a model, refactor, answer an analytical problem.
+- **What a task looks like.** A `task.yaml` with one required prompt and optional harder variants that give less detail, a setup script that can break something on purpose, and solution tables.
+- **How it is scored.** dbt tests. For each solution table it generates an existence test and an equality test. All tests must pass.
+- **How we hand an agent a brain.** It has this built in. A *plugin set* is a named bundle of skills, tool servers and allowed tools applied to a run, with `none` as the baseline. Agent instruction files can also be set per run.
+- **What it teaches us.**
+  - *Ticket detail is a variable.* Prompt variants let us test a brain against vague tickets, where it should matter most.
+  - *Prove a task is solvable.* A "sage" agent just runs the reference solution, and every test must pass.
+  - *Its authors name context as the lever.* They write that the biggest gains come from context, and that a sandbox benchmark cannot fully test this.
+- **What to check.** Projects are small, so search is not stressed. Its tool-server plugin set works on Snowflake only, because DuckDB does not allow several connections at once. A brain delivered as files avoids that limit.
+
+### 1.3 SynthCorp — the closest picture of a "foundry" estate
+Google (Zhang, Garg, Lai, Zhen, Sharma, Pan, Lin, Halevy). https://arxiv.org/abs/2611.14765 ·
+*abstract and excerpts. Not released.*
+
+- **What it is.** A generator of enterprise data estates: relational databases, a document store and an incomplete catalog, produced by simulating business events. First set: 7 estates of up to 1K tables, 256 analytics tasks, 5 domains.
+- **Why it matters to us.** It already compares context settings across three model tiers. One retrieved document adds 9 to 17 points over schema only, and multi-step agentic search adds 12 to 20 more. That is our idea 1 comparison, on synthetic data.
+- **What it teaches us.** Put rules in documents so they cannot be guessed from data. Leave stale copies beside the trusted table. Derive the reference answers from a log of how the data was made.
+- **What it does not cover.** A built semantic layer or ontology as a setting, and data-engineering tasks. Read it in full before we pin our question.
+
+### 1.4 KramaBench — discovery and data science over files
+MIT. https://github.com/mitdbg/Kramabench · no license listed · *abstract only.*
+
+- 104 tasks over 1,700 files from 24 sources in 6 domains. It scores the end result and also the pipeline design and its steps.
+- The best system reaches 55% end to end, and 62% when given perfect retrieval. So finding the data is only part of the difficulty.
+- DS-STAR, Google's data-science agent, was scored on this, on DABstep and on DA-Code.
+
+### 1.5 DAB — one question across several database systems
+UC Berkeley. https://github.com/ucbepic/DataAgentBench · no license listed · *README and
+abstract.*
+
+- Questions that need PostgreSQL, MongoDB, SQLite and DuckDB together, with join keys that do not match cleanly. The paper reports 104 queries and a best score of 57%; the README still lists 54 queries.
+- **What it teaches us.** Its leaderboard states, per entry, whether a tuned prompt and a hints file were used, and footnotes entries that gave the agent task-specific tools. Declaring what the agent was given is a reporting rule we should copy.
+
+### 1.6 Others, in one line each
+| Benchmark | What it adds | Read status |
+|---|---|---|
+| DABstep (Adyen) | 450 payment-analysis questions with domain documentation; used by the Context Layer paper and by DS-STAR | Described by two sources that used it |
+| DiscoveryBench (Allen Institute for AI) | Scores the search for and checking of hypotheses in datasets; a hypothesis is a context, variables and a relation | Abstract and review excerpts |
+| InsightBench (ServiceNow) | Business analytics end to end: ask questions, interpret, summarize insights | Abstract excerpt |
+| AssetOpsBench (IBM) | Agents for plant asset maintenance over sensor data, failure modes and work orders; 141 scenarios | Abstract and README excerpt |
+| SALT-KG (SAP) | Real ERP sales-order tables linked to a graph of field meanings and business objects | Abstract only |
+| Spider 2.0 | Enterprise text-to-SQL; 68 dbt tasks on DuckDB | Site excerpt |
+| DAComp | Data engineering plus open-ended analysis, 210 tasks | Abstract only |
+| ELT-Bench | 100 pipelines needing Airbyte, dbt and Snowflake | Abstract only |
+| DataSpace, CoDA-Bench | Evidence scattered across file types and large file trees | Abstract only |
+| dbt-llm-sl-bench | Semantic layer against text-to-SQL on 11 questions; near ceiling | Blog summary |
+
+Full rows with links are in `../_commons/catalog/benchmarks.md`.
+
+## 2. What the benchmarks teach us about building a harness
+
+1. **A task has three sealed parts:** a statement, a sandbox and a hidden check. A reference solution proves the task can be solved.
+2. **Run each setting at least three times.** Report the average pass rate and the share that passes every time.
+3. **Declare what the agent was given.** Name the context, the prompt and any tools, as DAB and ADE-bench do.
+4. **Close the web during a run.** Otherwise an agent can look up the answers.
+5. **Treat ticket detail as a variable.** A brain should matter more when the ticket says less.
+6. **Report cost beside accuracy.** Tokens, dollars and the number of exploratory queries.
+7. **Prefer one shared environment.** A brain built once can then be tested on every task.
+8. **Mark our own test data** so it can be kept out of training sets.
+
+## 3. Open-source projects already in this space
+
+Found on 2026-12-06 with the built-in web search, then checked against each repository's
+public listing.
+
+| Project | What it says it does | License | Read status |
+|---|---|---|---|
+| [ktx](https://github.com/Kaelio/ktx) (Kaelio) | A "self-improving context layer" for data agents. It samples tables, detects joinable columns, builds a semantic layer with a join graph, ingests wiki content, flags contradictions for review, and serves agents through a command line and a tool server. Read-only by design. Works with DuckDB and dbt | Apache-2.0 | README, first part |
+| [Wren AI](https://github.com/Canner/WrenAI) (Canner) | An open context layer and semantic engine for agents, with its own modeling language covering models, relationships, metrics and access rules | Not stated in the listing | Listing only |
+| [nao](https://github.com/getnao/nao) (nao Labs) | A framework for analytics agents with a context builder, optional MetricFlow layer, and a test folder of questions with expected SQL | Not stated in the listing | Listing only |
+| [context-ontology-accelerator](https://github.com/aws/context-ontology-accelerator) (AWS) | An ontology-based semantic context layer for agents | Apache-2.0 | Listing only |
+| Agents Schema (dbt Labs) and Fivetran's [Context Layer](https://fivetran.com/docs/context-layer) | A standard that makes one warehouse schema the shared context for agents; in public preview | Not checked | Search summary only |
+
+**What this means for us.**
+
+- **Building and serving a brain is not new.** At least four open-source projects do it, and ktx is close to our whole idea for analytics.
+- **What we have not seen in them, in what we read:**
+  - an independent test on public benchmarks with held-out tasks and cost;
+  - evidence and a runnable test attached to every statement;
+  - data-engineering work, since ktx is read-only;
+  - discovery beyond finding and defining, meaning explaining, predicting and exploring.
+- **Proposed, not decided:** make our harness the place where any brain is tested, with ktx as one of the brains under test beside a hand-written one and our own. That is a different contribution from one more context layer.
+- **Unread parts could change this.** Reading the ktx repository and documentation is the first item in the reading order below.
+
+## 4. Papers and position statements
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| Freire et al., *Large Language Models for Data Discovery and Integration: Challenges and Opportunities*, IEEE Data Engineering Bulletin 49, 2025. https://par.nsf.gov/servlets/purl/10656713 | The settled forms of dataset discovery, and the open list: numeric columns, joins across many tables, cost, explainable results | Read in part: abstract, §3 intro, §3.3–3.4, §5.1, §5.4 |
+| Liu et al., *Supporting Our AI Overlords: Redesigning Data Systems to be Agent-First*, CIDR 2026. https://arxiv.org/abs/2509.00997 | Agents explore heavily before solving; hints cut that by more than 20%; what agents should store is open | Excerpts |
+| Döhmen, Matson, Tigani, *Towards a Context Layer for Self-Improving Data Agents*, 2026. https://bauplanlabs.github.io/SAO-workshop/papers/73.pdf | Context as "a discovery problem rather than a definition problem"; per-column notes add little, logic across tables adds a lot | Pages 1–3 of 5 |
+| Zhang et al., *An Agentic Approach to Metadata Reasoning*. https://arxiv.org/abs/2604.20144 | An agent that reasons over metadata picks sources better than one retrieval call | Abstract only |
+| Wijaya et al., *SANA: What Matters for QA Agents over Massive Data Lakes?* https://arxiv.org/abs/2606.13904 | How to tell search, planning, analysis and stopping failures apart; search limits results only on large lakes | Abstract only |
+| Wu et al., *Saturn: Agentic Natural Language-Driven Tabular Data Discovery*, PVLDB 20(3), 2026. https://www.vldb.org/pvldb/vol20/p811-li.pdf | An ontology of column concepts built by agents, used to profile tables for search | Pages 1–3 of 15 |
+| Nam et al., *DS-STAR*. https://arxiv.org/abs/2509.21825 | A plan, code, verify loop for data science; generated file descriptions matter | Research-blog summary |
+| Majumder et al., *Position: Data-driven Discovery with Large Generative Models*, ICML 2024. https://arxiv.org/abs/2402.13610 | The position statement behind hypothesis-driven discovery | Existence checked; not read |
+| Farid and Shafiee, *LLM-Based Agentic AI in Manufacturing: A Scoping Review*, preprint 2026. https://www.preprints.org/manuscript/202610.2479 | "Shared manufacturing data and benchmarks" is its first research priority; 92 of 164 studies used synthetic or author-built data | Abstract and §7.2 |
+| *Automatic Metadata Extraction for Text-to-SQL*. https://arxiv.org/abs/2505.19988 | Metadata from profiling alone already helps text-to-SQL | Abstract excerpt |
+
+Tools for representing a brain, with read status, are in [FRAMING.md](FRAMING.md) section 7.
+
+## 5. Reading order
+
+1. **The ktx repository and documentation.** Does it attach evidence and tests? How does it judge itself?
+2. **SynthCorp in full.** What are its four context settings, and what is left for us?
+3. **Twenty more data-eng-bench task statements.** How much does a ticket give away?
+4. **The Context Layer paper, pages 4–5.** Its open problems in full.
+5. **Freire et al. in full.**
+6. **The Majumder position paper.** Before any work on open discovery.
+
+## Sources for the web searches used on 2026-12-06
+- [Kaelio/ktx](https://github.com/Kaelio/ktx) and its [launch page](https://www.ycombinator.com/launches/QYZ-kaelio-open-source-context-layer-for-data-agents)
+- [Canner/WrenAI](https://github.com/Canner/WrenAI/wiki)
+- [getnao/nao](https://github.com/getnao/nao)
+- [aws/context-ontology-accelerator](https://github.com/aws/context-ontology-accelerator)
+- [Fivetran Context Layer](https://fivetran.com/docs/context-layer)
+
+Earlier sources in this file were retrieved the same day with Firecrawl, before we set the
+rule to use the built-in web search only.

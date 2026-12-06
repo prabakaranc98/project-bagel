@@ -1,0 +1,24 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# personal agent settings
+.claude/settings.local.json
+
+# large or regenerable: benchmark checkouts, evidence caches, run outputs, data
+external/
+evidence/
+runs/
+data/
+*.duckdb
+*.duckdb.wal
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# os
+.DS_Store
