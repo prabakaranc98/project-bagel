@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">One project, many experiments</title><desc id="d">Five slots: environment, task set, brain, agent and evaluation. An experiment picks one item from each slot, states a question and a budget, and produces runs, traces and one notebook.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="600" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">One project, many experiments</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<text x="40" y="84" font-size="14" fill="#5C6157" text-anchor="start">An experiment picks one item from each slot and states the question it answers.</text>
+<rect x="40" y="110" width="188" height="236" rx="10" fill="#FFFFFF" stroke="#1E4D2B" stroke-width="1.6"/>
+<rect x="40" y="110" width="188" height="46" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<rect x="40" y="134" width="188" height="22" rx="0" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="134" y="140" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">Environment</text>
+<circle cx="62" cy="185" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="76" y="190" font-size="14" fill="#2B2B28" text-anchor="start">data-eng-bench</text>
+<circle cx="62" cy="225" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="76" y="230" font-size="14" fill="#2B2B28" text-anchor="start">ADE-bench</text>
+<circle cx="62" cy="265" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="76" y="270" font-size="14" fill="#2B2B28" text-anchor="start">KramaBench</text>
+<circle cx="62" cy="305" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="76" y="310" font-size="14" fill="#2B2B28" text-anchor="start">our own, later</text>
+<line x1="134" y1="348" x2="134" y2="388" stroke="#5C6157" stroke-width="1.4" marker-end="url(#a4)"/>
+<rect x="248" y="110" width="188" height="236" rx="10" fill="#FFFFFF" stroke="#1E4D2B" stroke-width="1.6"/>
+<rect x="248" y="110" width="188" height="46" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<rect x="248" y="134" width="188" height="22" rx="0" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="342" y="140" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">Task set</text>
+<circle cx="270" cy="185" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="284" y="190" font-size="14" fill="#2B2B28" text-anchor="start">development</text>
+<circle cx="270" cy="225" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="284" y="230" font-size="14" fill="#2B2B28" text-anchor="start">test</text>
+<circle cx="270" cy="265" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="284" y="270" font-size="14" fill="#2B2B28" text-anchor="start">held-out</text>
+<circle cx="270" cy="305" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="284" y="310" font-size="14" fill="#2B2B28" text-anchor="start">vague-ticket variants</text>
+<line x1="342" y1="348" x2="342" y2="388" stroke="#5C6157" stroke-width="1.4" marker-end="url(#a4)"/>
+<rect x="456" y="110" width="188" height="236" rx="10" fill="#FFFFFF" stroke="#1E4D2B" stroke-width="1.6"/>
+<rect x="456" y="110" width="188" height="46" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<rect x="456" y="134" width="188" height="22" rx="0" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="550" y="140" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">Brain</text>
+<circle cx="478" cy="185" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="492" y="190" font-size="14" fill="#2B2B28" text-anchor="start">none</text>
+<circle cx="478" cy="225" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="492" y="230" font-size="14" fill="#2B2B28" text-anchor="start">profile cards</text>
+<circle cx="478" cy="265" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="492" y="270" font-size="14" fill="#2B2B28" text-anchor="start">hand-written</text>
+<circle cx="478" cy="305" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="492" y="310" font-size="14" fill="#2B2B28" text-anchor="start">discovered</text>
+<line x1="550" y1="348" x2="550" y2="388" stroke="#5C6157" stroke-width="1.4" marker-end="url(#a4)"/>
+<rect x="664" y="110" width="188" height="236" rx="10" fill="#FFFFFF" stroke="#1E4D2B" stroke-width="1.6"/>
+<rect x="664" y="110" width="188" height="46" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<rect x="664" y="134" width="188" height="22" rx="0" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="758" y="140" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">Agent</text>
+<circle cx="686" cy="185" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="700" y="190" font-size="14" fill="#2B2B28" text-anchor="start">Engineer</text>
+<circle cx="686" cy="225" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="700" y="230" font-size="14" fill="#2B2B28" text-anchor="start">Inquire</text>
+<circle cx="686" cy="265" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="700" y="270" font-size="14" fill="#2B2B28" text-anchor="start">model tier</text>
+<circle cx="686" cy="305" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="700" y="310" font-size="14" fill="#2B2B28" text-anchor="start">reference agent</text>
+<line x1="758" y1="348" x2="758" y2="388" stroke="#5C6157" stroke-width="1.4" marker-end="url(#a4)"/>
+<rect x="872" y="110" width="188" height="236" rx="10" fill="#FFFFFF" stroke="#1E4D2B" stroke-width="1.6"/>
+<rect x="872" y="110" width="188" height="46" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<rect x="872" y="134" width="188" height="22" rx="0" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.0"/>
+<text x="966" y="140" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">Evaluation</text>
+<circle cx="894" cy="185" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="908" y="190" font-size="14" fill="#2B2B28" text-anchor="start">tasks resolved</text>
+<circle cx="894" cy="225" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="908" y="230" font-size="14" fill="#2B2B28" text-anchor="start">cost</text>
+<circle cx="894" cy="265" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="908" y="270" font-size="14" fill="#2B2B28" text-anchor="start">brain quality</text>
+<circle cx="894" cy="305" r="4" fill="#8A9A5B" stroke="#8A9A5B" stroke-width="1.6"/>
+<text x="908" y="310" font-size="14" fill="#2B2B28" text-anchor="start">transfer</text>
+<line x1="966" y1="348" x2="966" y2="388" stroke="#5C6157" stroke-width="1.4" marker-end="url(#a4)"/>
+<rect x="40" y="392" width="1020" height="64" rx="10" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="550.0" y="419.35" font-size="15" fill="#2B2B28" text-anchor="middle" font-weight="700">Experiment file</text>
+<text x="550.0" y="439.15000000000003" font-size="15" fill="#2B2B28" text-anchor="middle">one choice per slot, the question it answers, and the budget</text>
+<line x1="550" y1="458" x2="550" y2="492" stroke="#2B2B28" stroke-width="1.8" marker-end="url(#a0)"/>
+<rect x="40" y="496" width="1020" height="64" rx="10" fill="#ECEFDF" stroke="#8A9A5B" stroke-width="1.8"/>
+<text x="550.0" y="533.25" font-size="15" fill="#2B2B28" text-anchor="middle">Runs, then traces, then one notebook with the result</text>
+</svg>

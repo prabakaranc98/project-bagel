@@ -1,72 +1,106 @@
-# Evaluation spec — company brain on data-eng-bench
+# Evaluation — brain harness
 
-Status: **draft v0, 2026-12-06, proposed.** Not frozen. The framework requires this spec to be
-fixed before building; thresholds marked TBD are set after the no-brain baseline and before
-any brain exists. Changes after Phase 1 go in DECISIONS.md with a reason.
+Status: **draft v1, 2026-12-06. Not frozen.** The framework requires this to be fixed before
+building. Thresholds marked TBD are set after the first no-brain run and before any brain
+exists. Changes after Phase 1 go in DECISIONS.md with a reason.
 
-## Objective (proposed; PROBLEM object 6 is still open)
-With a brain discovered under a fixed budget, a fixed coding agent resolves at least **X**
-points more of the held-out tasks than with no brain, or the same share at no more than
-**Y%** of the cost. X and Y are TBD.
+## 1. What we evaluate
 
-A second question rides on the same runs: does an existing open-source tool already do this
-well? If S3 matches S4, our own builder adds nothing and the harness is the contribution.
+![Eight things we evaluate](figures/fig11-evaluation-map.svg)
 
-## Settings compared
-| Setting | What the task agent gets |
+| # | Thing | Question | Measures | Judged by | When |
+|---|---|---|---|---|---|
+| 1 | Probe | Does the harness learn a new environment by itself? | Manual steps needed; profile errors found by hand | A person | P0 |
+| 2 | Builder | How well does Discover fill the brain? | Statements kept per dollar; share rejected by checks; same result on a rerun | Checks and reruns | P2 |
+| 3 | Brain itself | Is it right and complete? | Share of checks passing; known joins and keys recovered; conflicts; size | Queries on the data | P2 |
+| 4 | Effect on work | Does a brain change task results? | Tasks resolved; cost; tokens; exploratory queries before the first edit | The benchmark's hidden check | P1 |
+| 5 | Agent | Does the effect hold with other models? | Same brain, a smaller model, a second agent | The hidden check | After P2 |
+| 6 | Transfer | Does the procedure work elsewhere, unchanged? | Gain on a new environment over gain at home | The hidden check | After P2 |
+| 7 | Loops | Does the brain keep itself right? | After a planned change: stale statements caught, repaired, false alarms. After learning: gain per round on the test set, regressions, brain size | Checks, and the hidden check | P4 |
+| 8 | Inquiry | Are findings true and new? | Match with planted findings; judged quality | Gold answers, then a panel of judges | P3 |
+
+**Three kinds of judgement.** We prefer the first wherever it exists.
+
+| Kind | Used for | How |
+|---|---|---|
+| Deterministic | Tasks resolved, checks, recovered joins | Code compares against a reference |
+| By citation | Whether a statement's evidence supports it | The cited evidence is fetched and checked |
+| By judgement | Open findings with no gold answer | At least three judges from different model families, order swapped, disagreement reported and never averaged away |
+
+## 2. Splits
+
+Three sets, fixed before anything is built.
+
+| Set | Use | data-eng-bench |
+|---|---|---|
+| Development | What we look at while iterating | The publisher's 30-task subset |
+| Test | Frozen. Tells us whether we overfit to development | 36 of the other 73 tasks |
+| Held-out | Untouched until the final run of a frozen setting | The remaining 37 |
+
+- The 73 are split by a seeded draw, balanced by category and difficulty. *Proposed.*
+- Frozen on: not yet. Freezing means recording the three lists and the benchmark revision.
+- Known weakness: every task shares one warehouse. A fact about the warehouse learned from a development failure may help a held-out task. That is intended. A fact about a ticket is leakage.
+
+## 3. Rules
+
+1. **No test item in a prompt.** No task statement, solution or check appears in any prompt or example.
+2. **The builder never sees tasks.** Discover runs with no task folder mounted.
+3. **Repeat every setting.** At least three runs. Report the mean and the share that passes every time.
+4. **A verifying model comes from a different family** than the model whose work it checks.
+5. **Declare what the agent was given:** the brain version, the prompt, the tools.
+6. **The web is closed** to an agent during a task.
+7. **A difference smaller than the run-to-run spread is reported as no difference.**
+8. **Compare task by task.** The settings run on the same tasks, so differences are paired.
+
+## 4. The proofs of concept
+
+### P0 — the setup runs
+- Question: does our Engineer agent complete one task end to end in our harness?
+- Pass: a verdict from the hidden check, a full trace and a cost record exist. The verdict itself does not matter.
+
+### P1 — a brain and known work
+- Question: with a hand-written brain, does our Engineer agent resolve more development tasks, or the same number at lower cost?
+- Settings, with the same agent, models and limits in each:
+
+| Setting | What the agent gets |
 |---|---|
 | S0 No brain | The benchmark as shipped |
-| S1 Profile cards | Mechanical statistics per table and column. No model involved |
-| S2 Hand-written brain | Entries written by a person in one day |
-| S3 Existing tool's brain | Context built by an open-source tool such as ktx, run as its documentation says |
-| S4 Discovered brain | Entries written by our discovery loop under a fixed budget |
+| S1 Profile cards | Mechanical statistics per table. No model involved |
+| S2 Prose notes | The hand-written brain's content as plain text |
+| S3 Hand-written brain | Typed statements, each with a check, written by a person in one day |
 
-Same task agent, model, time limit and delivery mode in every setting.
+- Also run: one existing coding agent with no brain, as a reference for how strong our agent is.
+- Primary measure: tasks resolved on one attempt, mean of 3 runs. Threshold X: TBD.
+- Beside it: cost per task, tokens, exploratory queries. Threshold Y: TBD.
+- Claims tested: C1 (S3 against S0) and C2 (S3 against S2), from [BRAIN.md](BRAIN.md).
+- Stop rule: if S3 does not beat S0 beyond the spread on either measure, we do not build Discover on this benchmark as it stands.
 
-## Metrics
-| Metric | Why it reflects the objective | Pass threshold |
-|--------|-------------------------------|----------------|
-| Primary: share of held-out tasks resolved on one attempt, mean of 3 runs | A task counts only when every hidden assertion passes | S4 minus S0 at least X (TBD) |
-| Secondary: share resolved on all 3 runs | Consistency | Reported |
-| Secondary: share of assertions passed | Shows partial progress | Reported |
-| Resource: cost and tokens per trial | The brain may pay off as cost before it pays off as pass rate | S4 at most Y% of S0 (TBD) |
-| Resource: SQL queries before the first file edit | Direct measure of exploration saved | Reported |
-| Resource: discovery cost | Paid once; reported alone and spread per task | Within the budget set in advance |
-| Guardrail: brain check pass rate | An entry with a failing check is not delivered | 100% of delivered entries |
-| Guardrail: no ticket-specific entries | Leakage | 0 found by lint and by review |
+### P2 — Discover builds the brain
+- Question: can Discover build levels 1 to 3 at a bounded cost?
+- Inside the brain: joins and keys used by the shipped code are hidden from the builder. We score the share it recovers and the share of its statements that are wrong.
+- On the tasks: setting S4, a discovered brain, against S3.
+- With planted errors: wrong statements are inserted, and we measure how many the checks catch.
+- Claims tested: C3 and C4.
 
-## Test set
-- Source: the 103 tasks of data-eng-bench (65 analytics, 16 fixes, 9 dimensional modeling, 13 data engineering).
-- **Development: the publisher's 30-task subset** (`configs/fast-30.txt`). Every experiment and the improvement loop use only these.
-- **Held out: the other 73 tasks.** Run once per frozen setting. Their traces are never read by the improvement loop.
-- Frozen on: not yet. Freeze by recording the two task lists and the benchmark revision.
-- Known weakness: all tasks share one warehouse, so development and held-out tasks are not independent. A fact about the warehouse learned from a development failure may help a held-out task. That is intended. A fact about a ticket is leakage.
+### P3 — a brain and open questions
+- Question: does a brain raise the share of findings that hold up?
+- Environment: not chosen. Candidates are DABstep and InsightBench.
+- Claim tested: C9.
 
-## Baselines
-| Baseline | Description | Score |
-|----------|-------------|-------|
-| Trivial | S0, no brain | Not run |
-| Simple credible, no model | S1, profile cards | Not run |
-| Reference | S2, hand-written brain | Not run |
-| Existing solution | S3, an open-source tool's brain | Not run |
-| Published, for orientation only | 56.6% to 73.8% on one attempt, by model and agent (Snowflake, August 2026, all 103 tasks) | Publisher's numbers |
+### P4 — the brain keeps itself right
+- Question: after the environment changes, does the brain notice and repair itself for less than a rebuild? Does learning from development traces help on the test set?
+- Self-updating: a drift set, made by changing a copy of the environment in known ways. Measures are in [BRAIN.md](BRAIN.md) section 9.5.
+- Self-improving: a learning curve over rounds, scored on the test set, against no learning and against admitting every proposal.
+- Claims tested: C13 and C14.
 
-## Harness
-Command (from the benchmark README, not yet run here):
-`harbor run --config configs/data-eng-bench-duckdb.claude-code.yaml --path tasks $(sed 's/^/-i /' configs/fast-30.txt)`
-Output: the runner's job folder, parsed into `runs/` as one row per trial.
+## 5. Failure analysis
 
-## Statistics
-- Compare settings task by task (paired), since the tasks are the same.
-- Report an interval from resampling tasks, and the spread across the 3 runs.
-- A difference smaller than the run-to-run spread is reported as no difference.
+- Slices: task category, difficulty, source systems touched, how much the ticket gives away.
+- Label for each failed trial: wrong table, wrong meaning, wrong logic, gave up or timed out, infrastructure.
+- For any setting with a brain: which statements were delivered, which were used, and whether a used statement was wrong.
+- The cost of an error to the person relying on the result: a pipeline that runs but is wrong at the edges earns no credit here, which matches the real cost.
 
-## Failure analysis plan
-- Slices: task category, difficulty, source systems touched, number of models in the reference solution.
-- Label each failed trial: wrong table, wrong meaning, wrong logic, gave up or timed out, infrastructure.
-- For S2, S3 and S4: which entries were delivered, which were used, and whether a used entry was wrong.
-- What errors cost the person relying on the result: a pipeline that runs but is wrong at the edges earns no credit here, which matches the real cost.
+## 6. Results log
 
-## Results log
-| Date | System | Primary | Guardrails | Resources | Notes |
-|------|--------|---------|------------|-----------|-------|
+| Date | Proof | Setting | Primary | Beside it | Notes |
+|------|-------|---------|---------|-----------|-------|

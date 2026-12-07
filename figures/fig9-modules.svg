@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Two components: the brain and the harness</title><desc id="d">Three zones. Left, the organization or benchmark environment. Middle, the harness with its three agents and supporting modules. Right, the brain with its layers. Environment connectors join the first two, brain connectors join the last two.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="660" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">Two components: the brain and the harness</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<rect x="40" y="96" width="250" height="484" rx="12" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.4"/>
+<rect x="370" y="96" width="330" height="484" rx="12" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.8"/>
+<rect x="780" y="96" width="280" height="484" rx="12" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="165" y="126" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">THE ORGANIZATION</text>
+<text x="165" y="145" font-size="12.5" fill="#5C6157" text-anchor="middle">or a benchmark environment</text>
+<text x="535" y="126" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">THE HARNESS</text>
+<text x="535" y="145" font-size="12.5" fill="#5C6157" text-anchor="middle">does the work; built on LangGraph</text>
+<text x="920" y="126" font-size="14" fill="#1E4D2B" text-anchor="middle" font-weight="700">THE BRAIN</text>
+<text x="920" y="145" font-size="12.5" fill="#5C6157" text-anchor="middle">one portable folder</text>
+<rect x="58" y="170" width="214" height="60" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="165.0" y="204.9" font-size="14" fill="#2B2B28" text-anchor="middle">warehouse and databases</text>
+<rect x="58" y="248" width="214" height="60" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="165.0" y="282.9" font-size="14" fill="#2B2B28" text-anchor="middle">transformation code</text>
+<rect x="58" y="326" width="214" height="60" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="165.0" y="360.9" font-size="14" fill="#2B2B28" text-anchor="middle">documents</text>
+<rect x="58" y="404" width="214" height="60" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="165.0" y="438.9" font-size="14" fill="#2B2B28" text-anchor="middle">logs and events</text>
+<rect x="58" y="482" width="214" height="60" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="165.0" y="516.9" font-size="14" fill="#2B2B28" text-anchor="middle">tasks and their hidden checks</text>
+<rect x="388" y="164" width="294" height="56" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="535.0" y="187.66" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Discover</text>
+<text x="535.0" y="206.14" font-size="14" fill="#2B2B28" text-anchor="middle">fills and repairs the brain</text>
+<rect x="388" y="228" width="294" height="56" rx="10" fill="#EEF0D8" stroke="#6B7A2A" stroke-width="1.8"/>
+<text x="535.0" y="251.66" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Engineer</text>
+<text x="535.0" y="270.14" font-size="14" fill="#2B2B28" text-anchor="middle">does known work</text>
+<rect x="388" y="292" width="294" height="56" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="535.0" y="315.65999999999997" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Inquire</text>
+<text x="535.0" y="334.14" font-size="14" fill="#2B2B28" text-anchor="middle">answers open questions</text>
+<rect x="388" y="372" width="294" height="56" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.3"/>
+<text x="535.0" y="395.65999999999997" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Probe and evidence tools</text>
+<text x="535.0" y="414.14" font-size="14" fill="#2B2B28" text-anchor="middle">learn and read the environment</text>
+<rect x="388" y="436" width="294" height="56" rx="10" fill="#ECEFDF" stroke="#8A9A5B" stroke-width="1.8"/>
+<text x="535.0" y="459.65999999999997" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Task sets and runner</text>
+<text x="535.0" y="478.14" font-size="14" fill="#2B2B28" text-anchor="middle">experiments, traces, cost</text>
+<rect x="388" y="500" width="294" height="56" rx="10" fill="#ECEFDF" stroke="#8A9A5B" stroke-width="1.8"/>
+<text x="535.0" y="523.66" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Evaluation and loops</text>
+<text x="535.0" y="542.14" font-size="14" fill="#2B2B28" text-anchor="middle">scores, comparisons, improvement</text>
+<rect x="796" y="164" width="248" height="62" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="920.0" y="190.66" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">Interface</text>
+<text x="920.0" y="209.14" font-size="14" fill="#FFFFFF" text-anchor="middle">read, propose, check, export</text>
+<rect x="796" y="238" width="248" height="62" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.3"/>
+<text x="920.0" y="264.65999999999997" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Pages and search index</text>
+<text x="920.0" y="283.14" font-size="14" fill="#2B2B28" text-anchor="middle">derived</text>
+<rect x="796" y="312" width="248" height="62" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.3"/>
+<text x="920.0" y="338.65999999999997" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Graph view</text>
+<text x="920.0" y="357.14" font-size="14" fill="#2B2B28" text-anchor="middle">derived</text>
+<rect x="796" y="386" width="248" height="62" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="920.0" y="412.65999999999997" font-size="14" fill="#FFFFFF" text-anchor="middle" font-weight="700">Typed statements</text>
+<text x="920.0" y="431.14" font-size="14" fill="#FFFFFF" text-anchor="middle">the source of truth</text>
+<rect x="796" y="460" width="248" height="62" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.3"/>
+<text x="920.0" y="486.65999999999997" font-size="14" fill="#2B2B28" text-anchor="middle" font-weight="700">Evidence</text>
+<text x="920.0" y="505.14" font-size="14" fill="#2B2B28" text-anchor="middle">what each statement rests on</text>
+<line x1="292" y1="316" x2="368" y2="316" stroke="#2B2B28" stroke-width="1.8" marker-end="url(#a0)"/>
+<line x1="368" y1="346" x2="292" y2="346" stroke="#2B2B28" stroke-width="1.8" marker-end="url(#a0)"/>
+<text x="330" y="284.0" font-size="12.5" fill="#2B2B28" text-anchor="middle" font-weight="700">environment</text>
+<text x="330" y="299.0" font-size="12.5" fill="#2B2B28" text-anchor="middle" font-weight="700">connectors</text>
+<line x1="702" y1="316" x2="778" y2="316" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<line x1="778" y1="346" x2="702" y2="346" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<text x="740" y="284.0" font-size="12.5" fill="#1E4D2B" text-anchor="middle" font-weight="700">brain</text>
+<text x="740" y="299.0" font-size="12.5" fill="#1E4D2B" text-anchor="middle" font-weight="700">connectors</text>
+<text x="550" y="618" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">The brain never touches the organization directly. Everything passes through the harness.</text>
+<text x="550" y="640" font-size="13.5" fill="#5C6157" text-anchor="middle">That is what lets one brain work with any harness, and one harness with any environment.</text>
+</svg>

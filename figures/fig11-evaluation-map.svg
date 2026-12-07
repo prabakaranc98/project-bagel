@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 640" width="1100" height="640" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">What we evaluate</title><desc id="d">Eight cards: probe, builder, brain itself, effect on work, agent, transfer, loops and inquiry. Each gives the question, the measure and who judges. The first four are in the first proof of concept.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="640" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">What we evaluate</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<text x="40" y="84" font-size="14" fill="#5C6157" text-anchor="start">Eight things, each with its own measure. A filled badge means it is in the first proof of concept.</text>
+<rect x="40" y="110" width="245" height="222" rx="10" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<circle cx="68" cy="142" r="15" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.6"/>
+<text x="68" y="147" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">1</text>
+<text x="94" y="148" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Probe</text>
+<text x="56" y="186.0" font-size="13.5" fill="#2B2B28" text-anchor="start">Does the harness learn a new</text>
+<text x="56" y="204.225" font-size="13.5" fill="#2B2B28" text-anchor="start">environment by itself?</text>
+<line x1="56" y1="222" x2="269" y2="222" stroke="#A9AEA2" stroke-width="1.0"/>
+<text x="56" y="244" font-size="12.5" fill="#1E4D2B" text-anchor="start" font-weight="700">Measure</text>
+<text x="56" y="263.0" font-size="12.5" fill="#2B2B28" text-anchor="start">manual steps needed</text>
+<text x="56" y="314" font-size="12.5" fill="#5C6157" text-anchor="start">Judged by: a person</text>
+<rect x="298" y="110" width="245" height="222" rx="10" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<circle cx="326" cy="142" r="15" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.6"/>
+<text x="326" y="147" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<text x="352" y="148" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Builder</text>
+<text x="314" y="186.0" font-size="13.5" fill="#2B2B28" text-anchor="start">How well does Discover</text>
+<text x="314" y="204.225" font-size="13.5" fill="#2B2B28" text-anchor="start">fill the brain?</text>
+<line x1="314" y1="222" x2="527" y2="222" stroke="#A9AEA2" stroke-width="1.0"/>
+<text x="314" y="244" font-size="12.5" fill="#1E4D2B" text-anchor="start" font-weight="700">Measure</text>
+<text x="314" y="263.0" font-size="12.5" fill="#2B2B28" text-anchor="start">statements kept per dollar;</text>
+<text x="314" y="280.5" font-size="12.5" fill="#2B2B28" text-anchor="start">same result on a rerun</text>
+<text x="314" y="314" font-size="12.5" fill="#5C6157" text-anchor="start">Judged by: checks and reruns</text>
+<rect x="556" y="110" width="245" height="222" rx="10" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<circle cx="584" cy="142" r="15" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.6"/>
+<text x="584" y="147" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">3</text>
+<text x="610" y="148" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Brain itself</text>
+<text x="572" y="186.0" font-size="13.5" fill="#2B2B28" text-anchor="start">Is the brain right</text>
+<text x="572" y="204.225" font-size="13.5" fill="#2B2B28" text-anchor="start">and complete?</text>
+<line x1="572" y1="222" x2="785" y2="222" stroke="#A9AEA2" stroke-width="1.0"/>
+<text x="572" y="244" font-size="12.5" fill="#1E4D2B" text-anchor="start" font-weight="700">Measure</text>
+<text x="572" y="263.0" font-size="12.5" fill="#2B2B28" text-anchor="start">checks passing; known joins</text>
+<text x="572" y="280.5" font-size="12.5" fill="#2B2B28" text-anchor="start">recovered; conflicts</text>
+<text x="572" y="314" font-size="12.5" fill="#5C6157" text-anchor="start">Judged by: queries on the data</text>
+<rect x="814" y="110" width="245" height="222" rx="10" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<circle cx="842" cy="142" r="15" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.6"/>
+<text x="842" y="147" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">4</text>
+<text x="868" y="148" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Effect on work</text>
+<text x="830" y="186.0" font-size="13.5" fill="#2B2B28" text-anchor="start">Does a brain change</text>
+<text x="830" y="204.225" font-size="13.5" fill="#2B2B28" text-anchor="start">task results?</text>
+<line x1="830" y1="222" x2="1043" y2="222" stroke="#A9AEA2" stroke-width="1.0"/>
+<text x="830" y="244" font-size="12.5" fill="#1E4D2B" text-anchor="start" font-weight="700">Measure</text>
+<text x="830" y="263.0" font-size="12.5" fill="#2B2B28" text-anchor="start">tasks resolved; cost;</text>
+<text x="830" y="280.5" font-size="12.5" fill="#2B2B28" text-anchor="start">exploratory queries</text>
+<text x="830" y="314" font-size="12.5" fill="#5C6157" text-anchor="start">Judged by: the hidden check</text>
+<rect x="40" y="356" width="245" height="222" rx="10" fill="#FFFFFF" stroke="#7E8378" stroke-width="1.3"/>
+<circle cx="68" cy="388" r="15" fill="#FFFFFF" stroke="#5C6157" stroke-width="1.6"/>
+<text x="68" y="393" font-size="15" fill="#5C6157" text-anchor="middle" font-weight="700">5</text>
+<text x="94" y="394" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Agent</text>
+<text x="56" y="432.0" font-size="13.5" fill="#2B2B28" text-anchor="start">Does it hold with</text>
+<text x="56" y="450.225" font-size="13.5" fill="#2B2B28" text-anchor="start">other models?</text>
+<line x1="56" y1="468" x2="269" y2="468" stroke="#A9AEA2" stroke-width="1.0"/>
+<text x="56" y="490" font-size="12.5" fill="#1E4D2B" text-anchor="start" font-weight="700">Measure</text>
+<text x="56" y="509.0" font-size="12.5" fill="#2B2B28" text-anchor="start">same brain, smaller model,</text>
+<text x="56" y="526.5" font-size="12.5" fill="#2B2B28" text-anchor="start">a second agent</text>
+<text x="56" y="560" font-size="12.5" fill="#5C6157" text-anchor="start">Judged by: the hidden check</text>
+<rect x="298" y="356" width="245" height="222" rx="10" fill="#FFFFFF" stroke="#7E8378" stroke-width="1.3"/>
+<circle cx="326" cy="388" r="15" fill="#FFFFFF" stroke="#5C6157" stroke-width="1.6"/>
+<text x="326" y="393" font-size="15" fill="#5C6157" text-anchor="middle" font-weight="700">6</text>
+<text x="352" y="394" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Transfer</text>
+<text x="314" y="432.0" font-size="13.5" fill="#2B2B28" text-anchor="start">Does the procedure work</text>
+<text x="314" y="450.225" font-size="13.5" fill="#2B2B28" text-anchor="start">elsewhere, unchanged?</text>
+<line x1="314" y1="468" x2="527" y2="468" stroke="#A9AEA2" stroke-width="1.0"/>
+<text x="314" y="490" font-size="12.5" fill="#1E4D2B" text-anchor="start" font-weight="700">Measure</text>
+<text x="314" y="509.0" font-size="12.5" fill="#2B2B28" text-anchor="start">gain on a new environment</text>
+<text x="314" y="526.5" font-size="12.5" fill="#2B2B28" text-anchor="start">over gain at home</text>
+<text x="314" y="560" font-size="12.5" fill="#5C6157" text-anchor="start">Judged by: the hidden check</text>
+<rect x="556" y="356" width="245" height="222" rx="10" fill="#FFFFFF" stroke="#7E8378" stroke-width="1.3"/>
+<circle cx="584" cy="388" r="15" fill="#FFFFFF" stroke="#5C6157" stroke-width="1.6"/>
+<text x="584" y="393" font-size="15" fill="#5C6157" text-anchor="middle" font-weight="700">7</text>
+<text x="610" y="394" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Loops</text>
+<text x="572" y="432.0" font-size="13.5" fill="#2B2B28" text-anchor="start">Do improvements</text>
+<text x="572" y="450.225" font-size="13.5" fill="#2B2B28" text-anchor="start">survive?</text>
+<line x1="572" y1="468" x2="785" y2="468" stroke="#A9AEA2" stroke-width="1.0"/>
+<text x="572" y="490" font-size="12.5" fill="#1E4D2B" text-anchor="start" font-weight="700">Measure</text>
+<text x="572" y="509.0" font-size="12.5" fill="#2B2B28" text-anchor="start">edits that still help</text>
+<text x="572" y="526.5" font-size="12.5" fill="#2B2B28" text-anchor="start">on held-out tasks</text>
+<text x="572" y="560" font-size="12.5" fill="#5C6157" text-anchor="start">Judged by: the hidden check</text>
+<rect x="814" y="356" width="245" height="222" rx="10" fill="#FFFFFF" stroke="#7E8378" stroke-width="1.3"/>
+<circle cx="842" cy="388" r="15" fill="#FFFFFF" stroke="#5C6157" stroke-width="1.6"/>
+<text x="842" y="393" font-size="15" fill="#5C6157" text-anchor="middle" font-weight="700">8</text>
+<text x="868" y="394" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Inquiry</text>
+<text x="830" y="432.0" font-size="13.5" fill="#2B2B28" text-anchor="start">Are findings true</text>
+<text x="830" y="450.225" font-size="13.5" fill="#2B2B28" text-anchor="start">and new?</text>
+<line x1="830" y1="468" x2="1043" y2="468" stroke="#A9AEA2" stroke-width="1.0"/>
+<text x="830" y="490" font-size="12.5" fill="#1E4D2B" text-anchor="start" font-weight="700">Measure</text>
+<text x="830" y="509.0" font-size="12.5" fill="#2B2B28" text-anchor="start">match with planted findings;</text>
+<text x="830" y="526.5" font-size="12.5" fill="#2B2B28" text-anchor="start">a panel of judges</text>
+<text x="830" y="560" font-size="12.5" fill="#5C6157" text-anchor="start">Judged by: gold, then judges</text>
+</svg>

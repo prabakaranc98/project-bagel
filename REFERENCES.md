@@ -112,7 +112,8 @@ public listing.
   - evidence and a runnable test attached to every statement;
   - data-engineering work, since ktx is read-only;
   - discovery beyond finding and defining, meaning explaining, predicting and exploring.
-- **Proposed, not decided:** make our harness the place where any brain is tested, with ktx as one of the brains under test beside a hand-written one and our own. That is a different contribution from one more context layer.
+- **Decided since:** we build our own setup. These projects are comparisons at most, never dependencies.
+- **Why build anyway:** our definition is wider (constraints, dynamics, engineering and inquiry) and every statement is tested. That reasoning is a claim to validate, not a result.
 - **Unread parts could change this.** Reading the ktx repository and documentation is the first item in the reading order below.
 
 ## 4. Papers and position statements
@@ -130,7 +131,20 @@ public listing.
 | Farid and Shafiee, *LLM-Based Agentic AI in Manufacturing: A Scoping Review*, preprint 2026. https://www.preprints.org/manuscript/202610.2479 | "Shared manufacturing data and benchmarks" is its first research priority; 92 of 164 studies used synthetic or author-built data | Abstract and §7.2 |
 | *Automatic Metadata Extraction for Text-to-SQL*. https://arxiv.org/abs/2505.19988 | Metadata from profiling alone already helps text-to-SQL | Abstract excerpt |
 
-Tools for representing a brain, with read status, are in [FRAMING.md](FRAMING.md) section 7.
+| Gupta and Garg, *AI's trillion-dollar opportunity: Context graphs*, Foundation Capital, December 2025. https://ashugarg.substack.com/p/ais-trillion-dollar-opportunity-context | Decision traces: systems record what changed and rarely why. A critique: fidelity is the hard part, not storage | Search summary only |
+| Pang and Sayama, *Business World Model*. https://arxiv.org/pdf/2606.10044 | A world model for organizations in which agents test actions and estimate effects under constraints | Search summary only |
+| *From Business Events to Auditable Decisions: Ontology-Governed Graph Simulation*. https://arxiv.org/pdf/2604.08603 | Event-driven simulation over an enterprise ontology | Search summary only |
+| CascadeBench study. https://arxiv.org/html/2605.12178v1 | Enterprise world models trained offline degrade when configurations shift; proposes "discovery agents" that recover dynamics at run time | Search summary only |
+| *Harbor Adapters and Harbor-Index*. https://arxiv.org/abs/2609.04298, and https://github.com/harbor-framework/harbor (Apache-2.0) | The runner behind data-eng-bench. A task format, 85 adapters, a trajectory format, skills for handing context to an agent, custom agents | Abstract; README; six documentation pages; file listing |
+| Zhang et al., *Agentic Context Engineering*, ICLR 2026. https://arxiv.org/abs/2510.04618 | Contexts grown by small structured updates; "context collapse" when a model rewrites the whole context | Search summary only |
+| Graphiti, the temporal graph library from Zep. https://github.com/getzep/graphiti | Contradicted facts are invalidated with timestamps and kept; two timelines per fact | Search summary only |
+| *LongMemEval* (https://arxiv.org/pdf/2410.10813), Memora, and *MEME* (https://arxiv.org/html/2605.12477) | Benchmarks for memory that updates, for chat assistants. MEME tests dependent facts after an update | Search summary only |
+| Slite, *What is a Company Brain?* https://slite.com/learn/company-brain | Where the term came from; what a company brain must do | Article, in part |
+| Vectorize, *How to Build a Company Brain for AI Agents*. https://vectorize.io/articles/how-to-build-company-brain | Four layers: ingestion, consolidation, retrieval, action; quotes Colrows on a typed, versioned semantic graph | Article, in part |
+
+How others define "company brain", "context layer" and related words is in [BRAIN.md](BRAIN.md)
+section 3. Tools for representing a brain, with read status, are in [FRAMING.md](FRAMING.md)
+section 7.
 
 ## 5. Reading order
 

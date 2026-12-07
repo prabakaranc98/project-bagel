@@ -38,7 +38,8 @@ measures what it changes. Any environment and any brain can be plugged in.
 
 ## 2. One model, five names
 
-The names in circulation describe the same kind of model at different scopes.
+The names in circulation describe the same kind of model at different scopes. Our own
+definition, its five levels and the claims we must validate are in [BRAIN.md](BRAIN.md).
 
 ![A matrix showing which kinds of statement each of five names includes](figures/fig1-one-model-five-names.svg)
 

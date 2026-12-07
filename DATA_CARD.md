@@ -34,8 +34,10 @@ marketing, orders, payments, pos, procurement, product, raw_pos, reference, sap,
 - The benchmark is public, so models may have seen it.
 
 ## Splits
-Proposed in EVAL.md: the publisher's 30-task subset for development, the other 73 held out.
+Proposed in EVAL.md: the publisher's 30-task subset for development, and the other 73 tasks
+divided into a test set of 36 and a held-out set of 37.
 Test set frozen on: not yet
 
 ## Pipeline
-Not built. Commands to fetch and run are in DESIGN.md section 9.
+Not built. What the setup needs is in DESIGN.md section 12. The fetch and run commands are in
+the benchmark's own README.

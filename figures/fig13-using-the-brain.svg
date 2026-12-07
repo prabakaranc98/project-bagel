@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 600" width="1100" height="600" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Five ways the harness uses the brain</title><desc id="d">Five cards along the timeline of one task. Before the model acts: push. While it acts: pull, compile and constrain. After it acts: verify. Push, constrain and verify are decided by the harness; pull by the model; in compile the model picks and the brain computes.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="600" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">Five ways the harness uses the brain</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<text x="40" y="84" font-size="14" fill="#5C6157" text-anchor="start">Dark cards are decided by the harness. Light cards leave the choice to the model.</text>
+<line x1="40" y1="150" x2="1060" y2="150" stroke="#5C6157" stroke-width="1.6" marker-end="url(#a4)"/>
+<text x="138.0" y="132" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Before the model acts</text>
+<path d="M 40 162 L 40 170 L 236 170 L 236 162" fill="none" stroke="#5C6157" stroke-width="1.2"/>
+<text x="550.0" y="132" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">While it acts</text>
+<path d="M 246 162 L 246 170 L 854 170 L 854 162" fill="none" stroke="#5C6157" stroke-width="1.2"/>
+<text x="962.0" y="132" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">After it acts</text>
+<path d="M 864 162 L 864 170 L 1060 170 L 1060 162" fill="none" stroke="#5C6157" stroke-width="1.2"/>
+<rect x="40" y="190" width="196" height="300" rx="12" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="138.0" y="230" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="700">Push</text>
+<text x="138.0" y="254" font-size="12.5" fill="#DDE8DF" text-anchor="middle">the harness decides</text>
+<line x1="58" y1="272" x2="218" y2="272" stroke="#DDE8DF" stroke-width="1.0"/>
+<text x="138.0" y="306.0" font-size="14" fill="#FFFFFF" text-anchor="middle">A node picks the</text>
+<text x="138.0" y="326.3" font-size="14" fill="#FFFFFF" text-anchor="middle">statements this ticket</text>
+<text x="138.0" y="346.6" font-size="14" fill="#FFFFFF" text-anchor="middle">needs and shows them</text>
+<text x="138.0" y="366.9" font-size="14" fill="#FFFFFF" text-anchor="middle">to the model.</text>
+<text x="138.0" y="442" font-size="12" fill="#DDE8DF" text-anchor="middle" font-weight="700">Lives in</text>
+<text x="138.0" y="462" font-size="13" fill="#FFFFFF" text-anchor="middle">the brief node</text>
+<rect x="246" y="190" width="196" height="300" rx="12" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.8"/>
+<text x="344.0" y="230" font-size="19" fill="#2B2B28" text-anchor="middle" font-weight="700">Pull</text>
+<text x="344.0" y="254" font-size="12.5" fill="#5C6157" text-anchor="middle">the model decides</text>
+<line x1="264" y1="272" x2="424" y2="272" stroke="#5C6157" stroke-width="1.0"/>
+<text x="344.0" y="306.0" font-size="14" fill="#2B2B28" text-anchor="middle">The agent calls a</text>
+<text x="344.0" y="326.3" font-size="14" fill="#2B2B28" text-anchor="middle">brain tool when it</text>
+<text x="344.0" y="346.6" font-size="14" fill="#2B2B28" text-anchor="middle">thinks it needs one.</text>
+<text x="344.0" y="442" font-size="12" fill="#5C6157" text-anchor="middle" font-weight="700">Lives in</text>
+<text x="344.0" y="462" font-size="13" fill="#2B2B28" text-anchor="middle">tools</text>
+<rect x="452" y="190" width="196" height="300" rx="12" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="550.0" y="230" font-size="19" fill="#2B2B28" text-anchor="middle" font-weight="700">Compile</text>
+<text x="550.0" y="254" font-size="12.5" fill="#5C6157" text-anchor="middle">model picks, brain computes</text>
+<line x1="470" y1="272" x2="630" y2="272" stroke="#5C6157" stroke-width="1.0"/>
+<text x="550.0" y="306.0" font-size="14" fill="#2B2B28" text-anchor="middle">The agent names a</text>
+<text x="550.0" y="326.3" font-size="14" fill="#2B2B28" text-anchor="middle">metric or a join path.</text>
+<text x="550.0" y="346.6" font-size="14" fill="#2B2B28" text-anchor="middle">Code writes the query</text>
+<text x="550.0" y="366.9" font-size="14" fill="#2B2B28" text-anchor="middle">from tested statements.</text>
+<text x="550.0" y="442" font-size="12" fill="#5C6157" text-anchor="middle" font-weight="700">Lives in</text>
+<text x="550.0" y="462" font-size="13" fill="#2B2B28" text-anchor="middle">a compile tool</text>
+<rect x="658" y="190" width="196" height="300" rx="12" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="756.0" y="230" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="700">Constrain</text>
+<text x="756.0" y="254" font-size="12.5" fill="#DDE8DF" text-anchor="middle">the harness decides</text>
+<line x1="676" y1="272" x2="836" y2="272" stroke="#DDE8DF" stroke-width="1.0"/>
+<text x="756.0" y="306.0" font-size="14" fill="#FFFFFF" text-anchor="middle">Each query is checked</text>
+<text x="756.0" y="326.3" font-size="14" fill="#FFFFFF" text-anchor="middle">against the brain</text>
+<text x="756.0" y="346.6" font-size="14" fill="#FFFFFF" text-anchor="middle">before it runs.</text>
+<text x="756.0" y="442" font-size="12" fill="#DDE8DF" text-anchor="middle" font-weight="700">Lives in</text>
+<text x="756.0" y="462" font-size="13" fill="#FFFFFF" text-anchor="middle">a guard on the query tool</text>
+<rect x="864" y="190" width="196" height="300" rx="12" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="962.0" y="230" font-size="19" fill="#FFFFFF" text-anchor="middle" font-weight="700">Verify</text>
+<text x="962.0" y="254" font-size="12.5" fill="#DDE8DF" text-anchor="middle">the harness decides</text>
+<line x1="882" y1="272" x2="1042" y2="272" stroke="#DDE8DF" stroke-width="1.0"/>
+<text x="962.0" y="306.0" font-size="14" fill="#FFFFFF" text-anchor="middle">The brain's rules run</text>
+<text x="962.0" y="326.3" font-size="14" fill="#FFFFFF" text-anchor="middle">as tests on the</text>
+<text x="962.0" y="346.6" font-size="14" fill="#FFFFFF" text-anchor="middle">agent's output.</text>
+<text x="962.0" y="442" font-size="12" fill="#DDE8DF" text-anchor="middle" font-weight="700">Lives in</text>
+<text x="962.0" y="462" font-size="13" fill="#FFFFFF" text-anchor="middle">the self-check node</text>
+<text x="550" y="530" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">The model reads, chooses and writes. The brain's graph, compiler and checks do what can be computed.</text>
+<text x="550" y="556" font-size="13.5" fill="#5C6157" text-anchor="middle">A tool server is for other people's agents. Inside our harness these are direct calls.</text>
+</svg>
