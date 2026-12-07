@@ -19,6 +19,16 @@ class ReadOnlyDuckDB:
     def __call__(self, sql: str) -> list[tuple]:
         return self._con.execute(sql).fetchall()
 
+    def table(self, sql: str, max_rows: int) -> tuple[list[str], list[tuple], bool]:
+        """Column names, at most ``max_rows`` rows, and whether more rows exist.
+
+        Only ``max_rows + 1`` rows are fetched, so a query over a large table stays cheap.
+        """
+        cursor = self._con.execute(sql)
+        columns = [d[0] for d in cursor.description or []]
+        rows = cursor.fetchmany(max_rows + 1)
+        return columns, rows[:max_rows], len(rows) > max_rows
+
     def close(self) -> None:
         self._con.close()
 

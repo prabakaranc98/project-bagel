@@ -99,34 +99,73 @@ def _print_findings(steps: list[dict]) -> None:
         print(f"  {f.detector:<20} look at: {f.look_at:<16} {f.message}")
 
 
-def cmd_recover(args) -> int:
-    """Run the mechanical Discover baseline on the mini-shop and score it against what we built in."""
-    from .harness.adapters import MiniShopAdapter
-    from .harness.adapters.mini_shop import RECOVER
-    from .harness.discover import discover_mechanical
-    from .harness.eval import RecordStore, Setting
-    from .harness.runner import new_run_id, run_discover
+def _print_record(record, run_dir: Path) -> None:
     from .harness.trace import read_trace
 
-    runs = Path(args.runs)
-    adapter = MiniShopAdapter(ROOT / "workbench" / "out" / f"mini_shop_s{args.seed}.duckdb", seed=args.seed)
-    setting = Setting(name="mechanical", agent="mechanical-baseline")
-    run_dir = runs / new_run_id("mini-shop", args.seed)
-    record = run_discover(adapter, RECOVER, setting, discover_mechanical, run_dir, seed=args.seed)
-    RecordStore(runs / "records.jsonl").append(record)
-
     d = record.verdict.details
-    print(f"{record.task.id}   setting: {setting.name}   seed: {args.seed}   synthetic data")
+    print(f"{record.task.id}   setting: {record.setting.name}   seed: {record.meta.seed}   synthetic data")
     print(f"  environment   {record.meta.environment_fingerprint}   harness {record.meta.harness_version}")
     print(f"  recall        {record.verdict.score:.2f}  ({len(d['matched'])} of {len(d['matched']) + len(d['missed'])} known truths)")
     print(f"  missed        {', '.join(d['missed']) or 'none'}")
     print(f"  extra         {len(d['extra'])} admitted statements that are not among the known truths")
     for name in d["extra"]:
         print(f"                  {name}")
-    print(f"  cost          {record.cost.tool_calls} queries, {record.cost.model_calls} model calls, {record.cost.seconds:.2f} s")
+    cost = record.cost
+    tokens = f", {cost.tokens_in} tokens in, {cost.tokens_out} out" if cost.model_calls else ""
+    money = f", ${cost.usd:.4f}" if cost.usd else ""
+    print(f"  cost          {cost.tool_calls} tool calls, {cost.model_calls} model calls{tokens}{money}, {cost.seconds:.2f} s")
+    if "run_error" in d:
+        print(f"  RUN ERROR     {d['run_error']}")
     _print_findings(read_trace(run_dir / "trace.jsonl"))
     print(f"\nrun folder: {run_dir}")
+
+
+def _mini_shop(seed: int):
+    from .harness.adapters import MiniShopAdapter
+
+    return MiniShopAdapter(ROOT / "workbench" / "out" / f"mini_shop_s{seed}.duckdb", seed=seed)
+
+
+def cmd_recover(args) -> int:
+    """Run the mechanical Discover baseline on the mini-shop and score it against what we built in."""
+    from .harness.adapters.mini_shop import RECOVER
+    from .harness.discover import discover_mechanical
+    from .harness.eval import RecordStore, Setting
+    from .harness.runner import new_run_id, run_discover
+
+    runs = Path(args.runs)
+    setting = Setting(name="mechanical", agent="mechanical-baseline")
+    run_dir = runs / new_run_id("mini-shop", args.seed)
+    record = run_discover(_mini_shop(args.seed), RECOVER, setting, discover_mechanical, run_dir, seed=args.seed)
+    RecordStore(runs / "records.jsonl").append(record)
+    _print_record(record, run_dir)
     return 0
+
+
+def cmd_discover(args) -> int:
+    """Run the Discover agent (the floor of the kit) on the mini-shop with a real model. Costs money."""
+    from .harness.adapters.mini_shop import RECOVER
+    from .harness.discover import DiscoverAgent
+    from .harness.eval import RecordStore
+    from .harness.kit import Limits
+    from .harness.runner import new_run_id, run_discover
+    from .models import get_model
+
+    try:
+        model = get_model(args.role)
+    except ConfigError as exc:
+        print(f"not ready: {exc}")
+        return 1
+    limits = Limits(model_calls=args.max_model_calls, tool_calls=args.max_tool_calls,
+                    seconds=args.max_seconds, usd=args.max_usd)
+    agent = DiscoverAgent(model, RECOVER, limits, price_in=args.price_in, price_out=args.price_out, role=args.role)
+    runs = Path(args.runs)
+    run_dir = runs / new_run_id("mini-shop-agent", args.seed)
+    record = run_discover(_mini_shop(args.seed), RECOVER, agent.setting(), agent, run_dir, seed=args.seed)
+    RecordStore(runs / "records.jsonl").append(record)
+    _print_record(record, run_dir)
+    print(f"model: {record.setting.models}   stopped by: {agent.stopped or 'the model'}")
+    return 1 if "run_error" in record.verdict.details else 0
 
 
 def cmd_trace(args) -> int:
@@ -160,6 +199,18 @@ def main(argv: list[str] | None = None) -> int:
     recover.add_argument("--seed", type=int, default=0)
     recover.add_argument("--runs", default=str(ROOT / "runs"))
     recover.set_defaults(fn=cmd_recover)
+
+    discover = sub.add_parser("discover", help="the Discover agent on the mini-shop, with a real model")
+    discover.add_argument("--seed", type=int, default=0)
+    discover.add_argument("--role", default="reason", choices=sorted(ROLE_VARS))
+    discover.add_argument("--runs", default=str(ROOT / "runs"))
+    discover.add_argument("--max-model-calls", type=int, default=40)
+    discover.add_argument("--max-tool-calls", type=int, default=80)
+    discover.add_argument("--max-seconds", type=float, default=900.0)
+    discover.add_argument("--max-usd", type=float, default=None, help="needs --price-in and --price-out")
+    discover.add_argument("--price-in", type=float, default=None, help="dollars per million input tokens")
+    discover.add_argument("--price-out", type=float, default=None, help="dollars per million output tokens")
+    discover.set_defaults(fn=cmd_discover)
 
     trace = sub.add_parser("trace", help="summarize one trace.jsonl and list findings")
     trace.add_argument("path")

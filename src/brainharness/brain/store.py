@@ -88,6 +88,9 @@ class Brain:
         )
         return path
 
+    def __contains__(self, statement_id: str) -> bool:
+        return self._find(statement_id) is not None
+
     def get(self, statement_id: str) -> Statement:
         path = self._find(statement_id)
         if path is None:

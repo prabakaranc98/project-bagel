@@ -4,7 +4,7 @@ This package must not import anything from ``brainharness.harness``. A check tha
 data is given a query function by the caller.
 """
 
-from .checks import CheckResult, apply_check, check_all, next_status, run_check
+from .checks import CheckResult, apply_check, check_all, next_status, run_check, save_checked
 from .schema import SCHEMA_VERSION, Evidence, Statement, StatementType, Status
 from .store import Brain, BrainError
 
@@ -21,4 +21,5 @@ __all__ = [
     "check_all",
     "next_status",
     "run_check",
+    "save_checked",
 ]

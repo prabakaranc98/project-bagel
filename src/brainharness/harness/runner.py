@@ -36,7 +36,9 @@ def run_discover(
 ) -> Record:
     """Probe, discover into a new brain, let the environment judge, and write the record.
 
-    ``run_dir`` receives ``brain/``, ``trace.jsonl`` and ``record.json``.
+    ``run_dir`` receives ``brain/``, ``trace.jsonl`` and ``record.json``. If ``discover``
+    raises, the error is written to the trace and to the verdict's details, and whatever
+    the brain holds by then is still judged.
     """
     run_dir = Path(run_dir)
     profile = adapter.probe()
@@ -47,6 +49,7 @@ def run_discover(
     trace_path = run_dir / "trace.jsonl"
 
     started = time.perf_counter()
+    error: str | None = None
     run_query = adapter.query()
     try:
         with TraceRecorder(trace_path) as trace:
@@ -59,7 +62,11 @@ def run_discover(
                 tables={t.qualified: t.rows for t in profile.tables},
                 possible_discovery=profile.possible_discovery(),
             )
-            discover(profile, run_query, brain, trace)
+            try:
+                discover(profile, run_query, brain, trace)
+            except Exception as exc:  # a failed run is still a run: keep its trace and score what it left
+                error = f"{type(exc).__name__}: {exc}"
+                trace.step("note", "error", error=error)
     finally:
         close = getattr(run_query, "close", None)
         if close:
@@ -68,6 +75,8 @@ def run_discover(
 
     # The judge runs after the builder has finished and is never handed to it.
     verdict = adapter.verify(task, brain)
+    if error:
+        verdict.details["run_error"] = error
     counts = summarize(read_trace(trace_path))
     record = Record(
         run_id=run_dir.name,

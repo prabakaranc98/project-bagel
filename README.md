@@ -22,10 +22,11 @@ NYC Open Data, which was the first data substrate we considered.
 uv sync                 # creates .venv and installs everything
 cp .env.example .env    # then add your keys to .env yourself
 uv run bh doctor        # what is ready and what is missing
-uv run pytest           # 34 tests; no network, no model calls
+uv run pytest           # 41 tests; no network, no model calls
 uv run bh mini-shop     # builds the synthetic database in workbench/out/
 uv run bh recover       # mechanical Discover baseline on the mini-shop, scored; writes runs/
 uv run bh trace PATH    # summary of one trace.jsonl and what the rules found in it
+uv run bh discover      # the Discover agent on the mini-shop with a real model; needs a key, costs money
 uv run bh model-check   # one tiny model call, once a key and MODEL_REASON are set
 ```
 
@@ -40,8 +41,8 @@ We build one small step at a time.
 | 1 | Scaffold, virtual environment, key template, the brain's core (statement schema, store, checks), a DuckDB connector, the synthetic mini-shop, a readiness check, tests | **Done** |
 | 2 | Evaluation primitives, the adapter interface with the mini-shop adapter and its probe, traces with a summary and five rules that read them, one runner, and a mechanical Discover baseline with no model. On the mini-shop it recovers 6 of 10 known truths | **Done** |
 | 3 | Keys in `.env`, a model name for each of the three roles, `bh model-check` passes | Needs our keys |
-| 4 | The lean agent kit, floor only ([DESIGN.md](DESIGN.md) section 18): a prompt file, the `sql` and `propose` tools, the meter, limits, and trace middleware. Tested with a scripted model, so no key is needed | Next |
-| 5 | The Discover agent on the mini-shop, against the mechanical baseline | Needs step 3 |
+| 4 | The lean agent kit, floor only ([DESIGN.md](DESIGN.md) section 18): a prompt file, the `sql` and `propose` tools, the meter, limits, and trace middleware. Tested with a scripted model. No real model has been called | **Done** |
+| 5 | The Discover agent on the mini-shop with a real model (`bh discover`), against the mechanical baseline's 6 of 10 | Next. Needs step 3 |
 | 6 | Free disk space, install Git LFS, fetch data-eng-bench, run one task (proof P0) | Needs disk space |
 | 7 | Engineer as a graph; proof P1 | |
 

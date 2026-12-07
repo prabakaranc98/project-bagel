@@ -65,7 +65,8 @@ holds no connection to the organization and takes no action.
 | `connect/` | Environment connectors: query engine, transformation code, files, documents, sandbox shell, task format | The three that data-eng-bench needs |
 | `adapters/` | One per environment. Each answers the same five questions: fingerprint, probe, tasks, a read-only query function, verify | **Exists** for the mini-shop. The probe lives here |
 | `evidence/` | Tools that look at data and code through the connectors | Read-only SQL, table profile, lineage reader, file reader |
-| `discover/` | Fill and repair the brain | **Exists** as a mechanical baseline with no model. The agent comes next (section 18) |
+| `kit/` | What every agent has: the meter and limits, one piece of middleware for trace, meter and limits, the `sql` tool, a scripted model for offline tests | **Exists** (section 18.8) |
+| `discover/` | Fill and repair the brain | **Exists** two ways: a mechanical baseline with no model, and an agent on the floor of the kit with a `propose` tool. The agent has run with a scripted model only |
 | `engineer/` | Do a ticket in a sandbox | One graph around a tool loop |
 | `inquire/` | Answer an open question | Designed here, built after the first two proofs |
 | `deliver/` | Build what an agent sees from the brain | A brief per ticket; the brain packed as a skills folder |
@@ -438,13 +439,14 @@ exactly one thing differs.**
 | Use | Question | How | State |
 |---|---|---|---|
 | Account | What did it cost, and where? | Counts per run and per node: calls, tokens, money, time | `summarize` exists |
-| Diagnose | Where should we look first? | Rules with no model flag trouble and name a part. Then a failed run is labelled ([EVAL.md](EVAL.md) section 5) and compared step by step with a passing run of the same task | Five rules exist. The comparison does not |
+| Diagnose | Where should we look first? | Rules with no model flag trouble and name a part. Then a failed run is labelled ([EVAL.md](EVAL.md) section 5) and compared step by step with a passing run of the same task | Six rules exist. The comparison does not |
 | Improve the brain | Which statement was missing or wrong? | The learning loop: a failed development task yields a proposed statement, and the statement's own check admits it ([BRAIN.md](BRAIN.md) section 9) | Designed |
-| Improve the harness | Which part held the agent back? | One part changed, the same development tasks rerun, results compared task by task | The pieces exist. No agent yet |
+| Improve the harness | Which part held the agent back? | One part changed, the same development tasks rerun, results compared task by task | The pieces exist. The agent has not run with a real model |
 | Guard | Did something that worked stop working? | Kept runs are rerun after every change. A new kind of failure becomes a new rule or a new workbench task. Seed, fingerprint and harness version tell a changed environment from a changed harness | The three facts are recorded |
 
-The five rules today: the same call made twice, calls that fail, the same tool failing
-several times in a row, proposals failed by their own check, a node that never ends.
+The six rules today: the same call made twice, calls that fail, the same tool failing
+several times in a row, proposals failed by their own check, a node that never ends, a run
+ended at a limit.
 
 ### 17.3 The loop
 
@@ -515,8 +517,8 @@ how much to build in. They agree on one point: planning help is for weaker model
 | One way to act | Discover and Inquire: a read-only `sql` tool. Engineer: `bash` inside the task's container | Freehand, narrowed |
 | One way to write to the brain | Discover only: `propose`. The statement's check decides admission, never the agent | Ours |
 | Meter | After each step the model sees context size, tokens, cost, time, and what is left of each limit | Freehand |
-| Limits | Steps, model calls, tool calls, time, money | LangChain middleware |
-| Workspace | One run folder. A large tool result goes to a file, and the model gets the path and the first lines | Deep Agents |
+| Limits | Model calls, tool calls, time, money. One check of our own before each model call | Ours, on LangChain's middleware interface |
+| Workspace | One run folder for the brain, the trace and the record. A long query result is cut to its first rows and says so. Moving large results to files comes with the shell, for Engineer | Deep Agents, narrowed |
 | Trace | Every model call and tool call written to `trace.jsonl` by one piece of middleware | Ours (section 17) |
 | Sandbox | Discover has a read-only connection and no shell. Engineer's shell exists only inside the benchmark's container | Ours |
 
@@ -565,3 +567,39 @@ checks admit statements, the verifier is separate, and the sandbox is closed.
 
 - One `sql` tool for Discover, or one tool per kind of evidence as section 3.2 first listed (table profile, lineage reader, file reader). *Proposed:* start with `sql` alone on the mini-shop, and add an evidence tool only when traces show the model writing the same profiling query again and again.
 - Which two model tiers.
+- Whether the meter belongs after every tool result, where old meter lines stay in the history, or only at the end of the context.
+
+### 18.8 What is built
+
+The floor exists in `src/brainharness/harness/kit/`, and Discover is built on it in
+`src/brainharness/harness/discover/agent.py`. It has run with a scripted model only. **No
+real model has been called**, so nothing here says how well an agent discovers.
+
+| Part | Where | What it does |
+|---|---|---|
+| Prompt | `discover/prompt.md` | 201 words. Describes the connection, the job, the two tools, the meter and how a run ends. No workflow rules |
+| `sql` | `kit/tools.py` | One read-only query. Column names, at most 40 rows, a note when the result was cut. A database error comes back as text |
+| `propose` | `discover/agent.py` | One statement with a type, a sentence, the columns it is about and a check. The brain runs the check: no rows admits, any rows keep it as rejected |
+| Meter and limits | `kit/meter.py` | Model calls, tool calls, context size, tokens, seconds, and money when prices are given. Shown after each tool result |
+| Middleware | `kit/middleware.py` | One class. Writes every model call and tool call to the trace, counts them, adds the meter, ends the run at a limit |
+| Agent | `kit/agent.py` | `create_agent` with the prompt, the tools and that one piece of middleware. Nothing else |
+| Versions | `kit/agent.py` | Nine parts of the agent, each with a version, placed in the setting. Editing the prompt shows as one change; so does a new limit |
+| Scripted model | `kit/scripted.py` | Follows a fixed script, so the whole path runs with no key and no network |
+
+The agent goes through the same runner and the same judge as the mechanical baseline, so
+the two can be compared.
+
+**Three guards inside `propose`** (*proposed*). They are about trust in the brain, not about
+how to do the task, and each refusal says why:
+
+1. Every anchor must be a column the probe found.
+2. The check must read the tables the statement is about. This stops the crudest empty check, such as a query that can never return a row.
+3. A check that does not run is refused, and nothing is recorded.
+
+**Known limits of this version.**
+
+- The check is written by whoever proposes the statement. Guard 2 catches only the crudest case. The real answer is the separate verifier, which is not built.
+- A failing check fetches every offending row. That is fine on the mini-shop and not on a large warehouse.
+- The tool-call limit is tested before each model call, so one step with several calls can pass it.
+- `propose` offers six types: key, relationship, attribute, rule, metric, entity. The other three need several source systems or event data.
+- Token counts come from the model's own usage report. Money is counted only when prices are passed in. Neither has been seen with a real provider.

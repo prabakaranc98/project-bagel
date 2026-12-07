@@ -4,9 +4,11 @@ A generic, open-source harness built around a "brain": an interoperable semantic
 an organization. It has three operations: Discover fills the brain, Engineer uses it for
 known work, Inquire uses it for open questions.
 
-State: steps 1 and 2 of the build exist (the brain's core, one connector, a synthetic
-environment, evaluation primitives, one adapter, traces, a mechanical Discover baseline,
-tests). No agent exists yet and no benchmark has been run. `README.md` lists the steps.
+State: steps 1, 2 and 4 of the build exist (the brain's core, one connector, a synthetic
+environment, evaluation primitives, one adapter, traces, a mechanical Discover baseline, the
+floor of the agent kit with a Discover agent on it, tests). The agent has run with a
+scripted model only. No real model has been called and no benchmark has been run.
+`README.md` lists the steps.
 
 ## Commands
 ```bash
@@ -80,8 +82,9 @@ PLAN.md  POSTMORTEM.md
 2-semantic-discovery/PROBLEM.md   idea 2: discovery, with the map of its kinds
 figures/                          make_figures.py and the generated SVG files
 src/brainharness/brain/           the brain: schema, store, checks
-src/brainharness/harness/         the harness: connect/, adapters/, eval/, discover/ (mechanical
-                                  baseline), trace.py, diagnose.py, runner.py
+src/brainharness/harness/         the harness: connect/, adapters/, eval/, kit/ (the floor every
+                                  agent has), discover/ (mechanical baseline, agent, prompt.md),
+                                  trace.py, diagnose.py, runner.py
 src/brainharness/workbench/       code that builds synthetic environments
 workbench/                        synthetic environments; generated files go to workbench/out/
 tests/                            tests

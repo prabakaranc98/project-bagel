@@ -104,7 +104,13 @@ def unfinished(steps: list[dict]) -> list[Finding]:
             for name, i in open_nodes.items()]
 
 
-DETECTORS = (repeated_calls, tool_errors, error_loops, rejected_proposals, unfinished)
+def stopped_at_limit(steps: list[dict]) -> list[Finding]:
+    """The harness ended the run because a limit was reached."""
+    return [Finding("stopped_at_limit", "budget", 1, f"the run ended at the {s.get('limit')}.", [s["i"]])
+            for s in steps if s["kind"] == "note" and s["name"] == "limit"]
+
+
+DETECTORS = (repeated_calls, tool_errors, error_loops, rejected_proposals, unfinished, stopped_at_limit)
 
 
 def diagnose(steps: list[dict]) -> list[Finding]:

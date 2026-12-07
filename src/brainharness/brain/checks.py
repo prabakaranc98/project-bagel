@@ -48,16 +48,27 @@ def next_status(current: Status, passed: bool | None) -> Status:
     return current
 
 
+def save_checked(brain: Brain, statement: Statement, result: CheckResult) -> Statement:
+    """Save a statement with the status that follows from a check result.
+
+    A statement that is not in the brain yet is written either way, so a failed proposal
+    is kept as retired and not lost.
+    """
+    new_status = next_status(statement.status, result.passed)
+    changes: dict = {"status": new_status}
+    if new_status is Status.retired and statement.status is not Status.retired:
+        changes["superseded_at"] = datetime.now(timezone.utc).replace(microsecond=0)
+    saved = statement.model_copy(update=changes)
+    if new_status != statement.status or statement.id not in brain:
+        brain.put(saved)
+    return saved
+
+
 def apply_check(brain: Brain, statement_id: str, run_query: QueryFn) -> CheckResult:
     """Run one statement's check and save the status that follows from it."""
     statement = brain.get(statement_id)
     result = run_check(statement, run_query)
-    new_status = next_status(statement.status, result.passed)
-    if new_status != statement.status:
-        changes: dict = {"status": new_status}
-        if new_status is Status.retired:
-            changes["superseded_at"] = datetime.now(timezone.utc).replace(microsecond=0)
-        brain.put(statement.model_copy(update=changes))
+    save_checked(brain, statement, result)
     return result
 
 

@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 2026-12-06 — Step 4: the floor of the agent kit
+- Decided: build the floor of the kit now. Step 2 was committed first.
+- Done: `harness/kit/` (limits and a meter; one piece of middleware for trace, meter and limits; a read-only `sql` tool; a scripted model for offline tests; the versions of an agent's nine parts) and `harness/discover/agent.py` with `prompt.md` (the Discover agent: the floor plus a `propose` tool). The command `bh discover` runs it with a real model. Seven more tests (41 in all).
+- Shown by the tests, with a scripted model on synthetic data: the agent goes through the same runner and judge as the mechanical baseline; a true statement is admitted, a false one is kept as rejected, three bad proposals are refused with a reason and not recorded; the model sees the meter after each tool result; a limit ends the run and the record is still written; a run that fails still leaves a trace and a record; editing the prompt shows as exactly one change.
+- Not shown: anything about how well an agent discovers. No real model has been called. `bh discover` has only been run as far as "not ready".
+- Proposed, not decided: three guards inside `propose` (anchors must be real columns; the check must read the tables the statement is about; a check that does not run is refused). They are harness rules, which Freehand argues against. We keep them because they protect what the brain holds, not how the task is done.
+- Proposed, not decided: `propose` offers six statement types for now; a long query result is cut and not moved to a file; limits are one check of our own and not LangChain's limit middleware.
+- Found: a check is written by whoever proposes the statement, so it can be empty of meaning. The second guard stops only the crudest case. The separate verifier is the real answer and is not built.
+- Found: changing the row cut-off first showed as two changes, because it sat both in the tool's description and in the context description. It now belongs to the tool's definition only. A part must be named in one place.
+- Open: prices per model for the money limit; where the meter goes; the two model tiers.
+
 ## 2026-12-06 — Step 2: evaluation primitives, adapters, traces, and the lean agent kit
 - Decided: every agent we build for study gets the same lean kit, built with LangChain and LangGraph: a system prompt, instructions and memory, a file system with a backend, the tools it needs, a planning tool, file tools and subagents where needed, and skills. Its traces are recorded and studied. We take ideas from Freehand (Microsoft Research) and from the LangChain pattern and combine them.
 - Our question, recorded as asked: is each of those parts really needed? We treat that as something to test and not to assume.
