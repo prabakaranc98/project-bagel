@@ -1,13 +1,23 @@
 # Brain harness: ontology, semantic layer and discovery for agents
 
-This repository is at Phase 0 (Scout). Nothing is built. It holds the framing, the design and
-the evaluation plan for a generic, open-source harness that develops a "brain" (a tested
-model of an organization's data) and uses it for engineering and discovery tasks.
+A generic, open-source harness built around a "brain": an interoperable semantic model of
+an organization. It has three operations: Discover fills the brain, Engineer uses it for
+known work, Inquire uses it for open questions.
+
+State: step 1 of the build exists (the brain's core, one connector, a synthetic environment,
+tests). No agent exists yet and no benchmark has been run. `README.md` lists the steps.
+
+## Commands
+```bash
+uv sync            # environment
+uv run pytest      # tests: no network, no model calls
+uv run bh doctor   # what is ready and what is missing
+```
 
 ## Read first, in this order
 1. `README.md`: index and open decisions.
-2. `FRAMING.md`: the problem, with figures.
-3. `DESIGN.md`: the harness, the objects, the environment and the build order.
+2. `BRAIN.md`: the brain. `DESIGN.md`: the harness and the proofs of concept.
+3. `BANK.md`: environments and tasks. `ALPHA.md`: what we add. `FRAMING.md`: the problem.
 4. `REFERENCES.md`: benchmarks, existing open-source projects and papers, with read status.
 5. `EVAL.md`: how results are judged. `DATA_CARD.md`: the data.
 6. `DECISIONS.md`: what was decided, what is proposed, what is open.
@@ -37,17 +47,37 @@ pass Phase 1.
    when asked.
 10. **Notebook-first.** Each experiment is one notebook under `notebooks/` that reads `runs/`.
     One question, one baseline, one controlled change, one evaluation, one result.
+11. **Our own setup, few outside tools.** Agents are built with LangGraph and LangChain and
+    nothing else. Do not add a framework, a database or a hosted service without a logged
+    decision. Other people's context layers are things to compare against, not to depend on.
+12. **Benchmarks are the proof.** A claim that has not been shown on a benchmark is written as
+    a claim to validate, not as a result.
+13. **Two components.** The brain holds no connection to an organization and takes no action.
+    The harness does both. Keep code on the right side of that line.
+14. **New ideas go in `ALPHA.md` first,** with the closest existing work and a test that can
+    fail, before any code is written for them.
+15. **Synthetic work stays in the workbench.** Nothing from a benchmark's solutions or tests
+    is copied there, and a result on synthetic data is never mixed into a benchmark number.
+16. **One small step at a time.** Finish and test a step before starting the next. Do not
+    scaffold folders or modules that have no code yet.
 
 ## Layout
 ```
-README.md  FRAMING.md  DESIGN.md  REFERENCES.md  EVAL.md  DATA_CARD.md  DECISIONS.md
+README.md  BRAIN.md  DESIGN.md  BANK.md  ALPHA.md  EVAL.md  FRAMING.md  REFERENCES.md
+DATA_CARD.md  DECISIONS.md
 PLAN.md  POSTMORTEM.md
 1-semantic-layer/PROBLEM.md       idea 1: the layer and its use
 2-semantic-discovery/PROBLEM.md   idea 2: discovery, with the map of its kinds
 figures/                          make_figures.py and the generated SVG files
+src/brainharness/brain/           the brain: schema, store, checks
+src/brainharness/harness/         the harness: connectors so far
+src/brainharness/workbench/       code that builds synthetic environments
+workbench/                        synthetic environments; generated files go to workbench/out/
+tests/                            tests
+tasks/                            task lists
 .claude/settings.json             project settings for Claude Code
 .env.example                      names of the keys the project needs
 ```
 
-Planned and not yet present: `brain/`, `src/`, `eval/`, `notebooks/`, and the ignored
-folders `evidence/`, `runs/` and `external/`.
+Planned and not yet present: `envs/`, `brains/`, `agents/`, `experiments/`, `notebooks/`, and
+the ignored folders `runs/` and `external/`.

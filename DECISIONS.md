@@ -2,6 +2,47 @@
 
 Newest first.
 
+## 2026-12-06 — Build started: step 1, the scaffold
+- Decided: we start the basic setup now and go one small step at a time. Initial work is committed.
+- Decided: we keep our own workbench for synthetic environments, tasks and simulated users, apart from benchmark material, so that synthetic work cannot affect benchmark results.
+- Done in step 1: `pyproject.toml` and a virtual environment through uv (Python 3.12, LangGraph 1.2, LangChain 1.5, DuckDB 2.0); the package `brainharness` with `brain/` (statement schema, store, check runner), `harness/connect/` (a read-only DuckDB connector), `workbench/` (the synthetic mini-shop with known truths, known falsehoods and two planned changes); a command line with `doctor`, `mini-shop` and `model-check`; 21 tests that need no network and no model.
+- Shown by the tests, on synthetic data only: true statements are admitted, false ones are retired, a statement with no check is never delivered, and after a column is renamed exactly the two statements that depend on it turn stale.
+- Found: this machine has about 10 GB of disk free and Docker has 8.3 GB of memory. One benchmark task asks for 10 GB of storage and 8 GB of memory. Git LFS is not installed. No keys are set yet.
+- Proposed, not decided: the package name `brainharness` and the command `bh` are placeholders. The framework's Phase 1 gate still applies before any experiment is run.
+- Open: free disk space before step 5; the model for each of the three roles.
+
+## 2026-12-06 — Self-updating and self-improving checked and designed
+- Context: we need the brain to stay true as the organization changes and to get better from use.
+- Finding: these are two problems. Self-updating is maintenance after a change. Self-improving is learning from use.
+- Written: `BRAIN.md` section 9 (five statement states, two pairs of dates, three loops, ten rules, how to test each), claims C13 and C14, proof P4, a proposed drift task set, alphas A13 and A14, figure 14.
+- Sources, all search summaries: ACE (small updates; rewriting a whole context loses detail), Graphiti (invalidate with timestamps, keep history), MEME (dependent facts after an update), a memory paper (deduplicate, do not summarize). Also our own notes on ten self-improving systems.
+- Found: memory benchmarks that test updates exist for chat assistants. We found none for a model of data. Nothing in our environment bank changes over time.
+- Proposed, not decided: the ten rules in `BRAIN.md` section 9.3, above all that a proposer never admits its own statement and that the brain changes by small tested edits only.
+- Open: whether P4 comes before P3; how large a drift set has to be.
+
+## 2026-12-06 — Two components, the bank, the alpha register, and how the brain is used
+- Decided: the project has two components. The brain is an interoperable semantic model kept as one portable folder. The harness uses the brain, connects to an organization or a benchmark environment, and is built with the LangGraph ecosystem only.
+- Decided: business world model, context layer, ontology and semantic layer are other names for the brain or for parts of it. Recorded as claim C12, to be tested.
+- Decided: we keep an environment bank and a task bank of trusted, evaluated environments (`BANK.md`), and an alpha register of what we contribute that is new (`ALPHA.md`).
+- Decided: model access through OpenRouter, OpenAI and one more platform. Keys go in `.env`.
+- Done: `BRAIN.md` rewritten (five levels, six layers, ten modules, the folder layout, the interface, how others build theirs); `DESIGN.md` restructured around the two components, with both sets of connectors, five ways to use the brain, and what we take from Harbor; `BANK.md`; `ALPHA.md`; `tasks/data-eng-bench.csv`; figures 9, 12 and 13.
+- Found: Harbor's repository holds 85 adapters in one task format, including ADE-bench, Spider 2.0 dbt, DABstep, DA-Code, KramaBench, BIRD and CRMArena. It also has a skills mechanism for handing context to any agent, a trajectory format, and a LangGraph integration.
+- Found: the 103 data-eng-bench tasks by their settings files: 3 easy, 47 medium, 45 hard, 8 very hard; 64 of them analytics.
+- Not found: "typed graph plus markdown" on the Slite page we read. The typed graph is Colrows's wording and the pages are the LLM-wiki idea, both reported by Slite and Vectorize.
+- Proposed, not decided: the harness uses the brain deterministically wherever a rule can decide (push, constrain, verify), offers a compile tool, and keeps free tool calls as the fallback. The brain's one source of truth is its typed statements; the graph, pages and index are rebuilt from them. Adopt Harbor's task and trajectory formats.
+- Open: whether to call Harbor's runner or only use its formats; the decisions in `DESIGN.md` section 16.
+
+## 2026-12-06 — Our own setup, three operations, and the definition of a brain
+- Decided: we build our own setup: our own agents, harness and brain store. Outside tools are kept very few. LangGraph and LangChain are the only libraries for agent logic.
+- Decided: the harness has three operations: Discover (fills the brain), Engineer (known work), Inquire (open questions).
+- Decided: benchmarks are the proof. Without a benchmark result we do not claim the idea works.
+- Our working view, to validate: a brain is an interoperable semantic model of an organization. It gives meaning, dynamics and constraints, and shows how things work, so that people and agents can understand what is going on in the business. Context layer, ontology and company brain are other names for parts of it. Written up in `BRAIN.md` with ten claims to test.
+- Consequence: the earlier proposal to test existing tools first is dropped. Existing open-source context layers are comparisons at most, never dependencies.
+- Done: `BRAIN.md`; `DESIGN.md` rewritten (stack, modules, the three operations as graphs, environment adapters and the probe, task sets, four proofs of concept); `EVAL.md` rewritten (eight things to evaluate, three-way split, rules); four new figures.
+- Found: research on business world models and on "discovery agents" that recover system dynamics at run time exists (search summaries only). It bears on levels 4 and 5 of our definition.
+- Proposed, not decided: the first version covers levels 1 to 3 only; the Engineer agent is measured against one existing coding agent so that a weak agent is not mistaken for a useless brain.
+- Open: the decisions listed in `DESIGN.md` section 16.
+
 ## 2026-12-06 — Framed as a generic open-source harness; project set up; working rules set
 - Decided: this work is a generic, open-source harness that develops a brain (ontology plus semantic layer) and uses it for engineering and discovery tasks.
 - Decided: web research uses the built-in web search only. No Firecrawl. Enforced in `.claude/settings.json` and stated in `AGENTS.md`. Research earlier the same day had used Firecrawl.

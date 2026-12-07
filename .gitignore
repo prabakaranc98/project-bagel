@@ -22,3 +22,8 @@ __pycache__/
 
 # os
 .DS_Store
+
+# test and tool caches, generated synthetic data
+.pytest_cache/
+.ruff_cache/
+workbench/out/
