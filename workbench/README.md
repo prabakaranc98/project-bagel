@@ -20,6 +20,23 @@ touch a benchmark's tasks, solutions or results.
 Build it with `uv run bh mini-shop`. The file goes to `workbench/out/`, which git ignores.
 The code is in `src/brainharness/workbench/mini_shop.py`.
 
+## Tasks and results so far
+
+Synthetic data. These numbers check our machinery. They are not evidence for any claim.
+
+| Task | What it asks | Judged by |
+|---|---|---|
+| `mini-shop.recover` | Find the keys, joins and rules of the database and state each with a check | Recovery of the 10 known truths that carry a check |
+
+| Date | Task | Setting | Seeds | Recall | Admitted, not a known truth | Cost |
+|---|---|---|---|---|---|---|
+| 2026-12-06 | `mini-shop.recover` | Mechanical baseline, no model | 0, 1, 2 | 0.60 on each (6 of 10) | 3 on each | 30 queries, under a second |
+
+- Found: the three single-column keys and the three joins.
+- Missed: the two-column key of order lines, the meaning of status code 7, and both rules. This is what a Discover agent has to add.
+- Admitted and not a known truth: `name` in customers, `name` in products, and `unit_price_cents` in products. Each is unique in the data, so the check passes. None is an identifier. A passing check shows agreement with the data, not intent.
+- Run it with `uv run bh recover --seed 0`. Each run leaves a brain, a trace and a record under `runs/`, which git ignores.
+
 ## What comes later (*proposed*)
 
 | Kind | Example | Used for |

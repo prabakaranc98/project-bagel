@@ -667,8 +667,58 @@ def fig14():
     f.save()
 
 
+def fig15():
+    f = Fig("fig15-trace-to-change", 1100, 660, "From a trace to a kept change",
+            "A loop of five steps: run one task in one setting; keep the trace and the record; detect trouble "
+            "with rules and blame one part; make one change to one part only; rerun the same tasks and compare. "
+            "A change is kept only if the gain is larger than the run-to-run spread. One change means a "
+            "statement in the brain, or one of nine parts of the harness: prompt, graph, tool definitions, "
+            "tool set, context handling, brain use, model per role, sandbox, budget. Four guards apply.")
+    f.text(40, 84, "A run leaves a trace. Rules read it first. One part changes at a time. The environment's own check decides.",
+           14, fill=MUTE, anchor="start")
+    steps = [
+        (["Run", "one task, one setting"], RUN),
+        (["Trace and record", "steps, cost, verdict"], RUN),
+        (["Detect and blame", "rules, then a diff"], PLAIN),
+        (["One change", "to one part only"], ENG),
+        (["Rerun and compare", "same tasks, paired"], DISC),
+    ]
+    for k, (rows, style) in enumerate(steps):
+        x = 40 + k * 210
+        f.box(x, 120, 176, 84, rows, style, size=13.5)
+        if k:
+            f.arrow(x - 34, 162, x - 2, 162, 1)
+    f.path("M 968 204 L 968 244 L 128 244 L 128 208", 1, dash=True)
+    f.rect(246, 232, 608, 24, WHITE_BG)
+    f.text(550, 249, "kept only if the gain is larger than the run-to-run spread; otherwise discarded",
+           13, bold=True, fill=DARK_GREEN)
+
+    f.text(40, 296, "One change means one of these", 15, bold=True, anchor="start")
+    f.rect(40, 310, 330, 170, DARK_TINT, DARK_GREEN, 10, 1.8)
+    f.text(205, 338, "The brain", 15, bold=True)
+    f.lines(205, 368, ["one statement added,", "repaired or retired"], 13.5, gap=1.3)
+    f.lines(205, 420, ["proposed by the learning or refresh loop,", "admitted only by its own check"],
+            12.5, fill=MUTE, gap=1.3)
+
+    f.rect(400, 310, 660, 170, OLIVE_TINT, OLIVE, 10, 1.8)
+    f.text(730, 338, "The harness", 15, bold=True)
+    parts = ["prompt", "graph", "tool definitions", "tool set", "context handling", "brain use",
+             "model per role", "sandbox", "budget"]
+    for k, name in enumerate(parts):
+        f.box(420 + (k % 3) * 210, 352 + (k // 3) * 40, 196, 30, [name], PLAIN, size=13, bold_first=False, r=6, sw=1.2)
+
+    f.rect(40, 508, 1020, 84, OFFWHITE, "#7E8378", 10, 1.4)
+    f.text(60, 536, "Guards", 14, bold=True, anchor="start")
+    f.lines(150, 536, ["Development tasks only", "Test set every few rounds, held-out set once"],
+            13, anchor="start", gap=1.75)
+    f.lines(560, 536, ["The part that proposes a change never grades it",
+                       "Every kept change is a commit with its records"], 13, anchor="start", gap=1.75)
+    f.text(550, 632, "A trace says where to look. Only a rerun says whether the change helped.", 14.5, bold=True)
+    f.save()
+
+
 if __name__ == "__main__":
-    for fn in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10, fig11, fig12, fig13, fig14):
+    for fn in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10, fig11, fig12, fig13, fig14, fig15):
         fn()
     for w in WARNINGS:
         print("WARN", w)

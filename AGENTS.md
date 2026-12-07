@@ -4,7 +4,8 @@ A generic, open-source harness built around a "brain": an interoperable semantic
 an organization. It has three operations: Discover fills the brain, Engineer uses it for
 known work, Inquire uses it for open questions.
 
-State: step 1 of the build exists (the brain's core, one connector, a synthetic environment,
+State: steps 1 and 2 of the build exist (the brain's core, one connector, a synthetic
+environment, evaluation primitives, one adapter, traces, a mechanical Discover baseline,
 tests). No agent exists yet and no benchmark has been run. `README.md` lists the steps.
 
 ## Commands
@@ -12,6 +13,7 @@ tests). No agent exists yet and no benchmark has been run. `README.md` lists the
 uv sync            # environment
 uv run pytest      # tests: no network, no model calls
 uv run bh doctor   # what is ready and what is missing
+uv run bh recover  # mechanical Discover baseline on the synthetic mini-shop; writes runs/
 ```
 
 ## Read first, in this order
@@ -60,6 +62,14 @@ pass Phase 1.
     is copied there, and a result on synthetic data is never mixed into a benchmark number.
 16. **One small step at a time.** Finish and test a step before starting the next. Do not
     scaffold folders or modules that have no code yet.
+17. **Lean agents.** Every agent is built from one lean kit with LangChain and LangGraph, and
+    its traces are kept and studied (decided 2026-12-06). What is in the kit is *proposed* in
+    `DESIGN.md` section 18: a floor (a short prompt, one way to act, a meter, limits, a
+    trace) and additions (planning tool, file tools, memory file, skills, subagent,
+    compaction) that come in only after a trace shows the failure they fix.
+18. **One change at a time.** Two settings are compared only when `changed(a, b)` lists one
+    difference. Anything that proposes a change reads development traces only and never
+    grades its own change.
 
 ## Layout
 ```
@@ -70,7 +80,8 @@ PLAN.md  POSTMORTEM.md
 2-semantic-discovery/PROBLEM.md   idea 2: discovery, with the map of its kinds
 figures/                          make_figures.py and the generated SVG files
 src/brainharness/brain/           the brain: schema, store, checks
-src/brainharness/harness/         the harness: connectors so far
+src/brainharness/harness/         the harness: connect/, adapters/, eval/, discover/ (mechanical
+                                  baseline), trace.py, diagnose.py, runner.py
 src/brainharness/workbench/       code that builds synthetic environments
 workbench/                        synthetic environments; generated files go to workbench/out/
 tests/                            tests

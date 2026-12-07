@@ -88,6 +88,59 @@ def cmd_model_check(args) -> int:
     return 0
 
 
+def _print_findings(steps: list[dict]) -> None:
+    from .harness.diagnose import diagnose
+
+    findings = diagnose(steps)
+    print(f"\nFindings from the trace ({len(findings)})")
+    if not findings:
+        print("  none")
+    for f in findings:
+        print(f"  {f.detector:<20} look at: {f.look_at:<16} {f.message}")
+
+
+def cmd_recover(args) -> int:
+    """Run the mechanical Discover baseline on the mini-shop and score it against what we built in."""
+    from .harness.adapters import MiniShopAdapter
+    from .harness.adapters.mini_shop import RECOVER
+    from .harness.discover import discover_mechanical
+    from .harness.eval import RecordStore, Setting
+    from .harness.runner import new_run_id, run_discover
+    from .harness.trace import read_trace
+
+    runs = Path(args.runs)
+    adapter = MiniShopAdapter(ROOT / "workbench" / "out" / f"mini_shop_s{args.seed}.duckdb", seed=args.seed)
+    setting = Setting(name="mechanical", agent="mechanical-baseline")
+    run_dir = runs / new_run_id("mini-shop", args.seed)
+    record = run_discover(adapter, RECOVER, setting, discover_mechanical, run_dir, seed=args.seed)
+    RecordStore(runs / "records.jsonl").append(record)
+
+    d = record.verdict.details
+    print(f"{record.task.id}   setting: {setting.name}   seed: {args.seed}   synthetic data")
+    print(f"  environment   {record.meta.environment_fingerprint}   harness {record.meta.harness_version}")
+    print(f"  recall        {record.verdict.score:.2f}  ({len(d['matched'])} of {len(d['matched']) + len(d['missed'])} known truths)")
+    print(f"  missed        {', '.join(d['missed']) or 'none'}")
+    print(f"  extra         {len(d['extra'])} admitted statements that are not among the known truths")
+    for name in d["extra"]:
+        print(f"                  {name}")
+    print(f"  cost          {record.cost.tool_calls} queries, {record.cost.model_calls} model calls, {record.cost.seconds:.2f} s")
+    _print_findings(read_trace(run_dir / "trace.jsonl"))
+    print(f"\nrun folder: {run_dir}")
+    return 0
+
+
+def cmd_trace(args) -> int:
+    """Summarize one trace and list what the detectors found in it."""
+    import json
+
+    from .harness.trace import read_trace, summarize
+
+    steps = read_trace(args.path)
+    print(json.dumps(summarize(steps), indent=2))
+    _print_findings(steps)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="bh", description="Brain harness")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -102,6 +155,15 @@ def main(argv: list[str] | None = None) -> int:
     check = sub.add_parser("model-check", help="one tiny model call to confirm a key works")
     check.add_argument("--role", default="reason", choices=sorted(ROLE_VARS))
     check.set_defaults(fn=cmd_model_check)
+
+    recover = sub.add_parser("recover", help="mechanical Discover baseline on the mini-shop, scored")
+    recover.add_argument("--seed", type=int, default=0)
+    recover.add_argument("--runs", default=str(ROOT / "runs"))
+    recover.set_defaults(fn=cmd_recover)
+
+    trace = sub.add_parser("trace", help="summarize one trace.jsonl and list findings")
+    trace.add_argument("path")
+    trace.set_defaults(fn=cmd_trace)
 
     args = parser.parse_args(argv)
     return args.fn(args)

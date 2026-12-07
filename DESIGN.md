@@ -63,15 +63,15 @@ holds no connection to the organization and takes no action.
 | Module | Job | First form |
 |---|---|---|
 | `connect/` | Environment connectors: query engine, transformation code, files, documents, sandbox shell, task format | The three that data-eng-bench needs |
-| `probe/` | Learn what an environment holds and configure the harness for it | A fixed, budgeted inspection that writes a profile |
+| `adapters/` | One per environment. Each answers the same five questions: fingerprint, probe, tasks, a read-only query function, verify | **Exists** for the mini-shop. The probe lives here |
 | `evidence/` | Tools that look at data and code through the connectors | Read-only SQL, table profile, lineage reader, file reader |
-| `discover/` | Fill and repair the brain | One graph, five tools |
+| `discover/` | Fill and repair the brain | **Exists** as a mechanical baseline with no model. The agent comes next (section 18) |
 | `engineer/` | Do a ticket in a sandbox | One graph around a tool loop |
 | `inquire/` | Answer an open question | Designed here, built after the first two proofs |
 | `deliver/` | Build what an agent sees from the brain | A brief per ticket; the brain packed as a skills folder |
 | `tasks/` | Named task lists with fixed splits | YAML and CSV files |
-| `run/` | Run an experiment and record every step | A command that reads an experiment file |
-| `eval/` | Score, compare, report | Functions used by the notebooks |
+| `runner.py`, `trace.py`, `diagnose.py` | Run one attempt, record every step, read the trace for trouble | **Exist** (section 17). An experiment file comes later |
+| `eval/` | The nouns of evaluation, scoring, and the one-change rule | **Exists** ([EVAL.md](EVAL.md) section 7) |
 | `improve/` | The refresh, learning and builder loops that keep the brain right ([BRAIN.md](BRAIN.md) section 9) | By hand first |
 
 ### 3.3 The two sets of connectors
@@ -401,3 +401,167 @@ With one environment there is no generalization claim. G4 is the minimum.
 6. Harbor's runner, or only its formats with our own Docker driver.
 7. The environment for P3.
 8. Domain after the proofs: enterprise, manufacturing, or NYC civic data.
+9. Whether to depend on the `deepagents` package, or keep building with `create_agent` and LangChain's own middleware (section 18.6).
+10. One `sql` tool for Discover, or one tool per kind of evidence (section 18.7).
+
+## 17. Traces, and how the harness gets better
+
+![From a trace to a kept change](figures/fig15-trace-to-change.svg)
+
+A trace is a record we keep and study, not a debug log. Every run writes one line per step
+to `trace.jsonl`: a node starting or ending, a model call with its tokens and cost, a tool
+call with its arguments, result size, error and time, and anything done to a statement in
+the brain. Beside it sits one `record.json`: the task, the setting, the verdict, the cost,
+and three facts about the run (seed, environment fingerprint, harness version).
+
+### 17.1 The parts of the harness that can change
+
+Nine parts. Each has a version, held in the setting. *Proposed* as the full list.
+
+| Part | What it is | What in a trace points at it | How it is changed |
+|---|---|---|---|
+| Prompt | The text a node's model sees first | Proposals failed by their own check; stated limits ignored; stopping early | A small edit by hand; later, an edit proposed by a model from development traces |
+| Graph | Nodes, edges, retries, stop conditions | The same failure several times in a row; a node that starts and never ends; work continuing after the answer was right | By hand, one edge or one condition |
+| Tool definition | One tool's name, description, arguments and error text | A high share of failed calls to that tool; arguments of the wrong shape | Rewrite the description or the error message |
+| Tool set | Which tools exist | A tool never called; many steps doing what one tool could do | Add or remove one tool |
+| Context handling | What is put in front of the model, in what order, and what is dropped | The same call made twice; tokens per step growing; a fact given early and ignored late | One rule: the order, a cut-off, what is kept |
+| Brain use | Push, pull, compile, constrain, verify (section 3.4) | Statements delivered and not used; a used statement that was wrong; exploring for something the brain holds | Switch one way on or off |
+| Model per role | Which model explores, reasons, verifies | The same trace shape with a different outcome under another model | Swap one role |
+| Sandbox | What the agent can reach, and the limits on it | Infrastructure errors, timeouts, permission errors | Fix the adapter |
+| Budget | Limits on steps, tokens, time and money | Runs that end at a limit | Raise or lower one limit |
+
+`changed(a, b)` lists what differs between two settings. **A comparison counts only when
+exactly one thing differs.**
+
+### 17.2 Five uses of a trace
+
+| Use | Question | How | State |
+|---|---|---|---|
+| Account | What did it cost, and where? | Counts per run and per node: calls, tokens, money, time | `summarize` exists |
+| Diagnose | Where should we look first? | Rules with no model flag trouble and name a part. Then a failed run is labelled ([EVAL.md](EVAL.md) section 5) and compared step by step with a passing run of the same task | Five rules exist. The comparison does not |
+| Improve the brain | Which statement was missing or wrong? | The learning loop: a failed development task yields a proposed statement, and the statement's own check admits it ([BRAIN.md](BRAIN.md) section 9) | Designed |
+| Improve the harness | Which part held the agent back? | One part changed, the same development tasks rerun, results compared task by task | The pieces exist. No agent yet |
+| Guard | Did something that worked stop working? | Kept runs are rerun after every change. A new kind of failure becomes a new rule or a new workbench task. Seed, fingerprint and harness version tell a changed environment from a changed harness | The three facts are recorded |
+
+The five rules today: the same call made twice, calls that fail, the same tool failing
+several times in a row, proposals failed by their own check, a node that never ends.
+
+### 17.3 The loop
+
+1. Run the development tasks in one setting. Keep every trace and record.
+2. Rules read the traces and say where to look. A person reads the worst ones.
+3. Blame one part. A finding is a place to look, not a verdict.
+4. Change that one part by a small edit. Give the part a new version.
+5. Rerun the same tasks. Compare task by task, with an interval from resampling tasks.
+6. Keep the change only if the gain is larger than the run-to-run spread. Otherwise discard it and write down that it did not help.
+7. Every few kept changes, run the test set to see whether we are fitting the development tasks. The held-out set is run once, on a frozen setting.
+
+**Who proposes a change.** We do, at first. Later a model can propose edits to prompts and
+tool descriptions from development traces, in the manner of reflective prompt evolution
+(GEPA: from our own notes, paper not read). A model does not change the graph, the tool set
+or the sandbox. Those stay with us.
+
+### 17.4 Rules
+
+1. Development traces only. Test and held-out traces are never read by anything that proposes a change.
+2. One part per change.
+3. Whatever proposes a change never grades it. The environment's own check grades.
+4. A change is a small edit, never a rewrite of a whole prompt or a whole brain.
+5. Stop when two rounds in a row bring no gain beyond the spread.
+6. Every kept change is a commit, with the records that justify it.
+7. A result that did not help is kept too.
+
+### 17.5 The first trace, and what it showed
+
+The mechanical baseline (no model) ran on the mini-shop. Synthetic data, so this is a check
+of the machinery and not evidence for any claim.
+
+- It recovered 6 of 10 known truths on each of three seeds: the three single-column keys and the three joins. It missed the two-column key, the meaning of the status code, and both rules. That is the bar a Discover agent has to beat.
+- It also admitted three statements that are not truths: two name columns and one price column, each unique in the data. Their checks pass. **A passing check shows a statement agrees with today's data. It does not show the statement is meant.**
+- The rules found one thing: three queries run twice, because each join's check runs once to decide whether to propose it and once to admit it. *Proposed:* leave it. Admission should not trust the proposer's own run.
+
+## 18. The lean agent kit
+
+**Decided (2026-12-06):** every agent we build for study gets the same small kit, built
+with LangChain and LangGraph. Its traces are recorded and studied. We take ideas from
+Freehand and from the Deep Agents pattern and combine them. We keep it lean so that a
+failure can be traced to one part.
+
+### 18.1 The two references
+
+| | Freehand (Microsoft Research) | Deep Agents (LangChain) |
+|---|---|---|
+| Idea | Leave the decisions to the model | The same tool loop, with capabilities built in |
+| Prompt | About 200 words that describe the runtime. No rules | A system prompt, with memory, skills and tool prompts added to it |
+| Tools | One `bash` tool. The model sets each command's time limit | Our tools, file tools, a sandboxed shell, tool servers |
+| Context | The model prunes its own history. Automatic compaction is off by default | Summarization, and large tool results moved to files |
+| Planning | None built in | A to-do tool, opt-in since version 0.7, described as useful for long tasks and less capable models |
+| Subagents | None built in | A `task` tool that starts a worker with a fresh context and takes back one report |
+| Instructions and memory | `AGENTS.md` and project skills, in trusted folders only | `AGENTS.md` files always loaded; skills loaded on demand |
+| File system | The machine's own, through the shell | A virtual one with backends: state, disk, a store, or a mix, with permission rules |
+| What the model sees each turn | A meter: context size, tokens, cost, elapsed time | Not stated in what we read |
+| Sandbox | None. Commands run with the person's own permissions | Optional |
+| Result its authors report | Highest score and lowest cost in 11 settings against each model's own harness, with three frontier models. **The order reverses with three smaller models** on one benchmark | None in what we read |
+| Read status | README in full, repository file listing. Paper not read | Harness page, in part |
+
+Freehand's numbers are its authors' own and we have not checked them. The two disagree on
+how much to build in. They agree on one point: planning help is for weaker models.
+
+### 18.2 The floor: what every agent has (*proposed*)
+
+| Part | The floor | Taken from |
+|---|---|---|
+| Prompt | A short description of where the agent is: the environment, the tools, what a finished job looks like, the limits. No workflow rules. One file per agent | Freehand |
+| One way to act | Discover and Inquire: a read-only `sql` tool. Engineer: `bash` inside the task's container | Freehand, narrowed |
+| One way to write to the brain | Discover only: `propose`. The statement's check decides admission, never the agent | Ours |
+| Meter | After each step the model sees context size, tokens, cost, time, and what is left of each limit | Freehand |
+| Limits | Steps, model calls, tool calls, time, money | LangChain middleware |
+| Workspace | One run folder. A large tool result goes to a file, and the model gets the path and the first lines | Deep Agents |
+| Trace | Every model call and tool call written to `trace.jsonl` by one piece of middleware | Ours (section 17) |
+| Sandbox | Discover has a read-only connection and no shell. Engineer's shell exists only inside the benchmark's container | Ours |
+
+Always separate, and not part of the kit: a verifying model from another family, with a
+fresh context ([EVAL.md](EVAL.md) section 3).
+
+### 18.3 Additions: off until a trace asks for one (*proposed*)
+
+| Addition | What it is | Turn it on when traces show | Built with |
+|---|---|---|---|
+| Planning tool | A to-do list the model keeps | Long runs that lose the thread; finished steps done again | `TodoListMiddleware` |
+| File tools | Read, write, edit and list in the workspace | An agent with no shell needing notes across many steps | Small tools of our own over the run folder |
+| Instructions and memory file | A file loaded at the start of every run | The same mistake across runs. For facts about the organization, the brain is the memory | A plain file |
+| Brain brief | Statements chosen by the harness and put first | Exploring for something the brain already holds | The `brief` node (section 3.4) |
+| Skills | Folders loaded only when needed | A procedure that few tasks need | The brain packed as a skills folder |
+| Subagent | A worker with a fresh context for one heavy subtask | One subtask filling the context | A LangGraph subgraph |
+| Automatic compaction | Old steps summarized or cleared at a threshold | Runs ending at the context limit | `SummarizationMiddleware`, `ContextEditingMiddleware` |
+| Model-edited context | The model drops its own old steps | The same, with a frontier model | We would write it. Freehand's approach |
+
+All of these are present in our installed LangChain (1.5.2), or are a few lines of our own.
+
+### 18.4 "Is this part really needed?" is something we test
+
+- Each addition is a part with a version in the setting. Turn one on, rerun the development tasks, compare task by task (section 17.3).
+- **Run it on two model tiers.** Freehand's authors report that built-in help raises weaker models and holds back the strongest. If that holds here, the right kit depends on the model, and a result is reported for a kit and a model together.
+- Start from the floor. An addition comes in only after a trace shows the failure it is meant to fix.
+
+### 18.5 Where this challenges our own design
+
+Section 3.4 proposes that the graph uses the brain wherever a rule can decide. Freehand
+argues the other way: with a frontier model, less structure does better. Both cannot hold
+in the same setting. So the comparison in section 3.4 (pull only, against push and verify,
+against all five) becomes a main experiment, run on two model tiers. We hold section 3.4 as
+proposed, and it may fail with the strongest model.
+
+What stays whatever that experiment shows, because it is about trust and not about skill:
+checks admit statements, the verifier is separate, and the sandbox is closed.
+
+### 18.6 What we do not take
+
+- **Freehand's missing sandbox.** We need one, to keep benchmark tasks sealed and to stay read-only on an organization.
+- **A shell for Discover.** Discover reads through a read-only connection.
+- **The `deepagents` package as a dependency.** *Proposed:* we take the pattern and build with `create_agent` and LangChain's own middleware. Whether to depend on the package is open (section 16).
+
+### 18.7 Open
+
+- One `sql` tool for Discover, or one tool per kind of evidence as section 3.2 first listed (table profile, lineage reader, file reader). *Proposed:* start with `sql` alone on the mini-shop, and add an evidence tool only when traces show the model writing the same profiling query again and again.
+- Which two model tiers.

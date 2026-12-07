@@ -102,5 +102,46 @@ Three sets, fixed before anything is built.
 
 ## 6. Results log
 
+Benchmark results only. Results on synthetic data are kept in
+[workbench/README.md](workbench/README.md) and never appear in this table.
+
 | Date | Proof | Setting | Primary | Beside it | Notes |
 |------|-------|---------|---------|-----------|-------|
+
+## 7. Primitives and adapters
+
+The code is in `src/brainharness/harness/eval/` and `src/brainharness/harness/adapters/`.
+
+**The nouns.** Each is small and is saved as JSON.
+
+| Noun | What it holds |
+|---|---|
+| Task | One thing to do in one environment: an id, the operation (discover, engineer, inquire, refresh), the statement, the split |
+| Setting | Exactly what the agent was given: the agent, the brain version, how the brain was used, the model for each role, and the version of every other part of the harness that can change ([DESIGN.md](DESIGN.md) section 17.1) |
+| Verdict | What the environment's own check said: passed or not, a score, the details |
+| Cost | Seconds, tool calls, model calls, tokens in and out, money |
+| Run facts | Seed, environment fingerprint, harness version. Together they tell a changed environment from a changed harness |
+| Record | One attempt: task, setting, verdict, cost, run facts, and where its trace is |
+
+**Scoring.** Plain functions over records: the share of attempts that passed, the share of
+tasks that passed on every attempt, a paired comparison of two settings with an interval
+from resampling tasks, and recovery (how many known truths a brain holds, matched on type
+and on what the statement points at).
+
+**The one-change rule, in code.** `changed(a, b)` lists what differs between two settings.
+A comparison counts only when the list has one entry. This is rule 5 above made checkable.
+
+**An adapter** stands between the harness and one environment. Every adapter answers the
+same five questions.
+
+| Question | Answer |
+|---|---|
+| `fingerprint()` | A value that changes when the environment's data changes |
+| `probe()` | A profile: the engine, the tables with columns and row counts, whether there is code, documents or an event log, and anything that blocks use |
+| `tasks()` | The tasks this environment offers |
+| `query()` | A read-only query function. It is all a builder may use to look at the data |
+| `verify(task, result)` | The environment's own judgement. An agent never grades itself |
+
+- One adapter exists, for the mini-shop. The next is for data-eng-bench, where `verify` is the benchmark's hidden check run in its container and a sixth question, starting a sealed sandbox, is added.
+- Found while testing: two builds of the mini-shop from one seed hold the same data and differ byte for byte. A fingerprint must be taken from the content, not from the file.
+- One function runs an attempt for every way of doing Discover: probe, a new brain, the trace, the judge, the record. The mechanical baseline and a later agent go through the same function, which is what makes them comparable.

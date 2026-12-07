@@ -142,6 +142,15 @@ public listing.
 | Slite, *What is a Company Brain?* https://slite.com/learn/company-brain | Where the term came from; what a company brain must do | Article, in part |
 | Vectorize, *How to Build a Company Brain for AI Agents*. https://vectorize.io/articles/how-to-build-company-brain | Four layers: ingestion, consolidation, retrieval, action; quotes Colrows on a typed, versioned semantic graph | Article, in part |
 
+**Agent harnesses.** Read on 2026-12-06 for the lean agent kit ([DESIGN.md](DESIGN.md) section 18).
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| Zeng et al., *Freehand: The Bitter Lesson Comes to Agent Harnesses*, Microsoft Research, 2026. https://arxiv.org/abs/2612.02442, and https://github.com/microsoft/FreeHand (MIT) | A harness reduced to a prompt of about 200 words, one `bash` tool and a context the model prunes itself, with a meter for context, cost and time. Its authors report the highest score at the lowest cost in 11 settings with frontier models, and the reverse order with three smaller models. It has no sandbox. It ships a Harbor integration | README in full; repository file listing. Paper not read. Numbers not checked by us |
+| LangChain, *Deep Agents overview*. https://docs.langchain.com/oss/python/deepagents/harness | The pattern our words come from: tools, a virtual file system with backends, skills on demand, memory from `AGENTS.md`, summarization and offloading, subagents through a `task` tool, and a planning tool that became opt-in in version 0.7 | Page read in part |
+| Microsoft Agent Framework, harness. https://learn.microsoft.com/agent-framework/agents/harness | A second Microsoft harness with shell and file access, approval flows and context management | Search summary only |
+| Agrawal et al., *GEPA: Reflective Prompt Evolution*. https://arxiv.org/abs/2507.19457 | Prompts improved by a model that reads traces and feedback, with candidates kept when each is best on some task | From our own notes. Paper not read for this project |
+
 How others define "company brain", "context layer" and related words is in [BRAIN.md](BRAIN.md)
 section 3. Tools for representing a brain, with read status, are in [FRAMING.md](FRAMING.md)
 section 7.
@@ -161,6 +170,10 @@ section 7.
 - [getnao/nao](https://github.com/getnao/nao)
 - [aws/context-ontology-accelerator](https://github.com/aws/context-ontology-accelerator)
 - [Fivetran Context Layer](https://fivetran.com/docs/context-layer)
+
+- [microsoft/FreeHand](https://github.com/microsoft/FreeHand), with search results from [ai-tldr.dev](https://ai-tldr.dev/releases/microsoft-freehand-agent-harness/) and [emergent.sh](https://emergent.sh/news/microsoft-freehand-agent-harness-cuts-cost-49)
+- [Deep Agents harness page](https://docs.langchain.com/oss/python/deepagents/harness) and [langchain-ai/deepagents](https://github.com/langchain-ai/deepagents)
+- [Microsoft Agent Framework harness](https://learn.microsoft.com/agent-framework/agents/harness)
 
 Earlier sources in this file were retrieved the same day with Firecrawl, before we set the
 rule to use the built-in web search only.

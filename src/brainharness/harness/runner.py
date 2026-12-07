@@ -1,0 +1,89 @@
+"""One attempt at one Discover task, end to end.
+
+Every way of doing Discover goes through this one function: the mechanical baseline now,
+an agent later. That is what makes two of them comparable: the same probe, the same trace,
+the same judge and the same record.
+"""
+
+from __future__ import annotations
+
+import time
+import uuid
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+from ..brain.checks import QueryFn
+from ..brain.store import Brain
+from .adapters.base import EnvironmentAdapter, Profile
+from .eval.primitives import Cost, Record, Setting, Task, new_meta
+from .trace import TraceRecorder, read_trace, summarize
+
+DiscoverFn = Callable[[Profile, QueryFn, Brain, TraceRecorder], Any]
+
+
+def new_run_id(label: str, seed: int) -> str:
+    return f"{time.strftime('%Y%m%dT%H%M%S')}-{label}-s{seed}-{uuid.uuid4().hex[:6]}"
+
+
+def run_discover(
+    adapter: EnvironmentAdapter,
+    task: Task,
+    setting: Setting,
+    discover: DiscoverFn,
+    run_dir: Path | str,
+    seed: int = 0,
+) -> Record:
+    """Probe, discover into a new brain, let the environment judge, and write the record.
+
+    ``run_dir`` receives ``brain/``, ``trace.jsonl`` and ``record.json``.
+    """
+    run_dir = Path(run_dir)
+    profile = adapter.probe()
+    if profile.blockers:
+        raise RuntimeError(f"{adapter.name} cannot be used: {'; '.join(profile.blockers)}")
+    meta = new_meta(seed, profile.fingerprint)
+    brain = Brain.create(run_dir / "brain", name=run_dir.name, environment=adapter.name)
+    trace_path = run_dir / "trace.jsonl"
+
+    started = time.perf_counter()
+    run_query = adapter.query()
+    try:
+        with TraceRecorder(trace_path) as trace:
+            trace.step(
+                "note", "run", task=task.id, setting=setting.name, seed=seed,
+                fingerprint=profile.fingerprint, harness_version=meta.harness_version,
+            )
+            trace.step(
+                "note", "profile", engine=profile.engine,
+                tables={t.qualified: t.rows for t in profile.tables},
+                possible_discovery=profile.possible_discovery(),
+            )
+            discover(profile, run_query, brain, trace)
+    finally:
+        close = getattr(run_query, "close", None)
+        if close:
+            close()
+    seconds = time.perf_counter() - started
+
+    # The judge runs after the builder has finished and is never handed to it.
+    verdict = adapter.verify(task, brain)
+    counts = summarize(read_trace(trace_path))
+    record = Record(
+        run_id=run_dir.name,
+        task=task,
+        setting=setting,
+        verdict=verdict,
+        cost=Cost(
+            seconds=round(seconds, 3),
+            tool_calls=sum(counts["tool_calls"].values()),
+            model_calls=counts["model_calls"],
+            tokens_in=counts["tokens_in"],
+            tokens_out=counts["tokens_out"],
+            usd=counts["usd"],
+        ),
+        meta=meta,
+        trace_path=f"{run_dir.name}/trace.jsonl",
+    )
+    (run_dir / "record.json").write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    return record

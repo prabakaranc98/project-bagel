@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 2026-12-06 — Step 2: evaluation primitives, adapters, traces, and the lean agent kit
+- Decided: every agent we build for study gets the same lean kit, built with LangChain and LangGraph: a system prompt, instructions and memory, a file system with a backend, the tools it needs, a planning tool, file tools and subagents where needed, and skills. Its traces are recorded and studied. We take ideas from Freehand (Microsoft Research) and from the LangChain pattern and combine them.
+- Our question, recorded as asked: is each of those parts really needed? We treat that as something to test and not to assume.
+- Done in step 2: `harness/eval/` (task, setting, verdict, cost, run facts, record; scoring; the one-change rule), `harness/adapters/` (the interface and the mini-shop adapter with its probe), `harness/trace.py` (recorder and summary), `harness/diagnose.py` (five rules that read a trace), `harness/runner.py` (one function for every way of doing Discover), `harness/discover/mechanical.py` (a baseline with no model), the commands `bh recover` and `bh trace`, figure 15, and 13 more tests (34 in all).
+- Result, on synthetic data only: the mechanical baseline recovers 6 of 10 known truths of the mini-shop on seeds 0, 1 and 2. It misses the two-column key, the meaning of the status code and both rules.
+- Found: the baseline also admits three statements that are not truths (two name columns and a price column, each unique in the data). Their checks pass. A passing check shows agreement with today's data, not intent. "Share of checks passing" cannot be our only measure of a brain being right.
+- Found: two builds of the mini-shop from one seed differ byte for byte. The environment fingerprint is now taken from the content.
+- Found by the trace rules: three queries run twice, once to decide on a proposal and once to admit it.
+- Found: Freehand's authors report that a minimal harness wins with frontier models and loses with smaller ones. Read status: README in full, paper not read, numbers not checked by us. Deep Agents made its planning tool opt-in in version 0.7.
+- Consequence for our own design: `DESIGN.md` section 3.4 proposes that the graph uses the brain wherever a rule can decide. Freehand argues the other way. The comparison of ways to use the brain becomes a main experiment and is run on two model tiers.
+- Proposed, not decided: the floor (a short descriptive prompt, one way to act, `propose`, a meter, limits, a workspace, a trace, a closed sandbox) and the additions that stay off until a trace asks for one (`DESIGN.md` section 18); nine parts of the harness that can change, each with a version in the setting (section 17.1); seven rules for changing them (section 17.4); leaving the repeated admission query as it is.
+- Proposed, not decided: we do not add the `deepagents` package. The installed LangChain already has `create_agent` and the middleware for planning, summarization, context editing, limits and a shell.
+- Not taken from Freehand: running with no sandbox, and a shell for Discover.
+- Open: the two model tiers; one `sql` tool or several evidence tools for Discover; how a statement that passes its check by chance gets caught (more data, a model's judgement of the column, or a person's endorsement).
+
 ## 2026-12-06 — Build started: step 1, the scaffold
 - Decided: we start the basic setup now and go one small step at a time. Initial work is committed.
 - Decided: we keep our own workbench for synthetic environments, tasks and simulated users, apart from benchmark material, so that synthetic work cannot affect benchmark results.

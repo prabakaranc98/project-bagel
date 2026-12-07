@@ -41,7 +41,9 @@ Every environment below is at T0 or T1 today.
 One more environment is our own. **mini-shop** is a synthetic database of four tables built
 by our workbench. Its true keys, joins and rules are known because we wrote them, and it can
 be changed on purpose. It costs nothing to run and is used to develop and test, never as
-evidence for a claim. See [workbench/README.md](workbench/README.md).
+evidence for a claim. It has an adapter and one task, `mini-shop.recover`; a mechanical
+baseline with no model recovers 6 of its 10 known truths. See
+[workbench/README.md](workbench/README.md).
 
 Harbor is the runner that data-eng-bench ships with. Its repository holds 85 adapters that
 put other benchmarks into the same task format (our count from the file listing).
@@ -104,6 +106,7 @@ sandbox shell with the task format.
 
 | Task set | Environment | Operation | Tasks | Split | State |
 |---|---|---|---|---|---|
+| `mini-shop.recover` | mini-shop (synthetic, ours) | Discover | 1 | Not split | Runs: `uv run bh recover` |
 | `deb-dev` | data-eng-bench | Engineer | 30 | Development | Listed in `tasks/data-eng-bench.csv` |
 | `deb-test`, `deb-heldout` | data-eng-bench | Engineer | 36 and 37 | Test, held-out | Not drawn yet |
 | `deb-joins` | data-eng-bench | Discover | To be derived | Not split | Proposed |

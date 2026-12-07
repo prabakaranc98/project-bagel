@@ -22,8 +22,10 @@ NYC Open Data, which was the first data substrate we considered.
 uv sync                 # creates .venv and installs everything
 cp .env.example .env    # then add your keys to .env yourself
 uv run bh doctor        # what is ready and what is missing
-uv run pytest           # 21 tests; no network, no model calls
+uv run pytest           # 34 tests; no network, no model calls
 uv run bh mini-shop     # builds the synthetic database in workbench/out/
+uv run bh recover       # mechanical Discover baseline on the mini-shop, scored; writes runs/
+uv run bh trace PATH    # summary of one trace.jsonl and what the rules found in it
 uv run bh model-check   # one tiny model call, once a key and MODEL_REASON are set
 ```
 
@@ -36,11 +38,12 @@ We build one small step at a time.
 | Step | What | State |
 |---|---|---|
 | 1 | Scaffold, virtual environment, key template, the brain's core (statement schema, store, checks), a DuckDB connector, the synthetic mini-shop, a readiness check, tests | **Done** |
-| 2 | Keys in `.env`, a model name for each of the three roles, `bh model-check` passes | Needs our keys |
-| 3 | Evidence tools and the probe, on the mini-shop | Next |
-| 4 | Discover as a LangGraph graph: recover the mini-shop's known truths | |
-| 5 | Free disk space, install Git LFS, fetch data-eng-bench, run one task (proof P0) | Needs disk space |
-| 6 | Engineer as a graph; proof P1 | |
+| 2 | Evaluation primitives, the adapter interface with the mini-shop adapter and its probe, traces with a summary and five rules that read them, one runner, and a mechanical Discover baseline with no model. On the mini-shop it recovers 6 of 10 known truths | **Done** |
+| 3 | Keys in `.env`, a model name for each of the three roles, `bh model-check` passes | Needs our keys |
+| 4 | The lean agent kit, floor only ([DESIGN.md](DESIGN.md) section 18): a prompt file, the `sql` and `propose` tools, the meter, limits, and trace middleware. Tested with a scripted model, so no key is needed | Next |
+| 5 | The Discover agent on the mini-shop, against the mechanical baseline | Needs step 3 |
+| 6 | Free disk space, install Git LFS, fetch data-eng-bench, run one task (proof P0) | Needs disk space |
+| 7 | Engineer as a graph; proof P1 | |
 
 ## Read in this order
 
@@ -50,9 +53,9 @@ We build one small step at a time.
 | [BANK.md](BANK.md) | The environment bank and task bank: what each benchmark offers, what success looks like, which connectors it needs, and how far we trust it |
 | [ALPHA.md](ALPHA.md) | What we add that is new, each idea with its closest existing work and a test that can fail |
 | [FRAMING.md](FRAMING.md) | The problem in general form, what discovery and engineering mean, how to represent a brain |
-| [DESIGN.md](DESIGN.md) | The harness: stack, modules, connectors, how the harness uses the brain, the three operations as graphs, the probe, proofs of concept |
+| [DESIGN.md](DESIGN.md) | The harness: stack, modules, connectors, how the harness uses the brain, the three operations as graphs, the probe, proofs of concept, how traces are used to improve it, and the lean kit every agent is built from |
 | [REFERENCES.md](REFERENCES.md) | A guide to the benchmarks, the open-source projects already in this space, and the papers, each with how far we have read it |
-| [EVAL.md](EVAL.md) | What we evaluate, the splits, the rules and the four proofs of concept. Not frozen |
+| [EVAL.md](EVAL.md) | What we evaluate, the splits, the rules, the four proofs of concept, and the primitives and adapters in code. Not frozen |
 | [DATA_CARD.md](DATA_CARD.md) | First card for the proposed first environment. Not downloaded |
 | [DECISIONS.md](DECISIONS.md) | What we decided, what is proposed, what is open |
 
@@ -87,9 +90,13 @@ They are now two parts of one system. Idea 2 fills the brain. Idea 1 is the brai
 6. The environment for the inquiry proof.
 7. The domain after the proofs: enterprise, manufacturing and supply chain, or NYC civic data.
 8. The 2026-12-07 event in `PLAN.md`: still on?
+9. Whether to depend on the `deepagents` package or keep to `create_agent` and LangChain's own middleware.
+10. One `sql` tool for Discover, or one tool per kind of evidence.
+11. The two model tiers for testing which parts of the agent kit are needed.
 
 Decided so far: we build our own setup; LangGraph and LangChain only for agents; three
-operations; the first environment is data-eng-bench unless the first proof says otherwise.
+operations; every agent is built from one lean kit and its traces are kept and studied;
+the first environment is data-eng-bench unless the first proof says otherwise.
 
 The workspace framework is `../_commons/FRAMEWORK.md`. Nothing gets built until the eight
 objects pass Phase 1.
