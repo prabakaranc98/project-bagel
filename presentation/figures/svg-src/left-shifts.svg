@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" font-family="Avenir Next, Avenir, Helvetica Neue, Arial, sans-serif">
+  <!-- Who leads each level of analytics, stage by stage. Redrawn from the idea in Shankar 2026.
+       One grid: label column 0-300; four equal columns of 210 at x = 318, 542, 766, 990; rows of 76 every 88 from y = 50.
+       A cell is fern when agents lead and tint when people lead. -->
+
+  <text x="647" y="12" text-anchor="middle" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#666C3A">LEADING TEAMS ARE FINISHING THIS</text>
+  <g font-size="17" font-weight="600" fill="#1F3B2D" text-anchor="middle">
+    <text x="423" y="36">Before agents</text>
+    <text x="647" y="36">Agents execute</text>
+    <text x="871" y="36">Agents decide</text>
+    <text x="1095" y="36">Agents direct</text>
+  </g>
+
+  <!-- row labels -->
+  <g font-size="17" font-weight="600" fill="#1F3B2D">
+    <text x="0" y="82">Set objectives and taste</text>
+    <text x="0" y="170">Direct the questions</text>
+    <text x="0" y="258">Decide</text>
+    <text x="0" y="346">Execute</text>
+  </g>
+  <g font-size="14" fill="#5D6157">
+    <text x="0" y="104">what the business wants</text>
+    <text x="0" y="192">which questions are worth asking</text>
+    <text x="0" y="280">list hypotheses, choose between them</text>
+    <text x="0" y="368">run the analysis and the pipelines</text>
+  </g>
+
+  <!-- cells led by people -->
+  <g fill="#F1F4EC">
+    <rect x="318" y="50" width="210" height="76" rx="4"/><rect x="542" y="50" width="210" height="76" rx="4"/><rect x="766" y="50" width="210" height="76" rx="4"/><rect x="990" y="50" width="210" height="76" rx="4"/>
+    <rect x="318" y="138" width="210" height="76" rx="4"/><rect x="542" y="138" width="210" height="76" rx="4"/><rect x="766" y="138" width="210" height="76" rx="4"/>
+    <rect x="318" y="226" width="210" height="76" rx="4"/><rect x="542" y="226" width="210" height="76" rx="4"/>
+    <rect x="318" y="314" width="210" height="76" rx="4"/>
+  </g>
+  <!-- cells led by agents -->
+  <g fill="#2F6B2E">
+    <rect x="990" y="138" width="210" height="76" rx="4"/>
+    <rect x="766" y="226" width="210" height="76" rx="4"/><rect x="990" y="226" width="210" height="76" rx="4"/>
+    <rect x="542" y="314" width="210" height="76" rx="4"/><rect x="766" y="314" width="210" height="76" rx="4"/><rect x="990" y="314" width="210" height="76" rx="4"/>
+  </g>
+
+  <g font-size="16" font-weight="600" text-anchor="middle" fill="#23261F">
+    <text x="423" y="94">people</text><text x="647" y="94">people</text><text x="871" y="94">people</text><text x="1095" y="94">people</text>
+    <text x="423" y="182">people</text><text x="647" y="182">people</text><text x="871" y="182">people</text>
+    <text x="423" y="270">people</text><text x="647" y="270">people</text>
+    <text x="423" y="358">people</text>
+  </g>
+  <g font-size="16" font-weight="600" text-anchor="middle" fill="#FFFFFF">
+    <text x="1095" y="182">agents</text>
+    <text x="871" y="270">agents</text><text x="1095" y="270">agents</text>
+    <text x="647" y="358">agents</text><text x="871" y="358">agents</text><text x="1095" y="358">agents</text>
+  </g>
+</svg>

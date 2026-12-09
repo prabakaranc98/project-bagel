@@ -1,0 +1,769 @@
+{
+  "project": "legal",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/kramabench/legal/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/kramabench/legal/built.yaml",
+  "datasets": 131,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "missouri_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Missouri (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "montana",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Montana and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "mississippi",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Mississippi (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "montana_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Montana and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "minnesota",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Minnesota (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "missouri",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Missouri (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "michigan_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Michigan (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "describe",
+      "target": "michigan",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Michigan (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "minnesota_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Minnesota (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "describe",
+      "target": "maryland_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Maryland (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "describe",
+      "target": "maryland",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Maryland (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "nebraska",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Nebraska and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "describe",
+      "target": "massachusetts_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Massachusetts (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "massachusetts",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Massachusetts (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "mississippi_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Mississippi (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "nebraska_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Nebraska and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "new_england_states",
+      "text": "Reference list of the six New England states (Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont), one row per state name.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "nevada",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Nevada and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "nevada_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Nevada and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "newjersey",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with New Jersey (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "ohio",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Ohio (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "newyork_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with New York (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "newmexico",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with New Mexico (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "newhampshire",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with New Hampshire (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "newjersey_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with New Jersey (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "newhampshire_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with New Hampshire (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "newmexico_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with New Mexico (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "northdakota_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with North Dakota and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "newyork",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with New York (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "northcarolina",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with North Carolina (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "northcarolina_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with North Carolina (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "northdakota",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with North Dakota and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "describe",
+      "target": "ohio_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Ohio (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "describe",
+      "target": "oklahoma",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Oklahoma (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "describe",
+      "target": "oklahoma_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Oklahoma and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "describe",
+      "target": "oregon_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Oregon and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "describe",
+      "target": "pennsylvania_2",
+      "text": "State MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Pennsylvania (including cross-state MSAs) and its identity-theft report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "describe",
+      "target": "pennsylvania",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Pennsylvania (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "describe",
+      "target": "oregon",
+      "text": "State MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Oregon (including cross-state MSAs) and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "describe",
+      "target": "puertorico",
+      "text": "Puerto Rico MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report row represents one metropolitan statistical area associated with Puerto Rico and its report count; the imported CSV also retains blank and explanatory/source rows, which are not observations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "southcarolina_2",
+      "text": "One row per South Carolina metropolitan area for Consumer Sentinel Network 2024 identity theft reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "texas",
+      "text": "One row per Texas metropolitan area for Consumer Sentinel Network 2024 fraud and other reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "describe",
+      "target": "t_2024_csn_number_of_reports_by_type",
+      "text": "One row per calendar year with counts separated into fraud, identity theft, and other reports; source notes/footer rows are also retained. Each count is an annual period total, not a cumulative value; null-year rows are non-data.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "describe",
+      "target": "texas_2",
+      "text": "One row per Texas metropolitan area for Consumer Sentinel Network 2024 identity theft reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "describe",
+      "target": "utah_2",
+      "text": "One row per Utah metropolitan area for Consumer Sentinel Network 2024 identity theft reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "describe",
+      "target": "southdakota",
+      "text": "One row per South Dakota metropolitan area for Consumer Sentinel Network 2024 fraud and other reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "describe",
+      "target": "rhodeisland",
+      "text": "One row per Rhode Island metropolitan area for Consumer Sentinel Network 2024 fraud and other reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "describe",
+      "target": "rhodeisland_2",
+      "text": "One row per Rhode Island metropolitan area for Consumer Sentinel Network 2024 identity theft reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "describe",
+      "target": "puertorico_2",
+      "text": "One row per Puerto Rico metropolitan area for Consumer Sentinel Network 2024 fraud and other reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "southcarolina",
+      "text": "One row per South Carolina metropolitan area for Consumer Sentinel Network 2024 fraud and other reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "utah",
+      "text": "One row per Utah metropolitan area for Consumer Sentinel Network 2024 fraud and other reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "tennessee_2",
+      "text": "One row per Tennessee metropolitan area for Consumer Sentinel Network 2024 identity theft reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "t_2024_csn_report_count",
+      "text": "One row per calendar year with the Consumer Sentinel Network report count, with source notes/footer rows also retained. The annual count is a period total, not a running total or daily series; null-year rows are non-data and must be excluded.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "describe",
+      "target": "tennessee",
+      "text": "One row per Tennessee metropolitan area for Consumer Sentinel Network 2024 fraud and other reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "vermont",
+      "text": "One row per Vermont metropolitan area for Consumer Sentinel Network 2024 fraud and other reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "describe",
+      "target": "southdakota_2",
+      "text": "One row per South Dakota metropolitan area for Consumer Sentinel Network 2024 identity theft reports, plus source-document note/footer rows. # of Reports is the reported area-level count; nulls identify non-data footer rows, which must be excluded from analysis.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "t_2024_csn_report_categories_over_three_years",
+      "text": "One row per year and report category with reported count and percentage, plus source notes/footer rows. Counts are annual category totals; percentages are rates and should not be summed. Null-year rows are non-data.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "t_2024_csn_detailed_report_categories_over_three_years",
+      "text": "One row per year, report category, and subcategory with reported count and percentage, plus source notes/footer rows. Counts are annual detail totals; percentages are rates and should not be summed. Null-year rows are non-data.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "t_2024_csn_state_top_ten_report_categories",
+      "text": "One row per state or territory and listed report category in the 2024 top-ten category table, with category report count and percentage; source notes/footer rows are retained. Counts represent category totals and percentages are non-additive rates.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "t_2024_csn_state_identity_theft_reports",
+      "text": "One row per state or territory and identity-theft type in the 2024 summary, with report count and percentage; source notes/footer rows are retained. Counts are 2024 period totals; percentages are rates, not additive.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "t_2024_csn_state_rankings_fraud_and_other_reports",
+      "text": "One row per state or territory in the 2024 fraud and other reports ranking, with rank, population-normalized report rate and total report count; source notes/footer rows are retained. Rank and per-100K rate are not additive.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "t_2024_csn_state_rankings_identity_theft_reports",
+      "text": "One row per state or territory in the 2024 identity theft reports ranking, with rank, population-normalized report rate and total report count; source notes/footer rows are retained. Rank and per-100K rate are not additive.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "describe",
+      "target": "t_2024_csn_state_fraud_reports_and_losses",
+      "text": "One row per state or territory in the 2024 state fraud reports and losses summary, with report count, loss-rate, total loss and median loss; source notes/footer rows are retained. State counts are 2024 period totals; dollar-formatted fields are stored as text.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "describe",
+      "target": "washington_2",
+      "text": "Washington identity-theft reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 12 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "describe",
+      "target": "vermont_2",
+      "text": "Vermont identity-theft reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 2 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Annual summary, no date column. Population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "describe",
+      "target": "westvirginia_2",
+      "text": "West Virginia identity-theft reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 9 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "describe",
+      "target": "washington",
+      "text": "Washington fraud and other reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 12 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Report counts exclude state-specific data-contributor reports. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "describe",
+      "target": "westvirginia",
+      "text": "West Virginia fraud and other reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 9 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Report counts exclude state-specific data-contributor reports. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "describe",
+      "target": "virginia",
+      "text": "Virginia fraud and other reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 12 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Report counts exclude state-specific data-contributor reports. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "describe",
+      "target": "wisconsin",
+      "text": "Wisconsin fraud and other reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 16 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Report counts exclude state-specific data-contributor reports. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "describe",
+      "target": "virginia_2",
+      "text": "Virginia identity-theft reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 12 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "describe",
+      "target": "wyoming_2",
+      "text": "Wyoming identity-theft reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 1 valid area row plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "describe",
+      "target": "wyoming",
+      "text": "Wyoming fraud and other reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 1 valid area row plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Report counts exclude state-specific data-contributor reports. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "describe",
+      "target": "wisconsin_2",
+      "text": "Wisconsin identity-theft reports by OMB metropolitan/micropolitan area; intended grain is one area per row. 2024 Data Book extract: 16 valid area rows plus 4 imported blank/source-note rows, so no key is non-null across stored rows. Annual summary, no date column; population estimates use 2023 Census figures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 74,
+      "kind": "field",
+      "target": "virginia.# of Reports",
+      "text": "Count of fraud and other consumer reports attributed to this metropolitan area, excluding state-specific data-contributor reports. Use only valid area rows; source-note rows are not observations.|sum|reports,number of reports,fraud reports",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": "This field is marked `sum`, but the same cross-state Washington\u2013Arlington\u2013Alexandria MSA count is duplicated in Virginia and Maryland. Summing this measure across these state datasets counts that MSA twice (the measure is only additive within a non-overlapping area set). (query: SELECT 'virginia' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM virginia WHERE \"Metropolitan Area\" = 'Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area' UNION ALL SELECT 'maryland' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM maryland WHERE \"Metropolitan Area\"; 2 rows)"
+    },
+    {
+      "id": 75,
+      "kind": "field",
+      "target": "washington_2.# of Reports",
+      "text": "Count of identity-theft reports attributed to this metropolitan area. Use only valid area rows; source-note rows are not observations.|sum|reports,identity theft reports,number of reports",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": "This field is marked `sum`, but Washington's Portland\u2013Vancouver\u2013Hillsboro MSA count is repeated unchanged in the Oregon state dataset. Summing the measure across these state datasets double counts the cross-state MSA. (query: SELECT 'washington_2' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM washington_2 WHERE \"Metropolitan Area\" = 'Portland-Vancouver-Hillsboro, OR-WA Metropolitan Statistical Area' UNION ALL SELECT 'oregon_2' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM oregon_2 WHERE \"Metropolitan Area\" ; 2 rows)"
+    },
+    {
+      "id": 76,
+      "kind": "field",
+      "target": "washington.# of Reports",
+      "text": "Count of fraud and other consumer reports attributed to this metropolitan area, excluding state-specific data-contributor reports. Use only valid area rows; source-note rows are not observations.|sum|reports,number of reports,fraud reports",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": "This field is marked `sum`, but Washington's Portland\u2013Vancouver\u2013Hillsboro MSA report count is repeated unchanged in the Oregon state dataset. Summing across the two state datasets double counts this cross-state MSA. (query: SELECT 'washington' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM washington WHERE \"Metropolitan Area\" = 'Portland-Vancouver-Hillsboro, OR-WA Metropolitan Statistical Area' UNION ALL SELECT 'oregon' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM oregon WHERE \"Metropolitan Area\" = 'Portl; 2 rows)"
+    },
+    {
+      "id": 77,
+      "kind": "field",
+      "target": "wisconsin_2.# of Reports",
+      "text": "Count of identity-theft reports attributed to this metropolitan area. Use only valid area rows; source-note rows are not observations.|sum|reports,identity theft reports,number of reports",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": "This field is marked `sum`, but Wisconsin's identity-theft counts for cross-state Minnesota\u2013Wisconsin MSAs are duplicated unchanged in the Minnesota dataset (including Duluth, La Crosse, and Minneapolis\u2013St. Paul). Summing across state datasets double counts them. (query: SELECT 'wisconsin_2' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM wisconsin_2 WHERE \"Metropolitan Area\" IN ('Duluth, MN-WI Metropolitan Statistical Area', 'La Crosse-Onalaska, WI-MN Metropolitan Statistical Area', 'Minneapolis-St. Paul-Bloomington, MN-WI Metropolitan Statistical Area') UNION; 6 rows)"
+    },
+    {
+      "id": 78,
+      "kind": "field",
+      "target": "virginia_2.# of Reports",
+      "text": "Count of identity-theft reports attributed to this metropolitan area. Use only valid area rows; source-note rows are not observations.|sum|reports,identity theft reports,number of reports",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": "This field is marked `sum`, but the same cross-state Washington\u2013Arlington\u2013Alexandria identity-theft count is duplicated in Virginia and Maryland. Summing across the state datasets would double count this MSA. (query: SELECT 'virginia_2' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM virginia_2 WHERE \"Metropolitan Area\" = 'Washington-Arlington-Alexandria, DC-VA-MD-WV Metropolitan Statistical Area' UNION ALL SELECT 'maryland_2' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM maryland_2 WHERE \"Metropolit; 2 rows)"
+    },
+    {
+      "id": 79,
+      "kind": "field",
+      "target": "wisconsin.# of Reports",
+      "text": "Count of fraud and other consumer reports attributed to this metropolitan area, excluding state-specific data-contributor reports. Use only valid area rows; source-note rows are not observations.|sum|reports,number of reports,fraud reports",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": "This field is marked `sum`, but Wisconsin's fraud/other counts for cross-state Minnesota\u2013Wisconsin MSAs are duplicated unchanged in Minnesota. Summing across state datasets double counts those reports. (query: SELECT 'wisconsin' AS dataset, \"Metropolitan Area\", \"# of Reports\" FROM wisconsin WHERE \"Metropolitan Area\" IN ('Duluth, MN-WI Metropolitan Statistical Area', 'La Crosse-Onalaska, WI-MN Metropolitan Statistical Area', 'Minneapolis-St. Paul-Bloomington, MN-WI Metropolitan Statistical Area') UNION ALL; 6 rows)"
+    }
+  ],
+  "kept": 74,
+  "refuted": 6,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 40,
+      "parts": 0,
+      "usd": 0.0097,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 40,
+      "parts": 40,
+      "usd": 0.012,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 40,
+      "parts": 23,
+      "usd": 0.0158,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-3",
+      "datasets": 11,
+      "parts": 17,
+      "usd": 0.0168,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 6,
+      "usd": 0.0267,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0809,
+  "model_calls": 52,
+  "programs": true
+}

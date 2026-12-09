@@ -38,7 +38,8 @@ measures what it changes. Any environment and any brain can be plugged in.
 
 ## 2. One model, five names
 
-The names in circulation describe the same kind of model at different scopes.
+The names in circulation describe the same kind of model at different scopes. Our own
+definition, its five levels and the claims we must validate are in [BRAIN.md](BRAIN.md).
 
 ![A matrix showing which kinds of statement each of five names includes](figures/fig1-one-model-five-names.svg)
 
@@ -229,3 +230,103 @@ read.
 3. The format for the metric and join payload (section 7).
 4. Whether open discovery (section 5) is a later stage of this project or a separate one.
 5. The domain after the first environment: enterprise, manufacturing, or NYC civic data.
+
+## 11. The whole idea, decoded
+
+![The whole idea: sources, four kinds of statement, the engine, and who uses it](figures/fig16-the-whole-idea.svg)
+
+**Our view, as we stated it on 2026-12-06, to validate.** We extract from data sources, ERP
+systems, documents, unstructured data and data lakes. What we extract is the schema and
+metadata; the logic, policies and semantics; and the actions, the kinetics. All of it is
+connected and represented in one engine, which has a representation, a runtime, and servers
+or an API. Agentic systems, pipelines and workflows sit on top and execute cleanly through it.
+
+Decoded, the idea answers four questions.
+
+### 11.1 Where does it come from? Five kinds of source
+
+| Source | Examples | Best for |
+|---|---|---|
+| Data at rest | Warehouse tables, a data lake, files | Structure; meaning, through profiles; the rules the data obeys |
+| Application systems | An ERP, a CRM, a planning system: their tables, configuration and interfaces | Entities and codes as the business uses them; which actions exist |
+| Code | SQL, transformation projects, stored procedures, scheduled jobs | Logic as it is really computed; lineage; which source is trusted |
+| Documents | Policies, procedures, wiki pages, tickets | Policies and definitions as intended, and the reasons |
+| Behaviour | Query logs, event logs, change logs, agent traces | How things change; which actions happen, and in what order |
+
+### 11.2 What is extracted? Four kinds of statement
+
+| Kind | Our word for it | What it says | Level | Types in the brain | How it is tested | State |
+|---|---|---|---|---|---|---|
+| Structure | Schema, metadata | What exists | 1 | entity, key | A query on the catalog or the data | Built: the mechanical baseline |
+| Meaning | Semantics | What things are and how they connect | 1 to 2 | attribute, relationship, identity link, authority | A query that returns no rows | Built for one database. The agent is next |
+| Logic and policy | Logics, policies | How a number is computed, and what must hold | 2 to 3 | metric, rule | A query. For a metric, agreement with a trusted number | The types exist. A metric has no test yet |
+| Actions and dynamics | Kinetics | What can be done, by whom, when, and what it changes; how things move from state to state | 4 | process step. **An action type is missing** | **Not a query on today's data.** A replay against a log, or a dry run in a sandbox | Not designed |
+
+**The main thing the decoding shows.** "A check that returns no rows" covers the first
+three kinds. It cannot cover the fourth. An action is a claim about what may happen, and
+today's data cannot confirm it. Kinetics needs a new kind of test.
+
+### 11.3 What is the engine? Three parts
+
+| Part | What it is | In our terms | State |
+|---|---|---|---|
+| Representation | Statements with types, evidence and tests; a graph and pages built from them | The brain ([BRAIN.md](BRAIN.md)) | The core exists |
+| Runtime | Code with no model in it that carries out what the representation says, on the real systems, through connectors | Today: `checks` in the brain, connectors and adapters in the harness. Compile, constrain and verify are designed ([DESIGN.md](DESIGN.md) section 3.4). Acting is new | Check exists |
+| Serving | The ways others reach it | [BRAIN.md](BRAIN.md) section 5: Python calls, agent tools, files, a skills folder, a tool server, exports | Python calls only |
+
+The runtime has five verbs.
+
+| Verb | What it does | State |
+|---|---|---|
+| Check | Runs a statement's test | Built |
+| Compile | Turns a named metric, its dimensions and a join path into a query, from tested statements only | Designed |
+| Guard | Tests a query or an action that someone wants to run against the rules and permissions, before it runs | Designed for queries |
+| Act | Carries out a typed action through a connector: preconditions, a dry run, the change, a log entry | Not designed |
+| Refresh | Reruns tests when a source changes, and marks what went stale | Designed ([BRAIN.md](BRAIN.md) section 9) |
+
+**This is close to how Palantir describes its Ontology:** semantic elements (objects,
+properties, links) and kinetic elements (actions, functions, dynamic security), delivered
+as a language, an engine and a toolchain. Read status: search summary of its documentation
+only. A "dynamic layer" appears in other people's posts and not in the documentation we saw.
+
+### 11.4 Who uses it, and what "cleanly executed" means
+
+Three users: agents (ours and other people's), pipelines, and workflows and apps with people
+in the loop. Any of them can use three contracts.
+
+| Contract | The user asks | The engine gives |
+|---|---|---|
+| Read | What does this mean? | The statement, with its evidence and its test |
+| Compute | What is this number? | A query built from tested statements, or its result |
+| Act | Make this change | The preconditions and permissions checked, the change made, a log entry written |
+
+*Proposed:* **no user changes a source system directly.** A change goes through `act`. That
+is what clean execution means here.
+
+### 11.5 What this changes in our own design (*proposed*)
+
+- **Two components become three parts.** The brain, the runtime, and the agents. The brain still holds no connection and takes no action. The runtime is the part of today's harness that has no model in it. The agents are the kit and their prompts.
+- **A new statement type: action.** It names the action, its inputs, its preconditions, its effects and who may run it. It needs its own kind of test.
+- **Logic gets a place to run:** `compile`.
+
+### 11.6 Known, open, and new only to us
+
+- **Known.** Representing meaning: ontologies, knowledge graphs, semantic layers. Meaning and actions in one product: Palantir, closed. Open-source attempts at both: Semantica, an Open Ontology SDK, ibl.ai's Agentic Ontology; NVIDIA's Auto Ontology covers the semantic side. All four: search summary only, not read.
+- **Open in the field, in what we have read.** Filling such a model automatically, with evidence and a test on every statement. The Context Layer paper calls context "a discovery problem rather than a definition problem" (pages 1 to 3 read). And whether such a model measurably improves agents' work on public benchmarks.
+- **Open, and not checked by us.** Whether anyone scores the discovery of actions and policies from a system.
+- **New only to us.** How the existing products are built. That is reading, not research.
+
+### 11.7 Cautions
+
+1. **Kinetics has no environment yet.** data-eng-bench has no typed actions. Candidates that have a database, action interfaces and a written policy: tau-bench and CRMArena (from memory, not checked). Until one is chosen, an action runtime would be a method looking for a problem.
+2. **Serving is plumbing.** We keep to Python calls and files until a second user exists.
+3. **The first three kinds are not yet shown to help.** Proof P1 comes before any of this is extended.
+
+### 11.8 Order of work (*proposed*)
+
+1. The Discover agent with a real model on the mini-shop: structure, meaning, rules.
+2. Proofs P0 and P1 on data-eng-bench: does the representation help known work?
+3. `compile`: logic an agent calls and does not write.
+4. `guard` on queries.
+5. Choose an environment with actions and a policy. Add the action type and its test. Then `act`.
+6. A tool server, when someone else's agent needs one.

@@ -1,0 +1,4161 @@
+# Built by agents for quickbooks: 77 parts kept of 77 proposed; 0 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: quickbooks
+description: 'Discovered from the database and the project''s own files, with no model: 42 tables and views, 33
+  keys and 0 joins found by profiling.'
+datasets:
+- name: account_data
+  source: main.account_data
+  description: A table, 10 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_number
+    expression:
+      sql: '"account_number"'
+    datatype: Integer
+  - name: account_sub_type
+    expression:
+      sql: '"account_sub_type"'
+    datatype: String
+  - name: account_type
+    expression:
+      sql: '"account_type"'
+    datatype: String
+  - name: active
+    expression:
+      sql: '"active"'
+    datatype: Boolean
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: balance_with_sub_accounts
+    expression:
+      sql: '"balance_with_sub_accounts"'
+    datatype: Integer
+  - name: classification
+    expression:
+      sql: '"classification"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: Integer
+  - name: fully_qualified_name
+    expression:
+      sql: '"fully_qualified_name"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_account_id
+    expression:
+      sql: '"parent_account_id"'
+    datatype: Integer
+  - name: sub_account
+    expression:
+      sql: '"sub_account"'
+    datatype: Boolean
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: address_data
+  source: main.address_data
+  description: A table, 1 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: city
+    expression:
+      sql: '"city"'
+    datatype: String
+  - name: country
+    expression:
+      sql: '"country"'
+    datatype: String
+  - name: country_sub_division_code
+    expression:
+      sql: '"country_sub_division_code"'
+    datatype: String
+  - name: latitude
+    expression:
+      sql: '"latitude"'
+    datatype: Integer
+  - name: line_1
+    expression:
+      sql: '"line_1"'
+    datatype: String
+  - name: line_2
+    expression:
+      sql: '"line_2"'
+    datatype: String
+  - name: line_3
+    expression:
+      sql: '"line_3"'
+    datatype: Integer
+  - name: line_4
+    expression:
+      sql: '"line_4"'
+    datatype: Integer
+  - name: line_5
+    expression:
+      sql: '"line_5"'
+    datatype: Integer
+  - name: longitude
+    expression:
+      sql: '"longitude"'
+    datatype: Integer
+  - name: postal_code
+    expression:
+      sql: '"postal_code"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: bill_data
+  source: main.bill_data
+  description: A table, 10 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Date
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: Date
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: home_balance
+    expression:
+      sql: '"home_balance"'
+    datatype: Integer
+  - name: payable_account_id
+    expression:
+      sql: '"payable_account_id"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: String
+  - name: sales_term_id
+    expression:
+      sql: '"sales_term_id"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: vendor_id
+    expression:
+      sql: '"vendor_id"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: bill_line_data
+  source: main.bill_line_data
+  description: 'Grain: one indexed expense line on a bill; `bill_id` identifies its parent bill and `index` distinguishes
+    lines. `amount` is additive across lines and bills (subject to currency); it is not a running balance. A table,
+    10 rows. bill_id is unique and never null, so it is taken as the key.'
+  fields:
+  - name: bill_id
+    expression:
+      sql: '"bill_id"'
+    datatype: Integer
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_expense_account_id
+    expression:
+      sql: '"account_expense_account_id"'
+    datatype: Integer
+  - name: account_expense_billable_status
+    expression:
+      sql: '"account_expense_billable_status"'
+    datatype: String
+  - name: account_expense_class_id
+    expression:
+      sql: '"account_expense_class_id"'
+    datatype: Integer
+  - name: account_expense_customer_id
+    expression:
+      sql: '"account_expense_customer_id"'
+    datatype: Integer
+  - name: account_expense_tax_amount
+    expression:
+      sql: '"account_expense_tax_amount"'
+    datatype: Integer
+  - name: account_expense_tax_code_id
+    expression:
+      sql: '"account_expense_tax_code_id"'
+    datatype: String
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Float
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: item_expense_billable_status
+    expression:
+      sql: '"item_expense_billable_status"'
+    datatype: Integer
+  - name: item_expense_class_id
+    expression:
+      sql: '"item_expense_class_id"'
+    datatype: Integer
+  - name: item_expense_customer_id
+    expression:
+      sql: '"item_expense_customer_id"'
+    datatype: Integer
+  - name: item_expense_item_id
+    expression:
+      sql: '"item_expense_item_id"'
+    datatype: Integer
+  - name: item_expense_quantity
+    expression:
+      sql: '"item_expense_quantity"'
+    datatype: Integer
+  - name: item_expense_tax_code_id
+    expression:
+      sql: '"item_expense_tax_code_id"'
+    datatype: Integer
+  - name: item_expense_unit_price
+    expression:
+      sql: '"item_expense_unit_price"'
+    datatype: Integer
+  primary_key:
+  - bill_id
+  - index
+- name: bill_linked_txn_data
+  source: main.bill_linked_txn_data
+  description: A table, 10 rows. bill_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: bill_id
+    expression:
+      sql: '"bill_id"'
+    datatype: Integer
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: bill_payment_id
+    expression:
+      sql: '"bill_payment_id"'
+    datatype: Integer
+  primary_key:
+  - bill_id
+  - index
+- name: bill_payment_data
+  source: main.bill_payment_data
+  description: A table, 10 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: check_bank_account_id
+    expression:
+      sql: '"check_bank_account_id"'
+    datatype: Integer
+  - name: check_print_status
+    expression:
+      sql: '"check_print_status"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: credit_card_account_id
+    expression:
+      sql: '"credit_card_account_id"'
+    datatype: Integer
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: pay_type
+    expression:
+      sql: '"pay_type"'
+    datatype: String
+  - name: payable_account_id
+    expression:
+      sql: '"payable_account_id"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: Integer
+  - name: process_bill_payment
+    expression:
+      sql: '"process_bill_payment"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: vendor_id
+    expression:
+      sql: '"vendor_id"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: bill_payment_line_data
+  source: main.bill_payment_line_data
+  description: A table, 10 rows. bill_payment_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: bill_payment_id
+    expression:
+      sql: '"bill_payment_id"'
+    datatype: Integer
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: bill_id
+    expression:
+      sql: '"bill_id"'
+    datatype: Integer
+  - name: check_id
+    expression:
+      sql: '"check_id"'
+    datatype: Integer
+  - name: credit_card_charge_id
+    expression:
+      sql: '"credit_card_charge_id"'
+    datatype: Integer
+  - name: credit_card_credit_id
+    expression:
+      sql: '"credit_card_credit_id"'
+    datatype: Integer
+  - name: deposit_id
+    expression:
+      sql: '"deposit_id"'
+    datatype: Integer
+  - name: expense_id
+    expression:
+      sql: '"expense_id"'
+    datatype: Integer
+  - name: journal_entry_id
+    expression:
+      sql: '"journal_entry_id"'
+    datatype: Integer
+  - name: linked_bill_payment_id
+    expression:
+      sql: '"linked_bill_payment_id"'
+    datatype: Integer
+  - name: vendor_credit_id
+    expression:
+      sql: '"vendor_credit_id"'
+    datatype: Integer
+  - name: bill_payment_credit_card_id
+    expression:
+      sql: '"bill_payment_credit_card_id"'
+    datatype: Integer
+  primary_key:
+  - bill_payment_id
+  - index
+- name: bundle_data
+  source: main.bundle_data
+  description: A table, 10 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: active
+    expression:
+      sql: '"active"'
+    datatype: Boolean
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: fully_qualified_name
+    expression:
+      sql: '"fully_qualified_name"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: print_grouped_items
+    expression:
+      sql: '"print_grouped_items"'
+    datatype: Boolean
+  - name: purchase_cost
+    expression:
+      sql: '"purchase_cost"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: taxable
+    expression:
+      sql: '"taxable"'
+    datatype: Boolean
+  - name: unit_price
+    expression:
+      sql: '"unit_price"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: bundle_item_data
+  source: main.bundle_item_data
+  description: 'Grain: one item membership in a bundle, keyed by (`bundle_id`, `item_id`). `item_quantity` is the
+    quantity of that item per bundle, not a transaction quantity; summing it across different bundles is generally
+    not meaningful. A table, 13 rows.'
+  fields:
+  - name: bundle_id
+    expression:
+      sql: '"bundle_id"'
+    datatype: Integer
+  - name: item_id
+    expression:
+      sql: '"item_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: item_quantity
+    expression:
+      sql: '"item_quantity"'
+    datatype: Integer
+  primary_key:
+  - bundle_id
+  - item_id
+- name: credit_card_payment_txn_data
+  source: main.credit_card_payment_txn_data
+  description: A table, 5 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Float
+  - name: bank_account_id
+    expression:
+      sql: '"bank_account_id"'
+    datatype: Integer
+  - name: credit_card_account_id
+    expression:
+      sql: '"credit_card_account_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  primary_key:
+  - id
+- name: credit_memo_data
+  source: main.credit_memo_data
+  description: A table, 11 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: apply_tax_after_discount
+    expression:
+      sql: '"apply_tax_after_discount"'
+    datatype: Boolean
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: bill_email
+    expression:
+      sql: '"bill_email"'
+    datatype: String
+  - name: billing_address_id
+    expression:
+      sql: '"billing_address_id"'
+    datatype: Integer
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: custom_p_o_number
+    expression:
+      sql: '"custom_p_o_number"'
+    datatype: Integer
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: customer_memo
+    expression:
+      sql: '"customer_memo"'
+    datatype: String
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: email_status
+    expression:
+      sql: '"email_status"'
+    datatype: String
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: home_balance
+    expression:
+      sql: '"home_balance"'
+    datatype: Integer
+  - name: home_total_amount
+    expression:
+      sql: '"home_total_amount"'
+    datatype: Integer
+  - name: payment_method_id
+    expression:
+      sql: '"payment_method_id"'
+    datatype: Integer
+  - name: print_status
+    expression:
+      sql: '"print_status"'
+    datatype: String
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: Integer
+  - name: remaining_credit
+    expression:
+      sql: '"remaining_credit"'
+    datatype: Integer
+  - name: sales_term_id
+    expression:
+      sql: '"sales_term_id"'
+    datatype: Integer
+  - name: shipping_address_id
+    expression:
+      sql: '"shipping_address_id"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: total_tax
+    expression:
+      sql: '"total_tax"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: credit_memo_line_data
+  source: main.credit_memo_line_data
+  description: 'Grain: one indexed detail line on a credit memo, identified by `credit_memo_id` and `index`. `amount`
+    is an additive line amount, not a cumulative balance. A table, 9 rows.'
+  fields:
+  - name: credit_memo_id
+    expression:
+      sql: '"credit_memo_id"'
+    datatype: Integer
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: bundle_id
+    expression:
+      sql: '"bundle_id"'
+    datatype: Integer
+  - name: bundle_quantity
+    expression:
+      sql: '"bundle_quantity"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: description_service_date
+    expression:
+      sql: '"description_service_date"'
+    datatype: Integer
+  - name: description_tax_code_id
+    expression:
+      sql: '"description_tax_code_id"'
+    datatype: Integer
+  - name: discount_account_id
+    expression:
+      sql: '"discount_account_id"'
+    datatype: Integer
+  - name: discount_class_id
+    expression:
+      sql: '"discount_class_id"'
+    datatype: Integer
+  - name: discount_discount_percent
+    expression:
+      sql: '"discount_discount_percent"'
+    datatype: Integer
+  - name: discount_percent_based
+    expression:
+      sql: '"discount_percent_based"'
+    datatype: Integer
+  - name: discount_tax_code_id
+    expression:
+      sql: '"discount_tax_code_id"'
+    datatype: Integer
+  - name: sales_item_account_id
+    expression:
+      sql: '"sales_item_account_id"'
+    datatype: Integer
+  - name: sales_item_class_id
+    expression:
+      sql: '"sales_item_class_id"'
+    datatype: Integer
+  - name: sales_item_discount_amount
+    expression:
+      sql: '"sales_item_discount_amount"'
+    datatype: Integer
+  - name: sales_item_discount_rate
+    expression:
+      sql: '"sales_item_discount_rate"'
+    datatype: Integer
+  - name: sales_item_item_id
+    expression:
+      sql: '"sales_item_item_id"'
+    datatype: Integer
+  - name: sales_item_quantity
+    expression:
+      sql: '"sales_item_quantity"'
+    datatype: Float
+  - name: sales_item_service_date
+    expression:
+      sql: '"sales_item_service_date"'
+    datatype: Integer
+  - name: sales_item_tax_code_id
+    expression:
+      sql: '"sales_item_tax_code_id"'
+    datatype: String
+  - name: sales_item_unit_price
+    expression:
+      sql: '"sales_item_unit_price"'
+    datatype: Float
+  - name: sub_total_item_id
+    expression:
+      sql: '"sub_total_item_id"'
+    datatype: Integer
+  primary_key:
+  - credit_memo_id
+  - index
+- name: customer_data
+  source: main.customer_data
+  description: A table, 5 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: active
+    expression:
+      sql: '"active"'
+    datatype: Boolean
+  - name: alternate_phone_number
+    expression:
+      sql: '"alternate_phone_number"'
+    datatype: Integer
+  - name: ar_account_id
+    expression:
+      sql: '"ar_account_id"'
+    datatype: Integer
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: balance_with_jobs
+    expression:
+      sql: '"balance_with_jobs"'
+    datatype: Integer
+  - name: bill_address_id
+    expression:
+      sql: '"bill_address_id"'
+    datatype: Integer
+  - name: bill_with_parent
+    expression:
+      sql: '"bill_with_parent"'
+    datatype: Boolean
+  - name: company_name
+    expression:
+      sql: '"company_name"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: default_tax_code_id
+    expression:
+      sql: '"default_tax_code_id"'
+    datatype: Integer
+  - name: display_name
+    expression:
+      sql: '"display_name"'
+    datatype: String
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: family_name
+    expression:
+      sql: '"family_name"'
+    datatype: String
+  - name: fax_number
+    expression:
+      sql: '"fax_number"'
+    datatype: Integer
+  - name: fully_qualified_name
+    expression:
+      sql: '"fully_qualified_name"'
+    datatype: String
+  - name: given_name
+    expression:
+      sql: '"given_name"'
+    datatype: String
+  - name: job
+    expression:
+      sql: '"job"'
+    datatype: Boolean
+  - name: level
+    expression:
+      sql: '"level"'
+    datatype: Integer
+  - name: middle_name
+    expression:
+      sql: '"middle_name"'
+    datatype: Integer
+  - name: mobile_number
+    expression:
+      sql: '"mobile_number"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: open_balance_date
+    expression:
+      sql: '"open_balance_date"'
+    datatype: Integer
+  - name: parent_customer_id
+    expression:
+      sql: '"parent_customer_id"'
+    datatype: Integer
+  - name: payment_method_id
+    expression:
+      sql: '"payment_method_id"'
+    datatype: Integer
+  - name: phone_number
+    expression:
+      sql: '"phone_number"'
+    datatype: Integer
+  - name: preferred_delivery_method
+    expression:
+      sql: '"preferred_delivery_method"'
+    datatype: String
+  - name: print_on_check_name
+    expression:
+      sql: '"print_on_check_name"'
+    datatype: String
+  - name: resale_number
+    expression:
+      sql: '"resale_number"'
+    datatype: Integer
+  - name: sales_term_id
+    expression:
+      sql: '"sales_term_id"'
+    datatype: Integer
+  - name: shipping_address_id
+    expression:
+      sql: '"shipping_address_id"'
+    datatype: Integer
+  - name: suffix
+    expression:
+      sql: '"suffix"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_exemption_reason_id
+    expression:
+      sql: '"tax_exemption_reason_id"'
+    datatype: Integer
+  - name: taxable
+    expression:
+      sql: '"taxable"'
+    datatype: Boolean
+  - name: title
+    expression:
+      sql: '"title"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: website
+    expression:
+      sql: '"website"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: department_data
+  source: main.department_data
+  description: A table, 6 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: active
+    expression:
+      sql: '"active"'
+    datatype: Boolean
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: fully_qualified_name
+    expression:
+      sql: '"fully_qualified_name"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_department_id
+    expression:
+      sql: '"parent_department_id"'
+    datatype: Integer
+  - name: sub_department
+    expression:
+      sql: '"sub_department"'
+    datatype: Boolean
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: deposit_data
+  source: main.deposit_data
+  description: A table, 7 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_id
+    expression:
+      sql: '"account_id"'
+    datatype: Integer
+  - name: cash_back_account_id
+    expression:
+      sql: '"cash_back_account_id"'
+    datatype: Integer
+  - name: cash_back_amount
+    expression:
+      sql: '"cash_back_amount"'
+    datatype: Integer
+  - name: cash_back_memo
+    expression:
+      sql: '"cash_back_memo"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: home_total_amount
+    expression:
+      sql: '"home_total_amount"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: String
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: transaction_source
+    expression:
+      sql: '"transaction_source"'
+    datatype: Integer
+  - name: transaction_status
+    expression:
+      sql: '"transaction_status"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: deposit_line_data
+  source: main.deposit_line_data
+  description: A table, 7 rows. deposit_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: deposit_id
+    expression:
+      sql: '"deposit_id"'
+    datatype: Integer
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: deposit_account_id
+    expression:
+      sql: '"deposit_account_id"'
+    datatype: Integer
+  - name: deposit_check_number
+    expression:
+      sql: '"deposit_check_number"'
+    datatype: Integer
+  - name: deposit_class_id
+    expression:
+      sql: '"deposit_class_id"'
+    datatype: Integer
+  - name: deposit_customer_id
+    expression:
+      sql: '"deposit_customer_id"'
+    datatype: Integer
+  - name: deposit_payment_method_id
+    expression:
+      sql: '"deposit_payment_method_id"'
+    datatype: Integer
+  - name: deposit_tax_applicable_on
+    expression:
+      sql: '"deposit_tax_applicable_on"'
+    datatype: Integer
+  - name: deposit_tax_code_id
+    expression:
+      sql: '"deposit_tax_code_id"'
+    datatype: Integer
+  - name: deposit_transaction_type
+    expression:
+      sql: '"deposit_transaction_type"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: detail_type
+    expression:
+      sql: '"detail_type"'
+    datatype: String
+  - name: expense_id
+    expression:
+      sql: '"expense_id"'
+    datatype: Integer
+  - name: invoice_id
+    expression:
+      sql: '"invoice_id"'
+    datatype: Integer
+  - name: journal_entry_id
+    expression:
+      sql: '"journal_entry_id"'
+    datatype: Integer
+  - name: payment_id
+    expression:
+      sql: '"payment_id"'
+    datatype: Integer
+  - name: purchase_id
+    expression:
+      sql: '"purchase_id"'
+    datatype: Integer
+  - name: refund_receipt_id
+    expression:
+      sql: '"refund_receipt_id"'
+    datatype: Integer
+  - name: sales_receipt_id
+    expression:
+      sql: '"sales_receipt_id"'
+    datatype: Integer
+  - name: transfer_id
+    expression:
+      sql: '"transfer_id"'
+    datatype: Integer
+  - name: bill_id
+    expression:
+      sql: '"bill_id"'
+    datatype: Integer
+  - name: vendor_credit_id
+    expression:
+      sql: '"vendor_credit_id"'
+    datatype: Integer
+  primary_key:
+  - deposit_id
+  - index
+- name: estimate_data
+  source: main.estimate_data
+  description: A table, 10 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: accepted_by
+    expression:
+      sql: '"accepted_by"'
+    datatype: Integer
+  - name: accepted_date
+    expression:
+      sql: '"accepted_date"'
+    datatype: Integer
+  - name: apply_tax_after_discount
+    expression:
+      sql: '"apply_tax_after_discount"'
+    datatype: Boolean
+  - name: bill_email
+    expression:
+      sql: '"bill_email"'
+    datatype: String
+  - name: billing_address_id
+    expression:
+      sql: '"billing_address_id"'
+    datatype: Integer
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: custom_p_o_number
+    expression:
+      sql: '"custom_p_o_number"'
+    datatype: Integer
+  - name: custom_sales_rep
+    expression:
+      sql: '"custom_sales_rep"'
+    datatype: Integer
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: customer_memo
+    expression:
+      sql: '"customer_memo"'
+    datatype: String
+  - name: delivery_type
+    expression:
+      sql: '"delivery_type"'
+    datatype: Integer
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: Date
+  - name: email_status
+    expression:
+      sql: '"email_status"'
+    datatype: String
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: expiration_date
+    expression:
+      sql: '"expiration_date"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: home_total_amount
+    expression:
+      sql: '"home_total_amount"'
+    datatype: Integer
+  - name: print_status
+    expression:
+      sql: '"print_status"'
+    datatype: String
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: Integer
+  - name: sales_term_id
+    expression:
+      sql: '"sales_term_id"'
+    datatype: Integer
+  - name: ship_date
+    expression:
+      sql: '"ship_date"'
+    datatype: Integer
+  - name: shipping_address_id
+    expression:
+      sql: '"shipping_address_id"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Float
+  - name: total_tax
+    expression:
+      sql: '"total_tax"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: transaction_status
+    expression:
+      sql: '"transaction_status"'
+    datatype: String
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: estimate_line_data
+  source: main.estimate_line_data
+  description: 'Grain: one indexed line item on an estimate, identified by `estimate_id` and `index`. Line `amount`
+    is additive across lines; it is not a cumulative or snapshot measure. A table, 13 rows.'
+  fields:
+  - name: estimate_id
+    expression:
+      sql: '"estimate_id"'
+    datatype: Integer
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: bundle_id
+    expression:
+      sql: '"bundle_id"'
+    datatype: Integer
+  - name: bundle_quantity
+    expression:
+      sql: '"bundle_quantity"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: description_service_date
+    expression:
+      sql: '"description_service_date"'
+    datatype: Integer
+  - name: description_tax_code_id
+    expression:
+      sql: '"description_tax_code_id"'
+    datatype: Integer
+  - name: discount_account_id
+    expression:
+      sql: '"discount_account_id"'
+    datatype: Integer
+  - name: discount_class_id
+    expression:
+      sql: '"discount_class_id"'
+    datatype: Integer
+  - name: discount_discount_percent
+    expression:
+      sql: '"discount_discount_percent"'
+    datatype: Integer
+  - name: discount_percent_based
+    expression:
+      sql: '"discount_percent_based"'
+    datatype: Integer
+  - name: discount_tax_code_id
+    expression:
+      sql: '"discount_tax_code_id"'
+    datatype: Integer
+  - name: sales_item_account_id
+    expression:
+      sql: '"sales_item_account_id"'
+    datatype: Integer
+  - name: sales_item_class_id
+    expression:
+      sql: '"sales_item_class_id"'
+    datatype: Integer
+  - name: sales_item_discount_amount
+    expression:
+      sql: '"sales_item_discount_amount"'
+    datatype: Integer
+  - name: sales_item_discount_rate
+    expression:
+      sql: '"sales_item_discount_rate"'
+    datatype: Integer
+  - name: sales_item_item_id
+    expression:
+      sql: '"sales_item_item_id"'
+    datatype: Integer
+  - name: sales_item_quantity
+    expression:
+      sql: '"sales_item_quantity"'
+    datatype: Integer
+  - name: sales_item_service_date
+    expression:
+      sql: '"sales_item_service_date"'
+    datatype: Integer
+  - name: sales_item_tax_code_id
+    expression:
+      sql: '"sales_item_tax_code_id"'
+    datatype: String
+  - name: sales_item_unit_price
+    expression:
+      sql: '"sales_item_unit_price"'
+    datatype: Integer
+  - name: sub_total_item_id
+    expression:
+      sql: '"sub_total_item_id"'
+    datatype: Integer
+  - name: item_id
+    expression:
+      sql: '"item_id"'
+    datatype: Integer
+  - name: quantity
+    expression:
+      sql: '"quantity"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: account_id
+    expression:
+      sql: '"account_id"'
+    datatype: Integer
+  primary_key:
+  - estimate_id
+  - index
+- name: invoice_data
+  source: main.invoice_data
+  description: A table, 12 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: allow_ipnpayment
+    expression:
+      sql: '"allow_ipnpayment"'
+    datatype: Boolean
+  - name: allow_online_achpayment
+    expression:
+      sql: '"allow_online_achpayment"'
+    datatype: Boolean
+  - name: allow_online_credit_card_payment
+    expression:
+      sql: '"allow_online_credit_card_payment"'
+    datatype: Boolean
+  - name: allow_online_payment
+    expression:
+      sql: '"allow_online_payment"'
+    datatype: Boolean
+  - name: apply_tax_after_discount
+    expression:
+      sql: '"apply_tax_after_discount"'
+    datatype: Boolean
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: billing_address_id
+    expression:
+      sql: '"billing_address_id"'
+    datatype: Integer
+  - name: billing_bcc_email
+    expression:
+      sql: '"billing_bcc_email"'
+    datatype: String
+  - name: billing_cc_email
+    expression:
+      sql: '"billing_cc_email"'
+    datatype: Integer
+  - name: billing_email
+    expression:
+      sql: '"billing_email"'
+    datatype: String
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: custom_p_o_number
+    expression:
+      sql: '"custom_p_o_number"'
+    datatype: Integer
+  - name: custom_sales_rep
+    expression:
+      sql: '"custom_sales_rep"'
+    datatype: Integer
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: customer_memo
+    expression:
+      sql: '"customer_memo"'
+    datatype: String
+  - name: delivery_time
+    expression:
+      sql: '"delivery_time"'
+    datatype: DateTime
+  - name: delivery_type
+    expression:
+      sql: '"delivery_type"'
+    datatype: String
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: deposit
+    expression:
+      sql: '"deposit"'
+    datatype: Integer
+  - name: deposit_to_account_id
+    expression:
+      sql: '"deposit_to_account_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: Date
+  - name: email_status
+    expression:
+      sql: '"email_status"'
+    datatype: String
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: home_balance
+    expression:
+      sql: '"home_balance"'
+    datatype: Integer
+  - name: home_total_amount
+    expression:
+      sql: '"home_total_amount"'
+    datatype: Integer
+  - name: print_status
+    expression:
+      sql: '"print_status"'
+    datatype: String
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: Integer
+  - name: sales_term_id
+    expression:
+      sql: '"sales_term_id"'
+    datatype: Integer
+  - name: ship_date
+    expression:
+      sql: '"ship_date"'
+    datatype: Integer
+  - name: shipping_address_id
+    expression:
+      sql: '"shipping_address_id"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: total_tax
+    expression:
+      sql: '"total_tax"'
+    datatype: Integer
+  - name: tracking_number
+    expression:
+      sql: '"tracking_number"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: transaction_source
+    expression:
+      sql: '"transaction_source"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: invoice_line_bundle_data
+  source: main.invoice_line_bundle_data
+  description: 'Grain: one expanded item component of an invoice bundle line, keyed by (`invoice_id`, `line_num`).
+    This is a component-level expansion, not the invoice''s original line grain; avoid summing any original invoice-line
+    totals after joining this expansion without controlling duplication. A table, 13 rows.'
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: invoice_id
+    expression:
+      sql: '"invoice_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_id
+    expression:
+      sql: '"account_id"'
+    datatype: Integer
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Float
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: discount_amount
+    expression:
+      sql: '"discount_amount"'
+    datatype: Integer
+  - name: discount_rate
+    expression:
+      sql: '"discount_rate"'
+    datatype: Integer
+  - name: invoice_line_index
+    expression:
+      sql: '"invoice_line_index"'
+    datatype: Integer
+  - name: item_id
+    expression:
+      sql: '"item_id"'
+    datatype: Integer
+  - name: line_num
+    expression:
+      sql: '"line_num"'
+    datatype: Integer
+  - name: quantity
+    expression:
+      sql: '"quantity"'
+    datatype: Float
+  - name: service_date
+    expression:
+      sql: '"service_date"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: String
+  - name: unit_price
+    expression:
+      sql: '"unit_price"'
+    datatype: Integer
+  - name: sales_item_item_id
+    expression:
+      sql: '"sales_item_item_id"'
+    datatype: Integer
+  - name: sales_item_quantity
+    expression:
+      sql: '"sales_item_quantity"'
+    datatype: Integer
+  - name: sales_item_tax_code_id
+    expression:
+      sql: '"sales_item_tax_code_id"'
+    datatype: Integer
+  - name: sales_item_account_id
+    expression:
+      sql: '"sales_item_account_id"'
+    datatype: Integer
+  primary_key:
+  - invoice_id
+  - line_num
+- name: invoice_line_data
+  source: main.invoice_line_data
+  description: 'Grain: one indexed invoice line, identified by `invoice_id` and `index`. `amount` is an additive
+    line amount; quantities are additive only when their units are comparable. The parent invoice''s total is repeated
+    conceptually and must not be summed after joining to lines. A table, 10 rows.'
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: invoice_id
+    expression:
+      sql: '"invoice_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Float
+  - name: bundle_id
+    expression:
+      sql: '"bundle_id"'
+    datatype: Integer
+  - name: bundle_quantity
+    expression:
+      sql: '"bundle_quantity"'
+    datatype: Float
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: description_service_date
+    expression:
+      sql: '"description_service_date"'
+    datatype: Integer
+  - name: description_tax_code_id
+    expression:
+      sql: '"description_tax_code_id"'
+    datatype: Integer
+  - name: discount_account_id
+    expression:
+      sql: '"discount_account_id"'
+    datatype: Integer
+  - name: discount_class_id
+    expression:
+      sql: '"discount_class_id"'
+    datatype: Integer
+  - name: discount_discount_percent
+    expression:
+      sql: '"discount_discount_percent"'
+    datatype: Integer
+  - name: discount_percent_based
+    expression:
+      sql: '"discount_percent_based"'
+    datatype: Integer
+  - name: discount_tax_code_id
+    expression:
+      sql: '"discount_tax_code_id"'
+    datatype: Integer
+  - name: sales_item_account_id
+    expression:
+      sql: '"sales_item_account_id"'
+    datatype: Integer
+  - name: sales_item_class_id
+    expression:
+      sql: '"sales_item_class_id"'
+    datatype: Integer
+  - name: sales_item_discount_amount
+    expression:
+      sql: '"sales_item_discount_amount"'
+    datatype: Integer
+  - name: sales_item_discount_rate
+    expression:
+      sql: '"sales_item_discount_rate"'
+    datatype: Integer
+  - name: sales_item_item_id
+    expression:
+      sql: '"sales_item_item_id"'
+    datatype: Integer
+  - name: sales_item_quantity
+    expression:
+      sql: '"sales_item_quantity"'
+    datatype: Float
+  - name: sales_item_service_date
+    expression:
+      sql: '"sales_item_service_date"'
+    datatype: Integer
+  - name: sales_item_tax_code_id
+    expression:
+      sql: '"sales_item_tax_code_id"'
+    datatype: String
+  - name: sales_item_unit_price
+    expression:
+      sql: '"sales_item_unit_price"'
+    datatype: Integer
+  - name: sub_total_item_id
+    expression:
+      sql: '"sub_total_item_id"'
+    datatype: Integer
+  - name: item_id
+    expression:
+      sql: '"item_id"'
+    datatype: Integer
+  - name: quantity
+    expression:
+      sql: '"quantity"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: account_id
+    expression:
+      sql: '"account_id"'
+    datatype: Integer
+  - name: detail_type
+    expression:
+      sql: '"detail_type"'
+    datatype: String
+  primary_key:
+  - invoice_id
+  - index
+- name: invoice_linked_txn_data
+  source: main.invoice_linked_txn_data
+  description: A table, 14 rows. invoice_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: invoice_id
+    expression:
+      sql: '"invoice_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: charge_credit_id
+    expression:
+      sql: '"charge_credit_id"'
+    datatype: Integer
+  - name: estimate_id
+    expression:
+      sql: '"estimate_id"'
+    datatype: Integer
+  - name: payment_id
+    expression:
+      sql: '"payment_id"'
+    datatype: Integer
+  - name: reimburse_charge_id
+    expression:
+      sql: '"reimburse_charge_id"'
+    datatype: Integer
+  - name: statement_charge_id
+    expression:
+      sql: '"statement_charge_id"'
+    datatype: Integer
+  - name: time_activity_id
+    expression:
+      sql: '"time_activity_id"'
+    datatype: Integer
+  primary_key:
+  - invoice_id
+  - index
+- name: item_data
+  source: main.item_data
+  description: A table, 3 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: active
+    expression:
+      sql: '"active"'
+    datatype: Boolean
+  - name: asset_account_id
+    expression:
+      sql: '"asset_account_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: Integer
+  - name: expense_account_id
+    expression:
+      sql: '"expense_account_id"'
+    datatype: Integer
+  - name: fully_qualified_name
+    expression:
+      sql: '"fully_qualified_name"'
+    datatype: String
+  - name: income_account_id
+    expression:
+      sql: '"income_account_id"'
+    datatype: Integer
+  - name: inventory_start_date
+    expression:
+      sql: '"inventory_start_date"'
+    datatype: Integer
+  - name: level
+    expression:
+      sql: '"level"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_item_id
+    expression:
+      sql: '"parent_item_id"'
+    datatype: Integer
+  - name: purchase_cost
+    expression:
+      sql: '"purchase_cost"'
+    datatype: Integer
+  - name: purchase_description
+    expression:
+      sql: '"purchase_description"'
+    datatype: Integer
+  - name: purchase_tax_code_id
+    expression:
+      sql: '"purchase_tax_code_id"'
+    datatype: Integer
+  - name: purchase_tax_included
+    expression:
+      sql: '"purchase_tax_included"'
+    datatype: Integer
+  - name: quantity_on_hand
+    expression:
+      sql: '"quantity_on_hand"'
+    datatype: Integer
+  - name: sales_tax_code_id
+    expression:
+      sql: '"sales_tax_code_id"'
+    datatype: Integer
+  - name: sales_tax_included
+    expression:
+      sql: '"sales_tax_included"'
+    datatype: Integer
+  - name: stock_keeping_unit
+    expression:
+      sql: '"stock_keeping_unit"'
+    datatype: Integer
+  - name: sub_item
+    expression:
+      sql: '"sub_item"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: taxable
+    expression:
+      sql: '"taxable"'
+    datatype: Boolean
+  - name: track_quantity_on_hand
+    expression:
+      sql: '"track_quantity_on_hand"'
+    datatype: Boolean
+  - name: type
+    expression:
+      sql: '"type"'
+    datatype: String
+  - name: unit_price
+    expression:
+      sql: '"unit_price"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: journal_entry_data
+  source: main.journal_entry_data
+  description: A table, 10 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: adjustment
+    expression:
+      sql: '"adjustment"'
+    datatype: Boolean
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: String
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: home_total_amount
+    expression:
+      sql: '"home_total_amount"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: String
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: total_tax
+    expression:
+      sql: '"total_tax"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: journal_entry_line_data
+  source: main.journal_entry_line_data
+  description: 'Grain: one indexed posting line within a journal entry, identified by `journal_entry_id` and `index`.
+    `amount` is additive across postings; `posting_type` distinguishes debit/credit direction. A table, 10 rows.'
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: journal_entry_id
+    expression:
+      sql: '"journal_entry_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_id
+    expression:
+      sql: '"account_id"'
+    datatype: Integer
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: billable_status
+    expression:
+      sql: '"billable_status"'
+    datatype: Integer
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: Integer
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: description_service_date
+    expression:
+      sql: '"description_service_date"'
+    datatype: Integer
+  - name: description_tax_code_id
+    expression:
+      sql: '"description_tax_code_id"'
+    datatype: Integer
+  - name: employee_id
+    expression:
+      sql: '"employee_id"'
+    datatype: Integer
+  - name: posting_type
+    expression:
+      sql: '"posting_type"'
+    datatype: String
+  - name: tax_amount
+    expression:
+      sql: '"tax_amount"'
+    datatype: Integer
+  - name: tax_applicable_on
+    expression:
+      sql: '"tax_applicable_on"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: vendor_id
+    expression:
+      sql: '"vendor_id"'
+    datatype: Integer
+  primary_key:
+  - journal_entry_id
+  - index
+- name: payment_data
+  source: main.payment_data
+  description: One row per payment transaction, identified by id. Header-level total_amount is the payment total
+    and is additive across distinct payments; do not sum after joining to expanded detail/application rows. transaction_date
+    is the transaction date, not a daily calendar. unapplied_amount is a remaining/unapplied balance (snapshot-like),
+    not a flow. A table, 11 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: credit_card_amount
+    expression:
+      sql: '"credit_card_amount"'
+    datatype: Integer
+  - name: credit_card_auth_code
+    expression:
+      sql: '"credit_card_auth_code"'
+    datatype: Integer
+  - name: credit_card_billing_address_street
+    expression:
+      sql: '"credit_card_billing_address_street"'
+    datatype: Integer
+  - name: credit_card_cc_expiry_month
+    expression:
+      sql: '"credit_card_cc_expiry_month"'
+    datatype: Integer
+  - name: credit_card_cc_expiry_year
+    expression:
+      sql: '"credit_card_cc_expiry_year"'
+    datatype: Integer
+  - name: credit_card_cctrans_id
+    expression:
+      sql: '"credit_card_cctrans_id"'
+    datatype: Integer
+  - name: credit_card_name_on_account
+    expression:
+      sql: '"credit_card_name_on_account"'
+    datatype: Integer
+  - name: credit_card_postal_code
+    expression:
+      sql: '"credit_card_postal_code"'
+    datatype: Integer
+  - name: credit_card_process_payment
+    expression:
+      sql: '"credit_card_process_payment"'
+    datatype: Integer
+  - name: credit_card_status
+    expression:
+      sql: '"credit_card_status"'
+    datatype: Integer
+  - name: credit_card_transaction_authorization_time
+    expression:
+      sql: '"credit_card_transaction_authorization_time"'
+    datatype: Integer
+  - name: credit_card_type
+    expression:
+      sql: '"credit_card_type"'
+    datatype: Integer
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: deposit_to_account_id
+    expression:
+      sql: '"deposit_to_account_id"'
+    datatype: Integer
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: payment_method_id
+    expression:
+      sql: '"payment_method_id"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: String
+  - name: process_payment
+    expression:
+      sql: '"process_payment"'
+    datatype: Boolean
+  - name: receivable_account_id
+    expression:
+      sql: '"receivable_account_id"'
+    datatype: Integer
+  - name: reference_number
+    expression:
+      sql: '"reference_number"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Float
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: transaction_source
+    expression:
+      sql: '"transaction_source"'
+    datatype: Integer
+  - name: transaction_status
+    expression:
+      sql: '"transaction_status"'
+    datatype: Integer
+  - name: unapplied_amount
+    expression:
+      sql: '"unapplied_amount"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: payment_line_data
+  source: main.payment_line_data
+  description: One row per indexed application/detail line within a payment, at grain (payment_id, index); payment_id
+    alone appears unique only in this small extract and is not the line grain. amount is an additive line-level
+    applied amount. A table, 11 rows. payment_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: payment_id
+    expression:
+      sql: '"payment_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Float
+  - name: check_id
+    expression:
+      sql: '"check_id"'
+    datatype: Integer
+  - name: credit_card_charge_id
+    expression:
+      sql: '"credit_card_charge_id"'
+    datatype: Integer
+  - name: credit_card_credit_id
+    expression:
+      sql: '"credit_card_credit_id"'
+    datatype: Integer
+  - name: credit_memo_id
+    expression:
+      sql: '"credit_memo_id"'
+    datatype: Integer
+  - name: deposit_id
+    expression:
+      sql: '"deposit_id"'
+    datatype: Integer
+  - name: expense_id
+    expression:
+      sql: '"expense_id"'
+    datatype: Integer
+  - name: invoice_id
+    expression:
+      sql: '"invoice_id"'
+    datatype: Integer
+  - name: journal_entry_id
+    expression:
+      sql: '"journal_entry_id"'
+    datatype: Integer
+  primary_key:
+  - payment_id
+  - index
+- name: purchase_data
+  source: main.purchase_data
+  description: One row per purchase transaction, identified by id. Header-level total_amount and total_tax are transaction
+    amounts (additive across distinct purchases); the transaction model signs amounts negative for credit purchases.
+    transaction_date is sparse, not a daily calendar. A table, 10 rows. id is unique and never null, so it is taken
+    as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_id
+    expression:
+      sql: '"account_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: credit
+    expression:
+      sql: '"credit"'
+    datatype: Integer
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: employee_id
+    expression:
+      sql: '"employee_id"'
+    datatype: Integer
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: payment_method_id
+    expression:
+      sql: '"payment_method_id"'
+    datatype: Integer
+  - name: payment_type
+    expression:
+      sql: '"payment_type"'
+    datatype: String
+  - name: print_status
+    expression:
+      sql: '"print_status"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: Integer
+  - name: remit_to_address_id
+    expression:
+      sql: '"remit_to_address_id"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: total_tax
+    expression:
+      sql: '"total_tax"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: transaction_source
+    expression:
+      sql: '"transaction_source"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: vendor_id
+    expression:
+      sql: '"vendor_id"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: purchase_line_data
+  source: main.purchase_line_data
+  description: One row per indexed purchase detail line, at grain (purchase_id, index); purchase_id alone is unique
+    only in this extract. amount is additive across lines; purchase transaction logic reverses its sign when the
+    parent purchase is marked credit. Do not aggregate parent totals after joining to lines. A table, 10 rows. purchase_id
+    is unique and never null, so it is taken as the key.
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: purchase_id
+    expression:
+      sql: '"purchase_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_expense_account_id
+    expression:
+      sql: '"account_expense_account_id"'
+    datatype: Integer
+  - name: account_expense_billable_status
+    expression:
+      sql: '"account_expense_billable_status"'
+    datatype: String
+  - name: account_expense_class_id
+    expression:
+      sql: '"account_expense_class_id"'
+    datatype: Integer
+  - name: account_expense_customer_id
+    expression:
+      sql: '"account_expense_customer_id"'
+    datatype: Integer
+  - name: account_expense_tax_amount
+    expression:
+      sql: '"account_expense_tax_amount"'
+    datatype: Integer
+  - name: account_expense_tax_code_id
+    expression:
+      sql: '"account_expense_tax_code_id"'
+    datatype: String
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: item_expense_billable_status
+    expression:
+      sql: '"item_expense_billable_status"'
+    datatype: Integer
+  - name: item_expense_class_id
+    expression:
+      sql: '"item_expense_class_id"'
+    datatype: Integer
+  - name: item_expense_customer_id
+    expression:
+      sql: '"item_expense_customer_id"'
+    datatype: Integer
+  - name: item_expense_item_id
+    expression:
+      sql: '"item_expense_item_id"'
+    datatype: Integer
+  - name: item_expense_quantity
+    expression:
+      sql: '"item_expense_quantity"'
+    datatype: Integer
+  - name: item_expense_tax_code_id
+    expression:
+      sql: '"item_expense_tax_code_id"'
+    datatype: Integer
+  - name: item_expense_unit_price
+    expression:
+      sql: '"item_expense_unit_price"'
+    datatype: Integer
+  primary_key:
+  - purchase_id
+  - index
+- name: purchase_order_data
+  source: main.purchase_order_data
+  description: One row per purchase order, identified by id. total_amount and total_tax are order-level planned
+    amounts, additive across distinct orders; not cash actuals. transaction_date is sparse and does not provide
+    a daily calendar. A table, 12 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: custom_customer_type
+    expression:
+      sql: '"custom_customer_type"'
+    datatype: String
+  - name: custom_p_o_number
+    expression:
+      sql: '"custom_p_o_number"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: Integer
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: memo
+    expression:
+      sql: '"memo"'
+    datatype: String
+  - name: payable_account_id
+    expression:
+      sql: '"payable_account_id"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: String
+  - name: sales_term_id
+    expression:
+      sql: '"sales_term_id"'
+    datatype: Integer
+  - name: shipping_address_id
+    expression:
+      sql: '"shipping_address_id"'
+    datatype: Integer
+  - name: status
+    expression:
+      sql: '"status"'
+    datatype: String
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Float
+  - name: total_tax
+    expression:
+      sql: '"total_tax"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: vendor_address_id
+    expression:
+      sql: '"vendor_address_id"'
+    datatype: Integer
+  - name: vendor_id
+    expression:
+      sql: '"vendor_id"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: purchase_order_line_data
+  source: main.purchase_order_line_data
+  description: One row per indexed detail line on a purchase order, at grain (purchase_order_id, index). purchase_order_id
+    alone is not the line grain. amount is additive across order lines; parent order totals must not be summed after
+    joining to lines. A table, 11 rows. purchase_order_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: purchase_order_id
+    expression:
+      sql: '"purchase_order_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_expense_account_id
+    expression:
+      sql: '"account_expense_account_id"'
+    datatype: Integer
+  - name: account_expense_billable_status
+    expression:
+      sql: '"account_expense_billable_status"'
+    datatype: Integer
+  - name: account_expense_class_id
+    expression:
+      sql: '"account_expense_class_id"'
+    datatype: Integer
+  - name: account_expense_customer_id
+    expression:
+      sql: '"account_expense_customer_id"'
+    datatype: Integer
+  - name: account_expense_tax_amount
+    expression:
+      sql: '"account_expense_tax_amount"'
+    datatype: Integer
+  - name: account_expense_tax_code_id
+    expression:
+      sql: '"account_expense_tax_code_id"'
+    datatype: Integer
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Float
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: item_expense_billable_status
+    expression:
+      sql: '"item_expense_billable_status"'
+    datatype: String
+  - name: item_expense_class_id
+    expression:
+      sql: '"item_expense_class_id"'
+    datatype: Integer
+  - name: item_expense_customer_id
+    expression:
+      sql: '"item_expense_customer_id"'
+    datatype: Integer
+  - name: item_expense_item_id
+    expression:
+      sql: '"item_expense_item_id"'
+    datatype: Integer
+  - name: item_expense_quantity
+    expression:
+      sql: '"item_expense_quantity"'
+    datatype: Integer
+  - name: item_expense_tax_code_id
+    expression:
+      sql: '"item_expense_tax_code_id"'
+    datatype: String
+  - name: item_expense_unit_price
+    expression:
+      sql: '"item_expense_unit_price"'
+    datatype: Float
+  primary_key:
+  - purchase_order_id
+  - index
+- name: purchase_order_linked_txn_data
+  source: main.purchase_order_linked_txn_data
+  description: One row per indexed transaction link associated with a purchase order, at grain (purchase_order_id,
+    index). This is a mapping/detail table, not a purchase order entity; the order identifier alone is not the link
+    grain. bill_id, purchase_id, and vendor_credit_id identify linked transactions when populated. A table, 9 rows.
+    purchase_order_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: purchase_order_id
+    expression:
+      sql: '"purchase_order_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: bill_id
+    expression:
+      sql: '"bill_id"'
+    datatype: Integer
+  - name: purchase_id
+    expression:
+      sql: '"purchase_id"'
+    datatype: Integer
+  - name: vendor_credit_id
+    expression:
+      sql: '"vendor_credit_id"'
+    datatype: Integer
+  primary_key:
+  - purchase_order_id
+  - index
+- name: quickbooks__ap_ar_enhanced
+  source: main.quickbooks__ap_ar_enhanced
+  description: One row per bill or invoice transaction (grain is transaction_type + transaction_id + source_relation),
+    combining the document with associated vendor/customer and department attributes and payment rollups. Document
+    totals and current outstanding balance are at transaction grain; party balance is an account-level current snapshot.
+    This is not a daily history table. {{ doc('ap_ar_enhanced_table') }} A table, 5 rows. transaction_id is unique
+    and never null, so it is taken as the key. A dbt model in models, reading int_quickbooks__bill_join, int_quickbooks__invoice_join,
+    stg_quickbooks__address, stg_quickbooks__customer, stg_quickbooks__department, stg_quickbooks__vendor. In dbt
+    SQL write {{ ref('quickbooks__ap_ar_enhanced') }}.
+  fields:
+  - name: transaction_type
+    expression:
+      sql: '"transaction_type"'
+    datatype: String
+    description: Set to 'bill' of the transaction is a bill and 'invoice' if the transaction is an invoice.
+  - name: transaction_id
+    expression:
+      sql: '"transaction_id"'
+    datatype: String
+    description: '{{ doc(''transaction_id'') }} for the bill or invoice.'
+    ai_context:
+      instructions: The enhanced transaction_id is stored as VARCHAR, while the raw bill and invoice identifier
+        columns are INTEGER in this extract. Cast to a common type when joining this model directly to raw transaction
+        tables; matching values need the transaction type/source context as well.
+  - name: source_relation
+    expression:
+      sql: '"source_relation"'
+    datatype: String
+    description: '{{ doc(''source_relation'') }}'
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: String
+    description: The QuickBooks document number reference.
+  - name: estimate_id
+    expression:
+      sql: '"estimate_id"'
+    datatype: String
+    description: Unique identifier of the estimate associated with the invoice.
+  - name: department_name
+    expression:
+      sql: '"department_name"'
+    datatype: String
+    description: Name of the department associated with either the invoice or bill.
+  - name: transaction_with
+    expression:
+      sql: '"transaction_with"'
+    datatype: String
+    description: Set to 'vendor' if the transaction type is a bill and 'customer' if the transaction type is an
+      invoice.
+  - name: customer_vendor_name
+    expression:
+      sql: '"customer_vendor_name"'
+    datatype: String
+    description: Full name of the vendor (if a bill) or the customer (if an invoice).
+  - name: customer_vendor_balance
+    expression:
+      sql: '"customer_vendor_balance"'
+    datatype: Integer
+    description: Total current account balance of the vendor (if a bill) or the customer (if an invoice).
+  - name: customer_vendor_address_city
+    expression:
+      sql: '"customer_vendor_address_city"'
+    datatype: String
+    description: City of the vendor (if a bill) or the customer (if an invoice).
+  - name: customer_vendor_address_country
+    expression:
+      sql: '"customer_vendor_address_country"'
+    datatype: String
+    description: Country of the vendor (if a bill) or the customer (if an invoice).
+  - name: customer_vendor_address_line
+    expression:
+      sql: '"customer_vendor_address_line"'
+    datatype: String
+    description: Address line of the vendor (if a bill) or the customer (if an invoice).
+  - name: customer_vendor_website
+    expression:
+      sql: '"customer_vendor_website"'
+    datatype: Integer
+    description: The website url of the customer or vendor.
+  - name: delivery_type
+    expression:
+      sql: '"delivery_type"'
+    datatype: String
+    description: How the invoice was delivered to the customer.
+  - name: estimate_status
+    expression:
+      sql: '"estimate_status"'
+    datatype: String
+    description: The status of the invoice estimate (if applicable).
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+    description: The total monetary amount of the invoice or bill.
+  - name: total_converted_amount
+    expression:
+      sql: '"total_converted_amount"'
+    datatype: Integer
+    description: The total monetary converted amount, with exchange rates applied if available, of the invoice or
+      bill.
+  - name: estimate_total_amount
+    expression:
+      sql: '"estimate_total_amount"'
+    datatype: Float
+    description: The total amount estimated of the bill or invoice (if applicable).
+  - name: estimate_total_converted_amount
+    expression:
+      sql: '"estimate_total_converted_amount"'
+    datatype: Float
+    description: The total converted amount, with exchange rates applied if available, estimated of the bill or
+      invoice (if applicable).
+  - name: current_balance
+    expression:
+      sql: '"current_balance"'
+    datatype: Integer
+    description: The bill or invoice defined remaining balance of the bill or invoice.
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: Date
+    description: The due date for the bill or invoice.
+  - name: is_overdue
+    expression:
+      sql: '"is_overdue"'
+    datatype: Boolean
+    description: Boolean indicating whether the bill or invoice full payment is overdue.
+    ai_context:
+      instructions: The model calculates is_overdue and days_overdue from the difference between recent_payment_date
+        and due_date when current_balance is nonzero; it does not compare due_date with the current date. A missing
+        recent_payment_date therefore yields false and 0, so these fields are not a reliable as-of-today aging measure
+        for unpaid rows.
+  - name: days_overdue
+    expression:
+      sql: '"days_overdue"'
+    datatype: Integer
+    description: The recent payment minus the due date to show the total days the total payment is overdue.
+  - name: initial_payment_date
+    expression:
+      sql: '"initial_payment_date"'
+    datatype: Date
+    description: The first date a payment was provided for the bill or invoice
+  - name: recent_payment_date
+    expression:
+      sql: '"recent_payment_date"'
+    datatype: Date
+    description: The last date a payment was provided for the bill or invoice.
+  - name: total_current_payment
+    expression:
+      sql: '"total_current_payment"'
+    datatype: Float
+    description: Sum of all total payments made towards the bill or invoice.
+  - name: total_current_converted_payment
+    expression:
+      sql: '"total_current_converted_payment"'
+    datatype: Float
+    description: Sum of all total converted payments, with exchange rates applied if available, made towards the
+      bill or invoice.
+  primary_key:
+  - transaction_type
+  - transaction_id
+  - source_relation
+  ai_context:
+    instructions: total_amount and total_converted_amount are document-level amounts and can be summed once per
+      transaction. total_current_payment and total_current_converted_payment are cumulative applied-payment totals
+      per document, not payment-event rows. current_balance is the current document balance (a snapshot, not a historical
+      flow); customer_vendor_balance is a party-level current balance and should not be summed across that party's
+      transactions. This is transaction-grain data, not a daily time series or date spine. The available due_date
+      values currently span 2020-12-17 through 2021-02-03, and initial_payment_date/recent_payment_date are null
+      for all five rows; do not infer gap-free daily coverage from these date columns.
+- name: quickbooks__expenses_sales_enhanced
+  source: main.quickbooks__expenses_sales_enhanced
+  description: 'Intended grain: one row per included expense or sales transaction line, identified by transaction_source,
+    transaction_id, source_relation, and transaction_line_id. The built model unions line-level expense and sales
+    models and joins to expense/income accounts. This relation currently has zero rows, so it provides no observed
+    measure values or date coverage. {{ doc(''expenses_sales_enhanced_table'') }} A table, 0 rows. A dbt model in
+    models, reading int_quickbooks__expenses_union, int_quickbooks__sales_union. In dbt SQL write {{ ref(''quickbooks__expenses_sales_enhanced'')
+    }}.'
+  fields:
+  - name: transaction_source
+    expression:
+      sql: '"transaction_source"'
+    datatype: String
+    description: Set to 'expense' if the transaction type is an expense and 'sale' if the transaction type is a
+      sale.
+  - name: transaction_id
+    expression:
+      sql: '"transaction_id"'
+    datatype: String
+    description: '{{ doc(''transaction_id'') }} for either the expense or sale.'
+  - name: source_relation
+    expression:
+      sql: '"source_relation"'
+    datatype: String
+    description: '{{ doc(''source_relation'') }}'
+  - name: transaction_line_id
+    expression:
+      sql: '"transaction_line_id"'
+    datatype: Integer
+    description: Unique identifier of either the expense or sale line item.
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: String
+    description: The QuickBooks document number reference.
+  - name: transaction_type
+    expression:
+      sql: '"transaction_type"'
+    datatype: String
+    description: Specifies the expense or sale transaction type (ie. invoice, sales_receipt, deposit, journal entry,
+      etc.).
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+    description: '{{ doc(''transaction_date'') }}'
+  - name: item_id
+    expression:
+      sql: '"item_id"'
+    datatype: String
+    description: Unique identifier of the item included in a sale transaction.
+  - name: item_quantity
+    expression:
+      sql: '"item_quantity"'
+    datatype: Float
+    description: Quantity of items included in the sale transaction.
+  - name: item_unit_price
+    expression:
+      sql: '"item_unit_price"'
+    datatype: Float
+    description: Unit price of the item included in the sale transaction.
+  - name: account_id
+    expression:
+      sql: '"account_id"'
+    datatype: String
+    description: '{{ doc(''account_id'') }} with either the expense or sale.'
+  - name: account_name
+    expression:
+      sql: '"account_name"'
+    datatype: String
+    description: '{{ doc(''account_name'') }} with either the expense or sale.'
+  - name: account_sub_type
+    expression:
+      sql: '"account_sub_type"'
+    datatype: String
+    description: '{{ doc(''account_sub_type'') }} with either the expense or sale.'
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: String
+    description: '{{ doc(''class_id'') }} with either the expense or sale.'
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: String
+    description: Reference to the department associated with either the expense or sale.
+  - name: department_name
+    expression:
+      sql: '"department_name"'
+    datatype: String
+    description: Name of the department associated with either the expense or sale.
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: String
+    description: Reference to the customer associated with either the expense or sale.
+  - name: customer_name
+    expression:
+      sql: '"customer_name"'
+    datatype: String
+    description: Name of the customer associated with either the expense or sale.
+  - name: customer_website
+    expression:
+      sql: '"customer_website"'
+    datatype: Integer
+    description: The website url of the customer.
+  - name: vendor_id
+    expression:
+      sql: '"vendor_id"'
+    datatype: String
+    description: Reference to the vendor associated with either the expense or sale.
+  - name: vendor_name
+    expression:
+      sql: '"vendor_name"'
+    datatype: String
+    description: Name of the vendor associated with either the expense or sale.
+  - name: billable_status
+    expression:
+      sql: '"billable_status"'
+    datatype: String
+    description: Status indicating whether the expense or sale is billable.
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+    description: Description given to either the expense or sale transaction.
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Float
+    description: Monetary amount of either the expense or sale line item.
+  - name: converted_amount
+    expression:
+      sql: '"converted_amount"'
+    datatype: Float
+    description: Monetary amount, converted with exchange rates applied if available, of either the expense or sale
+      line item.
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+    description: Total monetary amount of either the expense or sale.
+  - name: total_converted_amount
+    expression:
+      sql: '"total_converted_amount"'
+    datatype: Float
+    description: Total monetary amount, converted with exchange rates applied if available, of either the expense
+      or sale.
+  ai_context:
+    instructions: 'This is a built project model, not an unbuilt placeholder: it unions the configured expense/sales
+      line models and inner-joins to accounts classified as Expense or Income. No rows survive in the current build.
+      The raw account extract has no Income accounts, so sales lines cannot pass that join; the expense branch also
+      produces no surviving output rows. Treat this table as currently empty, not proof there were no source transactions.'
+- name: refund_receipt_data
+  source: main.refund_receipt_data
+  description: One row per refund receipt transaction, identified by id. total_amount is a transaction amount and
+    is additive across distinct receipts; downstream refund transaction logic reverses its sign. balance is a snapshot/outstanding
+    balance, not an additive flow. transaction_date is null in this extract. A table, 2 rows. id is unique and never
+    null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: apply_tax_after_discount
+    expression:
+      sql: '"apply_tax_after_discount"'
+    datatype: Integer
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: bill_email
+    expression:
+      sql: '"bill_email"'
+    datatype: String
+  - name: billing_address_id
+    expression:
+      sql: '"billing_address_id"'
+    datatype: Integer
+  - name: check_payment_account_number
+    expression:
+      sql: '"check_payment_account_number"'
+    datatype: Integer
+  - name: check_payment_bank_name
+    expression:
+      sql: '"check_payment_bank_name"'
+    datatype: Integer
+  - name: check_payment_check_number
+    expression:
+      sql: '"check_payment_check_number"'
+    datatype: Integer
+  - name: check_payment_name_on_account
+    expression:
+      sql: '"check_payment_name_on_account"'
+    datatype: Integer
+  - name: check_payment_status
+    expression:
+      sql: '"check_payment_status"'
+    datatype: Integer
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: credit_card_amount
+    expression:
+      sql: '"credit_card_amount"'
+    datatype: Integer
+  - name: credit_card_auth_code
+    expression:
+      sql: '"credit_card_auth_code"'
+    datatype: Integer
+  - name: credit_card_billing_address_street
+    expression:
+      sql: '"credit_card_billing_address_street"'
+    datatype: Integer
+  - name: credit_card_cc_expiry_month
+    expression:
+      sql: '"credit_card_cc_expiry_month"'
+    datatype: Integer
+  - name: credit_card_cc_expiry_year
+    expression:
+      sql: '"credit_card_cc_expiry_year"'
+    datatype: Integer
+  - name: credit_card_cctrans_id
+    expression:
+      sql: '"credit_card_cctrans_id"'
+    datatype: Integer
+  - name: credit_card_name_on_account
+    expression:
+      sql: '"credit_card_name_on_account"'
+    datatype: Integer
+  - name: credit_card_postal_code
+    expression:
+      sql: '"credit_card_postal_code"'
+    datatype: Integer
+  - name: credit_card_process_payment
+    expression:
+      sql: '"credit_card_process_payment"'
+    datatype: Integer
+  - name: credit_card_status
+    expression:
+      sql: '"credit_card_status"'
+    datatype: Integer
+  - name: credit_card_transaction_authorization_time
+    expression:
+      sql: '"credit_card_transaction_authorization_time"'
+    datatype: Integer
+  - name: credit_card_type
+    expression:
+      sql: '"credit_card_type"'
+    datatype: Integer
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: customer_memo
+    expression:
+      sql: '"customer_memo"'
+    datatype: String
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: deposit_to_account_id
+    expression:
+      sql: '"deposit_to_account_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: home_balance
+    expression:
+      sql: '"home_balance"'
+    datatype: Integer
+  - name: home_total_amount
+    expression:
+      sql: '"home_total_amount"'
+    datatype: Integer
+  - name: payment_method_id
+    expression:
+      sql: '"payment_method_id"'
+    datatype: Integer
+  - name: payment_reference_number
+    expression:
+      sql: '"payment_reference_number"'
+    datatype: Integer
+  - name: payment_type
+    expression:
+      sql: '"payment_type"'
+    datatype: Integer
+  - name: print_status
+    expression:
+      sql: '"print_status"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: Integer
+  - name: shipping_address_id
+    expression:
+      sql: '"shipping_address_id"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: total_tax
+    expression:
+      sql: '"total_tax"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: transaction_source
+    expression:
+      sql: '"transaction_source"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: refund_receipt_line_data
+  source: main.refund_receipt_line_data
+  description: One row per indexed detail line on a refund receipt, at grain (refund_id, index). amount is an additive
+    line amount; downstream refund transaction logic reverses its sign. Joining to the receipt header repeats header-level
+    values for each line. A table, 4 rows.
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: refund_id
+    expression:
+      sql: '"refund_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: bundle_id
+    expression:
+      sql: '"bundle_id"'
+    datatype: Integer
+  - name: bundle_quantity
+    expression:
+      sql: '"bundle_quantity"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: description_service_date
+    expression:
+      sql: '"description_service_date"'
+    datatype: Integer
+  - name: description_tax_code_id
+    expression:
+      sql: '"description_tax_code_id"'
+    datatype: Integer
+  - name: discount_account_id
+    expression:
+      sql: '"discount_account_id"'
+    datatype: Integer
+  - name: discount_class_id
+    expression:
+      sql: '"discount_class_id"'
+    datatype: Integer
+  - name: discount_discount_percent
+    expression:
+      sql: '"discount_discount_percent"'
+    datatype: Integer
+  - name: discount_percent_based
+    expression:
+      sql: '"discount_percent_based"'
+    datatype: Integer
+  - name: discount_tax_code_id
+    expression:
+      sql: '"discount_tax_code_id"'
+    datatype: Integer
+  - name: sales_item_account_id
+    expression:
+      sql: '"sales_item_account_id"'
+    datatype: Integer
+  - name: sales_item_class_id
+    expression:
+      sql: '"sales_item_class_id"'
+    datatype: Integer
+  - name: sales_item_discount_amount
+    expression:
+      sql: '"sales_item_discount_amount"'
+    datatype: Integer
+  - name: sales_item_discount_rate
+    expression:
+      sql: '"sales_item_discount_rate"'
+    datatype: Integer
+  - name: sales_item_item_id
+    expression:
+      sql: '"sales_item_item_id"'
+    datatype: Integer
+  - name: sales_item_quantity
+    expression:
+      sql: '"sales_item_quantity"'
+    datatype: Integer
+  - name: sales_item_service_date
+    expression:
+      sql: '"sales_item_service_date"'
+    datatype: Integer
+  - name: sales_item_tax_code_id
+    expression:
+      sql: '"sales_item_tax_code_id"'
+    datatype: String
+  - name: sales_item_unit_price
+    expression:
+      sql: '"sales_item_unit_price"'
+    datatype: Integer
+  - name: sub_total_item_id
+    expression:
+      sql: '"sub_total_item_id"'
+    datatype: Integer
+  primary_key:
+  - refund_id
+  - index
+  metrics:
+  - name: signed_refund_line_amount
+    expression:
+      sql: sum(-amount)
+    description: Sum of refund receipt line amounts after the sign reversal used by int_quickbooks__refund_receipt_transactions;
+      additive across receipt lines.
+- name: sales_receipt_data
+  source: main.sales_receipt_data
+  description: One row per sales receipt transaction, identified by id. total_amount and total_tax are header-level
+    transaction amounts, additive across distinct receipts; do not sum after joining to detail lines. balance is
+    a snapshot/outstanding balance, not an additive flow. transaction_date is null in this extract. A table, 10
+    rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: apply_tax_after_discount
+    expression:
+      sql: '"apply_tax_after_discount"'
+    datatype: Integer
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: bill_email
+    expression:
+      sql: '"bill_email"'
+    datatype: String
+  - name: billing_address_id
+    expression:
+      sql: '"billing_address_id"'
+    datatype: Integer
+  - name: class_id
+    expression:
+      sql: '"class_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: credit_card_amount
+    expression:
+      sql: '"credit_card_amount"'
+    datatype: Integer
+  - name: credit_card_auth_code
+    expression:
+      sql: '"credit_card_auth_code"'
+    datatype: Integer
+  - name: credit_card_billing_address_street
+    expression:
+      sql: '"credit_card_billing_address_street"'
+    datatype: Integer
+  - name: credit_card_cc_expiry_month
+    expression:
+      sql: '"credit_card_cc_expiry_month"'
+    datatype: Integer
+  - name: credit_card_cc_expiry_year
+    expression:
+      sql: '"credit_card_cc_expiry_year"'
+    datatype: Integer
+  - name: credit_card_cctrans_id
+    expression:
+      sql: '"credit_card_cctrans_id"'
+    datatype: Integer
+  - name: credit_card_name_on_account
+    expression:
+      sql: '"credit_card_name_on_account"'
+    datatype: Integer
+  - name: credit_card_postal_code
+    expression:
+      sql: '"credit_card_postal_code"'
+    datatype: Integer
+  - name: credit_card_process_payment
+    expression:
+      sql: '"credit_card_process_payment"'
+    datatype: Integer
+  - name: credit_card_status
+    expression:
+      sql: '"credit_card_status"'
+    datatype: Integer
+  - name: credit_card_transaction_authorization_time
+    expression:
+      sql: '"credit_card_transaction_authorization_time"'
+    datatype: Integer
+  - name: credit_card_type
+    expression:
+      sql: '"credit_card_type"'
+    datatype: Integer
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: customer_memo
+    expression:
+      sql: '"customer_memo"'
+    datatype: String
+  - name: delivery_time
+    expression:
+      sql: '"delivery_time"'
+    datatype: Integer
+  - name: delivery_type
+    expression:
+      sql: '"delivery_type"'
+    datatype: Integer
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: deposit_to_account_id
+    expression:
+      sql: '"deposit_to_account_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: email_status
+    expression:
+      sql: '"email_status"'
+    datatype: Integer
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: home_balance
+    expression:
+      sql: '"home_balance"'
+    datatype: Integer
+  - name: home_total_amount
+    expression:
+      sql: '"home_total_amount"'
+    datatype: Integer
+  - name: payment_method_id
+    expression:
+      sql: '"payment_method_id"'
+    datatype: Integer
+  - name: payment_reference_number
+    expression:
+      sql: '"payment_reference_number"'
+    datatype: Integer
+  - name: print_status
+    expression:
+      sql: '"print_status"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: Integer
+  - name: ship_date
+    expression:
+      sql: '"ship_date"'
+    datatype: Integer
+  - name: shipping_address_id
+    expression:
+      sql: '"shipping_address_id"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_code_id
+    expression:
+      sql: '"tax_code_id"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: total_tax
+    expression:
+      sql: '"total_tax"'
+    datatype: Integer
+  - name: tracking_number
+    expression:
+      sql: '"tracking_number"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: transaction_source
+    expression:
+      sql: '"transaction_source"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: sales_receipt_line_data
+  source: main.sales_receipt_line_data
+  description: One row per indexed detail line of a sales receipt, at grain (sales_receipt_id, index). amount is
+    additive across lines. Joining to the header repeats header-level totals for each matching line. A table, 10
+    rows.
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: sales_receipt_id
+    expression:
+      sql: '"sales_receipt_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: bundle_id
+    expression:
+      sql: '"bundle_id"'
+    datatype: Integer
+  - name: bundle_quantity
+    expression:
+      sql: '"bundle_quantity"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: description_service_date
+    expression:
+      sql: '"description_service_date"'
+    datatype: Integer
+  - name: description_tax_code_id
+    expression:
+      sql: '"description_tax_code_id"'
+    datatype: Integer
+  - name: discount_account_id
+    expression:
+      sql: '"discount_account_id"'
+    datatype: Integer
+  - name: discount_class_id
+    expression:
+      sql: '"discount_class_id"'
+    datatype: Integer
+  - name: discount_discount_percent
+    expression:
+      sql: '"discount_discount_percent"'
+    datatype: Integer
+  - name: discount_percent_based
+    expression:
+      sql: '"discount_percent_based"'
+    datatype: Integer
+  - name: discount_tax_code_id
+    expression:
+      sql: '"discount_tax_code_id"'
+    datatype: Integer
+  - name: sales_item_account_id
+    expression:
+      sql: '"sales_item_account_id"'
+    datatype: Integer
+  - name: sales_item_class_id
+    expression:
+      sql: '"sales_item_class_id"'
+    datatype: Integer
+  - name: sales_item_discount_amount
+    expression:
+      sql: '"sales_item_discount_amount"'
+    datatype: Integer
+  - name: sales_item_discount_rate
+    expression:
+      sql: '"sales_item_discount_rate"'
+    datatype: Integer
+  - name: sales_item_item_id
+    expression:
+      sql: '"sales_item_item_id"'
+    datatype: Integer
+  - name: sales_item_quantity
+    expression:
+      sql: '"sales_item_quantity"'
+    datatype: Integer
+  - name: sales_item_service_date
+    expression:
+      sql: '"sales_item_service_date"'
+    datatype: Integer
+  - name: sales_item_tax_code_id
+    expression:
+      sql: '"sales_item_tax_code_id"'
+    datatype: String
+  - name: sales_item_unit_price
+    expression:
+      sql: '"sales_item_unit_price"'
+    datatype: Integer
+  - name: sub_total_item_id
+    expression:
+      sql: '"sub_total_item_id"'
+    datatype: Integer
+  primary_key:
+  - sales_receipt_id
+  - index
+  metrics:
+  - name: sales_receipt_line_amount
+    expression:
+      sql: sum(amount)
+    description: Sum of sales receipt line amounts, as used by int_quickbooks__sales_receipt_transactions; additive
+      across lines.
+- name: transfer_data
+  source: main.transfer_data
+  description: One row per funds-transfer transaction, identified by id. amount is the transfer value and is additive
+    across distinct transfers; accounting-entry models represent the same transfer on both sides, so do not sum
+    both entries as transfer volume. transaction_date is sparse, not a daily calendar. A table, 2 rows. id is unique
+    and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: from_account_id
+    expression:
+      sql: '"from_account_id"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: String
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: to_account_id
+    expression:
+      sql: '"to_account_id"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: vendor_credit_data
+  source: main.vendor_credit_data
+  description: One row per vendor-credit transaction, identified by id. total_amount is the transaction value and
+    is additive across distinct credits; the downstream vendor-credit transaction model reverses its sign. balance
+    is a snapshot/outstanding balance, not an additive flow. transaction_date is sparse, not a daily calendar. A
+    table, 2 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: department_id
+    expression:
+      sql: '"department_id"'
+    datatype: Integer
+  - name: doc_number
+    expression:
+      sql: '"doc_number"'
+    datatype: Integer
+  - name: exchange_rate
+    expression:
+      sql: '"exchange_rate"'
+    datatype: Integer
+  - name: global_tax_calculation
+    expression:
+      sql: '"global_tax_calculation"'
+    datatype: Integer
+  - name: payable_account_id
+    expression:
+      sql: '"payable_account_id"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: String
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: total_amount
+    expression:
+      sql: '"total_amount"'
+    datatype: Integer
+  - name: transaction_date
+    expression:
+      sql: '"transaction_date"'
+    datatype: Date
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: vendor_id
+    expression:
+      sql: '"vendor_id"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: vendor_credit_line_data
+  source: main.vendor_credit_line_data
+  description: One row per indexed line on a vendor credit, at grain (vendor_credit_id, index). amount is additive
+    across lines; downstream vendor-credit transaction logic reverses its sign. Parent header totals repeat when
+    joined to multiple lines. A table, 2 rows. vendor_credit_id is unique and never null, so it is taken as the
+    key.
+  fields:
+  - name: index
+    expression:
+      sql: '"index"'
+    datatype: Integer
+  - name: vendor_credit_id
+    expression:
+      sql: '"vendor_credit_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_expense_account_id
+    expression:
+      sql: '"account_expense_account_id"'
+    datatype: Integer
+  - name: account_expense_billable_status
+    expression:
+      sql: '"account_expense_billable_status"'
+    datatype: String
+  - name: account_expense_class_id
+    expression:
+      sql: '"account_expense_class_id"'
+    datatype: Integer
+  - name: account_expense_customer_id
+    expression:
+      sql: '"account_expense_customer_id"'
+    datatype: Integer
+  - name: account_expense_tax_amount
+    expression:
+      sql: '"account_expense_tax_amount"'
+    datatype: Integer
+  - name: account_expense_tax_code_id
+    expression:
+      sql: '"account_expense_tax_code_id"'
+    datatype: String
+  - name: amount
+    expression:
+      sql: '"amount"'
+    datatype: Integer
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: String
+  - name: item_expense_billable_status
+    expression:
+      sql: '"item_expense_billable_status"'
+    datatype: Integer
+  - name: item_expense_class_id
+    expression:
+      sql: '"item_expense_class_id"'
+    datatype: Integer
+  - name: item_expense_customer_id
+    expression:
+      sql: '"item_expense_customer_id"'
+    datatype: Integer
+  - name: item_expense_item_id
+    expression:
+      sql: '"item_expense_item_id"'
+    datatype: Integer
+  - name: item_expense_quantity
+    expression:
+      sql: '"item_expense_quantity"'
+    datatype: Integer
+  - name: item_expense_tax_code_id
+    expression:
+      sql: '"item_expense_tax_code_id"'
+    datatype: Integer
+  - name: item_expense_unit_price
+    expression:
+      sql: '"item_expense_unit_price"'
+    datatype: Integer
+  - name: private_note
+    expression:
+      sql: '"private_note"'
+    datatype: Integer
+  primary_key:
+  - vendor_credit_id
+  - index
+  metrics:
+  - name: signed_vendor_credit_line_amount
+    expression:
+      sql: sum(-amount)
+    description: Sum of vendor-credit line amounts after the sign reversal used by int_quickbooks__vendor_credit_transactions;
+      additive across lines.
+- name: vendor_data
+  source: main.vendor_data
+  description: One row per vendor entity, identified by id. balance is a point-in-time/outstanding balance (snapshot),
+    not an additive flow; vendor records are entities rather than dated transactions. A table, 10 rows. id is unique
+    and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: account_number
+    expression:
+      sql: '"account_number"'
+    datatype: Integer
+  - name: active
+    expression:
+      sql: '"active"'
+    datatype: Boolean
+  - name: alternate_phone
+    expression:
+      sql: '"alternate_phone"'
+    datatype: Integer
+  - name: balance
+    expression:
+      sql: '"balance"'
+    datatype: Integer
+  - name: billing_address_id
+    expression:
+      sql: '"billing_address_id"'
+    datatype: Integer
+  - name: company_name
+    expression:
+      sql: '"company_name"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: currency_id
+    expression:
+      sql: '"currency_id"'
+    datatype: String
+  - name: display_name
+    expression:
+      sql: '"display_name"'
+    datatype: String
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: family_name
+    expression:
+      sql: '"family_name"'
+    datatype: Integer
+  - name: fax_number
+    expression:
+      sql: '"fax_number"'
+    datatype: Integer
+  - name: given_name
+    expression:
+      sql: '"given_name"'
+    datatype: Integer
+  - name: middle_name
+    expression:
+      sql: '"middle_name"'
+    datatype: Integer
+  - name: mobile_phone
+    expression:
+      sql: '"mobile_phone"'
+    datatype: Integer
+  - name: other_contacts
+    expression:
+      sql: '"other_contacts"'
+    datatype: Integer
+  - name: primary_phone
+    expression:
+      sql: '"primary_phone"'
+    datatype: Integer
+  - name: print_on_check_name
+    expression:
+      sql: '"print_on_check_name"'
+    datatype: String
+  - name: suffix
+    expression:
+      sql: '"suffix"'
+    datatype: Integer
+  - name: sync_token
+    expression:
+      sql: '"sync_token"'
+    datatype: Integer
+  - name: tax_identifier
+    expression:
+      sql: '"tax_identifier"'
+    datatype: Integer
+  - name: term_id
+    expression:
+      sql: '"term_id"'
+    datatype: Integer
+  - name: title
+    expression:
+      sql: '"title"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: vendor_1099
+    expression:
+      sql: '"vendor_1099"'
+    datatype: Boolean
+  - name: web_url
+    expression:
+      sql: '"web_url"'
+    datatype: Integer
+  primary_key:
+  - id
+relationships:
+- name: purchase_line_data__purchase_id__purchase_data
+  from: purchase_line_data
+  to: purchase_data
+  from_columns:
+  - purchase_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: refund_receipt_line_data__refund_id__refund_receipt_data
+  from: refund_receipt_line_data
+  to: refund_receipt_data
+  from_columns:
+  - refund_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: vendor_credit_line_data__vendor_credit_id__vendor_credit_data
+  from: vendor_credit_line_data
+  to: vendor_credit_data
+  from_columns:
+  - vendor_credit_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+ai_context:
+  instructions: 'Treat transaction_date as an event date, not a complete daily calendar; nulls and uncovered days
+    occur. Also, locally unique ID/FK columns are not proof of a valid cross-table relationship: validate coverage
+    before joining. The evidence summarizes date gaps and tests selected child-to-header joins; only the fully validated
+    purchase, refund-receipt, and vendor-credit line relationships were recorded as joins.'

@@ -1,0 +1,701 @@
+{
+  "project": "intercom",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade-tasks/ade-bench-intercom001/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade-tasks/ade-bench-intercom001/programmatic.yaml",
+  "datasets": 39,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "stg_intercom__contact_tag_history_tmp",
+      "text": "contact_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "company_tag_history_data",
+      "text": "company_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "contact_tag_history_data",
+      "text": "contact_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "conversation_contact_history_data",
+      "text": "contact_id, conversation_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "contact_company_history_data",
+      "text": "company_id, contact_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "conversation_tag_history_data",
+      "text": "conversation_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "conversation_history_data",
+      "text": "id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "team_admin_data",
+      "text": "admin_id, team_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "stg_intercom__contact_tag_history",
+      "text": "contact_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "stg_intercom__contact_company_history",
+      "text": "company_id, contact_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "stg_intercom__company_history",
+      "text": "company_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "key",
+      "target": "stg_intercom__conversation_tag_history",
+      "text": "conversation_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "key",
+      "target": "stg_intercom__contact_company_history_tmp",
+      "text": "company_id, contact_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "key",
+      "target": "stg_intercom__company_tag_history",
+      "text": "company_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "key",
+      "target": "stg_intercom__contact_history",
+      "text": "contact_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history",
+      "text": "contact_id, conversation_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "key",
+      "target": "stg_intercom__company_tag_history_tmp",
+      "text": "company_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "conversation_tag_history_data",
+      "text": "One row per conversation-to-tag association history version, at conversation, tag, and Fivetran start. `tag_id` alone does not express the association grain.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "stg_intercom__admin_tmp",
+      "text": "One row per raw admin record keyed by `id`; raw-shaped staging copy including email and sync fields. It is a staging/source copy, not a separate admin entity from `stg_intercom__admin`.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "team_admin_data",
+      "text": "One row per team-to-admin membership mapping; relationship grain is the `(admin_id, team_id)` pair. `admin_id` happens to be unique in this small extract but should not be mistaken for an admin entity table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "company_history_data",
+      "text": "One row per company history version as delivered by the source, identified by `id` (company identifier is `company_id`; temporal metadata is in `updated_at` and Fivetran start/end/active fields). This is the raw/source-shaped counterpart of the transformed `stg_intercom__company_history` and its `_tmp` raw-shaped staging relation.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "conversation_contact_history_data",
+      "text": "One row per contact-to-conversation association history version, at contact, conversation, and Fivetran start; not one row per contact or conversation. Source-shaped history association table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "contact_company_history_data",
+      "text": "One row per contact-to-company association history version, at company, contact, and Fivetran start. Do not treat `company_id` alone as the relationship grain or count versions as distinct current associations. Source-shaped counterpart of staging relations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "One row per tag entity, keyed by `id`, with name and deletion/sync metadata; this is a tag dimension/snapshot, not a tag-event table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "company_tag_history_data",
+      "text": "One row per company-to-tag association history version; grain is company, tag, and Fivetran history start. The `company_id`-only uniqueness in this sample is not the association grain. This is the source-shaped counterpart of the staging company-tag history relations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "admin_data",
+      "text": "One row per source admin record, keyed by the source `id`; the retained admin attributes are a source snapshot, not a daily fact table. This is the raw/source-shaped counterpart of `stg_intercom__admin` (which exposes the identifier as `admin_id`) and of `stg_intercom__admin_tmp`.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "conversation_history_data",
+      "text": "One row per conversation history version; `id` identifies the conversation and `_fivetran_start` distinguishes versions. It is not a one-row-per-conversation current-state table; filter `_fivetran_active` when selecting current state.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "contact_tag_history_data",
+      "text": "One row per contact-to-tag association history version, keyed at contact, tag, and Fivetran start. Multiple tags per contact mean `contact_id` alone is not a key. Source-shaped counterpart of both staging contact-tag history relations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "conversation_part_history_data",
+      "text": "One row per conversation-part history version, identified by source `id` (with its conversation in `conversation_id`); part timestamps and Fivetran history fields represent event/version records, not a daily aggregate.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "One row per team entity keyed by `id`, with name and connector deletion/sync metadata; dimension/snapshot rather than team history.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "stg_intercom__company_history",
+      "text": "One row per company history version at `company_id` and `_fivetran_start`; transformed staging projection of company history fields. Use `_fivetran_active` to select current states; not a daily series.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "contact_history_data",
+      "text": "One row per contact history version keyed by source `id`; contact attributes and their Fivetran active/start/end metadata describe historical states, not a daily contact fact. Raw/source-shaped counterpart of `stg_intercom__contact_history` and its `_tmp` relation.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "describe",
+      "target": "stg_intercom__admin",
+      "text": "One row per admin entity keyed by string `admin_id`; transformed staging representation with selected admin attributes. This is the canonical staging admin entity, distinct from raw/source `admin_data` and raw-shaped `stg_intercom__admin_tmp`.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "describe",
+      "target": "stg_intercom__company_history_tmp",
+      "text": "One row per raw company-history version keyed by source `id`, retaining the broad raw-shaped schema. This staging copy is not a separate company entity from `stg_intercom__company_history`.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "describe",
+      "target": "stg_intercom__contact_tag_history",
+      "text": "One row per contact-tag association history version at contact, tag, and Fivetran start; transformed staging projection.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "describe",
+      "target": "stg_intercom__contact_history_tmp",
+      "text": "One row per raw contact-history version keyed by source `id`, retaining the broader raw-shaped schema. Staging/source-shaped copy, not an additional contact entity.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "describe",
+      "target": "stg_intercom__company_tag_history",
+      "text": "One row per company-tag association history version at company, tag, and Fivetran start; transformed staging projection. Company-only uniqueness in this small extract does not define the relation grain.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "describe",
+      "target": "stg_intercom__company_tag_history_tmp",
+      "text": "One row per company-tag association history version, at company, tag, and Fivetran start, retaining raw sync metadata; staging/source-shaped copy, not a separate entity.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "describe",
+      "target": "stg_intercom__contact_company_history_tmp",
+      "text": "One row per contact-company association history version at company, contact, and Fivetran start, retaining raw sync metadata; staging/source-shaped copy.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "describe",
+      "target": "stg_intercom__contact_history",
+      "text": "One row per contact history version at `contact_id` and `_fivetran_start`; transformed staging projection of contact attributes. Filter `_fivetran_active` to select current states; not a daily contact fact.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "stg_intercom__contact_company_history",
+      "text": "One row per contact-company association history version at company, contact, and Fivetran start; transformed staging relation, not a company entity table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "stg_intercom__contact_tag_history_tmp",
+      "text": "One row per contact-tag association history version at contact, tag, and Fivetran start, retaining raw sync metadata; staging/source-shaped copy.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history",
+      "text": "contact_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history_tmp",
+      "text": "contact_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "key",
+      "target": "stg_intercom__conversation_tag_history_tmp",
+      "text": "tag_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "key",
+      "target": "stg_intercom__conversation_history_tmp",
+      "text": "id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "key",
+      "target": "stg_intercom__conversation_tag_history",
+      "text": "tag_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "key",
+      "target": "stg_intercom__conversation_history",
+      "text": "conversation_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "key",
+      "target": "stg_intercom__conversation_part_history",
+      "text": "conversation_part_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "key",
+      "target": "stg_intercom__conversation_part_history_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "key",
+      "target": "stg_intercom__tag_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "key",
+      "target": "stg_intercom__tag",
+      "text": "tag_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "key",
+      "target": "stg_intercom__team",
+      "text": "team_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "key",
+      "target": "stg_intercom__team_admin",
+      "text": "admin_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "key",
+      "target": "stg_intercom__team_admin_tmp",
+      "text": "admin_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "key",
+      "target": "stg_intercom__team_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_history_tmp",
+      "text": "Raw/source-shaped copy of conversation history, at one row per conversation version; `id` identifies the conversation and `_fivetran_start` distinguishes versions. Filter `_fivetran_active` to select current versions. This is a staging copy, not a separate conversation entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_part_history",
+      "text": "One row per conversation-part history record, identified by `conversation_part_id`, with its parent `conversation_id`, part content/author, timestamps, and Fivetran history metadata. Treat part timestamps as event/version timestamps, not a daily series.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_part_history_tmp",
+      "text": "Raw/source-shaped copy of conversation-part history, one row per part record (`id`) with parent conversation, content/author, timestamps, and Fivetran history metadata. This is a staging copy rather than a separate part entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_tag_history",
+      "text": "One row per conversation-tag association history record, with the conversation ID, tag ID, and Fivetran version metadata. `tag_id` is unique in this extract; the table is an association history, not the tag dictionary.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_contact_history_tmp",
+      "text": "Raw/source-shaped copy of the conversation-contact association history: one row per contact association record with Fivetran sync/history metadata. `contact_id` is unique in this extract; this is a staging copy, not a separate contact entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_history",
+      "text": "One row per conversation history version. `conversation_id` identifies the conversation and `_fivetran_start` distinguishes versions; filter `_fivetran_active` for the current version. This is not a one-row-per-conversation current-state table.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_contact_history",
+      "text": "One row per contact\u2019s recorded association with a conversation, with the conversation update timestamp and Fivetran history metadata. `contact_id` is unique in this extract; it identifies the associated contact, not a daily observation.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_tag_history_tmp",
+      "text": "Raw/source-shaped copy of conversation-tag association history, one row per association record with Fivetran history metadata. `tag_id` is unique in this extract; this is not the tag dictionary.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "describe",
+      "target": "stg_intercom__team",
+      "text": "One row per team, keyed by `team_id`, with team name and soft-delete flag. This is the normalized team entity; filter `_fivetran_deleted` when limiting to active teams.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "describe",
+      "target": "stg_intercom__team_tmp",
+      "text": "Raw/source-shaped copy of the team dictionary, one row per team (`id`) with name, soft-delete status, and sync metadata. It is a staging copy, not a separate team entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "describe",
+      "target": "stg_intercom__team_admin",
+      "text": "One row per admin-to-team assignment, keyed by `admin_id` in this extract, with soft-delete status. It maps admins to teams and is not a team or admin directory.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "describe",
+      "target": "stg_intercom__team_admin_tmp",
+      "text": "Raw/source-shaped copy of admin-to-team assignments, one row per admin/team record with soft-delete and sync metadata. `admin_id` is an integer here, unlike its string type in the normalized `stg_intercom__team_admin`; this is a staging copy, not another assignment entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "describe",
+      "target": "stg_intercom__tag",
+      "text": "One row per tag dictionary entry, keyed by `tag_id`, with the human-readable name and soft-delete flag. This is the normalized tag entity; exclude `_fivetran_deleted` rows when reporting active tags.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "describe",
+      "target": "stg_intercom__tag_tmp",
+      "text": "Raw/source-shaped copy of the tag dictionary, one row per tag (`id`) with name, soft-delete status, and sync metadata. It is a staging copy, not a separate tag entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "note",
+      "target": "stg_intercom__conversation_history",
+      "text": "Conversation history versions are timestamped observations, not a complete daily series. Dates with no `_fivetran_start` rows are gaps in observation, not zero-activity days; use a calendar spine for daily reports and define how to carry or aggregate state.",
+      "sql": "WITH bounds AS (SELECT MIN(CAST(_fivetran_start AS DATE)) lo, MAX(CAST(_fivetran_start AS DATE)) hi FROM main_stg_intercom.stg_intercom__conversation_history), days AS (SELECT CAST(x AS DATE) d FROM bounds, generate_series(lo,hi,INTERVAL 1 DAY) g(x)) SELECT d FROM days LEFT JOIN (SELECT DISTINCT CAST(_fivetran_start AS DATE) d FROM main_stg_intercom.stg_intercom__conversation_history) h USING(d) WHERE h.d IS NULL",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "note",
+      "target": "stg_intercom__team_admin",
+      "text": "`admin_id` is VARCHAR here (and in `stg_intercom__admin`) but INTEGER in the `_tmp` copy and `stg_intercom__admin_tmp`. Cast explicitly when comparing normalized records with those raw copies; the normalized admin relationship matches after numeric conversion in this extract.",
+      "sql": "SELECT typeof(a.admin_id) AS normalized_type, typeof(r.admin_id) AS raw_type, COUNT(*) AS matched_rows FROM main_stg_intercom.stg_intercom__team_admin a JOIN main_stg_intercom.stg_intercom__team_admin_tmp r ON TRY_CAST(a.admin_id AS BIGINT)=r.admin_id GROUP BY 1,2",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "note",
+      "target": "stg_intercom__conversation_tag_history",
+      "text": "The tag dictionary join is partial in this extract: some association `tag_id` values have no matching `stg_intercom__tag` row. Keep unmatched associations with a LEFT JOIN when they must remain in scope; an inner join drops them.",
+      "sql": "SELECT h.tag_id FROM main_stg_intercom.stg_intercom__conversation_tag_history h LEFT JOIN main_stg_intercom.stg_intercom__tag t ON h.tag_id=t.tag_id WHERE t.tag_id IS NULL",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "note",
+      "target": "stg_intercom__team",
+      "text": "Joining from team grain to `stg_intercom__team_admin` fans out when a team has multiple admins. Aggregate assignment-level measures before reporting at team grain, or expect one output row per team-admin assignment.",
+      "sql": "SELECT team_id, COUNT(*) AS assignment_count FROM main_stg_intercom.stg_intercom__team_admin GROUP BY team_id HAVING COUNT(*) > 1",
+      "by": "proposer-1",
+      "refuted": ""
+    }
+  ],
+  "kept": 74,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 25,
+      "parts": 42,
+      "usd": 0.0149,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 14,
+      "parts": 32,
+      "usd": 0.021,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0059,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0418,
+  "model_calls": 25,
+  "programs": true
+}

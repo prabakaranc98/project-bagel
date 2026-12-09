@@ -1,0 +1,117 @@
+{
+  "project": "airbnb",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/airbnb/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/airbnb/semantic_model.yaml",
+  "datasets": 3,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "raw_reviews",
+      "text": "One row per source review record, with listing, review timestamp, reviewer name, comment text, and sentiment. The available columns do not uniquely identify every row: identical full-row duplicates occur, so there is no supported natural key and duplicate records cannot be distinguished. DATE is the review timestamp. Raw dbt source (source('airbnb','reviews')).",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "raw_listings",
+      "text": "One row per listing entity; ID is the listing identifier and is unique in this source. HOST_ID refers to the host entity in raw_hosts. ID here is a listing key, distinct in meaning from raw_hosts.ID. CREATED_AT and UPDATED_AT are listing-record timestamps. Raw dbt source (source('airbnb','listings')).",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "raw_hosts",
+      "text": "One row per host entity; ID is the host identifier and is unique in this source. CREATED_AT and UPDATED_AT are host-record timestamps, not review dates. This is a raw dbt source (source('airbnb','hosts')).",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "join",
+      "target": "raw_reviews__listing_id__raw_listings",
+      "text": "raw_reviews|LISTING_ID|raw_listings|ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "join",
+      "target": "raw_listings__host_id__raw_hosts",
+      "text": "raw_listings|HOST_ID|raw_hosts|ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "note",
+      "target": "raw_reviews",
+      "text": "The natural grain is one source review record, but no available column or combination is a unique key: exact duplicates occur even across all five columns. Do not deduplicate or treat a combination of listing, date, reviewer, text, and sentiment as a guaranteed identifier; exact duplicate records are indistinguishable in this source.",
+      "sql": "SELECT COUNT(*) AS rows, COUNT(DISTINCT (listing_id, date, reviewer_name, comments, sentiment)) AS distinct_full_rows, COUNT(*) - COUNT(DISTINCT (listing_id, date, reviewer_name, comments, sentiment)) AS exact_duplicate_excess FROM main.raw_reviews",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "note",
+      "target": "raw_reviews.DATE",
+      "text": "DATE is the review timestamp (TIMESTAMP), and the source spans 2009-06-20 through 2021-10-22. There are missing calendar dates within that range; daily reporting that requires a row for every date must use a date spine and left join the review counts, rather than deriving dates only from review rows.",
+      "sql": "WITH bounds AS (SELECT MIN(date)::DATE AS lo, MAX(date)::DATE AS hi FROM main.raw_reviews), calendar AS (SELECT CAST(generate_series AS DATE) AS day FROM bounds, generate_series(lo, hi, INTERVAL 1 DAY)), observed AS (SELECT DISTINCT date::DATE AS day FROM main.raw_reviews) SELECT (SELECT lo FROM bounds) AS first_review_day, (SELECT hi FROM bounds) AS last_review_day, COUNT(*) AS calendar_days, COUNT(observed.day) AS observed_days, COUNT(*) - COUNT(observed.day) AS missing_days FROM calendar LEFT JOIN observed USING (day)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "note",
+      "target": "raw_reviews.DATE",
+      "text": "DATE is stored as TIMESTAMP rather than DATE; cast it to DATE when grouping review activity by calendar day, as the project's daily aggregation does.",
+      "sql": "SELECT COUNT(*) AS rows, COUNT(*) FILTER (WHERE date IS NOT NULL) AS nonnull_timestamps, COUNT(*) FILTER (WHERE date = date::DATE) AS midnight_timestamps FROM main.raw_reviews",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "metric",
+      "target": "raw_reviews.reviews_with_comments",
+      "text": "Review source rows with non-null comment text, matching the rows retained by fct_reviews before its incremental date filter.",
+      "sql": "count(*) FILTER (WHERE comments IS NOT NULL)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "note",
+      "target": "raw_reviews.LISTING_ID",
+      "text": "LISTING_ID is the copied listing identifier that relates review records to raw_listings.ID; it is not a review key. Keep it distinct from raw_hosts.ID and use the listing relation when joining.",
+      "sql": "SELECT COUNT(*) AS review_rows, COUNT(*) FILTER (WHERE l.id IS NOT NULL) AS matching_listing_rows FROM main.raw_reviews r LEFT JOIN main.raw_listings l ON r.listing_id = l.id",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 10,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 3,
+      "parts": 10,
+      "usd": 0.0083,
+      "stopped": null
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0067,
+      "stopped": null
+    }
+  ],
+  "usd": 0.015,
+  "model_calls": 20
+}

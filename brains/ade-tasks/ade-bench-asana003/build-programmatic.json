@@ -1,0 +1,1075 @@
+{
+  "project": "asana",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-asana003/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-asana003/programmatic.yaml",
+  "datasets": 49,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "asana__project",
+      "text": "project_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "asana__task",
+      "text": "task_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "asana__tag",
+      "text": "tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "asana__tag",
+      "text": "One row per tag (tag_id), with tag attributes and task measures aggregated over tasks associated with that tag. A task can have multiple tags, so counts and averages can overlap across tags.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "asana__project",
+      "text": "One row per project (project_id), with project attributes and task metrics aggregated for its associated tasks. Projects can share tasks, so project-level task measures may overlap across projects.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "asana__task",
+      "text": "One row per task (task_id), with current task attributes and derived assignment-duration measures plus task comments, followers, tags, projects and parent-task details. Multi-valued associations are aggregated into delimited strings to retain task grain; a task may belong to multiple projects or tags.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "asana__daily_metrics",
+      "text": "One row per calendar day from the earliest task creation date through one week after the run date (date_day). Contains a daily time series: open-task and assigned-open-task counts plus average days open are end-of-day snapshots; created and completed counts are daily event counts.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The model passes current_date + 1 week as date_spine's end_date, which is exclusive. The generated data ends six days after current_date, not through the date one week after it as this description claims. (query: SELECT current_date AS run_date, MAX(date_day) AS last_date, date_diff('day', current_date, MAX(date_day)) AS days_after_run_date FROM main.asana__daily_metrics; 1 rows)"
+    },
+    {
+      "id": 7,
+      "kind": "note",
+      "target": "asana__daily_metrics",
+      "text": "Treat number_of_tasks_open and number_of_tasks_open_assigned as daily end-of-day snapshots, not additive across dates; avg_days_open and avg_days_open_assigned are daily snapshot averages and are likewise not additive. number_of_tasks_created and number_of_tasks_completed are per-day event counts and can be summed across dates in the generated spine.",
+      "sql": "SELECT SUM(number_of_tasks_created) AS created_events, SUM(number_of_tasks_completed) AS completed_events, MAX(number_of_tasks_open) AS peak_open_snapshot, MAX(number_of_tasks_open_assigned) AS peak_assigned_open_snapshot FROM main.asana__daily_metrics",
+      "by": "proposer-0",
+      "refuted": "The note characterizes number_of_tasks_completed as a per-day event count, but the model excludes completed tasks from their completion date in the join and therefore misses the completion event. The available task completed within coverage and the model reports zero on that date. (query: SELECT t.task_id, CAST(t.completed_at AS DATE) AS completion_day, d.number_of_tasks_completed AS reported_completed_count, 1 AS source_completion_events FROM main.asana__task t JOIN main.asana__daily_metrics d ON d.date_day = CAST(t.completed_at AS DATE) WHERE t.is_completed AND t.completed_at IS NO; 1 rows)"
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "asana__tag.avg_days_open",
+      "text": "Rounded mean of days_open for completed tasks associated with the tag. The task model's days_open currently runs through extraction time even for completed tasks, so do not interpret this field as reliably measuring time from creation to completion.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "describe",
+      "target": "asana__tag.avg_days_assigned",
+      "text": "Rounded mean of days_since_last_assignment for completed tasks associated with the tag; AVG ignores null durations, so completed tasks with no recorded assignment start are excluded.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "metric",
+      "target": "asana__daily_metrics.tasks_completed_in_coverage",
+      "text": "Total task completion events counted by the daily model across its generated date spine. Each task contributes on its completion day when that day is within the spine.",
+      "sql": "sum(number_of_tasks_completed)",
+      "by": "proposer-0",
+      "refuted": "The model's join admits completed tasks only for date_day < completion_day, while its completion count checks date_day = completion_day. Thus it cannot count a task on its completion day. The completed task is inside the date spine but its completion-day count is 0, so this metric's claim that it co (query: SELECT t.task_id, CAST(t.completed_at AS DATE) AS completion_day, d.number_of_tasks_completed AS model_count_on_completion_day, (SELECT SUM(number_of_tasks_completed) FROM main.asana__daily_metrics) AS model_total_completion_events FROM main.asana__task t LEFT JOIN main.asana__daily_metrics d ON d.d; 1 rows)"
+    },
+    {
+      "id": 11,
+      "kind": "note",
+      "target": "asana__task",
+      "text": "Task IDs are VARCHAR, but parent_task_id and completed_by_user_id are INTEGER. Cast IDs explicitly and consistently before self-joins or user/task identifier comparisons; do not assume these ID columns have matching storage types.",
+      "sql": "SELECT typeof(task_id) AS task_id_type, typeof(parent_task_id) AS parent_task_id_type, typeof(completed_by_user_id) AS completed_by_user_id_type, typeof(assignee_user_id) AS assignee_user_id_type, COUNT(*) AS task_rows FROM main.asana__task GROUP BY ALL",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "note",
+      "target": "asana__project",
+      "text": "Project task counts and durations are scoped to each project's task associations; a task can belong to multiple projects, so summing project-level counts can count a task more than once. Join/explode the task-to-project relationship with this fanout in mind.",
+      "sql": "SELECT task_id, COUNT(DISTINCT project_id) AS project_count FROM main_stg_asana.stg_asana__project_task GROUP BY task_id HAVING COUNT(DISTINCT project_id) > 1",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "metric",
+      "target": "asana__daily_metrics.tasks_created_in_coverage",
+      "text": "Total task creation events counted by the daily model across its generated date spine. Each task contributes on its creation day; the total covers only dates in the spine.",
+      "sql": "sum(number_of_tasks_created)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "note",
+      "target": "asana__task",
+      "text": "days_open is computed using the run-time current timestamp for every task, including completed tasks; it does not stop at completed_at. Therefore it represents age through extraction time in this model, not elapsed time until completion for completed tasks. Assignment-duration fields are also elapsed durations anchored to the run timestamp unless their SQL explicitly uses completion.",
+      "sql": "SELECT task_id, is_completed, created_at, completed_at, days_open, date_diff('day', created_at, completed_at) AS days_to_completion, date_diff('day', created_at, current_timestamp) AS days_to_run_time FROM main.asana__task WHERE is_completed",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "note",
+      "target": "asana__tag",
+      "text": "Tag-level task measures overlap across tags because a task may carry multiple tags; summing tag counts can count the same task repeatedly. Also, the model filters its task input to completed tasks before calculating number_of_open_tasks and number_of_assigned_open_tasks, so those fields are zero in this materialization and are not live open-task totals.",
+      "sql": "SELECT (SELECT COUNT(*) FROM main.asana__tag WHERE number_of_open_tasks <> 0 OR number_of_assigned_open_tasks <> 0) AS tags_with_nonzero_open_counts, (SELECT COUNT(*) FROM main.asana__tag) AS tag_rows, (SELECT MAX(tag_count) FROM (SELECT task_id, COUNT(DISTINCT tag_id) AS tag_count FROM main_stg_asana.stg_asana__task_tag GROUP BY task_id)) AS max_tags_per_task",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "asana__project.avg_close_time_assigned_days",
+      "text": "Rounded project-level calculation: sum of days_since_last_assignment for completed associated tasks divided by the count of completed associated tasks whose current assignee_user_id is non-null. This is not an average over all completed tasks with any historical assignment.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "asana__project.avg_close_time_days",
+      "text": "Rounded (nearest whole day) mean of task.days_open among currently completed tasks associated with the project, as computed by int_asana__project_task_metrics. The task model's days_open currently runs through extraction time even for completed tasks, so this is not reliably elapsed creation-to-completion time.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "note",
+      "target": "asana__daily_metrics",
+      "text": "The date spine is daily and contiguous from the earliest task creation date through seven days after the run date. It includes zero-valued days, so daily reports need not fill gaps within the generated coverage; dates outside that interval are not covered.",
+      "sql": "SELECT MIN(date_day) AS first_day, MAX(date_day) AS last_day, COUNT(DISTINCT date_day) AS distinct_days, date_diff('day', MIN(date_day), MAX(date_day)) + 1 AS expected_days, date_diff('day', MIN(date_day), MAX(date_day)) + 1 - COUNT(DISTINCT date_day) AS missing_days FROM main.asana__daily_metrics",
+      "by": "proposer-0",
+      "refuted": "The date spine's end_date is exclusive, so the output contains only dates through current_date + 6 days. It does not include the date seven days after current_date, contrary to the note. (query: SELECT current_date AS run_date, MAX(date_day) AS last_date, date_diff('day', current_date, MAX(date_day)) AS days_after_run_date, date_diff('day', current_date, MAX(date_day)) - 7 AS difference_from_claimed_seventh_day FROM main.asana__daily_metrics; 1 rows)"
+    },
+    {
+      "id": 19,
+      "kind": "note",
+      "target": "asana__project",
+      "text": "Project task counts are current-state summaries: open counts use current completion and assignee status, and completed counts include tasks currently marked complete. They are not a historical cumulative series; the average-duration fields are rounded project-level averages and should not be summed across projects.",
+      "sql": "SELECT COUNT(*) AS project_rows, SUM(number_of_open_tasks) AS open_task_counts, SUM(number_of_assigned_open_tasks) AS assigned_open_counts, SUM(number_of_tasks_completed) AS completed_task_counts, COUNT(*) FILTER (WHERE avg_close_time_days IS NOT NULL) AS projects_with_close_average FROM main.asana__project",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "note",
+      "target": "asana__tag",
+      "text": "Tag completion counts and duration averages summarize the task state present in this model run, rather than a time series. Averages are non-additive across tags; task overlap across multiple tags also means summed counts are not unique-workspace task totals.",
+      "sql": "SELECT COUNT(*) AS tag_rows, SUM(number_of_tasks_completed) AS completed_task_tag_associations, COUNT(*) FILTER (WHERE avg_days_open IS NOT NULL) AS tags_with_open_duration_average, COUNT(*) FILTER (WHERE avg_days_assigned IS NOT NULL) AS tags_with_assigned_duration_average FROM main.asana__tag",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "note",
+      "target": "asana__daily_metrics",
+      "text": "The open-task series uses day-truncated boundaries: tasks are included on/after their creation date but a completed task is excluded starting on its completion date (the predicate is date_day < completion day). Interpret it as the model's date-level open convention, not a precise end-of-day status snapshot.",
+      "sql": "SELECT COUNT(*) AS completed_rows, COUNT(*) FILTER (WHERE date_day = CAST(completed_at AS DATE)) AS rows_on_completion_day, COUNT(*) FILTER (WHERE date_day < CAST(completed_at AS DATE)) AS rows_before_completion_day FROM main.asana__task CROSS JOIN main.asana__daily_metrics WHERE is_completed",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "int_asana__subtask_parent",
+      "text": "One row per subtask whose parent task is found in int_asana__task_assignee, with selected parent task attributes. The current output is empty because the only available task has no parent_task_id; the self-join therefore finds no child-parent pair.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "int_asana__task_followers",
+      "text": "One row per task having followers whose user IDs match a user record; followers' names are aggregated into a list and counted. The source follower row does not match a user in this data, so the inner join leaves this model empty.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "int_asana__task_first_modifier",
+      "text": "One row per task with at least one story whose creator user ID is non-null, selecting the earliest such story's creator as a proxy for the task creator. It is empty because int_asana__task_story is empty.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "int_asana__task_tags",
+      "text": "One row per task having at least one task-tag association whose tag ID resolves to a tag, aggregating tag names and count. It is a task-grain aggregation/copy, not the canonical task entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "int_asana__user_task_metrics",
+      "text": "One row per currently assigned user, aggregating that user's open and completed task counts and the mean assignment duration for completed tasks. Counts are additive across disjoint users; avg_close_time_days is a per-user average and is not additive. These metrics reflect current task status, not a dated history.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "int_asana__task_comments",
+      "text": "One row per task with at least one qualifying comment, containing the chronologically aggregated comment conversation and its comment count. It is empty because int_asana__task_story is empty, so there are no qualifying comment rows to aggregate.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "int_asana__task_open_length",
+      "text": "One row per task, with task completion/current assignment state, first and last assignment timestamps, and elapsed-day durations. days_open and assignment-duration fields are snapshots relative to completion time for completed tasks or the current run timestamp for open tasks; they are not daily increments or a cumulative time series.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": "The intermediate SQL does not stop completed-task durations at completed_at: its Jinja condition tests the literal string 'task.is_completed', so it takes the current-timestamp branch for every row. The completed task shown has days_open matching age at extraction, not age through completion, contra (query: SELECT l.task_id, l.is_completed, t.created_at, l.completed_at, l.days_open, date_diff('day', t.created_at, l.completed_at) AS days_to_completion, date_diff('day', t.created_at, current_timestamp) AS days_to_run_time FROM main.int_asana__task_open_length l JOIN main.asana__task t USING (task_id) WHE; 1 rows)"
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "int_asana__task_story",
+      "text": "One row per retained story event, keyed by story_id, with its target task, actor, timestamp, parsed action category, and optional comment text. The model inner-joins stories to users and removes events mapped to a null action; the source has three stories but none match a user, leaving this output empty.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "int_asana__task_projects",
+      "text": "One row per task with project-task membership that also resolves through a section to a project, aggregating project names, IDs, sections, and a project count. The current output is empty because the inner joins find no matching project-task and task-section-to-section/project rows.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "int_asana__project_user",
+      "text": "One row per project, user, role, and currently_working_on combination: a project owner or a task assignee on a non-archived project. Owner rows have currently_working_on = NULL; assignee rows indicate whether the user's task is incomplete. project_id alone is not the logical grain, even though the current sample has one row per project. This is a project-user bridge, not a project entity table.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "describe",
+      "target": "int_asana__task_assignee",
+      "text": "One row per task from the task source, enriched with a has_assignee flag and the matched assignee's name and email. The task remains when its assignee does not match a user because the user lookup is a left join. This is a task-grain copy/enrichment, not the canonical task entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "describe",
+      "target": "int_asana__project_task_metrics",
+      "text": "One row per project, aggregating linked task counts and completed-task duration totals. The two close-time averages are rounded project-level averages. Counts and totals are additive across disjoint project groups, but tasks linked to multiple projects can be counted more than once across projects. This is a current-status summary, not a dated history.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "note",
+      "target": "int_asana__task_open_length",
+      "text": "task_id is the underlying task identifier, copied to a one-row-per-task duration snapshot; it is not a new task entity. days_open and days_since_* are elapsed-day snapshots calculated to completed_at for completed tasks and to the run timestamp for open tasks, not additive increments over time. Assignment durations are NULL when no assignment history exists.",
+      "sql": "select task_id, is_completed, completed_at, days_open, first_assigned_at, last_assigned_at, days_since_first_assignment, days_since_last_assignment from main.int_asana__task_open_length",
+      "by": "proposer-1",
+      "refuted": "The note says completed-task durations are calculated through completed_at, but int_asana__task_open_length uses the current-timestamp branch even for completed rows (the SQL's Jinja conditional checks a string literal). The row comparison shows the duration equals runtime age instead of time to com (query: SELECT l.task_id, l.is_completed, t.created_at, l.completed_at, l.days_open, date_diff('day', t.created_at, l.completed_at) AS days_to_completion, date_diff('day', t.created_at, current_timestamp) AS days_to_run_time FROM main.int_asana__task_open_length l JOIN main.asana__task t USING (task_id) WHE; 1 rows)"
+    },
+    {
+      "id": 35,
+      "kind": "note",
+      "target": "int_asana__task_projects",
+      "text": "This project-built task aggregation requires a project-task link, task-section link, section, and matching project (all inner joins). Its output is empty because the available project-task IDs match neither staged projects nor tasks, and task-section IDs do not match staged sections; unmatched associations are dropped by the joins.",
+      "sql": "select (select count(*) from main_stg_asana.stg_asana__project_task) as project_task_rows, (select count(*) from main_stg_asana.stg_asana__project_task pt join main_stg_asana.stg_asana__project p on pt.project_id = p.project_id) as links_with_project, (select count(*) from main_stg_asana.stg_asana__project_task pt join main_stg_asana.stg_asana__task t on pt.task_id = t.task_id) as links_with_task, (select count(*) from main_stg_asana.stg_asana__task_section ts join main_stg_asana.stg_asana__section s on ts.section_id = s.section_id) as task_section_matches, (select count(*) from main.int_asana__task_projects) as output_tasks",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "note",
+      "target": "int_asana__project_user",
+      "text": "Treat this as a project-user bridge, not as one row per project: model SQL unions owner rows with assigned-user rows and groups by role and currently_working_on. project_id happens to be unique in the present extract, which has only owner rows; it is not the logical key and the SQL can produce multiple rows for a project when assignees are present. Owner rows have NULL currently_working_on.",
+      "sql": "select role, currently_working_on, count(*) as rows, count(distinct project_id) as projects from main.int_asana__project_user group by 1,2",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "note",
+      "target": "int_asana__subtask_parent",
+      "text": "This is a project-built child-to-parent enrichment, not a missing or undiscovered table. It is empty because the available task has no parent_task_id, so the model's self-join finds no parent-child pair. The model casts the parent ID and task ID to strings for matching; in this build parent_task_id is INTEGER while task_id is VARCHAR, so cast IDs before any direct comparison.",
+      "sql": "select task_id, parent_task_id, typeof(task_id) as task_id_type, typeof(parent_task_id) as parent_id_type from main.int_asana__task_assignee",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "note",
+      "target": "int_asana__task_first_modifier",
+      "text": "This is a project-built task-level proxy derived from stories, not a missing table. Its source int_asana__task_story is empty in this extract; additionally, the model requires a non-null creator user ID and selects the earliest matching story for each task, so it is sparse even when stories exist.",
+      "sql": "select (select count(*) from main.int_asana__task_story) as retained_stories, (select count(*) from main.int_asana__task_story where created_by_user_id is not null) as eligible_stories, (select count(*) from main.int_asana__task_first_modifier) as tasks_with_first_modifier",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "note",
+      "target": "int_asana__task_comments",
+      "text": "This is a project-built task-level aggregation, empty because its source int_asana__task_story currently has no retained rows. It will contain only tasks with qualifying non-null comment content; tasks with no comments are not materialized here (the enriched task model coalesces missing counts to zero).",
+      "sql": "select (select count(*) from main.int_asana__task_story) as retained_story_rows, (select count(*) from main.int_asana__task_story where comment_content is not null) as qualifying_comments, (select count(*) from main.int_asana__task_comments) as comment_tasks",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "note",
+      "target": "int_asana__task_followers",
+      "text": "This project-built aggregation includes only follower rows whose user IDs match a user record because it uses an inner join. The current source has one follower association but no matching user, so the output is empty; it is not evidence that the task has no source follower association.",
+      "sql": "select (select count(*) from main_stg_asana.stg_asana__task_follower) as source_follower_rows, (select count(*) from main_stg_asana.stg_asana__task_follower f join main_stg_asana.stg_asana__user u on f.user_id = u.user_id) as matched_follower_rows, (select count(*) from main.int_asana__task_followers) as output_task_rows",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "note",
+      "target": "int_asana__task_story",
+      "text": "This model is built from the project's story source, but its inner join to the user table removes stories whose creator has no matching user, before parsing. The source currently contains three stories and zero creator-user matches, so the intermediate story output is empty; dependent comments and first-modifier models consequently have no input rows.",
+      "sql": "select (select count(*) from main_stg_asana.stg_asana__story) as source_stories, (select count(*) from main_stg_asana.stg_asana__user) as source_users, (select count(*) from main_stg_asana.stg_asana__story s join main_stg_asana.stg_asana__user u on s.created_by_user_id = u.user_id) as creator_user_matches, (select count(*) from main.int_asana__task_story) as retained_stories",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "note",
+      "target": "int_asana__task_tags",
+      "text": "task_id identifies the task associated with the tag group; this aggregate is a task-grain copy, not the canonical task entity. number_of_tags counts task-tag rows with a matched tag name, and tags is a delimited string rather than a normalized tag relation. Exploding the list changes the grain to task-tag.",
+      "sql": "select task_id, tags, number_of_tags from main.int_asana__task_tags",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "note",
+      "target": "int_asana__task_assignee",
+      "text": "task_id identifies the underlying task entity; this is a task-grain enrichment/copy, not a separate task entity. The table's one-row uniqueness is only the current extract's size. Assignee lookup is a left join, so unmatched or absent users do not remove a task.",
+      "sql": "select task_id, has_assignee, assignee_user_id, assignee_name, assignee_email from main.int_asana__task_assignee",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "note",
+      "target": "int_asana__project_task_metrics",
+      "text": "project_id is the project entity identifier repeated on a derived project-level metrics table; this is not the canonical project entity. The measures count linked tasks and sum completed-task durations; sums across projects can double-count tasks belonging to multiple projects. avg_close_time_days is round(total_days_open / number_of_tasks_completed, 0); avg_close_time_assigned_days is round(total_days_assigned_last_user / number_of_assigned_tasks_completed, 0). Both return NULL when the numerator total or denominator is zero.",
+      "sql": "select project_id, number_of_open_tasks, number_of_assigned_open_tasks, number_of_tasks_completed, number_of_assigned_tasks_completed, total_days_open, total_days_assigned_last_user, avg_close_time_days, avg_close_time_assigned_days from main.int_asana__project_task_metrics limit 3",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "note",
+      "target": "int_asana__user_task_metrics",
+      "text": "user_id identifies the user dimension, while this table is a derived aggregation rather than a canonical user entity. Counts are per current assignee and are additive across disjoint users. avg_close_time_days is the mean days_since_last_assignment for completed tasks assigned to that user (the SQL returns NULL when its duration sum or denominator is zero); it is not additive or a date-series measure.",
+      "sql": "select user_id, number_of_open_tasks, number_of_tasks_completed, avg_close_time_days from main.int_asana__user_task_metrics",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "metric",
+      "target": "int_asana__project_task_metrics.open_tasks_across_projects",
+      "text": "Sum of each project's count of linked tasks that are incomplete. A task linked to multiple projects is counted once in each project, so this is not a distinct task count across the organization.",
+      "sql": "sum(number_of_open_tasks)",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "key",
+      "target": "stg_asana__task_follower_tmp",
+      "text": "task_id, user_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "key",
+      "target": "stg_asana__project_task",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "key",
+      "target": "project_task_data",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "key",
+      "target": "task_section_data",
+      "text": "section_id, task_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "key",
+      "target": "stg_asana__task_follower",
+      "text": "task_id, user_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "key",
+      "target": "task_tag_data",
+      "text": "tag_id, task_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "key",
+      "target": "task_follower_data",
+      "text": "task_id, user_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "key",
+      "target": "stg_asana__task_section",
+      "text": "section_id, task_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "key",
+      "target": "stg_asana__project_task_tmp",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "stg_asana__project_task",
+      "text": "One normalized staging row per project_id\u2013task_id association (composite key); project-task bridge, not a project entity.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "task_section_data",
+      "text": "One row per task\u2013section association (composite key section_id, task_id); tasks may appear in multiple sections.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "user_data",
+      "text": "One source row per Asana user, identified by id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "section_data",
+      "text": "One source row per Asana project section, identified by id, with its owning project_id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "One source row per Asana team, identified by id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "stg_asana__project_tmp",
+      "text": "One raw staging row per project id; temporary source-shaped copy of the project entity, retaining connector fields.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "describe",
+      "target": "project_task_data",
+      "text": "One row per project\u2013task association (composite key project_id, task_id); bridge table, not one row per project.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "describe",
+      "target": "task_tag_data",
+      "text": "One row per task\u2013tag association (composite key tag_id, task_id); bridge table, not one row per tag.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "One source row per Asana tag, identified by id, with tag metadata.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "describe",
+      "target": "story_data",
+      "text": "One source row per Asana story/event, identified by id; target_id identifies the object the event concerns.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "describe",
+      "target": "task_data",
+      "text": "One source row per Asana task, identified by id; current task properties and lifecycle timestamps.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "describe",
+      "target": "task_follower_data",
+      "text": "One row per task\u2013follower user association (composite key task_id, user_id); bridge table, not one row per task.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "describe",
+      "target": "stg_asana__project",
+      "text": "One normalized staging row per project_id. Canonical project entity at staging grain; derived from the raw project source, not a project-task bridge.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "describe",
+      "target": "project_data",
+      "text": "One source row per Asana project, identified by id; raw connector fields for project attributes and current metadata.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "describe",
+      "target": "stg_asana__section",
+      "text": "One normalized staging row per section_id; section entity with its owning project_id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "describe",
+      "target": "stg_asana__project_task_tmp",
+      "text": "One raw staging row per project_id\u2013task_id association (composite key), retaining connector sync metadata; temporary raw copy of the project-task bridge.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "describe",
+      "target": "stg_asana__task_follower",
+      "text": "One normalized staging row per task_id\u2013user_id follower association (composite key); bridge table.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "describe",
+      "target": "stg_asana__section_tmp",
+      "text": "One raw staging row per section id; temporary source-shaped copy of the section entity, retaining connector sync metadata.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 74,
+      "kind": "describe",
+      "target": "stg_asana__tag",
+      "text": "One normalized staging row per tag_id; canonical tag entity at staging grain.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 75,
+      "kind": "describe",
+      "target": "stg_asana__story_tmp",
+      "text": "One raw staging row per story id; temporary source-shaped copy of the story entity, retaining connector fields.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 76,
+      "kind": "describe",
+      "target": "stg_asana__task",
+      "text": "One normalized staging row per task_id; canonical task entity at staging grain, with source task attributes.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 77,
+      "kind": "describe",
+      "target": "stg_asana__task_follower_tmp",
+      "text": "One raw staging row per task_id\u2013user_id follower association (composite key), retaining connector sync metadata; temporary raw bridge copy.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 78,
+      "kind": "describe",
+      "target": "stg_asana__story",
+      "text": "One normalized staging row per story_id, representing a story/event and its target task.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 79,
+      "kind": "describe",
+      "target": "stg_asana__tag_tmp",
+      "text": "One raw staging row per tag id; temporary source-shaped copy of the tag entity, retaining connector fields.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 80,
+      "kind": "describe",
+      "target": "stg_asana__task_section",
+      "text": "One normalized staging row per section_id\u2013task_id association (composite key); task-section bridge.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 81,
+      "kind": "key",
+      "target": "stg_asana__task_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 82,
+      "kind": "key",
+      "target": "stg_asana__team",
+      "text": "team_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 83,
+      "kind": "key",
+      "target": "stg_asana__user",
+      "text": "user_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 84,
+      "kind": "key",
+      "target": "stg_asana__task_tag",
+      "text": "task_id, tag_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 85,
+      "kind": "key",
+      "target": "stg_asana__task_section_tmp",
+      "text": "task_id, section_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 86,
+      "kind": "key",
+      "target": "stg_asana__team_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 87,
+      "kind": "key",
+      "target": "stg_asana__user_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 88,
+      "kind": "key",
+      "target": "stg_asana__task_tag_tmp",
+      "text": "task_id, tag_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 89,
+      "kind": "describe",
+      "target": "stg_asana__user",
+      "text": "Normalized staging user entity, one row per user_id with the user's email and name. This is the entity-facing relation; stg_asana__user_tmp is its raw Fivetran replica, keyed by id. It represents current replicated attributes, not a dated history.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 90,
+      "kind": "describe",
+      "target": "stg_asana__team",
+      "text": "Normalized staging team entity, one row per team_id with the team's name. This is the entity-facing relation; stg_asana__team_tmp is its raw Fivetran replica, keyed by id. It represents current replicated attributes, not a dated history.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 91,
+      "kind": "describe",
+      "target": "stg_asana__task_tmp",
+      "text": "Raw Fivetran task-source copy, one row per task id (id). The _tmp suffix indicates the replicated source table; fields such as _fivetran_synced/_fivetran_deleted, where present, describe replication state rather than task events or historical snapshots. The normalized stg_asana__task is the staging counterpart.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 92,
+      "kind": "describe",
+      "target": "stg_asana__task_tag_tmp",
+      "text": "Raw Fivetran copy of the task-to-tag bridge: one row per task_id\u2013tag_id association, with _fivetran_synced as replication metadata. It is not the tag entity table; tag_id alone does not identify an association across tasks. The non-_tmp stg_asana__task_tag is its normalized staging counterpart.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 93,
+      "kind": "describe",
+      "target": "stg_asana__task_tag",
+      "text": "One row per task_id\u2013tag_id association (task/tag bridge), not one row per tag. Use both columns as the association key; tag_id alone is not an entity key here. This staging relation contains association fields only and no historical versions.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 94,
+      "kind": "describe",
+      "target": "stg_asana__task_section_tmp",
+      "text": "Raw Fivetran task-to-section association rows, one per task_id\u2013section_id pair. This is a bridge table, not one row per section: section_id repeats conceptually across tasks. The _tmp suffix denotes the replicated raw table and _fivetran_synced is sync metadata, not an event date or history.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 95,
+      "kind": "describe",
+      "target": "stg_asana__user_tmp",
+      "text": "Raw Fivetran user entity replica, one row per user id (id), with email, name, deletion flag, and sync timestamp. _fivetran_synced is ingestion metadata rather than a user event date; this is a current replicated row, not a history table. stg_asana__user is the normalized counterpart.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 96,
+      "kind": "describe",
+      "target": "stg_asana__team_tmp",
+      "text": "Raw Fivetran team entity replica, one row per team id (id), with raw name, organization_id, deletion flag, and sync timestamp. _fivetran_synced is ingestion metadata rather than a team event date; this is a current replicated row, not a history table. stg_asana__team is the normalized counterpart.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 97,
+      "kind": "join",
+      "target": "stg_asana__task_tag_tmp__task_id_tag_id__stg_asana__task_tag",
+      "text": "stg_asana__task_tag_tmp|task_id,tag_id|stg_asana__task_tag|task_id,tag_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 98,
+      "kind": "join",
+      "target": "stg_asana__user_tmp__id__stg_asana__user",
+      "text": "stg_asana__user_tmp|id|stg_asana__user|user_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 99,
+      "kind": "join",
+      "target": "stg_asana__task_section_tmp__task_id_section_id__stg_asana__task_section",
+      "text": "stg_asana__task_section_tmp|task_id,section_id|stg_asana__task_section|task_id,section_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 100,
+      "kind": "join",
+      "target": "stg_asana__task_tmp__id__stg_asana__task",
+      "text": "stg_asana__task_tmp|id|stg_asana__task|task_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 101,
+      "kind": "join",
+      "target": "stg_asana__team_tmp__id__stg_asana__team",
+      "text": "stg_asana__team_tmp|id|stg_asana__team|team_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 102,
+      "kind": "note",
+      "target": "stg_asana__task_tmp",
+      "text": "Identifier columns are not all stored with the same type: id and assignee_id are VARCHAR, while parent_id and completed_by_id are INTEGER. Cast explicitly and validate identifier formatting when joining these fields; do not rely on implicit type coercion.",
+      "sql": "SELECT table_name, column_name, data_type FROM information_schema.columns WHERE table_schema = 'main_stg_asana' AND table_name = 'stg_asana__task_tmp' AND column_name IN ('id','assignee_id','parent_id','completed_by_id') ORDER BY column_name",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 103,
+      "kind": "note",
+      "target": "stg_asana__task_tag",
+      "text": "This is a task\u2013tag bridge: a task can have several rows, so joining it to task-grain data expands task rows. Aggregate or deduplicate to task grain before combining with other one-to-many task relations; tag_id alone is not a valid bridge key even if unique in a small extract.",
+      "sql": "SELECT task_id, count(*) AS tag_links FROM main_stg_asana.stg_asana__task_tag GROUP BY task_id HAVING count(*) > 1",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 104,
+      "kind": "note",
+      "target": "stg_asana__task_section_tmp",
+      "text": "This task\u2013section bridge can contain several rows per task. Joining directly to task-grain data expands task rows; aggregate or select a section deliberately before reporting at task grain. Use the task_id\u2013section_id pair for link identity.",
+      "sql": "SELECT task_id, count(*) AS section_links FROM main_stg_asana.stg_asana__task_section_tmp GROUP BY task_id HAVING count(*) > 1",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 105,
+      "kind": "note",
+      "target": "stg_asana__task_tag_tmp",
+      "text": "This raw task\u2013tag bridge can contain several rows per task. Joins to task-grain data expand rows; aggregate to the required grain before combining with other one-to-many task relations. Use (task_id, tag_id) as the link key, not tag_id alone.",
+      "sql": "SELECT task_id, count(*) AS tag_links FROM main_stg_asana.stg_asana__task_tag_tmp GROUP BY task_id HAVING count(*) > 1",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 106,
+      "kind": "describe",
+      "target": "stg_asana__task_tmp",
+      "text": "Raw Fivetran task-source copy, one row per source task id (id). Its columns do not include Fivetran sync or deletion metadata, and it is not a change-history table. stg_asana__task is the normalized staging counterpart.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 107,
+      "kind": "key",
+      "target": "stg_asana__task_section_tmp",
+      "text": "task_id, section_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 108,
+      "kind": "key",
+      "target": "stg_asana__task_tag",
+      "text": "task_id, tag_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 109,
+      "kind": "key",
+      "target": "stg_asana__task_tag_tmp",
+      "text": "task_id, tag_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 110,
+      "kind": "join",
+      "target": "stg_asana__user_tmp__id__stg_asana__user",
+      "text": "stg_asana__user_tmp|id|stg_asana__user|user_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 111,
+      "kind": "join",
+      "target": "stg_asana__task_tmp__id__stg_asana__task",
+      "text": "stg_asana__task_tmp|id|stg_asana__task|task_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 112,
+      "kind": "join",
+      "target": "stg_asana__task_tag_tmp__task_id_tag_id__stg_asana__task_tag",
+      "text": "stg_asana__task_tag_tmp|task_id,tag_id|stg_asana__task_tag|task_id,tag_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 113,
+      "kind": "join",
+      "target": "stg_asana__task_section_tmp__task_id_section_id__stg_asana__task_section",
+      "text": "stg_asana__task_section_tmp|task_id,section_id|stg_asana__task_section|task_id,section_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    }
+  ],
+  "kept": 104,
+  "refuted": 6,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 4,
+      "parts": 22,
+      "usd": 0.0211,
+      "stopped": null
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 12,
+      "parts": 25,
+      "usd": 0.0285,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 25,
+      "parts": 34,
+      "usd": 0.0159,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-3",
+      "datasets": 8,
+      "parts": 33,
+      "usd": 0.05,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 6,
+      "usd": 0.0246,
+      "stopped": null
+    }
+  ],
+  "usd": 0.14,
+  "model_calls": 69,
+  "programs": true
+}

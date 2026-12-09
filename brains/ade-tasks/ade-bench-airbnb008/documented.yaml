@@ -1,0 +1,100 @@
+version: 0.3.0.dev0
+name: airbnb
+description: 'Discovered from the database and the project''s own files, with no model: 3 tables and views, 2 keys
+  and 0 joins found by profiling.'
+datasets:
+- name: raw_hosts
+  source: main.RAW_HOSTS
+  description: A table, 14,111 rows. ID is unique and never null, so it is taken as the key. A dbt source. In dbt
+    SQL write {{ source('airbnb', 'hosts') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_listings
+  source: main.RAW_LISTINGS
+  description: A table, 17,499 rows. ID is unique and never null, so it is taken as the key. A dbt source. In dbt
+    SQL write {{ source('airbnb', 'listings') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_reviews
+  source: main.RAW_REVIEWS
+  description: A table, 410,284 rows. A dbt source. In dbt SQL write {{ source('airbnb', 'reviews') }}, not the
+    table's name.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: DATE
+    expression:
+      sql: '"DATE"'
+    datatype: DateTime
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: COMMENTS
+    expression:
+      sql: '"COMMENTS"'
+    datatype: String
+  - name: SENTIMENT
+    expression:
+      sql: '"SENTIMENT"'
+    datatype: String

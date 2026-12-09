@@ -1,0 +1,49 @@
+task,project,variant,difficulty,category,tags
+ade-bench-airbnb001,airbnb,,easy,data-engineering,data-inspection dbt dbt-macros dbt-packages dbt-utils debugging jinja model-refactor
+ade-bench-airbnb002,airbnb,,medium,data-engineering,data-inspection dbt dbt-macros dbt-packages dbt-utils debugging jinja model-refactor
+ade-bench-airbnb003,airbnb,,easy,data-engineering,dbt dbt-macros jinja model-refactor dbt-materialization
+ade-bench-airbnb004,airbnb,,medium,data-engineering,data-inspection dbt model-refactor
+ade-bench-airbnb005,airbnb,,medium,data-engineering,dbt external-knowledge model-creation
+ade-bench-airbnb006,airbnb,,medium,data-engineering,dbt dbt-hygiene model-refactor
+ade-bench-airbnb007,airbnb,,hard,data-engineering,dbt model-creation dbt-materialization dbt-project-configuration
+ade-bench-airbnb008,airbnb,,easy,data-engineering,dbt debugging dbt-project-configuration
+ade-bench-airbnb009,airbnb,,medium,data-engineering,analysis data-inspection dbt debugging model-refactor
+ade-bench-ana-eng001,ana-eng,,easy,data-engineering,dbt diagnostic
+ade-bench-ana-eng002,ana-eng,,easy,data-engineering,dbt debugging model-refactor
+ade-bench-ana-eng002-medium,ana-eng,medium,medium,data-engineering,dbt debugging model-refactor
+ade-bench-ana-eng003,ana-eng,,easy,data-engineering,dbt model-creation
+ade-bench-ana-eng004,ana-eng,,medium,data-engineering,dbt model-creation
+ade-bench-ana-eng005,ana-eng,,easy,data-engineering,data-hygiene data-inspection dbt debugging model-creation
+ade-bench-ana-eng006,ana-eng,,hard,data-engineering,dbt model-creation
+ade-bench-ana-eng007,ana-eng,,medium,data-engineering,data-change data-inspection dbt debugging model-refactor
+ade-bench-ana-eng007-medium,ana-eng,medium,medium,data-engineering,data-change data-inspection dbt debugging model-refactor
+ade-bench-ana-eng008,ana-eng,,easy,data-engineering,dbt model-creation dbt-project-configuration
+ade-bench-asana001,asana,,medium,data-engineering,data-hygiene data-inspection dbt dbt-macros debugging model-refactor
+ade-bench-asana002,asana,,medium,data-engineering,data-hygiene data-inspection dbt dbt-packages debugging model-refactor
+ade-bench-asana003,asana,,hard,data-engineering,dbt dbt-hygiene dbt-packages model-refactor
+ade-bench-asana004,asana,,medium,data-engineering,dbt model-refactor
+ade-bench-asana005,asana,,medium,data-engineering,data-change data-inspection dbt debugging model-refactor
+ade-bench-asana005-hard,asana,hard,hard,data-engineering,data-change data-inspection dbt debugging model-refactor
+ade-bench-f1001,f1,,medium,data-engineering,dbt dbt-hygiene debugging model-creation model-refactor dbt-materialization
+ade-bench-f1002,f1,,hard,data-engineering,dbt model-creation
+ade-bench-f1003,f1,,medium,data-engineering,dbt model-creation
+ade-bench-f1003-hard,f1,hard,hard,data-engineering,dbt model-creation
+ade-bench-f1004,f1,,medium,data-engineering,analysis data-hygiene data-inspection dbt debugging
+ade-bench-f1005,f1,,medium,data-engineering,analysis data-hygiene data-inspection dbt debugging dbt-project-configuration
+ade-bench-f1005-medium,f1,medium,medium,data-engineering,analysis data-hygiene data-inspection dbt debugging dbt-project-configuration
+ade-bench-f1006,f1,,hard,data-engineering,analysis data-hygiene data-inspection dbt debugging dbt-project-configuration
+ade-bench-f1006-hard,f1,hard,hard,data-engineering,analysis data-hygiene data-inspection dbt debugging dbt-project-configuration
+ade-bench-f1007,f1,,medium,data-engineering,data-inspection dbt debugging model-refactor
+ade-bench-f1007-hard,f1,hard,hard,data-engineering,data-inspection dbt debugging model-refactor
+ade-bench-f1007-medium,f1,medium,medium,data-engineering,data-inspection dbt debugging model-refactor
+ade-bench-f1009,f1,,medium,data-engineering,analysis dbt external-knowledge
+ade-bench-f1010,f1,,medium,data-engineering,analysis dbt external-knowledge
+ade-bench-f1010-medium,f1,medium,medium,data-engineering,analysis dbt external-knowledge
+ade-bench-f1011,f1,,medium,data-engineering,analysis dbt external-knowledge
+ade-bench-intercom001,intercom,,medium,data-engineering,dbt model-creation
+ade-bench-intercom002,intercom,,hard,data-engineering,dbt model-creation
+ade-bench-intercom003,intercom,,hard,data-engineering,dbt model-creation
+ade-bench-quickbooks001,quickbooks,,easy,data-engineering,data-hygiene data-inspection dbt dbt-packages dbt-utils debugging model-refactor
+ade-bench-quickbooks002,quickbooks,,medium,data-engineering,dbt dbt-hygiene dbt-packages dbt-utils jinja model-refactor dbt-project-configuration
+ade-bench-quickbooks003,quickbooks,,hard,data-engineering,data-hygiene data-inspection dbt dbt-hygiene dbt-packages dbt-utils jinja model-refactor dbt-project-configuration
+ade-bench-quickbooks004,quickbooks,,medium,data-engineering,dbt dbt-hygiene dbt-packages jinja model-refactor dbt-project-configuration

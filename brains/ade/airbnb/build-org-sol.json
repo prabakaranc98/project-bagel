@@ -1,0 +1,334 @@
+{
+  "project": "airbnb",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/airbnb/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/airbnb/org-sol.yaml",
+  "datasets": 15,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "fct_reviews",
+      "text": "LISTING_ID, REVIEW_DATE, REVIEW_TEXT",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "note",
+      "target": "model",
+      "text": "Raw and staged reviews are source records, not uniquely identified review entities. Staging renames columns without deduplicating. Exact duplicates prevent any key on these two datasets; listing ID and reviewer name are not review IDs. Use the filtered fact for keyed review analysis.",
+      "sql": "SELECT 'raw' AS stage,count(*) AS rows FROM (SELECT LISTING_ID,DATE,REVIEWER_NAME,COMMENTS,SENTIMENT FROM raw_reviews GROUP BY ALL HAVING count(*)>1) UNION ALL SELECT 'staged',count(*) FROM (SELECT LISTING_ID,REVIEW_DATE,REVIEWER_NAME,REVIEW_TEXT,REVIEW_SENTIMENT FROM src_reviews GROUP BY ALL HAVING count(*)>1)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "unique_key",
+      "target": "dim_dates",
+      "text": "DATE_ACTUAL",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "join",
+      "target": "dim_listings__host_id__dim_hosts",
+      "text": "dim_listings|HOST_ID|dim_hosts|HOST_ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "join",
+      "target": "fct_reviews__listing_id__dim_listings",
+      "text": "fct_reviews|LISTING_ID|dim_listings|LISTING_ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "raw_hosts",
+      "text": "One source record per host. Integer ID identifies a host here, not a listing; src_hosts.HOST_ID copies it and dim_hosts is the reporting dimension. NAME is the supplied display name and IS_SUPERHOST is a text flag ('t'/'f', nullable).",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "raw_listings",
+      "text": "One source record per listing. Integer ID is independent of raw_hosts.ID; use HOST_ID (many listings per host) to match raw_hosts.ID. Staging copies ID to LISTING_ID. PRICE is currency-formatted text, not a numeric measure; use dim_listings for normalized price and booking minimum.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "describe",
+      "target": "src_reviews",
+      "text": "One staged row per incoming review record, including source duplicates and nulls; no unique key. REVIEW_DATE, REVIEW_TEXT and REVIEW_SENTIMENT are renamed from DATE, COMMENTS and SENTIMENT, respectively. LISTING_ID references src_listings but does not identify reviews. Observed days span 2009-06-20 through 2021-10-22, with gaps.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "dim_hosts",
+      "text": "One reporting row per host (HOST_ID, carried from src_hosts/raw_hosts, not a new key). This is a current-state dimension, not host history. Null HOST_NAME becomes 'anonymous'; IS_SUPERHOST is nullable text ('t'/'f'), not a boolean. A host can have many listings; host attributes repeat when sliced by listing.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "describe",
+      "target": "src_hosts",
+      "text": "One staged row per host. HOST_ID is raw_hosts.ID renamed, not a new entity; use dim_hosts for reporting. HOST_NAME is the original display name and may be null before dimension cleanup.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "describe",
+      "target": "dim_listings",
+      "text": "One current reporting row per listing, keyed by LISTING_ID carried from src_listings/raw_listings. HOST_ID identifies the associated host and is not unique here. PRICE is parsed as numeric after stripping '$'; MINIMUM_NIGHTS replaces 0 with 1. Price and booking minimum are listing-level snapshot attributes, not revenue or booked nights.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "src_listings",
+      "text": "One staged row per listing. LISTING_ID copies raw_listings.ID; reporting uses dim_listings with the same identifier. HOST_ID references src_hosts.HOST_ID. PRICE_STR is the source price text, and MINIMUM_NIGHTS is the original booking restriction prior to normalization, not a count of reservations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "describe",
+      "target": "dim_dates",
+      "text": "One row per calendar day, continuously from 1970-01-01 through 2049-12-31. DATE_ID is integer YYYYMMDD, while DATE_ACTUAL is the unique midnight timestamp used for review-date joins. Use this as the calendar spine; for monthly reporting select one row per year/month first. DAY_OF_WEEK is ISO Monday=1 through Sunday=7; WEEK_OF_MONTH is actually strftime('%W'), a Monday-based week-of-year number.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "raw_reviews",
+      "text": "One incoming review record for a listing, including missing COMMENTS or SENTIMENT and exact duplicate records. There is no usable row key or source review ID. LISTING_ID references raw_listings.ID; DATE is a timestamp for the review day. Observed days span 2009-06-20 through 2021-10-22, with gaps.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "monthly_agg_reviews",
+      "text": "One row per observed calendar year, month and review sentiment, counting fct_reviews rows. MONTH_YEAR is an MM-YYYY label; sort by YEAR then MONTH, not the label or month number alone. DATE_SENTIMENT_ID hashes month, year and sentiment, not an individual day. Coverage is June 2009 to October 2021 (143 of 149 months represented). Incremental SQL reprocesses only the current calendar month.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "daily_agg_reviews",
+      "text": "One row per observed calendar day and review sentiment: COUNT(*) of fct_reviews records. Missing day/sentiment rows are not stored as zeros. DATE_SENTIMENT_ID hashes sentiment then day; it is local to this model, not the rolling-model key. REVIEW_DATE is DATE, covering 2009-06-20 to 2021-10-22 with gaps. Incremental SQL only processes CURRENT_DATE.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "wow_agg_reviews",
+      "text": "One 7-day rolling count per observed aggregation day and sentiment present in that window. DATE_SENTIMENT_ID hashes day then sentiment, matching the mom_agg_reviews bucket key, not its measures. Observed dates span 2009-06-20 to 2021-10-22 with gaps. Incremental runs emit only the latest fact day.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "dim_listings_hosts",
+      "text": "One enriched current row per listing; LISTING_ID copies dim_listings. A left join adds dim_hosts attributes; LISTING_HOST_ID hashes listing ID and matched host ID. UPDATED_AT is the later update of the two records; CREATED_AT is the listing's. HOST_ID repeats across listings; do not join reviews on host ID. Price and booking minimum are non-additive listing attributes.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "metric",
+      "target": "daily_agg_reviews.daily_review_count",
+      "text": "Sum of the precomputed COUNT(*) of retained reviews per observed day and sentiment. Can roll up disjoint day/sentiment buckets.",
+      "sql": "sum(REVIEW_TOTALS)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "fct_reviews",
+      "text": "One review record with non-null REVIEW_TEXT. LISTING_ID, REVIEW_DATE and REVIEW_TEXT form the observed key; REVIEWER_NAME is a display label. Sentiment is positive, neutral or negative. Reviews span 2009-06-20 to 2021-10-22 with gaps. Incremental runs accept only timestamps strictly later than the stored maximum, omitting older or same-timestamp late arrivals.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "field",
+      "target": "daily_agg_reviews.REVIEW_TOTALS",
+      "text": "COUNT(*) of retained review records in this day and sentiment. Additive across disjoint dates and sentiments; absent buckets are not materialized.|sum|daily review count",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "join",
+      "target": "fct_reviews__review_date__dim_dates",
+      "text": "fct_reviews|REVIEW_DATE|dim_dates|DATE_ACTUAL",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "field",
+      "target": "mom_agg_reviews.REVIEW_TOTALS",
+      "text": "COUNT(*) of fact reviews of the row's sentiment dated from AGGREGATION_DATE minus 29 days through AGGREGATION_DATE, inclusive. Overlapping snapshots are not additive over dates.|none|trailing 30-day review count",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "metric",
+      "target": "fct_reviews.review_count",
+      "text": "Count of retained review records: source review rows with non-null review text. Counts reviews, not distinct reviewer names or listings.",
+      "sql": "count(*)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "field",
+      "target": "wow_agg_reviews.WOW",
+      "text": "ROUND(100 * REVIEW_TOTALS / LAG(REVIEW_TOTALS, 6) - 100, 2), within sentiment ordered by AGGREGATION_DATE. Null without 6 prior rows. The offset counts rows, not calendar days; do not sum or average to combine dates or sentiments.|none|7-day review count percent change",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The formula describes a full refresh, not the persisted WOW after an incremental run. The SQL filters to one aggregation date before evaluating LAG. Replaying that branch and replacing the latest date's rows by key leaves WOW NULL for all three sentiments, even though each has thousands of earlier r (query: WITH latest AS (SELECT max(review_date)::date AS d FROM fct_reviews), inc_counts AS (SELECT l.d AS aggregation_date, r.review_sentiment, count(*) AS review_totals FROM latest l JOIN fct_reviews r ON r.review_date::date BETWEEN l.d - 6 AND l.d GROUP BY ALL), inc AS (SELECT *, round(100 * review_total; 3 rows)"
+    },
+    {
+      "id": 25,
+      "kind": "field",
+      "target": "monthly_agg_reviews.REVIEW_TOTALS",
+      "text": "COUNT(*) of retained review records in this calendar year, month and sentiment. Additive across disjoint months and sentiments.|sum|monthly review count",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "join",
+      "target": "daily_agg_reviews__review_date__dim_dates",
+      "text": "daily_agg_reviews|REVIEW_DATE|dim_dates|DATE_ACTUAL",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "field",
+      "target": "dim_listings.PRICE",
+      "text": "Current listed nightly price, parsed as a decimal after stripping '$'. It is not revenue or the price at the time of an earlier review.|none|nightly rate,price per night",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "mom_agg_reviews",
+      "text": "One 30-day rolling count per observed aggregation day and sentiment present in that window. DATE_SENTIMENT_ID hashes day then sentiment, the same bucket key as wow_agg_reviews, not the same measure. Observed dates span 2009-06-20 to 2021-10-22 with gaps. Incremental runs emit only the latest fact day.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "field",
+      "target": "mom_agg_reviews.MOM",
+      "text": "ROUND(100 * REVIEW_TOTALS / LAG(REVIEW_TOTALS, 29) - 100, 2), within sentiment ordered by AGGREGATION_DATE. Null without 29 prior rows. The offset counts rows, not calendar days or previous months; do not sum or average to combine dates or sentiments.|none|30-day review count percent change",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The formula describes a full refresh, not the persisted MOM after an incremental run. The SQL filters to one aggregation date before evaluating LAG. Replaying that branch and replacing the latest date's rows by key leaves MOM NULL for all three sentiments, even though each has thousands of earlier r (query: WITH latest AS (SELECT max(review_date)::date AS d FROM fct_reviews), inc_counts AS (SELECT l.d AS aggregation_date, r.review_sentiment, count(*) AS review_totals FROM latest l JOIN fct_reviews r ON r.review_date::date BETWEEN l.d - 29 AND l.d GROUP BY ALL), inc AS (SELECT *, round(100 * review_tota; 3 rows)"
+    },
+    {
+      "id": 30,
+      "kind": "field",
+      "target": "wow_agg_reviews.REVIEW_TOTALS",
+      "text": "COUNT(*) of fact reviews of the row's sentiment dated from AGGREGATION_DATE minus 6 days through AGGREGATION_DATE, inclusive. Overlapping snapshots are not additive over dates.|none|trailing 7-day review count",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "field",
+      "target": "dim_listings.MINIMUM_NIGHTS",
+      "text": "Current minimum length of a booking for the listing; zero in staging is normalized to one. It is a restriction, not booked nights.|none|minimum stay",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "note",
+      "target": "model",
+      "text": "Review-day series are sparse (722 missing days within the observed range). For a zero-filled daily count, start with dim_dates bounded to the reporting period and left join daily counts (cross with the sentiment domain first for a daily sentiment series). REVIEW_DATE in daily_agg_reviews is DATE, while DATE_ACTUAL is a midnight TIMESTAMP; join on calendar value, not integer DATE_ID. For monthly reporting, reduce the spine to one row per year/month before joining monthly aggregates; joining directly to the day spine by month duplicates totals. Do not interpret missing rolling snapshots as zero.",
+      "sql": "SELECT min(c.DATE_ACTUAL) AS first_review_day,max(c.DATE_ACTUAL) AS last_review_day,count(*) AS calendar_days,count(*) FILTER (WHERE r.REVIEW_DATE IS NULL) AS missing_review_days,typeof(min(c.DATE_ACTUAL)) AS spine_type,typeof(min(r.REVIEW_DATE)) AS daily_type FROM dim_dates c LEFT JOIN (SELECT DISTINCT REVIEW_DATE FROM daily_agg_reviews) r ON c.DATE_ACTUAL=r.REVIEW_DATE WHERE c.DATE_ACTUAL BETWEEN (SELECT min(REVIEW_DATE) FROM daily_agg_reviews) AND (SELECT max(REVIEW_DATE) FROM daily_agg_reviews)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "metric",
+      "target": "monthly_agg_reviews.monthly_review_count",
+      "text": "Sum of the precomputed COUNT(*) of retained reviews per observed calendar year, month and sentiment. Can roll up disjoint month/sentiment buckets.",
+      "sql": "sum(REVIEW_TOTALS)",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 32,
+  "refuted": 2,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 15,
+      "parts": 34,
+      "usd": 0.2267,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 2,
+      "usd": 0.2342,
+      "stopped": null
+    }
+  ],
+  "usd": 0.4609,
+  "model_calls": 17,
+  "programs": true
+}

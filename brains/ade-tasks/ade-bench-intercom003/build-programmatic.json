@@ -1,0 +1,602 @@
+{
+  "project": "intercom",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-intercom003/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-intercom003/programmatic.yaml",
+  "datasets": 39,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "company_tag_history_data",
+      "text": "company_id, tag_id, company_updated_at",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "contact_tag_history_data",
+      "text": "contact_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "stg_intercom__contact_tag_history",
+      "text": "contact_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "conversation_tag_history_data",
+      "text": "conversation_id, tag_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "conversation_contact_history_data",
+      "text": "conversation_id, contact_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "conversation_history_data",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "stg_intercom__contact_tag_history_tmp",
+      "text": "contact_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "contact_company_history_data",
+      "text": "company_id, contact_id, contact_updated_at",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "contact_history_data",
+      "text": "Source history rows for contacts, one row per captured contact record version; `id` identifies the source history row and `id` values are not a count of distinct contact versions. Contact attributes and activity timestamps are state/snapshot values rather than additive measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The project treats source `id` as the contact identifier: the curated model selects `id as contact_id`, and these rows show that value carried through. Calling it merely a source history-row ID misstates the identifier's modeled role. (query: SELECT src.id AS source_id, stg.contact_id AS curated_contact_id FROM main.contact_history_data AS src JOIN main_stg_intercom.stg_intercom__contact_history AS stg ON stg.contact_id = src.id ORDER BY src.id LIMIT 5; 5 rows)"
+    },
+    {
+      "id": 9,
+      "kind": "describe",
+      "target": "company_history_data",
+      "text": "Source history rows for companies, one row per captured company record version; `id` identifies the source history row while `company_id` identifies the company. Company measures such as `user_count`, `session_count`, and `monthly_spend` are point-in-time attributes: do not sum them across history versions.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "This reverses the identifiers used by the project: the curated staging SQL maps source `id` to modeled `company_id` (`id as company_id`), so `id` is used as the company identifier, not merely as a separate history-row ID. Source `company_id` is a distinct value and is not the key used by the curated (query: SELECT src.id AS source_id, src.company_id AS source_company_id, stg.company_id AS curated_company_id FROM main.company_history_data AS src JOIN main_stg_intercom.stg_intercom__company_history AS stg ON stg.company_id = src.id ORDER BY src.id LIMIT 5; 5 rows)"
+    },
+    {
+      "id": 10,
+      "kind": "describe",
+      "target": "conversation_contact_history_data",
+      "text": "Versioned bridge observations linking conversations and contacts, at conversation/contact/update-time grain. A contact may participate in multiple conversations; do not treat `contact_id` alone as the relationship grain.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "conversation_part_history_data",
+      "text": "Conversation-part history at one row per conversation-part ID/version. `conversation_id` groups parts under a conversation; body, author, and timestamps describe the part and should not be aggregated as conversation-level measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "describe",
+      "target": "contact_tag_history_data",
+      "text": "Versioned contact-to-tag association observations at the contact/tag and contact-update timestamp grain. Use both association identifiers when counting memberships; Fivetran active/start/end values track history state.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "admin_data",
+      "text": "Seed/source snapshot of Intercom admins, one row per admin entity (key `id`). These are source-shaped values, including deletion metadata; this is not an event or daily fact table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "Source tag dimension, one row per tag ID. Names are descriptive labels; exclude deleted tags when appropriate using `_fivetran_deleted`.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "conversation_tag_history_data",
+      "text": "Versioned conversation-to-tag bridge observations at conversation/tag/update-time grain. Use the conversation and tag identifiers together for membership counts; history fields indicate the captured association state.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "contact_company_history_data",
+      "text": "Versioned contact-to-company association observations, at the company/contact and contact-update timestamp grain. This is a bridge/history table, not one row per company; Fivetran fields track the captured association state.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "conversation_history_data",
+      "text": "Conversation record history, one row per captured conversation version (conversation ID plus source update time). Conversation status, assignee, read flag, rating, and waiting/snooze timestamps describe that version; repeated versions are not separate conversations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "team_admin_data",
+      "text": "Source bridge assigning admins to teams, one row per admin assignment in this extract. The logical relationship is admin/team membership; `admin_id` is unique in the current data, but that observed uniqueness should not be assumed for future multi-team assignments.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "company_tag_history_data",
+      "text": "Versioned company-to-tag association observations, at the company/tag and company-update timestamp grain. The company and tag identifiers identify the linked entities; Fivetran active/start/end fields describe history state, not a daily series.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "Source team dimension, one row per team ID, with name and Fivetran deletion/sync metadata.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "stg_intercom__company_history_tmp",
+      "text": "Intermediate staging copy of source company-history rows, at source history-row (`id`) grain, before the curated model selects and normalizes fields. `company_id` identifies the company; do not count this copy in addition to the curated staging model.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The source `id` is also the company identifier used by the curated staging model (`id as company_id`), not only a distinct source-history-row key. The output makes the mismatch with the description's claim that source `company_id` identifies the company visible. (query: SELECT src.id AS source_id, src.company_id AS source_company_id, stg.company_id AS curated_company_id FROM main.company_history_data AS src JOIN main_stg_intercom.stg_intercom__company_history AS stg ON stg.company_id = src.id ORDER BY src.id LIMIT 5; 5 rows)"
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "stg_intercom__company_tag_history",
+      "text": "Curated staging projection of versioned company/tag association observations, at company/tag/update-time grain. This is a bridge, not a company entity table; Fivetran history fields track captured membership state.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "stg_intercom__contact_company_history_tmp",
+      "text": "Intermediate staging copy of source contact/company association history rows before normalization; one row per captured association/update-time observation. Not an additional source of relationships to union with the curated model.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "stg_intercom__contact_tag_history",
+      "text": "Curated staging projection of versioned contact/tag association observations at contact/tag/update-time grain. This is a relationship bridge; use the composite association identifiers rather than counting either ID alone.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "stg_intercom__company_history",
+      "text": "Curated staging projection of company history, one row per company record captured in the source (company ID grain in this extract), with normalized company fields and Fivetran history timestamps. `user_count`, `session_count`, and `monthly_spend` are snapshot measures; do not sum versions.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "stg_intercom__contact_history_tmp",
+      "text": "Intermediate staging copy of source-shaped contact history rows at `id` history-row grain before the curated model maps IDs and selects/renames fields. `id` is not the same role as the curated model's natural `contact_id`.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The description says the raw `id` has a different role from curated `contact_id`, but the staging model maps `id as contact_id`. The IDs match exactly in the extract, so `id` is the contact identifier used by the curated model, not a distinct history-row identifier. (query: SELECT tmp.id AS source_id, stg.contact_id AS curated_contact_id FROM main_stg_intercom.stg_intercom__contact_history_tmp AS tmp JOIN main_stg_intercom.stg_intercom__contact_history AS stg ON stg.contact_id = tmp.id ORDER BY tmp.id LIMIT 5; 5 rows)"
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "stg_intercom__contact_tag_history_tmp",
+      "text": "Intermediate staging copy of source contact/tag association rows before normalization, at association/update-time grain. It duplicates the curated staging relation's input population and should not be unioned with it.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "stg_intercom__admin_tmp",
+      "text": "Intermediate staging copy of admin source-shaped rows, one row per source admin (`id` key), retaining fields such as email and Fivetran sync metadata before the curated admin model selects/renames fields. Not a separate entity table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "stg_intercom__admin",
+      "text": "Curated staging projection of the admin source, one row per admin; `admin_id` is the source admin ID cast/renamed from `admin_data.id`. Use this model's string ID consistently when joining to staging models; it is not a second admin population.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "stg_intercom__contact_company_history",
+      "text": "Curated staging projection of versioned contact/company association observations at company/contact/update-time grain. It is a relationship bridge, not a company-grain entity table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "stg_intercom__contact_history",
+      "text": "Curated staging projection of contact history, one row per contact entity in this output, identified by `contact_id`; it renames selected contact attributes and normalizes timestamps from the source-shaped history input. This is a staging copy, not a second contact population.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "describe",
+      "target": "stg_intercom__company_tag_history_tmp",
+      "text": "Intermediate staging copy of company/tag association source rows before normalization, at association/update-time grain. Do not combine counts with the curated staging model.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history_tmp",
+      "text": "contact_id, conversation_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "key",
+      "target": "stg_intercom__team_admin",
+      "text": "admin_id, team_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "key",
+      "target": "stg_intercom__conversation_tag_history",
+      "text": "conversation_id, tag_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "key",
+      "target": "stg_intercom__tag_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "key",
+      "target": "stg_intercom__conversation_part_history",
+      "text": "conversation_part_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "key",
+      "target": "stg_intercom__tag",
+      "text": "tag_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "key",
+      "target": "stg_intercom__conversation_history_tmp",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "key",
+      "target": "stg_intercom__conversation_tag_history_tmp",
+      "text": "conversation_id, tag_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history",
+      "text": "contact_id, conversation_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "key",
+      "target": "stg_intercom__conversation_history",
+      "text": "conversation_id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "key",
+      "target": "stg_intercom__team",
+      "text": "team_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "key",
+      "target": "stg_intercom__conversation_part_history_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "key",
+      "target": "stg_intercom__team_admin_tmp",
+      "text": "admin_id, team_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "key",
+      "target": "stg_intercom__team_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history",
+      "text": "contact_id, conversation_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history_tmp",
+      "text": "contact_id, conversation_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "stg_intercom__team_admin",
+      "text": "Team membership bridge, one row per admin_id\u2013team_id assignment. admin_id is stored as VARCHAR here, while stg_intercom__team_admin_tmp stores it as INTEGER; cast consistently before comparing/joining. This is not the admin entity: admin_id identifies an admin in the admin dimension, and one admin can be assigned to multiple teams.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_contact_history",
+      "text": "Conversation/contact association history, one row per contact\u2013conversation pair at a conversation update time (key: contact_id, conversation_id, conversation_updated_at). The contact_id alone happened to be unique in the small extract but is not the relationship grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_contact_history_tmp",
+      "text": "Raw/intermediate copy of conversation-contact association history, one row per contact\u2013conversation pair and conversation update time (key: contact_id, conversation_id, conversation_updated_at). This _tmp relation is a copy of the curated staging model, not an additional set of associations; contact_id alone is not the grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "stg_intercom__tag",
+      "text": "Tag dimension, one row per tag_id with its name and deletion flag. This curated staging relation is the tag entity; the _tmp table is a raw/intermediate copy with source id named id.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_part_history",
+      "text": "Conversation-part history, one row per conversation part identified by conversation_part_id. Parts are events/records within conversations; conversation_id is not unique. Treat repeated conversation_id values as multiple parts, not duplicate conversations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_tag_history",
+      "text": "Conversation-tag association history, one row per conversation_id\u2013tag_id pair. This is a bridge, not a tag or conversation entity table; aggregate before joining to another one-to-many relation.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "describe",
+      "target": "stg_intercom__tag_tmp",
+      "text": "Raw/intermediate copy of the tag entity, one row per source id (renamed tag_id in the curated staging model), with name, deletion flag, and sync metadata. Do not count it alongside stg_intercom__tag.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "stg_intercom__team",
+      "text": "Team dimension, one row per team_id with name and deletion flag. This curated staging relation is the team entity; team_tmp is its raw/intermediate copy.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_history",
+      "text": "Conversation version history, one row per conversation_id and updated_at version. Multiple rows per conversation_id represent successive states; use _fivetran_active to select the current version rather than counting all versions as separate conversations.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_history_tmp",
+      "text": "Raw/intermediate copy of conversation version history, one row per source id and updated_at version. id is the source conversation identifier corresponding to conversation_id in the curated staging model; multiple versions for one conversation are expected. Do not combine its rows with the curated copy.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "stg_intercom__team_admin_tmp",
+      "text": "Raw/intermediate copy of team membership assignments, one row per admin_id\u2013team_id pair. admin_id is INTEGER here but VARCHAR in stg_intercom__team_admin; cast consistently for comparison/joining. This is an assignment bridge, not the admin entity, and must not be counted with the curated copy.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "stg_intercom__team_tmp",
+      "text": "Raw/intermediate copy of the team entity, one row per source id (renamed team_id in the curated staging model), with name, deletion flag, and sync metadata. Do not count it alongside stg_intercom__team.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_tag_history_tmp",
+      "text": "Raw/intermediate copy of conversation-tag associations, one row per conversation_id\u2013tag_id pair (with source update metadata). tag_id alone is not the relationship grain; do not combine counts with the curated staging copy.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "describe",
+      "target": "stg_intercom__conversation_part_history_tmp",
+      "text": "Raw/intermediate copy of conversation-part history, one row per source part id (id; renamed to conversation_part_id in the curated staging model). Do not combine with the curated copy when counting parts.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    }
+  ],
+  "kept": 59,
+  "refuted": 4,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 25,
+      "parts": 33,
+      "usd": 0.0424,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 14,
+      "parts": 30,
+      "usd": 0.0197,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 4,
+      "usd": 0.0351,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0972,
+  "model_calls": 53,
+  "programs": true
+}

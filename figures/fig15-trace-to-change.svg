@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 660" width="1100" height="660" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">From a trace to a kept change</title><desc id="d">A loop of five steps: run one task in one setting; keep the trace and the record; detect trouble with rules and blame one part; make one change to one part only; rerun the same tasks and compare. A change is kept only if the gain is larger than the run-to-run spread. One change means a statement in the brain, or one of nine parts of the harness: prompt, graph, tool definitions, tool set, context handling, brain use, model per role, sandbox, budget. Four guards apply.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="660" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">From a trace to a kept change</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<text x="40" y="84" font-size="14" fill="#5C6157" text-anchor="start">A run leaves a trace. Rules read it first. One part changes at a time. The environment's own check decides.</text>
+<rect x="40" y="120" width="176" height="84" rx="10" fill="#ECEFDF" stroke="#8A9A5B" stroke-width="1.8"/>
+<text x="128.0" y="157.815" font-size="13.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Run</text>
+<text x="128.0" y="175.635" font-size="13.5" fill="#2B2B28" text-anchor="middle">one task, one setting</text>
+<rect x="250" y="120" width="176" height="84" rx="10" fill="#ECEFDF" stroke="#8A9A5B" stroke-width="1.8"/>
+<text x="338.0" y="157.815" font-size="13.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Trace and record</text>
+<text x="338.0" y="175.635" font-size="13.5" fill="#2B2B28" text-anchor="middle">steps, cost, verdict</text>
+<line x1="216" y1="162" x2="248" y2="162" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<rect x="460" y="120" width="176" height="84" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.8"/>
+<text x="548.0" y="157.815" font-size="13.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Detect and blame</text>
+<text x="548.0" y="175.635" font-size="13.5" fill="#2B2B28" text-anchor="middle">rules, then a diff</text>
+<line x1="426" y1="162" x2="458" y2="162" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<rect x="670" y="120" width="176" height="84" rx="10" fill="#EEF0D8" stroke="#6B7A2A" stroke-width="1.8"/>
+<text x="758.0" y="157.815" font-size="13.5" fill="#2B2B28" text-anchor="middle" font-weight="700">One change</text>
+<text x="758.0" y="175.635" font-size="13.5" fill="#2B2B28" text-anchor="middle">to one part only</text>
+<line x1="636" y1="162" x2="668" y2="162" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<rect x="880" y="120" width="176" height="84" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="968.0" y="157.815" font-size="13.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Rerun and compare</text>
+<text x="968.0" y="175.635" font-size="13.5" fill="#2B2B28" text-anchor="middle">same tasks, paired</text>
+<line x1="846" y1="162" x2="878" y2="162" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<path d="M 968 204 L 968 244 L 128 244 L 128 208" fill="none" stroke="#1E4D2B" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#a1)"/>
+<rect x="246" y="232" width="608" height="24" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1.0"/>
+<text x="550" y="249" font-size="13" fill="#1E4D2B" text-anchor="middle" font-weight="700">kept only if the gain is larger than the run-to-run spread; otherwise discarded</text>
+<text x="40" y="296" font-size="15" fill="#2B2B28" text-anchor="start" font-weight="700">One change means one of these</text>
+<rect x="40" y="310" width="330" height="170" rx="10" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="205" y="338" font-size="15" fill="#2B2B28" text-anchor="middle" font-weight="700">The brain</text>
+<text x="205" y="368.0" font-size="13.5" fill="#2B2B28" text-anchor="middle">one statement added,</text>
+<text x="205" y="385.55" font-size="13.5" fill="#2B2B28" text-anchor="middle">repaired or retired</text>
+<text x="205" y="420.0" font-size="12.5" fill="#5C6157" text-anchor="middle">proposed by the learning or refresh loop,</text>
+<text x="205" y="436.25" font-size="12.5" fill="#5C6157" text-anchor="middle">admitted only by its own check</text>
+<rect x="400" y="310" width="660" height="170" rx="10" fill="#EEF0D8" stroke="#6B7A2A" stroke-width="1.8"/>
+<text x="730" y="338" font-size="15" fill="#2B2B28" text-anchor="middle" font-weight="700">The harness</text>
+<rect x="420" y="352" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="518.0" y="371.55" font-size="13" fill="#2B2B28" text-anchor="middle">prompt</text>
+<rect x="630" y="352" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="728.0" y="371.55" font-size="13" fill="#2B2B28" text-anchor="middle">graph</text>
+<rect x="840" y="352" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="938.0" y="371.55" font-size="13" fill="#2B2B28" text-anchor="middle">tool definitions</text>
+<rect x="420" y="392" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="518.0" y="411.55" font-size="13" fill="#2B2B28" text-anchor="middle">tool set</text>
+<rect x="630" y="392" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="728.0" y="411.55" font-size="13" fill="#2B2B28" text-anchor="middle">context handling</text>
+<rect x="840" y="392" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="938.0" y="411.55" font-size="13" fill="#2B2B28" text-anchor="middle">brain use</text>
+<rect x="420" y="432" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="518.0" y="451.55" font-size="13" fill="#2B2B28" text-anchor="middle">model per role</text>
+<rect x="630" y="432" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="728.0" y="451.55" font-size="13" fill="#2B2B28" text-anchor="middle">sandbox</text>
+<rect x="840" y="432" width="196" height="30" rx="6" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.2"/>
+<text x="938.0" y="451.55" font-size="13" fill="#2B2B28" text-anchor="middle">budget</text>
+<rect x="40" y="508" width="1020" height="84" rx="10" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.4"/>
+<text x="60" y="536" font-size="14" fill="#2B2B28" text-anchor="start" font-weight="700">Guards</text>
+<text x="150" y="536.0" font-size="13" fill="#2B2B28" text-anchor="start">Development tasks only</text>
+<text x="150" y="558.75" font-size="13" fill="#2B2B28" text-anchor="start">Test set every few rounds, held-out set once</text>
+<text x="560" y="536.0" font-size="13" fill="#2B2B28" text-anchor="start">The part that proposes a change never grades it</text>
+<text x="560" y="558.75" font-size="13" fill="#2B2B28" text-anchor="start">Every kept change is a commit with its records</text>
+<text x="550" y="632" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">A trace says where to look. Only a rerun says whether the change helped.</text>
+</svg>

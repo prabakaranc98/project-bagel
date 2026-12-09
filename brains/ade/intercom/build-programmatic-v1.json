@@ -1,0 +1,280 @@
+{
+  "project": "intercom",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/intercom/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/intercom/programmatic.yaml",
+  "datasets": 13,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "company_tag_history_data",
+      "text": "company_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "company_history_data",
+      "text": "company_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "contact_history_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "contact_company_history_data",
+      "text": "contact_id, company_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "team_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "admin_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "team_admin_data",
+      "text": "admin_id, team_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "contact_tag_history_data",
+      "text": "contact_id, contact_updated_at, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "conversation_history_data",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "conversation_part_history_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "tag_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "key",
+      "target": "conversation_tag_history_data",
+      "text": "conversation_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "key",
+      "target": "conversation_contact_history_data",
+      "text": "conversation_id, contact_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "join",
+      "target": "team_admin_data__team_id__team_data",
+      "text": "team_admin_data|team_id|team_data|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "join",
+      "target": "team_admin_data__admin_id__admin_data",
+      "text": "team_admin_data|admin_id|admin_data|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "team_admin_data",
+      "text": "One admin\u2013team membership mapping per `admin_id` and `team_id`, plus deletion/sync metadata. This is a bridge; admins can map to multiple teams and teams to multiple admins. Counts of mapping rows are memberships, not counts of admins or teams.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "admin_data",
+      "text": "One row per Intercom admin (employee); `id` is the admin entity key. This is a current admin lookup, not an event/fact table; `_fivetran_deleted` is a deletion flag, and the name/email values may be source-encoded.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "contact_tag_history_data",
+      "text": "One contact\u2013tag association version per `contact_id`, `contact_updated_at`, and `tag_id`. This is a bridge/history table; do not count its rows as distinct contacts or tags without deduplicating the intended association/version grain.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "conversation_tag_history_data",
+      "text": "One conversation\u2013tag association record per `conversation_id` and `tag_id`, with conversation update and Fivetran active/window metadata. This is a bridge, not a tag or conversation entity table; do not count its rows as conversations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "company_tag_history_data",
+      "text": "One company\u2013tag association record per `company_id` and `tag_id` (the source includes update and Fivetran history metadata). This is a bridge, not a company entity table; repeated company or tag IDs are expected at scale. Join its `company_id` to the company's `company_id` only after checking unmatched IDs.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "conversation_history_data",
+      "text": "One version/snapshot of a conversation per `id` and `updated_at`; `id` identifies the conversation and can repeat across historical versions. State, read status, rating, waiting/snooze and assignment-related fields represent conversation state at the version, not additive events. The conversation-enhanced SQL selects `coalesce(_fivetran_active, true)` rows for latest-state enrichment.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "contact_company_history_data",
+      "text": "One contact\u2013company association record per `contact_id` and `company_id`, with contact update and Fivetran history metadata. It is a bridge table, not a company dimension; either endpoint can repeat. The company-side field is a company identifier, not a contact or history-row identifier.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "One tag entity per `id`; `id` is the tag key. `_fivetran_deleted` flags deleted tags. Tag names are descriptive attributes, not guaranteed unique identifiers.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "conversation_contact_history_data",
+      "text": "One conversation\u2013contact association record per `conversation_id` and `contact_id`, with conversation update and Fivetran history metadata. It is a bridge table; either identifier may repeat across rows, and its row count is not a conversation count.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "One team entity per `id`; `id` is the team key. `name` is descriptive, and `_fivetran_deleted` marks deleted teams.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "conversation_part_history_data",
+      "text": "One conversation part/event per `id`; `created_at` is its event time. Aggregate active part records by conversation for the SQL model's part, assignment and reopen counts. Counts are additive only across disjoint parts/conversations, not repeated history versions.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "company_history_data",
+      "text": "One company row per `company_id` in this extract. `company_id` is the company key used by the models; `id` is a distinct record/source identifier, not the company join key. Fivetran columns retain history metadata. Spend, user and session counts are company-level snapshots, not additive events.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "contact_history_data",
+      "text": "One contact record per `id` in this extract. `id` is the contact entity identifier used by models. Profile attributes and behavioral flags are contact-level state, not additive measures; use active rows for latest state.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 28,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 13,
+      "parts": 28,
+      "usd": 0.0279,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0126,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0405,
+  "model_calls": 22,
+  "programs": true
+}

@@ -1,0 +1,44 @@
+{
+  "tasks": 1,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "conversation_part_history_data",
+      "text": "Intercom conversation-part history is event/part-grain: each row is a captured part record identified by `id`, and `conversation_id` repeats across a conversation's parts. The table also carries Fivetran active/history metadata. Aggregate part rows by `conversation_id` before combining them with conversation-grain records or metrics.",
+      "sql": "",
+      "by": "improver",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "conversation_history_data",
+      "text": "Conversation history stores multiple snapshots per conversation (`id`), distinguished by `updated_at`; `created_at` is the conversation's creation time and is repeated across snapshots. Use the active snapshot for current-state attributes, and do not count history rows as distinct conversations.",
+      "sql": "",
+      "by": "improver",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "note",
+      "target": "conversation_part_history_data",
+      "text": "Part-level counts and timestamps should be aggregated to one row per `conversation_id` before joining to conversation-level attributes; summing or counting after a raw join can multiply conversation-grain values. `id` identifies an individual part, not a conversation.",
+      "sql": "SELECT conversation_id, count(*) AS part_rows, count(DISTINCT id) AS distinct_part_ids FROM conversation_part_history_data GROUP BY conversation_id HAVING count(*) > 1 AND count(*) = count(DISTINCT id)",
+      "by": "improver",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "note",
+      "target": "conversation_history_data",
+      "text": "For current conversation-level metrics, select the Fivetran-active conversation snapshot before joining to part aggregates; historical snapshot rows repeat the same conversation and must not be counted as separate conversations. Keep conversation `created_at` as the stable creation timestamp rather than treating each `updated_at` snapshot as a new conversation.",
+      "sql": "SELECT id, count(*) AS snapshot_rows, count(*) FILTER (WHERE _fivetran_active) AS active_rows, count(DISTINCT created_at) AS creation_timestamps FROM conversation_history_data GROUP BY id HAVING count(*) > 1 AND count(*) FILTER (WHERE _fivetran_active) = 1 AND count(DISTINCT created_at) = 1",
+      "by": "improver",
+      "refuted": ""
+    }
+  ],
+  "kept": 4,
+  "refuted": 0,
+  "usd": 0.0174
+}

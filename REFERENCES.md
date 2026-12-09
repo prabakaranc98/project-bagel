@@ -67,7 +67,7 @@ abstract.*
 ### 1.6 Others, in one line each
 | Benchmark | What it adds | Read status |
 |---|---|---|
-| DABstep (Adyen) | 450 payment-analysis questions with domain documentation; used by the Context Layer paper and by DS-STAR | Described by two sources that used it |
+| DABstep (Adyen) | 450 payment-analysis questions with domain documentation, and 10 development questions with answers; used by the Context Layer paper and by DS-STAR | Used 2026-12-08: data and the scorer downloaded and read; the dataset card's licence field read. Of the questions, only the 36 for development were read. Harbor's adapter for it: README and templates read, code read in part. MotherDuck's open project for it: README read; its inferred answers are used by our judge and were not read by us |
 | DiscoveryBench (Allen Institute for AI) | Scores the search for and checking of hypotheses in datasets; a hypothesis is a context, variables and a relation | Abstract and review excerpts |
 | InsightBench (ServiceNow) | Business analytics end to end: ask questions, interpret, summarize insights | Abstract excerpt |
 | AssetOpsBench (IBM) | Agents for plant asset maintenance over sensor data, failure modes and work orders; 141 scenarios | Abstract and README excerpt |
@@ -104,6 +104,16 @@ public listing.
 | [context-ontology-accelerator](https://github.com/aws/context-ontology-accelerator) (AWS) | An ontology-based semantic context layer for agents | Apache-2.0 | Listing only |
 | Agents Schema (dbt Labs) and Fivetran's [Context Layer](https://fivetran.com/docs/context-layer) | A standard that makes one warehouse schema the shared context for agents; in public preview | Not checked | Search summary only |
 
+**Projects that model actions as well as meaning.** Found on 2026-12-06 for [FRAMING.md](FRAMING.md) section 11.
+
+| Project | What it says it does | Read status |
+|---|---|---|
+| Palantir Foundry Ontology. https://palantir.com/docs/foundry/ontology/overview/ | Semantic elements (objects, properties, links) and kinetic elements (actions, functions, dynamic security); a language, an engine and a toolchain. Closed | Search summary of the documentation only |
+| Semantica | An open-source layer that ingests enterprise data and builds a context graph; one write-up says it models objects, relationships, rules and actions | Search summary only |
+| NVIDIA Auto Ontology | A semantic, graph-based layer over relational sources, with a tool server. No actions, in what the summary shows | Search summary only |
+| ibl.ai Agentic Ontology | A self-hosted layer serving databases and other systems to agents, with roles, named operations and an audit trail | Search summary of the vendor's own post |
+| Open Ontology SDK | One developer's early project to bring ontology-driven orchestration to open source | Search summary only |
+
 **What this means for us.**
 
 - **Building and serving a brain is not new.** At least four open-source projects do it, and ktx is close to our whole idea for analytics.
@@ -112,7 +122,8 @@ public listing.
   - evidence and a runnable test attached to every statement;
   - data-engineering work, since ktx is read-only;
   - discovery beyond finding and defining, meaning explaining, predicting and exploring.
-- **Proposed, not decided:** make our harness the place where any brain is tested, with ktx as one of the brains under test beside a hand-written one and our own. That is a different contribution from one more context layer.
+- **Decided since:** we build our own setup. These projects are comparisons at most, never dependencies.
+- **Why build anyway:** our definition is wider (constraints, dynamics, engineering and inquiry) and every statement is tested. That reasoning is a claim to validate, not a result.
 - **Unread parts could change this.** Reading the ktx repository and documentation is the first item in the reading order below.
 
 ## 4. Papers and position statements
@@ -130,7 +141,66 @@ public listing.
 | Farid and Shafiee, *LLM-Based Agentic AI in Manufacturing: A Scoping Review*, preprint 2026. https://www.preprints.org/manuscript/202610.2479 | "Shared manufacturing data and benchmarks" is its first research priority; 92 of 164 studies used synthetic or author-built data | Abstract and §7.2 |
 | *Automatic Metadata Extraction for Text-to-SQL*. https://arxiv.org/abs/2505.19988 | Metadata from profiling alone already helps text-to-SQL | Abstract excerpt |
 
-Tools for representing a brain, with read status, are in [FRAMING.md](FRAMING.md) section 7.
+| Gupta and Garg, *AI's trillion-dollar opportunity: Context graphs*, Foundation Capital, December 2025. https://ashugarg.substack.com/p/ais-trillion-dollar-opportunity-context | Decision traces: systems record what changed and rarely why. A critique: fidelity is the hard part, not storage | Search summary only |
+| Pang and Sayama, *Business World Model*. https://arxiv.org/pdf/2606.10044 | A world model for organizations in which agents test actions and estimate effects under constraints | Search summary only |
+| *From Business Events to Auditable Decisions: Ontology-Governed Graph Simulation*. https://arxiv.org/pdf/2604.08603 | Event-driven simulation over an enterprise ontology | Search summary only |
+| CascadeBench study. https://arxiv.org/html/2605.12178v1 | Enterprise world models trained offline degrade when configurations shift; proposes "discovery agents" that recover dynamics at run time | Search summary only |
+| boringdata, *Boring Semantic Layer*. https://github.com/boringdata/boring-semantic-layer (MIT). Posts: https://juhache.substack.com/p/boring-semantic-layer-mcp and https://juhache.substack.com/p/building-a-boring-chat-bi-agent | A light semantic layer on Ibis with an MCP server and an agent: `list_models`, `get_model`, `get_time_range`, `query_model`, `get_documentation`. No raw SQL. No accuracy numbers given | README and two posts read, 2026-12-08, through a reader |
+| *Harbor Adapters and Harbor-Index*. https://arxiv.org/abs/2609.04298, and https://github.com/harbor-framework/harbor (Apache-2.0) | The runner behind data-eng-bench. A task format, 85 adapters, a trajectory format, skills for handing context to an agent, custom agents | Abstract; README; six documentation pages; file listing |
+| Zhang et al., *Agentic Context Engineering*, ICLR 2026. https://arxiv.org/abs/2510.04618 | Contexts grown by small structured updates; "context collapse" when a model rewrites the whole context | Search summary only |
+| Graphiti, the temporal graph library from Zep. https://github.com/getzep/graphiti | Contradicted facts are invalidated with timestamps and kept; two timelines per fact | Search summary only |
+| *LongMemEval* (https://arxiv.org/pdf/2410.10813), Memora, and *MEME* (https://arxiv.org/html/2605.12477) | Benchmarks for memory that updates, for chat assistants. MEME tests dependent facts after an update | Search summary only |
+| Slite, *What is a Company Brain?* https://slite.com/learn/company-brain | Where the term came from; what a company brain must do | Article, in part |
+| Vectorize, *How to Build a Company Brain for AI Agents*. https://vectorize.io/articles/how-to-build-company-brain | Four layers: ingestion, consolidation, retrieval, action; quotes Colrows on a typed, versioned semantic graph | Article, in part |
+
+**Position on where analytics is going.** Read on 2026-12-08 for the talk.
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| Shankar, *What Happens to Data Analytics After AGI?*, Full Stack Data Lab, 30 November 2026. https://fsdatalab.github.io/blog/analytics-after-agi/ | Three steps in which agents execute, then decide, then direct. The line between a semantic layer (deterministic, compiles to SQL) and a context layer (informal knowledge and skills). Testing the jobs that build the context layer is named an open problem. Notes are in [presentation/references.md](presentation/references.md) | Read in full. Its 32 cited sources are not read |
+
+**Semantic layers for agents on dbt projects.** Read on 2026-12-09, after asking whether dbt recommends a layer for ADE-bench. None of the three is independent: dbt Labs wrote two, and a Fivetran employee wrote the third. None tests a layer on ADE-bench itself.
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| Kohlleffel, *What a dbt project is worth to an AI agent*, Fivetran, 24 September 2026. https://www.fivetran.com/blog/what-a-dbt-project-is-worth-to-an-agent | Five interfaces to one dbt project, 25 join questions and 10 "why" questions on 4 demo retail tables, Haiku 4.5 and Opus 5, 3 runs each. "The Semantic Layer was the only interface that brought both models to 0 wrong answers." With the docs available but not required, Haiku "consulted the documentation only 0.09 times per run"; required, it made 0 errors. The Semantic Layer could not fix a reasoning error on "why" questions. Not ADE-bench | Read in part, through the fetch tool's extraction; the cost charts were not extracted; quotes not checked by eye |
+| Ganz and Perigaud, *Semantic Layer vs. Text-to-SQL: 2026 Benchmark Update*, dbt Labs, 7 April 2026. https://docs.getdbt.com/blog/semantic-layer-vs-text-to-sql-2026 | 11 questions × 20 runs. After 3 dbt models were added: Semantic Layer 98.2% (Sonnet 4.6) and 100% (GPT-5.3 Codex), against 90.0% and 84.1% for text-to-SQL. On the original schema both were lower, and questions needing many entity hops scored 0% through MetricFlow. The layer says it cannot answer rather than returning wrong data | Read in part, through the fetch tool's extraction; quotes not checked by eye |
+| Ganz, *What data agent benchmarks do and don't tell us*, dbt Roundup, 17 May 2026. https://roundup.getdbt.com/p/what-data-agent-benchmarks-do-and | ADE-bench "is not an iterated game - it's a series of disconnected tasks." "Organizational context and memories improve their output, but we don't have any great mechanisms for tracking them." No recommendation to build a layer for ADE-bench | Read in part, through the fetch tool's extraction |
+| dbt Labs, *Building a better data agent benchmark* (ADE-bench write-up). https://docs.getdbt.com/blog/building-a-better-data-agent-benchmark | The biggest gains "were unlikely to come from better models, but from more context". A sandboxed benchmark "will always be incomplete" without business context; teams should run it on their own project and context | Read in part (saved copy, 2026-12-06) |
+
+**How data agents at companies use a layer.** Read on 2026-12-09 for the talk's "who uses what" slide. Every page went through a fetch tool's extraction, so every row is read in part, and quotes are to be checked on the live page before they are quoted. Full table: the talk's source notes.
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| OpenAI, *Inside our in-house data agent*, 29 Jan 2026. https://openai.com/index/inside-our-in-house-data-agent/ | Metadata, lineage, curated descriptions, Codex-derived table definitions, docs with metric definitions, memory; a daily offline pipeline; retrieval, then SQL | Read in part (an earlier full read is recorded above) |
+| Anthropic, *How Anthropic enables self-service data analytics with Claude*, 3 Jun 2026. https://claude.com/blog/how-anthropic-enables-self-service-data-analytics-with-claude | Semantic layer as "the mandatory default path"; skills in one repo with CI; an agent opens PRs every few hours; ~95% fell to ~65% in a month without upkeep | Read in part |
+| Analytics at Meta, *Inside Meta's home-grown AI analytics agent*, 30 Mar 2026. https://medium.com/@AnalyticsAtMeta/inside-metas-home-grown-ai-analytics-agent-4ea6779acfb3 | Query history processed by offline LLMs; Cookbooks linking semantic models, metric definitions and examples; memories from feedback | Read in part, through Medium's feed (the page returned 403) |
+| Meta Engineering, agents for warehouse data access, 13 Aug 2025. https://engineering.fb.com/2025/08/13/data-infrastructure/agentic-solution-for-warehouse-data-access/ | Data-access requests, not analytics | Read in part |
+| Ramp, *Meet Ramp Research*. https://engineering.ramp.com/post/meet-ramp-research | Domain owners' docs in a file system; "update context, run tests, and confirm improvements" | Read in part; date from a search listing |
+| Replit, data connectors, 19 Nov 2025. https://replit.com/blog/data-connectors | No published semantic layer; the agent explores the schema | Read in part |
+| Hex docs, Threads and Context Sync. https://learn.hex.tech/docs/explore-data/threads | "Heavily prioritizes semantic models and endorsed data sources"; context synced from a repo | Read in part (product pages returned 429) |
+| Databricks, Genie knowledge store. https://docs.databricks.com/en/genie/knowledge-store | Keys "automatically saved as join relationships"; trusted assets; suggestions mined from feedback | Read in part |
+| Snowflake, semantic views and verified query repository. https://docs.snowflake.com/en/user-guide/views-semantic/overview | Semantic view plus verified queries; Autopilot drafts | Read in part |
+| Omni, *Improving AI quality with context*, 25 Feb 2026. https://omni.co/blog/improving-ai-quality-with-context | Semantic layer plus AI context at four levels; edits guided by usage | Read in part |
+
+**Context in a streaming data stack.** Read on 2026-12-09 for one slide that marks our two layers on a vendor's architecture. A vendor explainer, not evidence for our claims.
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| Aquino and Scapicchio, *What is a streamhouse?*, IBM Think, 22 October 2026. https://www.ibm.com/think/topics/streamhouse | A data flow from sources through processing to "Add business context" and then to "AI agents, applications, dashboards and reports". Metadata describes "origin, ownership, meaning and permitted uses"; "consistent business definitions" travel with the data. We read the metadata as our context layer and the definitions as our semantic layer; the page never says "semantic layer". Its figure labels "MCP, API, SQL"; its text does not mention MCP. Streaming freshness is outside what our benchmarks test | Read in full through a fetch tool; the figure seen as an image |
+
+**Agent harnesses.** Read on 2026-12-06 for the lean agent kit ([DESIGN.md](DESIGN.md) section 18).
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| Zeng et al., *Freehand: The Bitter Lesson Comes to Agent Harnesses*, Microsoft Research, 2026. https://arxiv.org/abs/2612.02442, and https://github.com/microsoft/FreeHand (MIT) | A harness reduced to a prompt of about 200 words, one `bash` tool and a context the model prunes itself, with a meter for context, cost and time. Its authors report the highest score at the lowest cost in 11 settings with frontier models, and the reverse order with three smaller models. It has no sandbox. It ships a Harbor integration | README in full; repository file listing. Paper not read. Numbers not checked by us |
+| LangChain, *Deep Agents overview*. https://docs.langchain.com/oss/python/deepagents/harness | The pattern our words come from: tools, a virtual file system with backends, skills on demand, memory from `AGENTS.md`, summarization and offloading, subagents through a `task` tool, and a planning tool that became opt-in in version 0.7 | Page read in part |
+| Microsoft Agent Framework, harness. https://learn.microsoft.com/agent-framework/agents/harness | A second Microsoft harness with shell and file access, approval flows and context management | Search summary only |
+| Agrawal et al., *GEPA: Reflective Prompt Evolution*. https://arxiv.org/abs/2507.19457 | Prompts improved by a model that reads traces and feedback, with candidates kept when each is best on some task | From our own notes. Paper not read for this project |
+
+How others define "company brain", "context layer" and related words is in [BRAIN.md](BRAIN.md)
+section 3. Tools for representing a brain, with read status, are in [FRAMING.md](FRAMING.md)
+section 7.
 
 ## 5. Reading order
 
@@ -147,6 +217,13 @@ Tools for representing a brain, with read status, are in [FRAMING.md](FRAMING.md
 - [getnao/nao](https://github.com/getnao/nao)
 - [aws/context-ontology-accelerator](https://github.com/aws/context-ontology-accelerator)
 - [Fivetran Context Layer](https://fivetran.com/docs/context-layer)
+
+- [microsoft/FreeHand](https://github.com/microsoft/FreeHand), with search results from [ai-tldr.dev](https://ai-tldr.dev/releases/microsoft-freehand-agent-harness/) and [emergent.sh](https://emergent.sh/news/microsoft-freehand-agent-harness-cuts-cost-49)
+- [Deep Agents harness page](https://docs.langchain.com/oss/python/deepagents/harness) and [langchain-ai/deepagents](https://github.com/langchain-ai/deepagents)
+- [Microsoft Agent Framework harness](https://learn.microsoft.com/agent-framework/agents/harness)
+- [What Happens to Data Analytics After AGI?](https://fsdatalab.github.io/blog/analytics-after-agi/), given to us as a reference on 2026-12-08
+- [Palantir Ontology overview](https://palantir.com/docs/foundry/ontology/overview/) and [the Ontology system](https://palantir.com/docs/foundry/architecture-center/ontology-system/)
+- [Semantica write-up](https://themenonlab.blog/blog/semantica-open-source-palantir-alternative-ai-agents), [ibl.ai post](https://ibl.ai/blog/palantir-ontology-alternative-self-hosted), [Open Ontology SDK post](https://levelup.gitconnected.com/why-im-building-an-open-ontology-sdk-and-what-palantir-got-right-about-ai-orchestration-b68830a6b41f)
 
 Earlier sources in this file were retrieved the same day with Firecrawl, before we set the
 rule to use the built-in web search only.

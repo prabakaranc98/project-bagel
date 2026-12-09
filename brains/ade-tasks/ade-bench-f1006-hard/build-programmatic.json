@@ -1,0 +1,1192 @@
+{
+  "project": "f1",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-f1006-hard/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-f1006-hard/programmatic.yaml",
+  "datasets": 67,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "src_seasons",
+      "text": "year",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "src_position_descriptions",
+      "text": "position_text",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "src_pit_stops",
+      "text": "raceId, driverId, stop",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "src_lap_times",
+      "text": "raceId, driverId, lap",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "join",
+      "target": "src_pit_stops__driverid__src_drivers",
+      "text": "src_pit_stops|driverId|src_drivers|driverId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "join",
+      "target": "src_races__circuitid__src_circuits",
+      "text": "src_races|circuitId|src_circuits|circuitId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "join",
+      "target": "src_qualifying__raceid__src_races",
+      "text": "src_qualifying|raceId|src_races|raceId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "join",
+      "target": "src_driver_standings__raceid__src_races",
+      "text": "src_driver_standings|raceId|src_races|raceId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "join",
+      "target": "src_constructor_results__raceid__src_races",
+      "text": "src_constructor_results|raceId|src_races|raceId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "join",
+      "target": "src_pit_stops__raceid__src_races",
+      "text": "src_pit_stops|raceId|src_races|raceId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "join",
+      "target": "src_driver_standings__driverid__src_drivers",
+      "text": "src_driver_standings|driverId|src_drivers|driverId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "join",
+      "target": "src_qualifying__driverid__src_drivers",
+      "text": "src_qualifying|driverId|src_drivers|driverId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "join",
+      "target": "src_qualifying__constructorid__src_constructors",
+      "text": "src_qualifying|constructorId|src_constructors|constructorId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "join",
+      "target": "src_constructor_results__constructorid__src_constructors",
+      "text": "src_constructor_results|constructorId|src_constructors|constructorId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "join",
+      "target": "src_constructor_standings__raceid__src_races",
+      "text": "src_constructor_standings|raceId|src_races|raceId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "join",
+      "target": "src_constructor_standings__constructorid__src_constructors",
+      "text": "src_constructor_standings|constructorId|src_constructors|constructorId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "join",
+      "target": "src_lap_times__raceid__src_races",
+      "text": "src_lap_times|raceId|src_races|raceId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "join",
+      "target": "src_results__raceid__src_races",
+      "text": "src_results|raceId|src_races|raceId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "join",
+      "target": "src_results__driverid__src_drivers",
+      "text": "src_results|driverId|src_drivers|driverId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "join",
+      "target": "src_lap_times__driverid__src_drivers",
+      "text": "src_lap_times|driverId|src_drivers|driverId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "join",
+      "target": "src_results__constructorid__src_constructors",
+      "text": "src_results|constructorId|src_constructors|constructorId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "join",
+      "target": "src_results__statusid__src_status",
+      "text": "src_results|statusId|src_status|statusId",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "join",
+      "target": "src_races__year__src_seasons",
+      "text": "src_races|year|src_seasons|year",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "src_position_descriptions",
+      "text": "One row per position_text code, mapping that code to its descriptive label.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "src_circuits",
+      "text": "One row per circuit, identified by circuitId; this is a circuit lookup with location, coordinates, elevation, and source URL.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "src_driver_standings",
+      "text": "One row per driver's championship standing after a race (raceId, driverId). points, position, and wins describe the cumulative championship state at that round, not per-race increments.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "src_races",
+      "text": "One row per race event, keyed by raceId; includes season year and round, circuit, race date/time, and scheduled session dates/times.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "src_constructor_standings",
+      "text": "One row per constructor's championship standing after a race (raceId, constructorId). points, position, and wins describe the cumulative championship state at that round, not per-race increments.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "src_drivers",
+      "text": "One row per driver, keyed by driverId; driver identity and profile attributes.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "src_results",
+      "text": "One row per driver/constructor entry in a race, keyed by resultId; records race outcome, points, laps, grid/position, timing, fastest-lap details, and status.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "src_status",
+      "text": "One row per result status code (statusId), mapping it to a status label.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "src_qualifying",
+      "text": "One row per driver entry in a race qualifying session, identified by qualifyId; records constructor, grid number, finishing qualifying position, and Q1/Q2/Q3 times.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "describe",
+      "target": "src_lap_times",
+      "text": "One row per driver per race lap (raceId, driverId, lap); position and recorded lap time/milliseconds are lap-level observations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "describe",
+      "target": "src_constructor_results",
+      "text": "One row per constructor in a race (raceId, constructorId); constructorResultsId identifies the source record. points is the points awarded to that constructor for that race.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "describe",
+      "target": "src_constructors",
+      "text": "One row per constructor, keyed by constructorId; a constructor identity and attributes lookup.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "describe",
+      "target": "src_pit_stops",
+      "text": "One row per driver's numbered pit stop in a race (raceId, driverId, stop); lap and stop time/duration/milliseconds describe that event.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "describe",
+      "target": "src_seasons",
+      "text": "One row per championship season year; url is the season reference.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "key",
+      "target": "stg_f1_dataset__seasons",
+      "text": "year",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "key",
+      "target": "stg_f1_dataset__pit_stops",
+      "text": "race_id, driver_id, stop",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "key",
+      "target": "stg_f1_dataset__lap_times",
+      "text": "race_id, driver_id, lap",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "join",
+      "target": "stg_f1_dataset__constructor_results__raceid__stg_f1_dataset__races",
+      "text": "stg_f1_dataset__constructor_results|raceId|stg_f1_dataset__races|race_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "join",
+      "target": "stg_f1_dataset__races__race_year__stg_f1_dataset__seasons",
+      "text": "stg_f1_dataset__races|race_year|stg_f1_dataset__seasons|year",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "join",
+      "target": "stg_f1_dataset__results__status_id__stg_f1_dataset__status",
+      "text": "stg_f1_dataset__results|status_id|stg_f1_dataset__status|statusId",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "join",
+      "target": "stg_f1_dataset__driver_standings__raceid__stg_f1_dataset__races",
+      "text": "stg_f1_dataset__driver_standings|raceId|stg_f1_dataset__races|race_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "join",
+      "target": "stg_f1_dataset__constructor_standings__constructorid__stg_f1_dataset__constructors",
+      "text": "stg_f1_dataset__constructor_standings|constructorId|stg_f1_dataset__constructors|constructor_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "join",
+      "target": "stg_f1_dataset__driver_standings__driverid__stg_f1_dataset__drivers",
+      "text": "stg_f1_dataset__driver_standings|driverId|stg_f1_dataset__drivers|driver_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "join",
+      "target": "stg_f1_dataset__qualifying__constructor_id__stg_f1_dataset__constructors",
+      "text": "stg_f1_dataset__qualifying|constructor_id|stg_f1_dataset__constructors|constructor_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "join",
+      "target": "stg_f1_dataset__constructor_standings__raceid__stg_f1_dataset__races",
+      "text": "stg_f1_dataset__constructor_standings|raceId|stg_f1_dataset__races|race_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "join",
+      "target": "stg_f1_dataset__constructor_results__constructorid__stg_f1_dataset__constructors",
+      "text": "stg_f1_dataset__constructor_results|constructorId|stg_f1_dataset__constructors|constructor_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "stg_f1_dataset__lap_times",
+      "text": "One row per completed driver lap in a race (race_id + driver_id + lap; this combination is unique). `milliseconds` is the lap duration and is additive across laps when calculating elapsed lap time over a chosen set of laps. `position` is a per-lap running-order snapshot, not additive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "stg_f1_dataset__drivers",
+      "text": "One row per driver (driver_id), with identity, birth date, nationality, and URL attributes. `driver_full_name` is concatenated from first and last name. `driver_current_age` is a derived, refresh-dependent year difference (current calendar year minus birth year), not an exact age in years as of a birthday.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "stg_f1_dataset__driver_standings",
+      "text": "One row per driver's championship standing at a race (raceId + driverId), with a unique source row id. `points` and `wins` are standings-to-date snapshots at that round, not event increments; do not sum these snapshots across races. Position is also round-specific.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "stg_f1_dataset__constructor_standings",
+      "text": "One row per constructor's championship standing at a race (raceId + constructorId), with a unique source row id. `points` and `wins` are standings-to-date snapshots at that round, not event increments; do not sum these snapshots across races. Positions are also round-specific.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "describe",
+      "target": "stg_f1_dataset__status",
+      "text": "One row per result-status category (statusId), with its human-readable status text. Join results through status_id to categorize each result; this is a small descriptive lookup.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "stg_f1_dataset__races",
+      "text": "One row per race event (race_id), with date, round, season year, event name, and circuit attributes. Event-date coverage is 1950-05-13 through 2024-12-08; dates are sparse event dates, not a continuous daily calendar, so missing dates are not zero-activity days. `is_modern_era` is a flag defined by race_date >= 1983-01-01.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "describe",
+      "target": "stg_f1_dataset__constructor_results",
+      "text": "One row per constructor's result in a race, identified by constructorResultsId (the natural event grain is raceId + constructorId). `points` is the constructor's event-level points result and can be summed across race records; this is not the running championship standings table. `status` is sparsely populated.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "stg_f1_dataset__results",
+      "text": "One row per driver's race result (result_id); a driver may have many rows across races. `points` and `laps` are race-result measures and are additive across result rows for selected events; `position_order`, `position`, `grid`, fastest-lap fields, and status describe the individual result and are not additive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "stg_f1_dataset__pit_stops",
+      "text": "One row per pit stop by a driver in a race (race_id + driver_id + stop sequence number; this combination is unique). `seconds` is each stop's duration in seconds, computed from source milliseconds and additive across stops for total stopped time. `lap` and `time` identify when the stop occurred.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "stg_f1_dataset__constructors",
+      "text": "One row per constructor (constructor_id), with reference, name, nationality, and URL attributes. Use this as a constructor dimension.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "stg_f1_dataset__circuits",
+      "text": "One row per circuit (circuit_id); descriptive circuit metadata such as location, country, coordinates, elevation (field `alitude`), and URL. This is a dimension, not a race/event fact table; use races to connect circuits to event dates.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "stg_f1_dataset__qualifying",
+      "text": "One row per driver's qualifying entry in a race (qualify_id), including constructor, car number, grid qualifying position, and Q1/Q2/Q3 time strings. Qualifying times are event-level times, not additive measures; Q2/Q3 can be null when a driver did not progress to those sessions.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "stg_f1_dataset__seasons",
+      "text": "One row per Formula 1 championship season (year, unique). Coverage is every year from 1950 through 2024 with no missing season years. This is a season lookup, not a daily date dimension.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "key",
+      "target": "constructor_points",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "key",
+      "target": "constructor_retirements_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "key",
+      "target": "driver_retirements_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "key",
+      "target": "construtor_drivers_championships",
+      "text": "constructor_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "key",
+      "target": "driver_championships",
+      "text": "driver_full_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "key",
+      "target": "driver_wins_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "key",
+      "target": "most_fastest_laps",
+      "text": "driver_full_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "key",
+      "target": "driver_points",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "key",
+      "target": "constructor_championships",
+      "text": "constructor_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "key",
+      "target": "driver_pole_positions_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "key",
+      "target": "driver_fastest_laps_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "key",
+      "target": "constructor_fastest_laps_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 74,
+      "kind": "key",
+      "target": "driver_podiums_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 75,
+      "kind": "key",
+      "target": "constructor_wins_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 76,
+      "kind": "key",
+      "target": "constructor_pole_positions_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 77,
+      "kind": "key",
+      "target": "constructor_podiums_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 78,
+      "kind": "key",
+      "target": "most_podiums",
+      "text": "driver_full_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 79,
+      "kind": "key",
+      "target": "oldest_race_winners_in_modern_era",
+      "text": "race_date",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 80,
+      "kind": "key",
+      "target": "most_laps",
+      "text": "rank",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 81,
+      "kind": "key",
+      "target": "most_wins",
+      "text": "driver_full_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 82,
+      "kind": "key",
+      "target": "most_pole_positions",
+      "text": "driver_full_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 83,
+      "kind": "key",
+      "target": "most_races",
+      "text": "driver_full_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 84,
+      "kind": "key",
+      "target": "most_retirements",
+      "text": "driver_full_name",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 85,
+      "kind": "key",
+      "target": "pit_stops",
+      "text": "raceId, driverId, stop",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 86,
+      "kind": "key",
+      "target": "position_descriptions",
+      "text": "position_text",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 87,
+      "kind": "key",
+      "target": "lap_times",
+      "text": "raceId, driverId, lap",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 88,
+      "kind": "key",
+      "target": "seasons",
+      "text": "year",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 89,
+      "kind": "join",
+      "target": "lap_times__raceid__races",
+      "text": "lap_times|raceId|races|raceId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 90,
+      "kind": "join",
+      "target": "qualifying__raceid__races",
+      "text": "qualifying|raceId|races|raceId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 91,
+      "kind": "join",
+      "target": "results__raceid__races",
+      "text": "results|raceId|races|raceId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 92,
+      "kind": "join",
+      "target": "results__constructorid__constructors",
+      "text": "results|constructorId|constructors|constructorId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 93,
+      "kind": "join",
+      "target": "results__driverid__drivers",
+      "text": "results|driverId|drivers|driverId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 94,
+      "kind": "join",
+      "target": "pit_stops__raceid__races",
+      "text": "pit_stops|raceId|races|raceId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 95,
+      "kind": "join",
+      "target": "pit_stops__driverid__drivers",
+      "text": "pit_stops|driverId|drivers|driverId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 96,
+      "kind": "join",
+      "target": "lap_times__driverid__drivers",
+      "text": "lap_times|driverId|drivers|driverId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 97,
+      "kind": "join",
+      "target": "qualifying__constructorid__constructors",
+      "text": "qualifying|constructorId|constructors|constructorId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 98,
+      "kind": "join",
+      "target": "qualifying__driverid__drivers",
+      "text": "qualifying|driverId|drivers|driverId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 99,
+      "kind": "join",
+      "target": "sprint_results__constructorid__constructors",
+      "text": "sprint_results|constructorId|constructors|constructorId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 100,
+      "kind": "join",
+      "target": "sprint_results__statusid__status",
+      "text": "sprint_results|statusId|status|statusId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 101,
+      "kind": "join",
+      "target": "constructor_results__raceid__races",
+      "text": "constructor_results|raceId|races|raceId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 102,
+      "kind": "join",
+      "target": "constructor_standings__constructorid__constructors",
+      "text": "constructor_standings|constructorId|constructors|constructorId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 103,
+      "kind": "join",
+      "target": "sprint_results__raceid__races",
+      "text": "sprint_results|raceId|races|raceId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 104,
+      "kind": "join",
+      "target": "constructor_standings__raceid__races",
+      "text": "constructor_standings|raceId|races|raceId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 105,
+      "kind": "join",
+      "target": "driver_standings__driverid__drivers",
+      "text": "driver_standings|driverId|drivers|driverId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 106,
+      "kind": "join",
+      "target": "sprint_results__driverid__drivers",
+      "text": "sprint_results|driverId|drivers|driverId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 107,
+      "kind": "join",
+      "target": "results__statusid__status",
+      "text": "results|statusId|status|statusId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 108,
+      "kind": "join",
+      "target": "driver_standings__raceid__races",
+      "text": "driver_standings|raceId|races|raceId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 109,
+      "kind": "join",
+      "target": "races__circuitid__circuits",
+      "text": "races|circuitId|circuits|circuitId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 110,
+      "kind": "join",
+      "target": "races__year__seasons",
+      "text": "races|year|seasons|year",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 111,
+      "kind": "join",
+      "target": "constructor_results__constructorid__constructors",
+      "text": "constructor_results|constructorId|constructors|constructorId",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 112,
+      "kind": "describe",
+      "target": "driver_standings",
+      "text": "One row per driver's standing at a race (driverStandingsId), with cumulative championship points, position, and wins as of that round.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 113,
+      "kind": "describe",
+      "target": "constructor_results",
+      "text": "One row per constructor in a race (constructorResultsId); points and the recorded status for that constructor's race participation. This is a race-level constructor result, not an individual driver's classification.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 114,
+      "kind": "describe",
+      "target": "lap_times",
+      "text": "One row per driver per lap in a race, keyed by (raceId, driverId, lap). position is the driver's recorded position for that lap; time is the displayed lap time and milliseconds is its numeric duration.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 115,
+      "kind": "describe",
+      "target": "circuits",
+      "text": "One row per circuit (circuitId), with the circuit's name, location, geographic coordinates, elevation, nationality, and reference URL.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 116,
+      "kind": "describe",
+      "target": "status",
+      "text": "One row per result status code (statusId), mapping it to the textual classification/retirement status.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 117,
+      "kind": "describe",
+      "target": "sprint_results",
+      "text": "One row per driver classification in a sprint session (resultId, unique only within this table), with grid, finish position/order, sprint points, laps, timing, fastest-lap data, and status; these are separate session results from results.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 118,
+      "kind": "describe",
+      "target": "position_descriptions",
+      "text": "One row per non-numeric result position code (position_text), mapping that code to its explanatory position_desc; this is a small lookup, not a complete list of all result positions.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 119,
+      "kind": "describe",
+      "target": "constructors",
+      "text": "One row per constructor/team (constructorId), with its name, reference, nationality, and URL.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 120,
+      "kind": "describe",
+      "target": "results",
+      "text": "One row per driver classification in a Grand Prix race (resultId), with grid, finish order/position, points, completed laps, timing, fastest-lap data, and status. This is the main-race result table, distinct from sprint-session results.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 121,
+      "kind": "describe",
+      "target": "qualifying",
+      "text": "One row per driver entry in a race qualifying session (qualifyId), with the entrant's constructor, qualifying position and Q1/Q2/Q3 time strings.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 122,
+      "kind": "describe",
+      "target": "drivers",
+      "text": "One row per driver (driverId), including name, racing number/code where available, birth date, nationality, reference, and URL.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 123,
+      "kind": "describe",
+      "target": "pit_stops",
+      "text": "One row per pit stop in a race for a driver, keyed by (raceId, driverId, stop) where stop is the stop sequence number. lap and time mark the stop; duration is the displayed duration and milliseconds is its numeric duration.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 124,
+      "kind": "describe",
+      "target": "seasons",
+      "text": "One row per championship season year, with the season's reference URL.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 125,
+      "kind": "describe",
+      "target": "constructor_standings",
+      "text": "One row per constructor's standing at a race (constructorStandingsId), with cumulative championship points, position, and wins as of that round.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 126,
+      "kind": "describe",
+      "target": "races",
+      "text": "One row per scheduled Grand Prix race (raceId), including season year/round, circuit, race date and time, name, and session schedule fields where available.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    }
+  ],
+  "kept": 127,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 14,
+      "parts": 37,
+      "usd": 0.0081,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 13,
+      "parts": 25,
+      "usd": 0.0188,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 25,
+      "parts": 23,
+      "usd": 0.0102,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-3",
+      "datasets": 15,
+      "parts": 42,
+      "usd": 0.0163,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0121,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0654,
+  "model_calls": 45,
+  "programs": true
+}

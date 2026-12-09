@@ -1,0 +1,2523 @@
+{
+  "project": "quickbooks",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-quickbooks001/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-quickbooks001/programmatic.yaml",
+  "datasets": 131,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "quickbooks__ap_ar_enhanced",
+      "text": "transaction_type, transaction_id, source_relation",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "quickbooks__expenses_sales_enhanced",
+      "text": "Project-built model intended to hold one row per expense or sale transaction line, with transaction and account/customer/vendor/department context. It currently contains no rows and therefore has no observed date coverage or evidence of daily completeness; the intended grain comes from the SQL model.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "quickbooks__ap_ar_enhanced.total_current_payment",
+      "text": "Sum of payment-line amounts associated to the bill or invoice in the model, cumulative to the current extract; additive across distinct transaction rows.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "quickbooks__expenses_sales_enhanced.amount",
+      "text": "Transaction-line amount; intended to be additive across lines. Table currently has no rows.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "quickbooks__ap_ar_enhanced.total_current_converted_payment",
+      "text": "Sum of associated payment-line amounts multiplied by each payment's exchange rate (default 1), cumulative to the current extract; additive across distinct transaction rows.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "quickbooks__ap_ar_enhanced",
+      "text": "One summary row per bill or invoice transaction, keyed by transaction type, transaction ID, and source relation. It combines transaction totals, remaining balance, payment aggregates, due-date status, and vendor/customer attributes; it is not a daily balance history. Due dates span 2020-12-17 to 2021-02-03; payment dates are null in current rows, so this is not a daily-complete series.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "quickbooks__ap_ar_enhanced.current_balance",
+      "text": "Remaining balance from the bill or invoice record, a point-in-time snapshot measure; do not treat it as a payment flow.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "metric",
+      "target": "quickbooks__ap_ar_enhanced.payments_to_date",
+      "text": "Sum of associated payment-line amounts across bill/invoice transactions, cumulative to the extract date.",
+      "sql": "sum(total_current_payment)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "metric",
+      "target": "quickbooks__ap_ar_enhanced.billed_invoiced_amount",
+      "text": "Sum of the original-currency header totals for bill and invoice rows. Each row is one transaction; this is a transaction total, not a line-level amount.",
+      "sql": "sum(total_amount)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced.is_overdue",
+      "text": "The model does not compare due_date with the current date. It sets is_overdue true only when current_balance is nonzero and datediff(recent_payment_date, due_date, day) is negative; otherwise it is false. days_overdue is the negated date difference under the same condition, otherwise zero. Null recent_payment_date therefore produces false/zero even for an unpaid balance.",
+      "sql": "SELECT transaction_id, current_balance, due_date, recent_payment_date, is_overdue, days_overdue FROM main.quickbooks__ap_ar_enhanced WHERE recent_payment_date IS NULL AND current_balance <> 0",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "metric",
+      "target": "quickbooks__ap_ar_enhanced.outstanding_balance",
+      "text": "Sum of remaining bill/invoice balances as represented in this extract. A point-in-time snapshot, not a payment flow.",
+      "sql": "sum(current_balance)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "note",
+      "target": "quickbooks__expenses_sales_enhanced.amount",
+      "text": "The SQL model carries one amount per transaction line, so amount/converted_amount are additive at line grain. total_amount and total_converted_amount are parent transaction totals carried onto each included line; do not sum these across rows when a transaction has multiple lines.",
+      "sql": "SELECT count(*) AS rows, count(DISTINCT transaction_id) AS transactions, sum(amount) AS line_amount, sum(total_amount) AS repeated_header_total FROM main.quickbooks__expenses_sales_enhanced",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "note",
+      "target": "quickbooks__expenses_sales_enhanced",
+      "text": "This is a project-defined table, not an unknown/unbuilt relation: its model selects the expense union and conditionally unions sales. It is empty in this data snapshot because expense source lines are all removed by the required inner join to accounts classified as Expense (zero matching lines); no sales-union relation is materialized in the snapshot. It has no observed date coverage.",
+      "sql": "SELECT (SELECT count(*) FROM main.quickbooks__expenses_sales_enhanced) AS output_rows, (SELECT count(*) FROM main.int_quickbooks__expenses_union) AS expense_union_rows, (SELECT count(*) FROM main.int_quickbooks__invoice_transactions) AS invoice_transaction_rows, (SELECT count(*) FROM (SELECT account_id, source_relation FROM main.int_quickbooks__purchase_transactions UNION ALL SELECT account_id, source_relation FROM main.int_quickbooks__bill_transactions UNION ALL SELECT account_id, source_relation FROM main.int_quickbooks__journal_entry_transactions UNION ALL SELECT account_id, source_relation FROM main.int_quickbooks__deposit_transactions UNION ALL SELECT account_id, source_relation FROM main.int_quickbooks__vendor_credit_transactions) c INNER JOIN main.int_quickbooks__account_classifications a ON c.account_id = a.account_id AND c.source_relation = a.source_relation AND a.account_type = 'Expense') AS source_lines_matching_expense_account",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "metric",
+      "target": "quickbooks__ap_ar_enhanced.converted_payments_to_date",
+      "text": "Sum of associated payment-line amounts after multiplying each payment by its exchange rate (default 1), cumulative to the extract date.",
+      "sql": "sum(total_current_converted_payment)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "key",
+      "target": "int_quickbooks__journal_entry_double_entry",
+      "text": "transaction_id, source_relation, index, transaction_type",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "key",
+      "target": "int_quickbooks__bill_payment_double_entry",
+      "text": "transaction_id, source_relation, index, transaction_type",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "key",
+      "target": "int_quickbooks__vendor_credit_double_entry",
+      "text": "transaction_id, source_relation, index, transaction_type",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "key",
+      "target": "int_quickbooks__purchase_double_entry",
+      "text": "transaction_id, source_relation, index, transaction_type",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "key",
+      "target": "int_quickbooks__payment_double_entry",
+      "text": "transaction_id, source_relation, index, transaction_type",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "key",
+      "target": "int_quickbooks__bill_double_entry",
+      "text": "transaction_id, source_relation, index, transaction_type",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "key",
+      "target": "int_quickbooks__deposit_double_entry",
+      "text": "transaction_id, source_relation, index, transaction_type",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "key",
+      "target": "int_quickbooks__transfer_double_entry",
+      "text": "transaction_id, source_relation, index, transaction_type",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "int_quickbooks__vendor_credit_double_entry",
+      "text": "Grain: one debit/credit posting per vendor-credit line, keyed by transaction_id + source_relation + index + transaction_type. amount is line amount; converted_amount = amount \u00d7 coalesce(exchange_rate,1). Both sides summed together double-count lines. Dates cover 2020-06-30 only (1 distinct date); sparse, not daily.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "int_quickbooks__invoice_double_entry",
+      "text": "Grain when populated: one debit/credit posting per retained invoice line, keyed by transaction_id + source_relation + index + transaction_type; subtotal and NoAccountMapping lines are excluded. Model SQL is built/enabled but returns 0 rows: its one staged invoice has no matching invoice lines (10 staged lines), and the model inner-joins them. No date coverage.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "int_quickbooks__transfer_double_entry",
+      "text": "Grain: one debit/credit posting per transfer, keyed by transaction_id + source_relation + index + transaction_type; model sets index 0. amount = converted_amount = transfer amount (no conversion). Summing both sides double-counts transfers. Dates span 2020-07-23\u20132020-10-28 (2 dates); sparse, not daily.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "int_quickbooks__bill_double_entry",
+      "text": "Grain: one bill-line posting side, keyed by transaction_id + source_relation + index + transaction_type; lines are duplicated as debit and credit entries. amount is original currency; converted_amount = amount \u00d7 coalesce(exchange_rate,1). Both measures add across entries on one side, but summing both sides double-counts lines. Dates: 2020-12-17 only (1 distinct date); sparse, not a daily series.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "int_quickbooks__payment_double_entry",
+      "text": "Grain: one debit/credit posting per payment, keyed by transaction_id + source_relation + index + transaction_type; index is 0 and both sides share it. amount is payment total; converted_amount = amount \u00d7 coalesce(exchange_rate,1). Both sides summed together double-count payments. Dates span 2019-01-02\u20132020-02-18 (11 distinct dates); sparse, not daily.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "int_quickbooks__journal_entry_double_entry",
+      "text": "Grain: one journal posting line with non-null amount, keyed by transaction_id + source_relation + index + transaction_type. Unlike paired models, it emits source posting_type once, not a generated debit/credit pair. converted_amount = amount \u00d7 coalesce(exchange_rate,1); do not assume both sides are present. Dates span 2020-08-31\u20132020-09-30 (2 dates); not daily.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "int_quickbooks__credit_memo_double_entry",
+      "text": "Grain when populated: one debit/credit posting per credit-memo line, keyed by transaction_id + source_relation + index + transaction_type. Amounts are negated line values; converted_amount applies coalesce(exchange_rate,1). Model SQL is built/enabled, but returns 0 rows: 11 staged headers and 9 lines have no matching IDs/source_relation, and the model inner-joins them. No date coverage.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "int_quickbooks__purchase_double_entry",
+      "text": "Grain: one debit/credit posting per purchase line, keyed by transaction_id + source_relation + index + transaction_type; sides reverse with credit flag. amount is line amount; converted_amount = amount \u00d7 coalesce(exchange_rate,1). Both sides summed together double-count lines. transaction_date is null on 18/20 rows; remaining dates are 2020-11-06.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "int_quickbooks__bill_payment_double_entry",
+      "text": "Grain: one debit/credit posting per bill payment, keyed by transaction_id + source_relation + index + transaction_type; index is 0 and both sides share it. amount is payment total; converted_amount = amount \u00d7 coalesce(exchange_rate,1). Both sides summed together double-count payments. Dates span 2020-06-17\u20132020-11-01 (3 distinct dates); sparse, not daily.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "int_quickbooks__deposit_double_entry",
+      "text": "Grain: one debit/credit posting per deposit line, keyed by transaction_id + source_relation + index + transaction_type. amount is line amount; converted_amount = amount \u00d7 coalesce(home_total_amount / nullif(total_amount,0),1). Summing both sides double-counts lines. Dates span 2020-03-27\u20132020-10-28 (4 distinct dates); sparse, not daily.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "key",
+      "target": "int_quickbooks__account_classifications",
+      "text": "source_relation, account_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "key",
+      "target": "int_quickbooks__bill_join",
+      "text": "source_relation, transaction_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "describe",
+      "target": "int_quickbooks__account_classifications",
+      "text": "One row per source account (source_relation, account_id), with added classification, statement helper, transaction type, multiplier, adjusted balance, and parent labels. Balance fields are source balance snapshots, not daily flows; adjusted_balance is balance \u00d7 multiplier and may be null. Use both identity columns when joining.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "describe",
+      "target": "int_quickbooks__expenses_union",
+      "text": "Intended grain is one expense-account transaction line from purchase, bill, journal entry, deposit, or vendor credit. This model exists and is enabled by default, but has zero rows here because none of the current input lines match an Expense account in the same source_relation; this does not imply source transactions are absent.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "describe",
+      "target": "int_quickbooks__bill_join",
+      "text": "One row per bill (source_relation, transaction_id), combining bill totals and due date with linked payment dates and payment-line aggregates. Bill totals are transaction measures; total_current_payment fields aggregate linked payments; current_balance is an outstanding-balance snapshot. This is not a daily date series.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "metric",
+      "target": "int_quickbooks__bill_join.bill_total_converted_amount",
+      "text": "Sum of bill total_amount converted using the bill exchange rate (defaulting to 1), once per bill row. A bill-face-value measure, not a payment measure.",
+      "sql": "sum(total_converted_amount)",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "metric",
+      "target": "int_quickbooks__bill_join.linked_bill_payment_amount",
+      "text": "Sum of each bill's linked current payment-line amounts. The model first sums coalesce(payment line amount, 0) within each bill; unpaid bills contribute zero.",
+      "sql": "sum(total_current_payment)",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "note",
+      "target": "int_quickbooks__account_classifications",
+      "text": "Classification is filled from account_type only when the source classification is null. The model sets multiplier to 1 for Asset and -1 for Liability/Equity, then computes adjusted_balance = balance * multiplier; other classifications have a null multiplier and adjusted_balance. Balance fields are account-level snapshots, not daily flows.",
+      "sql": "SELECT account_id, account_type, classification, balance, multiplier, adjusted_balance FROM main.int_quickbooks__account_classifications WHERE classification IS NOT NULL ORDER BY account_id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "note",
+      "target": "int_quickbooks__bill_join",
+      "text": "Payment dates and payment amounts are already aggregated to bill grain: dates are min/max linked payment transaction dates, total_current_payment sums coalesced payment-line amounts, and converted payment sums each line amount times its payment exchange rate (default 1). Bill-header totals and current_balance are each retained once per bill; summing them after joining back to raw payment lines can fan them out.",
+      "sql": "SELECT transaction_id, total_amount, total_converted_amount, current_balance, initial_payment_date, recent_payment_date, total_current_payment, total_current_converted_payment FROM main.int_quickbooks__bill_join ORDER BY transaction_id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "note",
+      "target": "int_quickbooks__expenses_union",
+      "text": "This model is built, but the current empty output is explained by its inner join to accounts classified as Expense: none of the current transaction lines in its five input families matches an Expense account on both account_id and source_relation. Recheck this match before treating an empty result as no expense activity.",
+      "sql": "WITH source_lines AS (SELECT 'purchase' AS src, account_id, source_relation FROM main.int_quickbooks__purchase_transactions UNION ALL SELECT 'bill', account_id, source_relation FROM main.int_quickbooks__bill_transactions UNION ALL SELECT 'journal_entry', account_id, source_relation FROM main.int_quickbooks__journal_entry_transactions UNION ALL SELECT 'deposit', account_id, source_relation FROM main.int_quickbooks__deposit_transactions UNION ALL SELECT 'vendor_credit', account_id, source_relation FROM main.int_quickbooks__vendor_credit_transactions) SELECT s.src, count(*) AS source_line_count, count(e.account_id) AS expense_account_matches FROM source_lines s LEFT JOIN main.int_quickbooks__account_classifications e ON s.account_id = e.account_id AND s.source_relation = e.source_relation AND e.account_type = 'Expense' GROUP BY s.src ORDER BY s.src",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "metric",
+      "target": "int_quickbooks__bill_join.linked_bill_payment_converted_amount",
+      "text": "Sum of linked payment-line amounts converted using each payment's exchange rate (default 1), aggregated once per bill.",
+      "sql": "sum(total_current_converted_payment)",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "key",
+      "target": "int_quickbooks__bill_transactions",
+      "text": "source_relation, transaction_id, transaction_line_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "key",
+      "target": "int_quickbooks__purchase_transactions",
+      "text": "source_relation, transaction_id, transaction_line_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "key",
+      "target": "int_quickbooks__deposit_transactions",
+      "text": "source_relation, transaction_id, transaction_line_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "key",
+      "target": "int_quickbooks__journal_entry_transactions",
+      "text": "source_relation, transaction_id, transaction_line_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "key",
+      "target": "int_quickbooks__vendor_credit_transactions",
+      "text": "source_relation, transaction_id, transaction_line_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "describe",
+      "target": "int_quickbooks__journal_entry_transactions",
+      "text": "One row per matched journal-entry line; grain/key is source_relation + transaction_id + transaction_line_id. amount and converted_amount are additive signed line amounts (credits negated). total_amount and total_converted_amount are header totals repeated per line; do not sum across rows. Dates: 2020-08-31 to 2020-09-30, 2 rows; not daily coverage.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "int_quickbooks__invoice_transactions",
+      "text": "Intended grain: one matched invoice line, source_relation + transaction_id + transaction_line_id. The dbt model is present and enabled by default, but returns no rows because its 1 staged invoice header and 10 lines have no match on invoice_id and source_relation. Amounts are line-level; total fields are header totals, not additive over lines. No date coverage.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "int_quickbooks__purchase_transactions",
+      "text": "One row per matched purchase line; grain/key is source_relation + transaction_id + transaction_line_id. amount and converted_amount are additive signed line amounts (credits negated). total_amount and total_converted_amount are transaction-header values, null for current rows; do not sum across rows. All 10 rows have date 2020-11-06; not daily coverage.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "int_quickbooks__vendor_credit_transactions",
+      "text": "One row per matched vendor-credit line; grain/key is source_relation + transaction_id + transaction_line_id. amount and converted_amount are additive signed line amounts (credit amounts negated). total_amount and total_converted_amount are header totals repeated per line; do not sum across rows. Both rows have date 2020-06-30; not daily coverage.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "int_quickbooks__deposit_transactions",
+      "text": "One row per matched deposit line; grain/key is source_relation + transaction_id + transaction_line_id. amount and converted_amount are additive line amounts. total_amount and total_converted_amount are deposit-header totals repeated per line; do not sum across rows. Dates: 2020-03-27 to 2020-10-28, 5 rows across 4 dates; not daily coverage.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "describe",
+      "target": "int_quickbooks__credit_memo_transactions",
+      "text": "Intended grain: one matched credit-memo line, source_relation + transaction_id + transaction_line_id. The dbt model is present and enabled by default, but returns no rows because 11 staged headers and 9 lines have no match on credit_memo_id and source_relation. Model-negated amount fields are line amounts; total fields are header totals, not additive over lines. No date coverage.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "int_quickbooks__bill_transactions",
+      "text": "One row per matched bill line; grain/key is source_relation + transaction_id + transaction_line_id. amount and converted_amount are additive line amounts. total_amount and total_converted_amount are bill-header totals repeated per line; do not sum across rows. Dates: 2020-12-17 only (2 rows), not daily coverage.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "metric",
+      "target": "int_quickbooks__bill_transactions.net_line_amount",
+      "text": "Sum of signed line amount across bill transaction rows; line-grain amount, not header total.",
+      "sql": "sum(amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "metric",
+      "target": "int_quickbooks__vendor_credit_transactions.net_line_amount",
+      "text": "Sum of signed line amount across vendor-credit rows; amounts are negated in the model.",
+      "sql": "sum(amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "metric",
+      "target": "int_quickbooks__deposit_transactions.net_converted_line_amount",
+      "text": "Sum of converted signed line amount across deposit transaction rows; line-grain amount, not header total.",
+      "sql": "sum(converted_amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "metric",
+      "target": "int_quickbooks__purchase_transactions.net_line_amount",
+      "text": "Sum of signed line amount across purchase rows; credit purchases are negated in the model.",
+      "sql": "sum(amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "metric",
+      "target": "int_quickbooks__vendor_credit_transactions.net_converted_line_amount",
+      "text": "Sum of converted signed line amount across vendor-credit rows; amounts are negated in the model.",
+      "sql": "sum(converted_amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "metric",
+      "target": "int_quickbooks__deposit_transactions.net_line_amount",
+      "text": "Sum of signed line amount across deposit transaction rows; line-grain amount, not header total.",
+      "sql": "sum(amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "metric",
+      "target": "int_quickbooks__journal_entry_transactions.net_converted_line_amount",
+      "text": "Sum of converted signed line amount across journal-entry rows; credits are negated in the model.",
+      "sql": "sum(converted_amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "metric",
+      "target": "int_quickbooks__bill_transactions.net_converted_line_amount",
+      "text": "Sum of converted signed line amount across bill transaction rows; line-grain amount, not header total.",
+      "sql": "sum(converted_amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "metric",
+      "target": "int_quickbooks__purchase_transactions.net_converted_line_amount",
+      "text": "Sum of converted signed line amount across purchase rows; credit purchases are negated in the model.",
+      "sql": "sum(converted_amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "metric",
+      "target": "int_quickbooks__journal_entry_transactions.net_line_amount",
+      "text": "Sum of signed line amount across journal-entry rows; credits are negated in the model.",
+      "sql": "sum(amount)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "note",
+      "target": "int_quickbooks__invoice_transactions",
+      "text": "This model is built by the project; its dbt file is enabled by default and inner-joins staged invoice headers to lines on ID and source_relation. It is empty because the current staged invoice header and 10 lines have no matching pair; it is not an intentionally unbuilt table.",
+      "sql": "SELECT 'invoice' AS transaction_family, (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__invoice) AS header_rows, (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__invoice_line) AS line_rows, (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__invoice h JOIN main_quickbooks_staging.stg_quickbooks__invoice_line l ON h.invoice_id=l.invoice_id AND h.source_relation=l.source_relation) AS matched_rows",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "note",
+      "target": "model",
+      "text": "These transaction datasets are separate entity classes, not copies keyed by a shared global transaction_id: each model selects its own source header ID (bill_id, deposit_id, journal_entry_id, purchase_id, vendor_credit_id) and stamps its own transaction_type. Preserve transaction type/source when combining them; transaction_id is not a cross-model identifier.",
+      "sql": "SELECT transaction_type, count(*) AS rows, count(DISTINCT transaction_id) AS transaction_ids FROM main.int_quickbooks__bill_transactions GROUP BY transaction_type UNION ALL SELECT transaction_type, count(*), count(DISTINCT transaction_id) FROM main.int_quickbooks__deposit_transactions GROUP BY transaction_type UNION ALL SELECT transaction_type, count(*), count(DISTINCT transaction_id) FROM main.int_quickbooks__journal_entry_transactions GROUP BY transaction_type UNION ALL SELECT transaction_type, count(*), count(DISTINCT transaction_id) FROM main.int_quickbooks__purchase_transactions GROUP BY transaction_type UNION ALL SELECT transaction_type, count(*), count(DISTINCT transaction_id) FROM main.int_quickbooks__vendor_credit_transactions GROUP BY transaction_type",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "note",
+      "target": "int_quickbooks__credit_memo_transactions",
+      "text": "This model is built by the project; its dbt file is enabled by default and inner-joins staged credit memo headers to lines on ID and source_relation. It is empty because the current 11 staged headers and 9 staged lines have no matching pair; it is not an intentionally unbuilt table.",
+      "sql": "SELECT 'credit_memo' AS transaction_family, (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__credit_memo) AS header_rows, (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__credit_memo_line) AS line_rows, (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__credit_memo h JOIN main_quickbooks_staging.stg_quickbooks__credit_memo_line l ON h.credit_memo_id=l.credit_memo_id AND h.source_relation=l.source_relation) AS matched_rows",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "key",
+      "target": "department_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "key",
+      "target": "bill_linked_txn_data",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "key",
+      "target": "deposit_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "key",
+      "target": "credit_memo_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "key",
+      "target": "account_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "key",
+      "target": "bill_payment_line_data",
+      "text": "bill_payment_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 74,
+      "kind": "key",
+      "target": "credit_memo_line_data",
+      "text": "credit_memo_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 75,
+      "kind": "key",
+      "target": "bill_payment_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 76,
+      "kind": "key",
+      "target": "deposit_line_data",
+      "text": "deposit_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 77,
+      "kind": "key",
+      "target": "bundle_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 78,
+      "kind": "key",
+      "target": "bill_line_data",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 79,
+      "kind": "key",
+      "target": "address_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 80,
+      "kind": "key",
+      "target": "bill_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 81,
+      "kind": "key",
+      "target": "customer_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 82,
+      "kind": "key",
+      "target": "bundle_item_data",
+      "text": "bundle_id, item_id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 83,
+      "kind": "key",
+      "target": "credit_card_payment_txn_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 84,
+      "kind": "key",
+      "target": "estimate_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 85,
+      "kind": "key",
+      "target": "invoice_line_bundle_data",
+      "text": "invoice_id, index, invoice_line_index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 86,
+      "kind": "key",
+      "target": "item_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 87,
+      "kind": "key",
+      "target": "invoice_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 88,
+      "kind": "key",
+      "target": "invoice_linked_txn_data",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 89,
+      "kind": "key",
+      "target": "journal_entry_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 90,
+      "kind": "key",
+      "target": "journal_entry_line_data",
+      "text": "journal_entry_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 91,
+      "kind": "key",
+      "target": "invoice_line_data",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 92,
+      "kind": "key",
+      "target": "estimate_line_data",
+      "text": "estimate_id, index",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 93,
+      "kind": "join",
+      "target": "deposit_line_data__deposit_id__deposit_data",
+      "text": "deposit_line_data|deposit_id|deposit_data|id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 94,
+      "kind": "join",
+      "target": "estimate_line_data__estimate_id__estimate_data",
+      "text": "estimate_line_data|estimate_id|estimate_data|id",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 95,
+      "kind": "describe",
+      "target": "bill_data",
+      "text": "One row per bill transaction (id). total_amount and balance are bill-level transaction amounts; total_amount is additive across distinct bills, while balance is the outstanding balance as extracted and should be treated as a snapshot (not summed across time). Lines are in bill_line_data; payment links are separate.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 96,
+      "kind": "describe",
+      "target": "address_data",
+      "text": "One row per address record (id); in this extract the table contains a single address. Address attributes are descriptive, not measures.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 97,
+      "kind": "describe",
+      "target": "bill_payment_data",
+      "text": "One row per bill-payment transaction (id). total_amount is an amount at payment grain and can be summed across distinct payment records; transaction_date is the payment date. Payment allocations are in bill_payment_line_data.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 98,
+      "kind": "describe",
+      "target": "bundle_data",
+      "text": "One row per product/service bundle entity (id); descriptive and pricing attributes are at bundle grain. unit_price and purchase_cost describe the bundle rather than realized transaction amounts, and are not sales aggregates.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 99,
+      "kind": "describe",
+      "target": "credit_memo_line_data",
+      "text": "One row per credit-memo line, identified by (credit_memo_id, index). amount is additive across distinct lines; do not combine its sum with header total_amount without choosing one transaction representation.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 100,
+      "kind": "describe",
+      "target": "deposit_line_data",
+      "text": "One row per deposit line, identified by (deposit_id, index). amount is additive across distinct deposit lines; deposit_id is the header reference.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 101,
+      "kind": "describe",
+      "target": "credit_memo_data",
+      "text": "One row per credit-memo transaction (id). total_amount and balance are transaction-level amounts; balance reflects outstanding balance at extract time (snapshot), unlike additive transaction totals. Detail is in credit_memo_line_data.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 102,
+      "kind": "describe",
+      "target": "account_data",
+      "text": "One row per QuickBooks account entity (id). balance and balance_with_sub_accounts are point-in-time account-balance snapshots, not additive across time; account attributes describe the current extracted entity.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 103,
+      "kind": "describe",
+      "target": "bill_payment_line_data",
+      "text": "One row per bill-payment allocation/line, identified by (bill_payment_id, index). amount is additive across distinct allocation rows; bill_id is a referenced bill and can repeat across payment records.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 104,
+      "kind": "describe",
+      "target": "bill_line_data",
+      "text": "One row per bill line, identified by (bill_id, index); bill_id alone is the parent transaction reference, not the line grain. amount is additive across distinct bill lines, but avoid summing both line amount and bill-level total_amount in the same rollup.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 105,
+      "kind": "describe",
+      "target": "deposit_data",
+      "text": "One row per deposit transaction (id). total_amount is additive across distinct deposits; transaction_date is the deposit date. Deposit detail is in deposit_line_data.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 106,
+      "kind": "describe",
+      "target": "credit_card_payment_txn_data",
+      "text": "One row per credit-card payment transaction (id). amount is the transaction amount and is additive across distinct transaction records; transaction_date is the transaction date.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 107,
+      "kind": "describe",
+      "target": "bill_linked_txn_data",
+      "text": "One row per linked-transaction entry for a bill, identified by (bill_id, index); bill_id alone is not a safe line key. bill_payment_id identifies the linked bill payment; this bridge can be one-to-many per bill.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 108,
+      "kind": "describe",
+      "target": "department_data",
+      "text": "One row per department/classification entity (id); descriptive organizational attributes, not transaction measures.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 109,
+      "kind": "describe",
+      "target": "bundle_item_data",
+      "text": "One row per component item within a bundle, identified by (bundle_id, item_id). item_quantity is the component quantity per bundle definition; joining this table to bundle/item records may expand one row per component.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 110,
+      "kind": "describe",
+      "target": "customer_data",
+      "text": "One row per customer entity (id). Customer-level balance, if used, is a current snapshot, not additive across time; other fields are customer attributes.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 111,
+      "kind": "describe",
+      "target": "invoice_line_bundle_data",
+      "text": "One row per expanded component row tied to an invoice line, identified by (invoice_id, index, invoice_line_index). This is bundle-component detail, not the invoice line itself; joining to invoice_line_data can fan out invoice lines across components. amount is additive only at this expanded row grain where its semantics apply.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 112,
+      "kind": "describe",
+      "target": "estimate_line_data",
+      "text": "One row per estimate line, identified by (estimate_id, index). amount is additive across distinct lines for estimate-value reporting; it represents a quote, not realized sales.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 113,
+      "kind": "describe",
+      "target": "journal_entry_line_data",
+      "text": "One row per journal-entry posting line, identified by (journal_entry_id, index). amount is additive across distinct posting lines, with posting_type indicating debit/credit; signed financial interpretation must respect posting_type.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 114,
+      "kind": "describe",
+      "target": "estimate_data",
+      "text": "One row per estimate transaction (id). total_amount is the estimate-level quoted amount and can be summed across distinct estimates when that is the intended measure; estimates are not realized revenue. Estimate lines are in estimate_line_data.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 115,
+      "kind": "describe",
+      "target": "journal_entry_data",
+      "text": "One row per journal-entry transaction (id). total_amount is header-level transaction amount, additive across distinct journal entries; use line data for account-level postings. transaction_date is the accounting transaction date.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 116,
+      "kind": "describe",
+      "target": "item_data",
+      "text": "One row per item/product/service entity (id). unit_price, purchase_cost, and quantity_on_hand are item attributes/current inventory snapshot rather than additive transaction measures.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 117,
+      "kind": "describe",
+      "target": "invoice_linked_txn_data",
+      "text": "One row per linked transaction entry for an invoice, identified by (invoice_id, index). Invoice_id alone does not identify a bridge row; linked payment/estimate references are optional and this relation can fan out invoices.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 118,
+      "kind": "describe",
+      "target": "invoice_data",
+      "text": "One row per invoice transaction (id). total_amount is additive across distinct invoices; balance is the outstanding invoice balance snapshot at extract time and should not be summed across historical snapshots. Invoice lines and linked transactions are separate.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 119,
+      "kind": "describe",
+      "target": "invoice_line_data",
+      "text": "One row per invoice line, identified by (invoice_id, index). amount is additive across distinct invoice lines; avoid combining with invoice header total_amount in the same total. This table includes multiple detail types, not only product sales lines.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 120,
+      "kind": "key",
+      "target": "transfer_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 121,
+      "kind": "key",
+      "target": "stg_quickbooks__account",
+      "text": "account_id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 122,
+      "kind": "key",
+      "target": "vendor_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 123,
+      "kind": "key",
+      "target": "purchase_order_line_data",
+      "text": "purchase_order_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 124,
+      "kind": "key",
+      "target": "purchase_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 125,
+      "kind": "key",
+      "target": "payment_line_data",
+      "text": "payment_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 126,
+      "kind": "key",
+      "target": "refund_receipt_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 127,
+      "kind": "key",
+      "target": "purchase_order_linked_txn_data",
+      "text": "purchase_order_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 128,
+      "kind": "key",
+      "target": "vendor_credit_line_data",
+      "text": "vendor_credit_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 129,
+      "kind": "key",
+      "target": "payment_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 130,
+      "kind": "key",
+      "target": "sales_receipt_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 131,
+      "kind": "key",
+      "target": "vendor_credit_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 132,
+      "kind": "key",
+      "target": "sales_receipt_line_data",
+      "text": "sales_receipt_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 133,
+      "kind": "key",
+      "target": "refund_receipt_line_data",
+      "text": "refund_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 134,
+      "kind": "key",
+      "target": "purchase_line_data",
+      "text": "purchase_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 135,
+      "kind": "key",
+      "target": "purchase_order_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 136,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_linked_txn",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 137,
+      "kind": "key",
+      "target": "stg_quickbooks__address_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 138,
+      "kind": "key",
+      "target": "stg_quickbooks__account_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 139,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_line_tmp",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 140,
+      "kind": "key",
+      "target": "stg_quickbooks__address",
+      "text": "address_id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 141,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_linked_txn_tmp",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 142,
+      "kind": "key",
+      "target": "stg_quickbooks__bill",
+      "text": "bill_id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 143,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_payment",
+      "text": "bill_payment_id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 144,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_line",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 145,
+      "kind": "join",
+      "target": "refund_receipt_line_data__refund_id__refund_receipt_data",
+      "text": "refund_receipt_line_data|refund_id|refund_receipt_data|id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 146,
+      "kind": "join",
+      "target": "vendor_credit_line_data__vendor_credit_id__vendor_credit_data",
+      "text": "vendor_credit_line_data|vendor_credit_id|vendor_credit_data|id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 147,
+      "kind": "describe",
+      "target": "sales_receipt_line_data",
+      "text": "One row per sales-receipt line, identified by (sales_receipt_id, index). amount is line-level transaction value; aggregate across distinct lines. Do not sum the header total_amount once per line. Transaction dates belong to the receipt header; these data are sparse events, not a daily series.",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 148,
+      "kind": "join",
+      "target": "purchase_line_data__purchase_id__purchase_data",
+      "text": "purchase_line_data|purchase_id|purchase_data|id",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 149,
+      "kind": "describe",
+      "target": "refund_receipt_line_data",
+      "text": "One row per refund-receipt line, identified by (refund_id, index). Line amount is a transaction measure; sum across distinct lines for line-level refunded value. It is signed negative by the transaction-lines model. Do not add line sums to header total_amount; the latter repeats the receipt total at header grain.",
+      "sql": "",
+      "by": "proposer-5",
+      "refuted": ""
+    },
+    {
+      "id": 150,
+      "kind": "key",
+      "target": "stg_quickbooks__credit_memo_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 151,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_payment_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 152,
+      "kind": "key",
+      "target": "stg_quickbooks__bundle",
+      "text": "bundle_id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 153,
+      "kind": "key",
+      "target": "stg_quickbooks__bundle_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 154,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_payment_line",
+      "text": "bill_payment_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 155,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_payment_line_tmp",
+      "text": "bill_payment_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 155,
+      "kind": "key",
+      "target": "stg_quickbooks__credit_memo_line",
+      "text": "credit_memo_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 157,
+      "kind": "key",
+      "target": "stg_quickbooks__bundle_item",
+      "text": "bundle_id, item_id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 158,
+      "kind": "key",
+      "target": "stg_quickbooks__bill_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 159,
+      "kind": "key",
+      "target": "stg_quickbooks__bundle_item_tmp",
+      "text": "bundle_id, item_id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 160,
+      "kind": "key",
+      "target": "stg_quickbooks__credit_memo_line_tmp",
+      "text": "credit_memo_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 161,
+      "kind": "key",
+      "target": "stg_quickbooks__credit_memo",
+      "text": "credit_memo_id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 162,
+      "kind": "key",
+      "target": "stg_quickbooks__department",
+      "text": "department_id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 163,
+      "kind": "key",
+      "target": "stg_quickbooks__department_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 164,
+      "kind": "key",
+      "target": "stg_quickbooks__estimate_line_tmp",
+      "text": "estimate_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 165,
+      "kind": "key",
+      "target": "stg_quickbooks__customer_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 166,
+      "kind": "key",
+      "target": "stg_quickbooks__invoice",
+      "text": "invoice_id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 167,
+      "kind": "key",
+      "target": "stg_quickbooks__deposit",
+      "text": "deposit_id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 168,
+      "kind": "key",
+      "target": "stg_quickbooks__estimate_line",
+      "text": "estimate_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 169,
+      "kind": "key",
+      "target": "stg_quickbooks__deposit_line_tmp",
+      "text": "deposit_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 170,
+      "kind": "key",
+      "target": "stg_quickbooks__estimate_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 171,
+      "kind": "key",
+      "target": "stg_quickbooks__deposit_line",
+      "text": "deposit_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 172,
+      "kind": "key",
+      "target": "stg_quickbooks__deposit_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 173,
+      "kind": "key",
+      "target": "stg_quickbooks__customer",
+      "text": "customer_id",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 174,
+      "kind": "key",
+      "target": "stg_quickbooks__invoice_line",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 175,
+      "kind": "describe",
+      "target": "stg_quickbooks__credit_memo_line_tmp",
+      "text": "Raw Fivetran copy of credit-memo detail, one row per (credit_memo_id, index); amount is additive at line grain and should not be combined with header total_amount for the same transaction. No transaction date; join header. _tmp IDs are integers, unlike normalized ID strings.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 176,
+      "kind": "describe",
+      "target": "stg_quickbooks__bill_payment_line_tmp",
+      "text": "Raw Fivetran copy of bill-payment application lines, one row per (bill_payment_id, index). amount is line-level and additive across distinct lines. This is a _tmp copy, not the normalized entity relation; its identifier columns are integers (unlike normalized string IDs). No transaction date; use the header date.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 177,
+      "kind": "describe",
+      "target": "stg_quickbooks__bundle_item",
+      "text": "Normalized bundle composition bridge, one row per bundle and included item (bundle_id, item_id); item_quantity is the quantity of that component per bundle, not a transaction quantity. Joining a bundle to this table fans out to one row per component.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 178,
+      "kind": "describe",
+      "target": "stg_quickbooks__bundle_tmp",
+      "text": "Raw Fivetran bundle catalog copy, one row per bundle id. It is an entity/catalog table, not transaction data; created_at and updated_at are record lifecycle timestamps. _tmp is the raw copy corresponding to normalized stg_quickbooks__bundle.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 179,
+      "kind": "describe",
+      "target": "stg_quickbooks__department_tmp",
+      "text": "Raw Fivetran department-master copy, one row per id; this is not transaction data. _tmp is the raw copy; integer id corresponds to string department_id in normalized relation.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 180,
+      "kind": "describe",
+      "target": "stg_quickbooks__credit_memo",
+      "text": "Normalized credit-memo headers, one row per credit_memo_id. total_amount is transaction-level and additive across distinct credit memos; balance is an outstanding-credit snapshot and should not be summed over time. transaction_date coverage in the sample is 2017-11-13 through 2018-08-28 (9 distinct dates across 11 records), not a daily series. Lines are in credit_memo_line.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 181,
+      "kind": "describe",
+      "target": "stg_quickbooks__bundle_item_tmp",
+      "text": "Raw Fivetran copy of the bundle-component bridge, one row per (bundle_id, item_id); item_quantity is component quantity per bundle. It is a _tmp raw copy; both IDs are integers, whereas normalized bundle/item IDs are strings.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 182,
+      "kind": "describe",
+      "target": "stg_quickbooks__bundle",
+      "text": "Normalized bundle catalog, one row per bundle_id. This is an entity relation rather than a transaction fact; created_at and updated_at describe record lifecycle, not transaction coverage. Bundle composition is in bundle_item at (bundle_id, item_id) grain.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 183,
+      "kind": "describe",
+      "target": "stg_quickbooks__department",
+      "text": "Normalized department master, one row per department_id. This is a reference/entity table rather than a transaction fact; parent_department_id represents hierarchy. No transaction-date coverage.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 184,
+      "kind": "describe",
+      "target": "stg_quickbooks__customer",
+      "text": "Normalized customer master, one row per customer_id; balances are current-state snapshots, not additive transaction measures. This entity is not date-grained; source_relation identifies source. Customer transactions reference this master.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 185,
+      "kind": "describe",
+      "target": "stg_quickbooks__customer_tmp",
+      "text": "Raw Fivetran customer-master copy, one row per id. balance and balance_with_jobs are current-state snapshots, not additive flows. _tmp is a raw copy; id is integer while normalized customer_id is string.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 186,
+      "kind": "describe",
+      "target": "stg_quickbooks__credit_memo_tmp",
+      "text": "Raw Fivetran credit-memo header copy, one row per id. total_amount is a transaction flow additive across distinct memos; balance is a point-in-time outstanding credit. _tmp is a raw copy, not the normalized entity relation. transaction_date coverage should be taken from this field, not updated_at.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 187,
+      "kind": "describe",
+      "target": "stg_quickbooks__credit_memo_line",
+      "text": "Normalized credit-memo detail, one row per (credit_memo_id, index); amount is additive across distinct lines, but do not sum with header total_amount in the same transaction rollup. No date column; inherit transaction_date from the credit-memo header. Normalized IDs are strings.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 188,
+      "kind": "describe",
+      "target": "stg_quickbooks__deposit",
+      "text": "Normalized deposit headers, one row per deposit_id. total_amount and home_total_amount are transaction-level flows additive across distinct deposits; transaction_date coverage should not be interpreted as complete daily coverage. Deposit detail is in deposit_line, potentially multiple rows per header.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 189,
+      "kind": "describe",
+      "target": "stg_quickbooks__bill_payment_line",
+      "text": "One row per bill-payment application line, identified by (bill_payment_id, index); amount is a line-level payment amount, additive across distinct lines, not a cumulative value. Entity/normalized staging relation; IDs are strings and source_relation is retained. It has no transaction date; join to the bill-payment header for date reporting.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 190,
+      "kind": "describe",
+      "target": "stg_quickbooks__bill_payment_tmp",
+      "text": "Raw Fivetran copy of bill-payment headers, one row per payment id. total_amount is a transaction-level flow, additive across distinct payments; updated_at is sync/update metadata, not a transaction date. _tmp is a raw copy rather than the normalized entity relation. transaction_date is present for only part of this small sample (5 nulls); available dates span 2020-06-17 to 2020-11-01.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 191,
+      "kind": "describe",
+      "target": "stg_quickbooks__deposit_line",
+      "text": "Normalized deposit detail, one row per (deposit_id, index), with amount additive across distinct lines. A deposit can fan out to multiple detail rows; do not combine line amount and header total_amount in the same transaction total. Inherit transaction_date from the deposit header.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 192,
+      "kind": "describe",
+      "target": "stg_quickbooks__deposit_line_tmp",
+      "text": "Raw Fivetran deposit-detail copy, one row per (deposit_id, index); amount is line-level and additive across distinct lines. A join from deposit headers can fan out. _tmp IDs are integers, unlike normalized string deposit IDs; use the header for dates.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 193,
+      "kind": "describe",
+      "target": "stg_quickbooks__invoice",
+      "text": "Normalized invoice headers, one row per invoice_id. total_amount is transaction-level and additive across distinct invoices; balance is an outstanding receivable snapshot, not a historical flow. The sample has one invoice dated 2021-01-19 (due 2021-02-03), so it does not establish broad date coverage.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 194,
+      "kind": "describe",
+      "target": "stg_quickbooks__estimate_line",
+      "text": "Normalized estimate detail, one row per (estimate_id, index); amount is additive across distinct lines, but should not be added again to a header total for the same estimate. No date column; inherit transaction_date from the estimate header.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 195,
+      "kind": "describe",
+      "target": "stg_quickbooks__estimate_line_tmp",
+      "text": "Raw Fivetran estimate-detail copy, one row per (estimate_id, index); amount is line-grain. Do not add line sums again to the header total for the same estimate. _tmp IDs are integers, unlike normalized IDs; use the header for transaction date.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 196,
+      "kind": "describe",
+      "target": "stg_quickbooks__estimate_tmp",
+      "text": "Raw Fivetran estimate-header copy, one row per id; total_amount is transaction-level, additive across distinct estimates, not a realized sale measure. _tmp is a raw copy with integer IDs. transaction_date in this sample spans 2021-01-18 to 2021-01-19 (10 records), not full daily coverage.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 197,
+      "kind": "describe",
+      "target": "stg_quickbooks__invoice_line",
+      "text": "Normalized invoice detail, one row per (invoice_id, index); amount is additive across distinct lines, but do not combine line totals with header total_amount for the same invoice. No date column; inherit transaction_date from the invoice header.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 198,
+      "kind": "describe",
+      "target": "stg_quickbooks__deposit_tmp",
+      "text": "Raw Fivetran deposit-header copy, one row per id; total_amount/home_total_amount are transaction-level flows additive across distinct deposits. _tmp is a raw copy rather than normalized entity data; IDs are integers. Use transaction_date rather than updated_at for transaction reporting.",
+      "sql": "",
+      "by": "proposer-6",
+      "refuted": ""
+    },
+    {
+      "id": 199,
+      "kind": "key",
+      "target": "stg_quickbooks__sales_receipt_line",
+      "text": "sales_receipt_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 200,
+      "kind": "key",
+      "target": "stg_quickbooks__purchase_line",
+      "text": "purchase_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 201,
+      "kind": "key",
+      "target": "stg_quickbooks__journal_entry_line_tmp",
+      "text": "journal_entry_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 202,
+      "kind": "key",
+      "target": "stg_quickbooks__invoice_line_bundle_tmp",
+      "text": "invoice_id, invoice_line_index, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 203,
+      "kind": "key",
+      "target": "stg_quickbooks__journal_entry_line",
+      "text": "journal_entry_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 204,
+      "kind": "key",
+      "target": "stg_quickbooks__payment_line_tmp",
+      "text": "payment_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 205,
+      "kind": "key",
+      "target": "stg_quickbooks__refund_receipt_line_tmp",
+      "text": "refund_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 206,
+      "kind": "key",
+      "target": "stg_quickbooks__invoice_line_tmp",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 207,
+      "kind": "key",
+      "target": "stg_quickbooks__invoice_linked_txn_tmp",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 208,
+      "kind": "key",
+      "target": "stg_quickbooks__payment_line",
+      "text": "payment_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 209,
+      "kind": "key",
+      "target": "stg_quickbooks__invoice_line_bundle",
+      "text": "invoice_id, invoice_line_index, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 210,
+      "kind": "key",
+      "target": "stg_quickbooks__purchase_line_tmp",
+      "text": "purchase_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 211,
+      "kind": "key",
+      "target": "stg_quickbooks__refund_receipt_line",
+      "text": "refund_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 212,
+      "kind": "key",
+      "target": "stg_quickbooks__invoice_linked_txn",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 213,
+      "kind": "key",
+      "target": "stg_quickbooks__sales_receipt_line_tmp",
+      "text": "sales_receipt_id, index",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 214,
+      "kind": "describe",
+      "target": "stg_quickbooks__invoice_line_bundle_tmp",
+      "text": "Raw connector copy of invoice bundle components: one row per component within an invoice line, identified by (invoice_id, invoice_line_index, index). Integer source IDs are retained here; the normalized counterpart uses string IDs. Do not add component amounts to the enclosing invoice-line amount.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 215,
+      "kind": "describe",
+      "target": "stg_quickbooks__payment",
+      "text": "Normalized payment header with one row per payment_id. total_amount is the payment transaction amount at header grain; unapplied_amount is the remaining unapplied balance snapshot, not a cumulative flow. Header totals should not be summed after joining to payment allocation lines.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 216,
+      "kind": "describe",
+      "target": "stg_quickbooks__invoice_tmp",
+      "text": "Raw connector copy with one row per source invoice, keyed by id; not the normalized invoice entity. total_amount is a transaction amount at invoice grain, while balance is the outstanding-balance snapshot at extraction time. Do not sum total_amount after joining to invoice lines without de-duplicating headers.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 217,
+      "kind": "describe",
+      "target": "stg_quickbooks__invoice_linked_txn_tmp",
+      "text": "Raw connector copy of invoice-linked transaction entries, one row per source entry identified by (invoice_id, index). Integer IDs in this raw table correspond to string IDs in normalized stg_quickbooks__invoice_linked_txn.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 218,
+      "kind": "describe",
+      "target": "stg_quickbooks__item",
+      "text": "Normalized item/catalog dimension with one row per item_id. Unit price and purchase cost describe the current item record, not transaction flows; treat them as catalog values/snapshot attributes rather than additive measures.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 219,
+      "kind": "describe",
+      "target": "stg_quickbooks__payment_tmp",
+      "text": "Raw connector copy with one row per source payment, keyed by id; not the normalized payment entity. total_amount is a header transaction flow, whereas unapplied_amount is a balance snapshot. Do not sum header totals across joins to payment lines.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 220,
+      "kind": "describe",
+      "target": "stg_quickbooks__invoice_linked_txn",
+      "text": "One row per linked transaction entry for an invoice, keyed by (invoice_id, index); payment_id and estimate_id are optional link targets. This is the normalized entity relation, not the raw connector copy. IDs are strings here.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 221,
+      "kind": "describe",
+      "target": "stg_quickbooks__invoice_line_bundle",
+      "text": "One row per expanded bundle component within an invoice line, keyed by (invoice_id, invoice_line_index, index); index identifies the component and invoice_line_index links it to its containing invoice line. Component amount is additive only at this expanded-component grain; do not add it to the containing invoice line amount.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 222,
+      "kind": "describe",
+      "target": "stg_quickbooks__journal_entry_line_tmp",
+      "text": "Raw connector copy of journal-entry posting lines, one row per (journal_entry_id, index). Integer source IDs correspond to strings in the normalized relation. amount is an additive line flow by posting_type, not a signed net unless credits are sign-adjusted.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 223,
+      "kind": "describe",
+      "target": "stg_quickbooks__journal_entry_line",
+      "text": "One row per journal-entry posting line, identified by (journal_entry_id, index). amount is additive across lines within a posting direction; posting_type distinguishes debit from credit, so raw unsigned amounts should not be summed as a net balance without applying the posting sign.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 224,
+      "kind": "describe",
+      "target": "stg_quickbooks__item_tmp",
+      "text": "Raw connector copy with one row per source item, keyed by id; this is not the normalized stg_quickbooks__item entity. Catalog price/cost fields are item attributes, not transaction-flow measures.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 225,
+      "kind": "describe",
+      "target": "stg_quickbooks__payment_line_tmp",
+      "text": "Raw connector copy of payment allocation lines, identified by (payment_id, index); payment_id is an integer here and a string in the normalized relation. amount is additive across distinct allocations, but overlaps conceptually with payment header total_amount.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 226,
+      "kind": "describe",
+      "target": "stg_quickbooks__payment_line",
+      "text": "One row per payment allocation line identified by (payment_id, index). amount is additive across allocation lines; invoice_id and other target IDs identify the transaction being paid. Do not combine line sums with payment header total_amount as if they were distinct payment amounts.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 227,
+      "kind": "describe",
+      "target": "stg_quickbooks__journal_entry",
+      "text": "Normalized journal-entry header, one row per journal_entry_id. total_amount is a transaction-level flow at header grain and is duplicated if joined to entry lines. transaction_date is an event date, not a daily snapshot.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 228,
+      "kind": "describe",
+      "target": "stg_quickbooks__journal_entry_tmp",
+      "text": "Raw connector copy with one row per source journal entry, keyed by id; not the normalized journal-entry entity. total_amount is a header-level transaction flow, not additive with duplicated line/header joins. transaction_date is an event date.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 229,
+      "kind": "describe",
+      "target": "stg_quickbooks__invoice_line_tmp",
+      "text": "Raw connector copy of invoice lines, one row per source invoice line identified by (invoice_id, index). Line amount is a transaction-flow measure additive across distinct lines; header total_amount is not repeated here.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 230,
+      "kind": "describe",
+      "target": "stg_quickbooks__refund_receipt_line_tmp",
+      "text": "Raw connector copy of refund-receipt detail, one row per (refund_id, index); source ID is integer while normalized ID is string. Amount is line-level flow and is sign-reversed by downstream refund transaction logic.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 231,
+      "kind": "describe",
+      "target": "stg_quickbooks__purchase_line_tmp",
+      "text": "Raw connector copy of purchase detail lines, one row per (purchase_id, index); IDs are integers here versus strings in the normalized relation. amount is a line-flow amount; downstream models sign credit purchases.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 232,
+      "kind": "describe",
+      "target": "stg_quickbooks__sales_receipt_line",
+      "text": "One row per sales-receipt line identified by (sales_receipt_id, index). amount is an additive line-level transaction flow; header total_amount, when joined, repeats for each line and must not be summed at line grain.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 233,
+      "kind": "describe",
+      "target": "stg_quickbooks__purchase",
+      "text": "Normalized purchase header, one row per purchase_id. total_amount is a transaction-level flow (credit purchases may be signed in downstream models) and will repeat when expanded to line grain; do not add repeated header totals to line amounts.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 234,
+      "kind": "describe",
+      "target": "stg_quickbooks__refund_receipt_line",
+      "text": "One row per refund-receipt line identified by (refund_id, index). Line amount is a transaction-flow measure additive across distinct lines; downstream refund transaction logic reverses its sign, so retain the source sign separately from the transformed measure.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 235,
+      "kind": "describe",
+      "target": "stg_quickbooks__refund_receipt_tmp",
+      "text": "Raw connector copy with one row per source refund receipt, keyed by id; not the normalized entity. total_amount is a header transaction flow, not additive with line amounts after expanding to detail. Its source transaction_date is an integer epoch value, unlike normalized date fields.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 236,
+      "kind": "describe",
+      "target": "stg_quickbooks__sales_receipt_line_tmp",
+      "text": "Raw connector copy of sales-receipt detail, one row per (sales_receipt_id, index); source IDs are integers while normalized IDs are strings. Line amount is additive across distinct lines, not with repeated header totals.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 237,
+      "kind": "describe",
+      "target": "stg_quickbooks__purchase_line",
+      "text": "One row per purchase detail line identified by (purchase_id, index). amount is additive across lines; downstream transaction logic applies a negative sign when the purchase is marked as a credit. Do not sum this with repeated purchase header total_amount.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 238,
+      "kind": "describe",
+      "target": "stg_quickbooks__purchase_tmp",
+      "text": "Raw connector copy with one row per source purchase, keyed by id; not the normalized purchase entity. total_amount is a header-level transaction flow; avoid summing duplicated totals after expanding to purchase lines.",
+      "sql": "",
+      "by": "proposer-7",
+      "refuted": ""
+    },
+    {
+      "id": 239,
+      "kind": "key",
+      "target": "stg_quickbooks__sales_receipt_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 240,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor_credit_line_tmp",
+      "text": "vendor_credit_id, index",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 241,
+      "kind": "key",
+      "target": "stg_quickbooks__transfer",
+      "text": "transfer_id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 242,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor",
+      "text": "vendor_id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 243,
+      "kind": "key",
+      "target": "stg_quickbooks__transfer_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 244,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor_credit_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 245,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor_credit",
+      "text": "vendor_credit_id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 246,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 247,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor_credit_line",
+      "text": "vendor_credit_id, index",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 248,
+      "kind": "describe",
+      "target": "stg_quickbooks__transfer_tmp",
+      "text": "One row per raw QuickBooks transfer record, identified by integer `id`. This is the `_tmp` ingestion-shaped copy of the normalized transfer entity; its IDs are integer typed, unlike `stg_quickbooks__transfer.transfer_id`.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 249,
+      "kind": "describe",
+      "target": "stg_quickbooks__vendor_credit_tmp",
+      "text": "One row per raw QuickBooks vendor-credit header record, identified by integer `id`. This is the `_tmp` ingestion-shaped copy of the normalized vendor-credit entity; IDs are integer typed here and string typed in the normalized staging table.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 250,
+      "kind": "describe",
+      "target": "stg_quickbooks__transfer",
+      "text": "One row per normalized QuickBooks account transfer, identified by `transfer_id` (with `source_relation` indicating the source). `amount` is the transaction amount; the table is an event record, not a daily balance series.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 251,
+      "kind": "describe",
+      "target": "stg_quickbooks__vendor_credit_line_tmp",
+      "text": "One row per raw vendor-credit line, identified by (`vendor_credit_id`, `index`). This `_tmp` ingestion-shaped copy uses integer vendor-credit IDs, unlike the string ID in the normalized vendor-credit and line staging tables.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 252,
+      "kind": "describe",
+      "target": "stg_quickbooks__vendor_credit_line",
+      "text": "One row per vendor-credit line, identified by (`vendor_credit_id`, `index`) within the source relation. `amount` is a line-level transaction amount and is additive across distinct lines; avoid combining it with the header `total_amount` for the same credit.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 253,
+      "kind": "describe",
+      "target": "stg_quickbooks__vendor",
+      "text": "One row per normalized QuickBooks vendor entity, identified by `vendor_id` (within its source relation). `balance` is a point-in-time vendor balance attribute, not a transaction flow.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 254,
+      "kind": "describe",
+      "target": "stg_quickbooks__sales_receipt_tmp",
+      "text": "One row per raw QuickBooks sales receipt record (`id`). This is the `_tmp` ingestion-shaped copy, not the normalized sales receipt staging entity; its `transaction_date` is stored as an integer epoch timestamp in this sample rather than the normalized date type.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 255,
+      "kind": "describe",
+      "target": "stg_quickbooks__vendor_tmp",
+      "text": "One row per raw QuickBooks vendor entity record, identified by integer `id`. This is the `_tmp` ingestion-shaped copy of the normalized vendor entity; IDs are integer typed here and string typed in the normalized staging table.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 256,
+      "kind": "describe",
+      "target": "stg_quickbooks__vendor_credit",
+      "text": "One row per normalized QuickBooks vendor-credit transaction, identified by `vendor_credit_id` (within its source relation). Header-level `total_amount` describes the transaction and should not be added to its line amounts as if they were separate credits; transaction dates are event dates.",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 257,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor_credit_line",
+      "text": "source_relation, vendor_credit_id, index",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 258,
+      "kind": "key",
+      "target": "stg_quickbooks__transfer",
+      "text": "source_relation, transfer_id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 259,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor",
+      "text": "source_relation, vendor_id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 260,
+      "kind": "key",
+      "target": "stg_quickbooks__vendor_credit",
+      "text": "source_relation, vendor_credit_id",
+      "sql": "",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 261,
+      "kind": "note",
+      "target": "stg_quickbooks__vendor_credit_line.amount",
+      "text": "Line `amount` is additive across distinct vendor-credit lines. A vendor credit's header `total_amount` is another representation of transaction value; do not add header totals and line amounts together for the same transactions.",
+      "sql": "SELECT count(*) AS line_rows, count(DISTINCT (vendor_credit_id, \"index\")) AS distinct_lines, sum(amount) AS summed_line_amount FROM main_quickbooks_staging.stg_quickbooks__vendor_credit_line",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 262,
+      "kind": "note",
+      "target": "stg_quickbooks__vendor_credit",
+      "text": "Vendor credits are transaction events, not a daily balance series. Dates in this table do not provide complete daily coverage; absence of a date is not evidence of zero activity or a missing snapshot.",
+      "sql": "WITH d AS (SELECT DISTINCT transaction_date FROM main_quickbooks_staging.stg_quickbooks__vendor_credit), g AS (SELECT transaction_date, lag(transaction_date) OVER (ORDER BY transaction_date) AS prev_date FROM d) SELECT min(transaction_date) AS first_event_date, max(transaction_date) AS last_event_date, count(*) AS observed_days, max(transaction_date - prev_date) AS largest_gap_days FROM g",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 263,
+      "kind": "note",
+      "target": "stg_quickbooks__vendor.balance",
+      "text": "`balance` is a vendor-level point-in-time attribute, not a flow that accumulates over time. Treat it as a snapshot and do not sum repeated dated extracts across time; the table does not expose an as-of date for such a trend.",
+      "sql": "SELECT count(*) AS vendor_rows, count(balance) AS populated_balances, min(balance) AS min_balance, max(balance) AS max_balance FROM main_quickbooks_staging.stg_quickbooks__vendor",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 264,
+      "kind": "note",
+      "target": "stg_quickbooks__transfer",
+      "text": "Transfers are dated transaction events, not a daily series. The observed event dates are sparse; absence of a date must not be interpreted as zero or as a missing daily snapshot when building daily reports. Check reporting-period coverage before presenting a complete daily timeline.",
+      "sql": "WITH d AS (SELECT DISTINCT transaction_date FROM main_quickbooks_staging.stg_quickbooks__transfer), g AS (SELECT transaction_date, lag(transaction_date) OVER (ORDER BY transaction_date) AS prev_date FROM d) SELECT min(transaction_date) AS first_event_date, max(transaction_date) AS last_event_date, count(*) AS observed_days, max(transaction_date - prev_date) AS largest_gap_days FROM g",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 265,
+      "kind": "note",
+      "target": "stg_quickbooks__transfer.amount",
+      "text": "`amount` is a transaction flow and can be summed across distinct transfer rows for transfer-volume totals. Each transfer appears once in this staging table; do not sum a later debit/credit-expanded representation as though it were one-sided transfer volume.",
+      "sql": "SELECT count(*) AS transfer_rows, count(DISTINCT transfer_id) AS distinct_transfers, sum(amount) AS total_transfer_amount FROM main_quickbooks_staging.stg_quickbooks__transfer",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 266,
+      "kind": "note",
+      "target": "stg_quickbooks__vendor_credit",
+      "text": "Header `total_amount` and line `amount` are alternative representations of transaction value, not independent additive components. For line-based reporting, aggregate line amounts at line grain; use the header total as the header representation, but do not add the two for the same credits.",
+      "sql": "SELECT h.vendor_credit_id, h.total_amount AS header_amount, l.amount AS line_amount FROM main_quickbooks_staging.stg_quickbooks__vendor_credit h JOIN main_quickbooks_staging.stg_quickbooks__vendor_credit_line l ON h.vendor_credit_id = l.vendor_credit_id AND h.source_relation = l.source_relation ORDER BY h.vendor_credit_id",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 267,
+      "kind": "note",
+      "target": "model",
+      "text": "The `_tmp` tables are raw ingestion-shaped copies; their integer `id` values correspond to string business IDs in normalized staging tables. Cast raw IDs to the normalized ID type when comparing or joining, and do not assume `_tmp` data has a source-relation discriminator. Keep normalized joins scoped by `source_relation` where present.",
+      "sql": "SELECT 'transfer' AS entity, 'INTEGER' AS raw_type, 'VARCHAR' AS normalized_type, (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__transfer_tmp t JOIN main_quickbooks_staging.stg_quickbooks__transfer s ON cast(t.id AS VARCHAR) = s.transfer_id) AS matching_ids UNION ALL SELECT 'vendor', 'INTEGER', 'VARCHAR', (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__vendor_tmp t JOIN main_quickbooks_staging.stg_quickbooks__vendor s ON cast(t.id AS VARCHAR) = s.vendor_id) UNION ALL SELECT 'vendor_credit', 'INTEGER', 'VARCHAR', (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__vendor_credit_tmp t JOIN main_quickbooks_staging.stg_quickbooks__vendor_credit s ON cast(t.id AS VARCHAR) = s.vendor_credit_id) UNION ALL SELECT 'vendor_credit_line', 'INTEGER', 'VARCHAR', (SELECT count(*) FROM main_quickbooks_staging.stg_quickbooks__vendor_credit_line_tmp t JOIN main_quickbooks_staging.stg_quickbooks__vendor_credit_line s ON cast(t.vendor_credit_id AS VARCHAR) = s.vendor_credit_id AND t.\"index\" = s.\"index\")",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 268,
+      "kind": "metric",
+      "target": "stg_quickbooks__transfer.total_transfer_amount",
+      "text": "Sum of the transfer transaction amount once per transfer row in the selected rows; does not count debit and credit ledger legs separately.",
+      "sql": "sum(amount)",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 269,
+      "kind": "metric",
+      "target": "stg_quickbooks__vendor_credit_line.total_vendor_credit_line_amount",
+      "text": "Sum of vendor-credit line amounts over distinct lines; use instead of, not in addition to, the corresponding header total_amount.",
+      "sql": "sum(amount)",
+      "by": "proposer-8",
+      "refuted": ""
+    },
+    {
+      "id": 270,
+      "kind": "note",
+      "target": "stg_quickbooks__vendor_credit_line",
+      "text": "Joining vendor-credit headers to lines fans out a header to one row per line. Aggregate header-level measures before a line join, or use line amounts at line grain, to avoid multiplying header totals.",
+      "sql": "SELECT h.vendor_credit_id, count(l.\"index\") AS line_count, h.total_amount FROM main_quickbooks_staging.stg_quickbooks__vendor_credit h JOIN main_quickbooks_staging.stg_quickbooks__vendor_credit_line l ON h.vendor_credit_id = l.vendor_credit_id AND h.source_relation = l.source_relation GROUP BY h.vendor_credit_id, h.total_amount ORDER BY h.vendor_credit_id",
+      "by": "proposer-8",
+      "refuted": ""
+    }
+  ],
+  "kept": 271,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 2,
+      "parts": 14,
+      "usd": 0.0247,
+      "stopped": null
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 10,
+      "parts": 18,
+      "usd": 0.0243,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 3,
+      "parts": 11,
+      "usd": 0.0345,
+      "stopped": null
+    },
+    {
+      "who": "proposer-3",
+      "datasets": 7,
+      "parts": 25,
+      "usd": 0.0249,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-4",
+      "datasets": 25,
+      "parts": 52,
+      "usd": 0.0244,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-5",
+      "datasets": 25,
+      "parts": 30,
+      "usd": 0.0185,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-6",
+      "datasets": 25,
+      "parts": 49,
+      "usd": 0.0173,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-7",
+      "datasets": 25,
+      "parts": 40,
+      "usd": 0.0321,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-8",
+      "datasets": 9,
+      "parts": 32,
+      "usd": 0.0279,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0117,
+      "stopped": null
+    }
+  ],
+  "usd": 0.2402,
+  "model_calls": 125,
+  "programs": true
+}

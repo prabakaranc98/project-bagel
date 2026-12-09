@@ -1,0 +1,280 @@
+{
+  "project": "intercom",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/intercom/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/intercom/programmatic.yaml",
+  "datasets": 13,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "admin_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "contact_company_history_data",
+      "text": "company_id, contact_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "company_tag_history_data",
+      "text": "company_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "conversation_history_data",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "company_history_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "contact_tag_history_data",
+      "text": "contact_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "contact_history_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "team_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "conversation_part_history_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "conversation_tag_history_data",
+      "text": "conversation_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "tag_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "key",
+      "target": "team_admin_data",
+      "text": "admin_id, team_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "key",
+      "target": "conversation_contact_history_data",
+      "text": "contact_id, conversation_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "join",
+      "target": "team_admin_data__admin_id__admin_data",
+      "text": "team_admin_data|admin_id|admin_data|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "join",
+      "target": "team_admin_data__team_id__team_data",
+      "text": "team_admin_data|team_id|team_data|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "contact_company_history_data",
+      "text": "One row per contact-company association record, keyed by (company_id, contact_id). Nine records cover contact_updated_at from 2020-07-10 through 2020-08-27; all rows are flagged active in this extract, which is sparse rather than a daily history.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "company_tag_history_data",
+      "text": "One row per company-tag association record, keyed here by (company_id, tag_id); company_id is the company-side identifier and tag_id is the tag-side identifier. Nine records cover company_updated_at from 2020-09-27 20:35 through 21:07 UTC; this is a sparse extract, not a daily series.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "contact_history_data",
+      "text": "One row per contact record identified by id, with contact attributes and Fivetran history metadata. Nine records have updated_at from 2020-07-10 through 2020-09-08; all are currently marked active in this extract.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "contact_tag_history_data",
+      "text": "One row per contact-tag association (contact_id, tag_id), including active/deleted association history metadata. Ten records cover contact_updated_at from 2020-07-10 through 2020-08-27. Multiple tag association versions may exist for a contact; filter _fivetran_active for current associations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "conversation_tag_history_data",
+      "text": "One row per conversation-tag association record, keyed by (conversation_id, tag_id). Nine records cover eight conversations; ingestion/history timestamps are stored as strings in this extract, not typed timestamps.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "company_history_data",
+      "text": "One row per company history record (id is the row key; company_id is the source company identifier). This extract contains 9 records with updated_at from 2020-06-07 through 2020-10-20; all rows currently have _fivetran_active=true, so it does not provide a multi-version history in this sample.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "conversation_contact_history_data",
+      "text": "One row per contact-conversation association, keyed by (contact_id, conversation_id). Nine records cover conversation_updated_at from 2020-06-10 through 2020-08-19; the extract is sparse and not day-complete.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "admin_data",
+      "text": "One row per Intercom admin (id is the admin entity identifier); current attribute lookup, not a dated history table. Four admins are present in this extract.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "One row per team entity, identified by id, with name and Fivetran deletion/sync metadata. Three teams are present; this is a current lookup rather than a dated history table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "conversation_part_history_data",
+      "text": "One row per conversation part/event, identified by id, with author, part type, body, and timestamps. Nine events span created_at 2020-06-08 through 2020-10-29; this event table is sparse and not a complete daily calendar.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "team_admin_data",
+      "text": "One row per admin-team membership, keyed by (admin_id, team_id). Four membership records map admins to teams; membership should be treated as a bridge, so joining it can fan out an admin when multiple teams are present.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "conversation_history_data",
+      "text": "One row per version of a conversation, keyed by (id, updated_at); id identifies the conversation and repeats across history versions. Nine versions span updated_at 2020-10-29 through 2020-11-06, for two conversation ids; use _fivetran_active to select current versions.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "One row per tag entity, identified by id, with its display name and Fivetran deletion/sync metadata. Twenty-five tags are present; this is a current lookup rather than a dated history table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 28,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 13,
+      "parts": 28,
+      "usd": 0.026,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0052,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0312,
+  "model_calls": 18,
+  "programs": true
+}

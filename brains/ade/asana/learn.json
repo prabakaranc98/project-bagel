@@ -1,0 +1,62 @@
+{
+  "tasks": 3,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "task_data.due_on",
+      "text": "Task due-date value. In the current source table this is typed TIMESTAMP; do not assume all task date fields share this type.",
+      "sql": "",
+      "by": "improver",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "task_data.start_on",
+      "text": "Task start-date value. In the current source table this is typed INTEGER, unlike due_on and due_at (TIMESTAMP); explicitly normalize types before combining date fields.",
+      "sql": "",
+      "by": "improver",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "task_data.due_at",
+      "text": "Task due timestamp value. In the current source table this is typed TIMESTAMP and matches due_on; inspect/cast types explicitly when coalescing with other task date fields.",
+      "sql": "",
+      "by": "improver",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "note",
+      "target": "project_task_data",
+      "text": "Treat this as a project\u2013task bridge, not a project-user fact: a task can occur under multiple projects, and one task may contribute multiple membership rows. When deriving project-level contributors, resolve users through task assignments and aggregate at project_id; count distinct user IDs rather than task or role rows.",
+      "sql": "SELECT task_id, count(DISTINCT project_id) AS projects FROM main.project_task_data GROUP BY task_id HAVING count(DISTINCT project_id) > 1",
+      "by": "improver",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "task_data.due_on",
+      "text": "Task due-date value. Current source type is TIMESTAMP; verify types before coalescing with other task date columns.",
+      "sql": "",
+      "by": "improver",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "task_data.start_on",
+      "text": "Task start-date value. Current source type is INTEGER, unlike due_on and due_at (TIMESTAMP); explicitly normalize types before combining date fields.",
+      "sql": "",
+      "by": "improver",
+      "refuted": ""
+    }
+  ],
+  "kept": 6,
+  "refuted": 0,
+  "usd": 0.0285
+}

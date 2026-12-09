@@ -1,0 +1,38 @@
+% Shared figure style for Learning Hour decks. Compile with XeLaTeX. Rules: ../DESIGN.md
+\usepackage{fontspec}
+\setmainfont{Avenir Next}[UprightFont=* Regular, BoldFont=* Demi Bold, ItalicFont=* Italic, BoldItalicFont=* Demi Bold Italic]
+\setsansfont{Avenir Next}[UprightFont=* Regular, BoldFont=* Demi Bold, ItalicFont=* Italic, BoldItalicFont=* Demi Bold Italic]
+\renewcommand{\familydefault}{\sfdefault}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 % no word breaks in figure labels
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing}
+% House palette (2026-12-01). Old names kept as aliases so existing figures follow it.
+\definecolor{forest}{HTML}{1F3B2D}
+\definecolor{fern}{HTML}{2F6B2E}
+\definecolor{olive}{HTML}{666C3A}
+\definecolor{moss}{HTML}{55704B}
+\definecolor{sage}{HTML}{8FA588}
+\definecolor{bark}{HTML}{6B4F36}
+\definecolor{charcoal}{HTML}{23261F}
+\definecolor{tint}{HTML}{F1F4EC}
+\definecolor{muted}{HTML}{5D6157}
+\colorlet{ferni}{forest}
+\colorlet{fernt}{tint}
+\definecolor{fernl}{HTML}{C9D3BF}
+\colorlet{slate}{muted}
+\definecolor{rulec}{HTML}{DFE3D8}
+% Blocks are flat: one fill colour, no border (house rule, 2026-12-01).
+\tikzset{
+  every picture/.style={line width=1.2pt, font=\sffamily, text=charcoal, >={Stealth[length=2.4mm,width=2mm]}},
+  box/.style={rounded corners=2pt, draw=none, fill=tint, text=charcoal, align=center, inner sep=8pt},
+  fbox/.style={rounded corners=2pt, draw=none, fill=forest, text=white, align=center, inner sep=8pt},
+  blk/.style={rounded corners=2pt, draw=none, fill=tint, text=charcoal, align=center, inner sep=8pt},
+  blkd/.style={rounded corners=2pt, draw=none, fill=forest, text=white, align=center, inner sep=8pt},
+  blkf/.style={rounded corners=2pt, draw=none, fill=fern, text=white, align=center, inner sep=8pt},
+  blkn/.style={rounded corners=2pt, draw=none, fill=rulec, text=charcoal, align=center, inner sep=8pt},
+  kick/.style={font=\sffamily\bfseries\scriptsize, text=olive},
+  lab/.style={font=\sffamily\small, text=slate, align=center},
+  note/.style={font=\sffamily\footnotesize, text=slate},
+  tag/.style={fill=white, inner sep=1.5pt},
+}

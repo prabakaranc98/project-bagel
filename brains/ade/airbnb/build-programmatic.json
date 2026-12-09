@@ -1,0 +1,262 @@
+{
+  "project": "airbnb",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/airbnb/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/airbnb/programmatic.yaml",
+  "datasets": 3,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "raw_listings",
+      "text": "One row per listing entity, keyed by ID. HOST_ID references the host assigned to the listing; listing ID and host ID are different entity domains. The row contains listing attributes, a raw string price, minimum nights, and source creation/update timestamps.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "field",
+      "target": "raw_reviews.LISTING_ID",
+      "text": "Listing identifier associated with the review; joins to raw_listings.ID.|none|listing id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "raw_hosts",
+      "text": "One row per host entity, keyed by ID. ID is a host identifier, distinct in meaning from raw_listings.ID (a listing identifier), even where numeric values happen to overlap. Host attributes include name, superhost flag, and source creation/update timestamps.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "raw_reviews",
+      "text": "One source row per review record associated with a listing and review date, with reviewer, comment, and sentiment attributes. The source has no stable unique review identifier: exact duplicates occur across all five available columns, so the fields do not form a reliable key. DATE is the review-event date/timestamp; observed dates are not a complete daily calendar.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "field",
+      "target": "raw_listings.HOST_ID",
+      "text": "Host identifier for the host associated with this listing; joins to raw_hosts.ID. One host can have multiple listings.|none|host id,listing host",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "metric",
+      "target": "raw_reviews.source_review_rows",
+      "text": "Number of rows in the raw review source, including rows with null comments or sentiment and any exact duplicate source rows.",
+      "sql": "count(*)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "field",
+      "target": "raw_reviews.DATE",
+      "text": "Date/time of the review event. Distinct event dates have gaps; this is not a complete daily calendar.|none|review date,review timestamp",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "field",
+      "target": "raw_listings.ID",
+      "text": "Identifier of a listing entity; the numeric value is not interchangeable with raw_hosts.ID.|none|listing id,listing identifier",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "join",
+      "target": "raw_listings__host_id__raw_hosts",
+      "text": "raw_listings|HOST_ID|raw_hosts|ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "field",
+      "target": "raw_listings.MINIMUM_NIGHTS",
+      "text": "Minimum number of nights required for a booking of the listing. A listing-level attribute, not an additive measure.|none|minimum nights,minimum stay",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "field",
+      "target": "raw_hosts.ID",
+      "text": "Identifier of a host entity; the numeric value is not interchangeable with raw_listings.ID.|none|host id,host identifier",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "field",
+      "target": "raw_listings.PRICE",
+      "text": "Raw price value stored as text. Values in this source do not parse as numeric prices, so do not sum or average this field without a validated cleaning/conversion step.|none|price,nightly price",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "field",
+      "target": "raw_listings.CREATED_AT",
+      "text": "Source timestamp for when the listing record/entity was created.|none|listing created date",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "field",
+      "target": "raw_listings.UPDATED_AT",
+      "text": "Source timestamp for the listing record's latest update; an entity attribute timestamp, not a summable measure.|none|listing updated date,last updated",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "field",
+      "target": "raw_hosts.IS_SUPERHOST",
+      "text": "Source superhost status flag stored as text; treat as a category, not a numeric measure.|none|superhost,superhost status",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "note",
+      "target": "raw_reviews.DATE",
+      "text": "Review dates are sparse rather than a guaranteed daily series. Daily reports that must show zero-activity dates should use a complete date/calendar spine and left join the review aggregates; do not infer missing dates mean zero without that step.",
+      "sql": "WITH observed AS (SELECT DISTINCT DATE::DATE AS d FROM main.RAW_REVIEWS), ordered AS (SELECT d, LAG(d) OVER (ORDER BY d) AS prior_d FROM observed) SELECT prior_d AS gap_start, d AS gap_end, d - prior_d AS days_apart FROM ordered WHERE prior_d IS NOT NULL AND d - prior_d > 1 ORDER BY days_apart DESC LIMIT 5",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "note",
+      "target": "raw_reviews",
+      "text": "There is no reliable row key in the available source columns: even the combination of every column can repeat. Do not use a partial or all-column combination as a unique review identifier; retaining or counting duplicate source rows may be appropriate depending on the analysis.",
+      "sql": "SELECT LISTING_ID, DATE, REVIEWER_NAME, COMMENTS, SENTIMENT, COUNT(*) AS copies FROM main.RAW_REVIEWS GROUP BY LISTING_ID, DATE, REVIEWER_NAME, COMMENTS, SENTIMENT HAVING COUNT(*) > 1",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "field",
+      "target": "raw_hosts.UPDATED_AT",
+      "text": "Source timestamp for the host record's latest update; an entity attribute timestamp, not a summable measure.|none|host updated date,last updated",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "field",
+      "target": "raw_reviews.SENTIMENT",
+      "text": "Categorical sentiment assigned to a review; source includes null sentiment values.|none|review sentiment",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "note",
+      "target": "raw_hosts",
+      "text": "A host can be related to multiple listings. Joining hosts to listings is one-to-many and repeats host attributes across listing rows; aggregate at host grain before combining host-level measures with listing rows.",
+      "sql": "SELECT HOST_ID, COUNT(*) AS listing_rows FROM main.RAW_LISTINGS GROUP BY HOST_ID HAVING COUNT(*) > 1 ORDER BY listing_rows DESC LIMIT 5",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "field",
+      "target": "raw_hosts.CREATED_AT",
+      "text": "Source timestamp for when the host record/entity was created.|none|host created date",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "field",
+      "target": "raw_reviews.REVIEWER_NAME",
+      "text": "Name of the reviewer as recorded in the source; not a unique reviewer identifier.|none|reviewer",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "field",
+      "target": "raw_reviews.COMMENTS",
+      "text": "Review comment text; may be null. Downstream fct_reviews SQL filters rows with null comments.|none|review text,comment",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "field",
+      "target": "raw_listings.ROOM_TYPE",
+      "text": "Listing room/property type category.|none|room type",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "note",
+      "target": "raw_hosts",
+      "text": "raw_hosts.ID identifies a host and raw_listings.ID identifies a listing; the fields belong to separate entity domains. Equal numeric values across these columns are coincidental, not evidence that a host row is a copy of a listing row. Use raw_listings.HOST_ID to associate listings with hosts.",
+      "sql": "SELECT h.ID AS host_id, l.ID AS listing_id FROM main.RAW_HOSTS h JOIN main.RAW_LISTINGS l ON h.ID = l.ID LIMIT 5",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "note",
+      "target": "raw_reviews",
+      "text": "The project's downstream review SQL filters out rows with null COMMENTS before aggregating. Its daily and monthly totals are COUNT(*) of the retained rows grouped by sentiment and review date/month; its 30-day and 7-day tables count rows in inclusive trailing windows, and MOM/WOW compare each window count with the corresponding prior-period count using (current/prior - 1) \u00d7 100. These models are declared in project files but are not present in this database, so their outputs cannot be validated or compiled here.",
+      "sql": "SELECT SENTIMENT, COUNT(*) AS source_rows, COUNT(*) FILTER (WHERE COMMENTS IS NOT NULL) AS retained_by_fact_sql FROM main.RAW_REVIEWS GROUP BY SENTIMENT ORDER BY SENTIMENT",
+      "by": "proposer-0",
+      "refuted": "The claim that MOM/WOW compare with the corresponding prior 30-day/7-day period is false: the project applies LAG(29)/LAG(6) by row within sentiment, not by calendar interval. With sparse sentiment dates, those offsets can point hundreds of days back, not 30/7 days. (query: WITH d AS (SELECT SENTIMENT, DATE::DATE AS d FROM main.RAW_REVIEWS WHERE COMMENTS IS NOT NULL GROUP BY 1,2), x AS (SELECT SENTIMENT,d,LAG(d,29) OVER (PARTITION BY SENTIMENT ORDER BY d) AS lag29,LAG(d,6) OVER (PARTITION BY SENTIMENT ORDER BY d) AS lag6 FROM d) SELECT SENTIMENT,d,lag29,date_diff('day'; 10 rows)"
+    }
+  ],
+  "kept": 25,
+  "refuted": 1,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 3,
+      "parts": 26,
+      "usd": 0.0122,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 1,
+      "usd": 0.0062,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0183,
+  "model_calls": 17,
+  "programs": true
+}

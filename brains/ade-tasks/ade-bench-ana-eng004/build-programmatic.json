@@ -1,0 +1,742 @@
+{
+  "project": "analytics_engineering",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-ana-eng004/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-ana-eng004/programmatic.yaml",
+  "datasets": 46,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "obt_sales_overview",
+      "text": "order_id, unit_price",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "obt_sales_overview",
+      "text": "One row is a sales order-detail line from fact_sales, with current customer, employee and product attributes left-joined. `quantity` is additive across lines; `unit_price`, `standard_cost` and `list_price` are per-unit prices, not additive. `discount` is a line-level factor, not an amount. Product attributes are descriptive, not transaction measures. `product_id` is null on some lines.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "note",
+      "target": "obt_sales_overview.order_date",
+      "text": "`order_date` spans 2006-01-15 through 2006-06-23, but only 23 distinct dates occur in that range (137 calendar dates have no rows). For reports requiring a continuous daily series, join to a calendar and fill absent dates; the OBT itself is a sales-line table, not a daily snapshot.",
+      "sql": "SELECT MIN(order_date) AS first_order_date, MAX(order_date) AS last_order_date, COUNT(DISTINCT order_date) AS observed_dates, DATE_DIFF('day', MIN(order_date), MAX(order_date)) + 1 AS calendar_days, (DATE_DIFF('day', MIN(order_date), MAX(order_date)) + 1) - COUNT(DISTINCT order_date) AS missing_dates FROM main.obt_sales_overview",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "note",
+      "target": "obt_sales_overview.inventory_id",
+      "text": "`inventory_id` is nullable on the sales lines: 2 of 58 rows have no inventory ID, while every non-null ID matches one `fact_inventory` row. A join to inventory is not complete for all sales lines; use a left join if retaining the sales-line population.",
+      "sql": "SELECT COUNT(*) AS sales_lines, COUNT(*) FILTER (WHERE o.inventory_id IS NULL) AS null_inventory_id, COUNT(*) FILTER (WHERE i.inventory_id IS NOT NULL) AS matched_inventory FROM main.obt_sales_overview o LEFT JOIN main.fact_inventory i ON o.inventory_id=i.inventory_id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "note",
+      "target": "obt_sales_overview.product_id",
+      "text": "`product_id` is null on some sales lines: 9 of 58 rows in this slice. A join to `dim_products` therefore only decorates 49 lines; keep the OBT row with a left join when preserving line counts, and do not treat product attributes as complete for all sales.",
+      "sql": "SELECT COUNT(*) AS sales_lines, COUNT(*) FILTER (WHERE o.product_id IS NULL) AS null_product_id, COUNT(*) FILTER (WHERE p.product_id IS NOT NULL) AS matched_product FROM main.obt_sales_overview o LEFT JOIN main.dim_products p ON o.product_id=p.product_id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "note",
+      "target": "obt_sales_overview.inventory_id",
+      "text": "Some sales lines have no inventory link: 2 of 58 `inventory_id` values are null; all non-null IDs match `fact_inventory`. Use a left join to retain every sales line; this relationship is not complete for all rows.",
+      "sql": "SELECT COUNT(*) AS rows, COUNT(*) FILTER (WHERE o.inventory_id IS NULL) AS without_inventory_id, COUNT(*) FILTER (WHERE i.inventory_id IS NOT NULL) AS matched FROM main.obt_sales_overview o LEFT JOIN main.fact_inventory i ON o.inventory_id = i.inventory_id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "stg_products",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "stg_inventory_transactions",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "stg_orders_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "stg_purchase_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "stg_employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "key",
+      "target": "stg_privileges",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "key",
+      "target": "stg_employees",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "key",
+      "target": "stg_purchase_order_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "key",
+      "target": "stg_order_details",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "key",
+      "target": "stg_orders_tax_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "key",
+      "target": "stg_invoices",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "key",
+      "target": "stg_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "key",
+      "target": "stg_shippers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "key",
+      "target": "stg_purchase_order_details",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "key",
+      "target": "stg_inventory_transaction_types",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "key",
+      "target": "stg_order_details_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "key",
+      "target": "stg_suppliers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "key",
+      "target": "stg_strings",
+      "text": "string_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "stg_purchase_order_details",
+      "text": "One row per purchase-order detail line, keyed by id. quantity is additive across lines; unit_cost is a per-unit cost (not additive). date_received is an event date, and posted_to_inventory is a line-level flag.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "stg_order_details_status",
+      "text": "One row per order-detail status code (lookup), keyed by id; status is descriptive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "stg_purchase_order_status",
+      "text": "One row per purchase-order status code (lookup), keyed by id; status is descriptive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "stg_order_details",
+      "text": "One row per order-detail line, keyed by id. quantity is additive across lines; unit_price is a per-unit price (not additive), and discount is a line-level factor, not a currency amount. This staging model does not calculate extended line revenue.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "stg_inventory_transactions",
+      "text": "One row per inventory transaction event, keyed by id. quantity is an additive transaction movement across events, not a cumulative balance or point-in-time stock snapshot; aggregate it only at the transaction grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "stg_inventory_transaction_types",
+      "text": "One row per inventory transaction type (lookup), keyed by id; type_name is descriptive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "stg_invoices",
+      "text": "One row per invoice, keyed by id. tax, shipping and amount_due are invoice-level amounts and are additive across invoices when populated; they are not calculated from order lines here. invoice_date is a source timestamp string.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "stg_orders",
+      "text": "One row per sales order, keyed by id. shipping_fee and taxes are order-level amounts (additive across orders when populated); tax_rate is a rate, not additive. status_id is the source's current order state, not a status-history event. Date fields are retained in source string format.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "describe",
+      "target": "stg_orders_tax_status",
+      "text": "One row per order tax-status code (lookup), keyed by id; tax_status_name is descriptive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "describe",
+      "target": "stg_employees",
+      "text": "One row per employee entity, identified by source id. Employee contact, organization and job attributes are descriptive, not measures.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "describe",
+      "target": "stg_privileges",
+      "text": "One row per privilege entity, keyed by id; privilege_name is descriptive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "describe",
+      "target": "stg_customer",
+      "text": "Pass-through staging copy of customer records: nominally one row per customer, but the source includes an exact duplicate row for id=1, so there is no unique row key in this model. Attributes are descriptive; no measures.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "describe",
+      "target": "stg_purchase_orders",
+      "text": "One row per purchase order, keyed by id. shipping_fee, taxes and payment_amount are order-level amounts (additive across orders when populated); status_id is a current state, not a status-history event. Date fields retain source formats.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "describe",
+      "target": "stg_orders_status",
+      "text": "One row per order status code (lookup), keyed by id; status_name is descriptive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "describe",
+      "target": "stg_products",
+      "text": "One row per product entity, keyed by id. standard_cost and list_price are per-unit prices (not additive); reorder_level and target_level are planning thresholds/snapshot attributes, not additive quantities.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "describe",
+      "target": "stg_employee_privileges",
+      "text": "One row per employee-to-privilege assignment (bridge grain); employee_id plus privilege_id is the composite key. No measures.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "stg_strings",
+      "text": "One row per localized string record, keyed by string_id; string_data is the text value.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "stg_shippers",
+      "text": "One row per shipper entity, keyed by id; company and contact fields are descriptive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "describe",
+      "target": "stg_suppliers",
+      "text": "One row per supplier entity, keyed by id; supplier contact and company fields are descriptive.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "key",
+      "target": "fact_sales",
+      "text": "order_id, product_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "key",
+      "target": "dim_products",
+      "text": "product_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "key",
+      "target": "dim_employees",
+      "text": "employee_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "key",
+      "target": "dim_customer",
+      "text": "customer_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "describe",
+      "target": "dim_employees",
+      "text": "One row per employee_id, with current employee descriptive attributes. Source duplicates are removed by employee_id; this is not a historical/SCD dimension.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "describe",
+      "target": "fact_sales",
+      "text": "One row per order-product sales detail line, uniquely identified by (order_id, product_id) in this model. Order-level customer, employee and date attributes repeat across lines; quantity is a line amount and unit_price is a per-unit price.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "dim_date",
+      "text": "One row per calendar date, keyed by the YYYY-MM-DD string id (with the corresponding DATE in full_date). It is a generated calendar dimension, not an activity or snapshot table.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "fact_inventory",
+      "text": "One row per inventory transaction (inventory_id), including transaction type, transaction date, product and transaction quantity. Quantity is a movement/event amount, not an on-hand inventory snapshot.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "dim_customer",
+      "text": "One row per customer_id, with current customer descriptive attributes. The model removes duplicate source records by customer_id; this is not a historical/SCD dimension.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "dim_products",
+      "text": "One row per product_id, with product descriptive attributes and per-unit standard_cost/list_price. Supplier company is brought in from the supplier staging model; product rows are not historical versions.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "note",
+      "target": "fact_inventory.transaction_created_date",
+      "text": "Transactions span 2006-03-22 through 2006-04-25, but occur on only 6 distinct dates (29 dates in that span have no transactions). This is event data rather than a daily inventory snapshot; build/fill a calendar for continuous daily reports.",
+      "sql": "SELECT min(transaction_created_date) AS first_date, max(transaction_created_date) AS last_date, count(DISTINCT transaction_created_date) AS active_dates, datediff('day', min(transaction_created_date), max(transaction_created_date))+1 AS calendar_days, datediff('day', min(transaction_created_date), max(transaction_created_date))+1-count(DISTINCT transaction_created_date) AS dates_without_transactions FROM fact_inventory",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "note",
+      "target": "dim_date.fiscal_qtr",
+      "text": "The SQL expression for `fiscal_qtr` uses fractional division without truncating to a quarter number. Values include fractional results (e.g. month 12 maps to 4.6667), so this field is not a reliable 1\u20134 quarter index; correct the expression or derive quarter from month before grouping.",
+      "sql": "SELECT month, min(fiscal_qtr) AS fiscal_qtr FROM dim_date GROUP BY month HAVING min(fiscal_qtr) NOT IN (1,2,3,4) ORDER BY month LIMIT 3",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "note",
+      "target": "fact_sales.product_id",
+      "text": "The product identifier is populated on sales lines, but some IDs do not exist in `dim_products`; a product-dimension join is partial and drops/decorates fewer lines unless it is left-joined. Preserve the sales line grain with a left join when retaining all sales.",
+      "sql": "SELECT count(*) AS sales_lines, count(*) FILTER (WHERE p.product_id IS NOT NULL) AS matched_lines, count(*) FILTER (WHERE p.product_id IS NULL) AS unmatched_lines FROM fact_sales s LEFT JOIN dim_products p ON s.product_id=p.product_id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "note",
+      "target": "fact_inventory.quantity",
+      "text": "`quantity` is a transaction amount, not a cumulative on-hand balance or snapshot. Quantities are stored positive for each transaction type, including both Purchased and Sold; do not add across types as net stock without applying transaction-type-specific signs or semantics.",
+      "sql": "SELECT transaction_type, count(*) AS transactions, sum(quantity) AS quantity_sum, count(*) FILTER (WHERE quantity < 0) AS negative_rows FROM fact_inventory GROUP BY transaction_type ORDER BY transaction_type",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "note",
+      "target": "fact_inventory.product_id",
+      "text": "Some inventory transaction product IDs have no matching row in `dim_products`, so this is a partial relationship, not a guaranteed many-to-one dimension join. Use a left join to retain every inventory transaction.",
+      "sql": "SELECT count(*) AS inventory_transactions, count(*) FILTER (WHERE p.product_id IS NOT NULL) AS matched_transactions, count(*) FILTER (WHERE p.product_id IS NULL) AS unmatched_transactions FROM fact_inventory i LEFT JOIN dim_products p ON i.product_id=p.product_id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "note",
+      "target": "fact_sales",
+      "text": "`quantity` is additive across detail lines. `unit_price` is a per-unit price, not additive; `discount` is a rate/factor rather than a currency amount. Do not sum price or discount to form sales value; any extended-revenue formula needs an explicit business definition.",
+      "sql": "SELECT sum(quantity) AS total_line_quantity, min(unit_price) AS min_unit_price, max(unit_price) AS max_unit_price, min(discount) AS min_discount, max(discount) AS max_discount FROM fact_sales",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "note",
+      "target": "dim_date",
+      "text": "The generated calendar is continuous from 2014-01-01 through 2050-01-01, with no missing dates, but does not cover the 2006 sales or inventory activity. Also, join a DATE fact field to `full_date` (DATE); `id` is a VARCHAR representation of the same date and requires casting if used.",
+      "sql": "SELECT min(full_date) AS first_date, max(full_date) AS last_date, count(*) AS rows, datediff('day', min(full_date), max(full_date))+1 AS expected_days, count(DISTINCT full_date) AS distinct_days FROM dim_date",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "note",
+      "target": "fact_sales.order_date",
+      "text": "Sales dates run from 2006-01-15 to 2006-06-23, with only 23 active dates (137 missing calendar days). `dim_date` starts in 2014, so this date dimension cannot date-match this fact's order_date coverage. Use a calendar covering the fact period and fill missing dates for continuous daily reports.",
+      "sql": "SELECT min(s.order_date) AS first_order_date, max(s.order_date) AS last_order_date, count(DISTINCT s.order_date) AS active_days, min(d.full_date) AS calendar_start, max(d.full_date) AS calendar_end, count(*) FILTER (WHERE d.full_date IS NOT NULL) AS matched_lines FROM fact_sales s LEFT JOIN dim_date d ON s.order_date=d.full_date",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "note",
+      "target": "fact_sales.inventory_id",
+      "text": "Inventory linkage is incomplete: some sales detail lines have a NULL inventory_id, while populated IDs can be looked up in `fact_inventory`. Use a left join to preserve every sales line; this is not a complete relationship.",
+      "sql": "SELECT count(*) AS sales_lines, count(*) FILTER (WHERE s.inventory_id IS NULL) AS lines_without_inventory_id, count(*) FILTER (WHERE s.inventory_id IS NOT NULL AND i.inventory_id IS NOT NULL) AS matched_inventory_lines, count(*) FILTER (WHERE s.inventory_id IS NOT NULL AND i.inventory_id IS NULL) AS unmatched_nonnull_ids FROM fact_sales s LEFT JOIN fact_inventory i ON s.inventory_id=i.inventory_id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "note",
+      "target": "dim_products.standard_cost",
+      "text": "`standard_cost` and `list_price` are per-unit product prices, so they are non-additive attributes. Do not sum them across products; use the relevant unit price in a defined line-level calculation when a monetary measure is needed.",
+      "sql": "SELECT count(*) AS products, min(standard_cost) AS min_unit_cost, max(standard_cost) AS max_unit_cost, min(list_price) AS min_unit_price, max(list_price) AS max_unit_price FROM dim_products",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "key",
+      "target": "employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "join",
+      "target": "inventory_transactions__product_id__products",
+      "text": "inventory_transactions|product_id|products|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "join",
+      "target": "invoices__order_id__orders",
+      "text": "invoices|order_id|orders|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "join",
+      "target": "order_details__product_id__products",
+      "text": "order_details|product_id|products|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "key",
+      "target": "sales_reports",
+      "text": "group_by",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "join",
+      "target": "purchase_order_details__purchase_order_id__purchase_orders",
+      "text": "purchase_order_details|purchase_order_id|purchase_orders|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "join",
+      "target": "order_details__status_id__order_details_status",
+      "text": "order_details|status_id|order_details_status|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "join",
+      "target": "purchase_orders__supplier_id__suppliers",
+      "text": "purchase_orders|supplier_id|suppliers|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "join",
+      "target": "inventory_transactions__transaction_type__inventory_transaction_types",
+      "text": "inventory_transactions|transaction_type|inventory_transaction_types|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "join",
+      "target": "employee_privileges__employee_id__employees",
+      "text": "employee_privileges|employee_id|employees|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "join",
+      "target": "purchase_orders__status_id__purchase_order_status",
+      "text": "purchase_orders|status_id|purchase_order_status|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 74,
+      "kind": "join",
+      "target": "order_details__order_id__orders",
+      "text": "order_details|order_id|orders|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 75,
+      "kind": "join",
+      "target": "employee_privileges__privilege_id__privileges",
+      "text": "employee_privileges|privilege_id|privileges|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 76,
+      "kind": "join",
+      "target": "purchase_order_details__product_id__products",
+      "text": "purchase_order_details|product_id|products|id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    }
+  ],
+  "kept": 77,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 1,
+      "parts": 6,
+      "usd": 0.027,
+      "stopped": null
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 19,
+      "parts": 37,
+      "usd": 0.017,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 6,
+      "parts": 20,
+      "usd": 0.0176,
+      "stopped": null
+    },
+    {
+      "who": "proposer-3",
+      "datasets": 20,
+      "parts": 14,
+      "usd": 0.0167,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0097,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0879,
+  "model_calls": 63,
+  "programs": true
+}

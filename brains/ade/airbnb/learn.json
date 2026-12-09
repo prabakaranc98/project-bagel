@@ -1,0 +1,17 @@
+{
+  "tasks": 3,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "note",
+      "target": "raw_reviews.SENTIMENT",
+      "text": "SENTIMENT is a categorical text label (positive, neutral, negative, and a small number of NULLs), not a customer recommendation score. Do not interpret it as an NPS response or derive standard Net Promoter Score from these labels; NPS requires promoter/detractor classification from recommendation ratings.",
+      "sql": "select SENTIMENT, count(*) as rows from main.RAW_REVIEWS group by SENTIMENT order by SENTIMENT",
+      "by": "improver",
+      "refuted": ""
+    }
+  ],
+  "kept": 1,
+  "refuted": 0,
+  "usd": 0.008
+}

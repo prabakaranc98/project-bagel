@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 720" width="1100" height="720" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Inside the brain: six layers, one source of truth</title><desc id="d">A stack. From the top: interface, search index, pages, graph view, typed statements, evidence. Below them, outside the brain, the organization. Typed statements are the source of truth; the index, pages and graph are derived from them.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="720" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">Inside the brain: six layers, one source of truth</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<text x="40" y="84" font-size="14" fill="#5C6157" text-anchor="start">Only the typed statements and their evidence are written. Everything above them can be rebuilt.</text>
+<text x="150" y="116" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Layer</text>
+<text x="290" y="116" font-size="14.5" fill="#2B2B28" text-anchor="start" font-weight="700">Holds</text>
+<text x="900" y="116" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Form on disk</text>
+<rect x="40" y="132" width="1020" height="66" rx="10" fill="#EEF0D8" stroke="#6B7A2A" stroke-width="1.6"/>
+<text x="70" y="174" font-size="22" fill="#2B2B28" text-anchor="middle" font-weight="700">6</text>
+<text x="96" y="172" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Interface</text>
+<text x="290" y="172" font-size="14.5" fill="#2B2B28" text-anchor="start">read, propose, check, export</text>
+<text x="900" y="172" font-size="13.5" fill="#5C6157" text-anchor="middle">Python calls, agent tools, plain files</text>
+<rect x="40" y="206" width="1020" height="66" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.6"/>
+<text x="70" y="248" font-size="22" fill="#2B2B28" text-anchor="middle" font-weight="700">5</text>
+<text x="96" y="246" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Search index</text>
+<text x="290" y="246" font-size="14.5" fill="#2B2B28" text-anchor="start">finds statements by words; by meaning, later</text>
+<text x="900" y="246" font-size="13.5" fill="#5C6157" text-anchor="middle">derived, rebuildable</text>
+<rect x="40" y="280" width="1020" height="66" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.6"/>
+<text x="70" y="322" font-size="22" fill="#2B2B28" text-anchor="middle" font-weight="700">4</text>
+<text x="96" y="320" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Pages</text>
+<text x="290" y="320" font-size="14.5" fill="#2B2B28" text-anchor="start">one readable page per entity, table and system</text>
+<text x="900" y="320" font-size="13.5" fill="#5C6157" text-anchor="middle">markdown, generated</text>
+<rect x="40" y="354" width="1020" height="66" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.6"/>
+<text x="70" y="396" font-size="22" fill="#2B2B28" text-anchor="middle" font-weight="700">3</text>
+<text x="96" y="394" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Graph view</text>
+<text x="290" y="394" font-size="14.5" fill="#2B2B28" text-anchor="start">things, joins, identity links, lineage</text>
+<text x="900" y="394" font-size="13.5" fill="#5C6157" text-anchor="middle">derived from statements</text>
+<rect x="40" y="428" width="1020" height="66" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.6"/>
+<text x="70" y="470" font-size="22" fill="#FFFFFF" text-anchor="middle" font-weight="700">2</text>
+<text x="96" y="468" font-size="16" fill="#FFFFFF" text-anchor="start" font-weight="700">Typed statements</text>
+<text x="290" y="468" font-size="14.5" fill="#FFFFFF" text-anchor="start">each with evidence, a test, a status, a validity</text>
+<text x="900" y="468" font-size="13.5" fill="#DDE8DF" text-anchor="middle">one YAML file each, in git</text>
+<rect x="40" y="502" width="1020" height="66" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.6"/>
+<text x="70" y="544" font-size="22" fill="#2B2B28" text-anchor="middle" font-weight="700">1</text>
+<text x="96" y="542" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">Evidence</text>
+<text x="290" y="542" font-size="14.5" fill="#2B2B28" text-anchor="start">profiles, lineage, samples, extracts, traces</text>
+<text x="900" y="542" font-size="13.5" fill="#5C6157" text-anchor="middle">JSON files, regenerable</text>
+<rect x="40" y="590" width="1020" height="60" rx="10" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="96" y="626" font-size="16" fill="#2B2B28" text-anchor="start" font-weight="700">The organization</text>
+<text x="290" y="626" font-size="14.5" fill="#2B2B28" text-anchor="start">data, code, documents, logs</text>
+<text x="900" y="626" font-size="13.5" fill="#5C6157" text-anchor="middle">outside: pointed at, never copied</text>
+<text x="40" y="690" font-size="14" fill="#2B2B28" text-anchor="start" font-weight="700">A brain is one folder: statements, evidence, generated pages and a manifest. Copy the folder and the brain moves.</text>
+</svg>

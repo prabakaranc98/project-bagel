@@ -1,0 +1,150 @@
+# Learned from 3 ADE-bench learning tasks: 1 parts kept of 1; built on semantic_model.yaml. Alpha A17, stage 8.
+version: 0.3.0.dev0
+name: airbnb
+description: 'Discovered from the database and the project''s own files, with no model: 3 tables and views, 2 keys
+  and 0 joins found by profiling.'
+datasets:
+- name: raw_hosts
+  source: main.RAW_HOSTS
+  description: One row per host entity; ID is the host identifier and is unique in this source. CREATED_AT and UPDATED_AT
+    are host-record timestamps, not review dates. This is a raw dbt source (source('airbnb','hosts')). A table,
+    14,111 rows. ID is unique and never null, so it is taken as the key. A dbt source. In dbt SQL write {{ source('airbnb',
+    'hosts') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_listings
+  source: main.RAW_LISTINGS
+  description: One row per listing entity; ID is the listing identifier and is unique in this source. HOST_ID refers
+    to the host entity in raw_hosts. ID here is a listing key, distinct in meaning from raw_hosts.ID. CREATED_AT
+    and UPDATED_AT are listing-record timestamps. Raw dbt source (source('airbnb','listings')). A table, 17,499
+    rows. ID is unique and never null, so it is taken as the key. A dbt source. In dbt SQL write {{ source('airbnb',
+    'listings') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_reviews
+  source: main.RAW_REVIEWS
+  description: 'One row per source review record, with listing, review timestamp, reviewer name, comment text, and
+    sentiment. The available columns do not uniquely identify every row: identical full-row duplicates occur, so
+    there is no supported natural key and duplicate records cannot be distinguished. DATE is the review timestamp.
+    Raw dbt source (source(''airbnb'',''reviews'')). A table, 410,284 rows. A dbt source. In dbt SQL write {{ source(''airbnb'',
+    ''reviews'') }}, not the table''s name.'
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+    ai_context:
+      instructions: LISTING_ID is the copied listing identifier that relates review records to raw_listings.ID;
+        it is not a review key. Keep it distinct from raw_hosts.ID and use the listing relation when joining.
+  - name: DATE
+    expression:
+      sql: '"DATE"'
+    datatype: DateTime
+    ai_context:
+      instructions: DATE is the review timestamp (TIMESTAMP), and the source spans 2009-06-20 through 2021-10-22.
+        There are missing calendar dates within that range; daily reporting that requires a row for every date must
+        use a date spine and left join the review counts, rather than deriving dates only from review rows. DATE
+        is stored as TIMESTAMP rather than DATE; cast it to DATE when grouping review activity by calendar day,
+        as the project's daily aggregation does.
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: COMMENTS
+    expression:
+      sql: '"COMMENTS"'
+    datatype: String
+  - name: SENTIMENT
+    expression:
+      sql: '"SENTIMENT"'
+    datatype: String
+    ai_context:
+      instructions: SENTIMENT is a categorical text label (positive, neutral, negative, and a small number of NULLs),
+        not a customer recommendation score. Do not interpret it as an NPS response or derive standard Net Promoter
+        Score from these labels; NPS requires promoter/detractor classification from recommendation ratings.
+  ai_context:
+    instructions: 'The natural grain is one source review record, but no available column or combination is a unique
+      key: exact duplicates occur even across all five columns. Do not deduplicate or treat a combination of listing,
+      date, reviewer, text, and sentiment as a guaranteed identifier; exact duplicate records are indistinguishable
+      in this source.'
+  metrics:
+  - name: reviews_with_comments
+    expression:
+      sql: count(*) FILTER (WHERE comments IS NOT NULL)
+    description: Review source rows with non-null comment text, matching the rows retained by fct_reviews before
+      its incremental date filter.
+relationships:
+- name: raw_reviews__listing_id__raw_listings
+  from: raw_reviews
+  to: raw_listings
+  from_columns:
+  - LISTING_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne
+- name: raw_listings__host_id__raw_hosts
+  from: raw_listings
+  to: raw_hosts
+  from_columns:
+  - HOST_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne

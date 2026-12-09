@@ -1,0 +1,257 @@
+# Built by agents for airbnb: 25 parts kept of 26 proposed; 1 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: airbnb
+description: 'Discovered from the database and the project''s own files, with no model: 3 tables and views, 2 keys
+  and 0 joins found by profiling.'
+datasets:
+- name: raw_hosts
+  source: main.RAW_HOSTS
+  description: One row per host entity, keyed by ID. ID is a host identifier, distinct in meaning from raw_listings.ID
+    (a listing identifier), even where numeric values happen to overlap. Host attributes include name, superhost
+    flag, and source creation/update timestamps. A table, 14,111 rows. ID is unique and never null, so it is taken
+    as the key. A dbt source. In dbt SQL write {{ source('airbnb', 'hosts') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+    description: Identifier of a host entity; the numeric value is not interchangeable with raw_listings.ID.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - host id
+      - host identifier
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+    description: Source superhost status flag stored as text; treat as a category, not a numeric measure.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - superhost
+      - superhost status
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+    description: Source timestamp for when the host record/entity was created.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - host created date
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+    description: Source timestamp for the host record's latest update; an entity attribute timestamp, not a summable
+      measure.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - host updated date
+      - last updated
+  primary_key:
+  - ID
+  ai_context:
+    instructions: A host can be related to multiple listings. Joining hosts to listings is one-to-many and repeats
+      host attributes across listing rows; aggregate at host grain before combining host-level measures with listing
+      rows. raw_hosts.ID identifies a host and raw_listings.ID identifies a listing; the fields belong to separate
+      entity domains. Equal numeric values across these columns are coincidental, not evidence that a host row is
+      a copy of a listing row. Use raw_listings.HOST_ID to associate listings with hosts.
+- name: raw_listings
+  source: main.RAW_LISTINGS
+  description: One row per listing entity, keyed by ID. HOST_ID references the host assigned to the listing; listing
+    ID and host ID are different entity domains. The row contains listing attributes, a raw string price, minimum
+    nights, and source creation/update timestamps. A table, 17,499 rows. ID is unique and never null, so it is taken
+    as the key. A dbt source. In dbt SQL write {{ source('airbnb', 'listings') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+    description: Identifier of a listing entity; the numeric value is not interchangeable with raw_hosts.ID.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - listing id
+      - listing identifier
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+    description: Listing room/property type category.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - room type
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+    description: Minimum number of nights required for a booking of the listing. A listing-level attribute, not
+      an additive measure.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - minimum nights
+      - minimum stay
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+    description: Host identifier for the host associated with this listing; joins to raw_hosts.ID. One host can
+      have multiple listings.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - host id
+      - listing host
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: String
+    description: Raw price value stored as text. Values in this source do not parse as numeric prices, so do not
+      sum or average this field without a validated cleaning/conversion step.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - nightly price
+      - price
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+    description: Source timestamp for when the listing record/entity was created.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - listing created date
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+    description: Source timestamp for the listing record's latest update; an entity attribute timestamp, not a summable
+      measure.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - last updated
+      - listing updated date
+  primary_key:
+  - ID
+- name: raw_reviews
+  source: main.RAW_REVIEWS
+  description: 'One source row per review record associated with a listing and review date, with reviewer, comment,
+    and sentiment attributes. The source has no stable unique review identifier: exact duplicates occur across all
+    five available columns, so the fields do not form a reliable key. DATE is the review-event date/timestamp; observed
+    dates are not a complete daily calendar. A table, 410,284 rows. A dbt source. In dbt SQL write {{ source(''airbnb'',
+    ''reviews'') }}, not the table''s name.'
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+    description: Listing identifier associated with the review; joins to raw_listings.ID.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - listing id
+  - name: DATE
+    expression:
+      sql: '"DATE"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+    description: Date/time of the review event. Distinct event dates have gaps; this is not a complete daily calendar.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - review date
+      - review timestamp
+      instructions: Review dates are sparse rather than a guaranteed daily series. Daily reports that must show
+        zero-activity dates should use a complete date/calendar spine and left join the review aggregates; do not
+        infer missing dates mean zero without that step.
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+    description: Name of the reviewer as recorded in the source; not a unique reviewer identifier.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - reviewer
+  - name: COMMENTS
+    expression:
+      sql: '"COMMENTS"'
+    datatype: String
+    description: Review comment text; may be null. Downstream fct_reviews SQL filters rows with null comments.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - comment
+      - review text
+  - name: SENTIMENT
+    expression:
+      sql: '"SENTIMENT"'
+    datatype: String
+    description: Categorical sentiment assigned to a review; source includes null sentiment values.
+    extended_metadata:
+      default_aggregation: none
+    ai_context:
+      synonyms:
+      - review sentiment
+  metrics:
+  - name: source_review_rows
+    expression:
+      sql: count(*)
+    description: Number of rows in the raw review source, including rows with null comments or sentiment and any
+      exact duplicate source rows.
+  ai_context:
+    instructions: 'There is no reliable row key in the available source columns: even the combination of every column
+      can repeat. Do not use a partial or all-column combination as a unique review identifier; retaining or counting
+      duplicate source rows may be appropriate depending on the analysis.'
+relationships:
+- name: raw_listings__host_id__raw_hosts
+  from: raw_listings
+  to: raw_hosts
+  from_columns:
+  - HOST_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne

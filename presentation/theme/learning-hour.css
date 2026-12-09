@@ -1,0 +1,380 @@
+/* @theme learning-hour */
+/* @size portrait 1080px 1350px */
+/* Pracha's Learning Hour: the speaker's greens, white, charcoal; Open Sans throughout (2026-12-09). */
+@import 'default';
+
+@font-face { font-family: "Open Sans"; src: url("theme/fonts/OpenSans-Variable.ttf") format("truetype");
+  font-weight: 300 800; font-stretch: 75% 100%; }
+
+:root {
+  /* The speaker's palette (2026-12-09): every green has a job. */
+  --forest: #1d4a32;     /* titles, headings, the footer band */
+  --deep-fern: #23502a;  /* links, deep accents */
+  --fern: #2f6b2e;       /* the one mark: current, result */
+  --moss: #55704b;       /* marks: bullets, rules */
+  --olive: #666c3a;      /* labels: kickers, table headers */
+  --sage: #8fa588;       /* text on dark surfaces */
+  --lichen: #a7b8a0;     /* quiet marks, at rest */
+  --bark: #6b4f36;       /* a second accent: caveats and limits */
+  --charcoal: #2b2f28;   /* body text */
+  --tint: #f1f4ec;       /* quiet panels */
+  --muted: #474b43;      /* secondary text */
+  --rule: #dfe3d8;       /* hairlines */
+  --white: #FFFFFF;
+  --font: "Open Sans", "Helvetica Neue", Arial, sans-serif;     /* body and subheaders (Open Sans, OFL, in theme/fonts) */
+  --display: "Open Sans", "Helvetica Neue", Arial, sans-serif;  /* talking headers, at extra-bold weight */
+  --label: "Open Sans", "Helvetica Neue", Arial, sans-serif;    /* kickers and table headers, bold caps */
+}
+
+/* ---------- base ---------- */
+section {
+  width: 1280px; height: 720px; box-sizing: border-box;
+  padding: 74px 64px 64px 64px;
+  background: var(--white); color: var(--charcoal);
+  font-family: var(--font); font-size: 22px; line-height: 1.45; font-weight: 400;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  letter-spacing: 0;
+}
+/* v4 page (2026-12-09), after the speaker's reference slides: charcoal headline stating the claim, regular-weight
+   subheader, a grey eyebrow above naming the agenda part, a one-sentence takeaway, a grey footnote. */
+section h1 { font-family: var(--display); font-size: 37px; line-height: 1.14; font-weight: 800; color: var(--charcoal);
+  margin: 0; padding: 0; border: none; letter-spacing: -0.012em; }
+section h2 { font-size: 22px; line-height: 1.4; font-weight: 400; color: #4a4d47;
+  margin: 8px 0 0 0; padding: 0; border: none; }
+section h3 { font-family: var(--label); font-size: 19px; line-height: 1.25; letter-spacing: 0; text-transform: none;
+  font-weight: 700; color: var(--charcoal); margin: 0 0 8px 0; }
+section mark { background: #e2eadb; color: inherit; padding: 0 .18em; border-radius: 3px; }
+section .take { font-size: 21px; line-height: 1.4; color: var(--charcoal); margin: 14px 0 0 0; }
+section p { margin: 0 0 10px 0; }
+section ul, section ol { margin: 0; padding-left: 1.05em; }
+section li { margin: 0 0 7px 0; }
+section li::marker { color: var(--moss); }
+section strong { font-weight: 600; color: var(--charcoal); }
+section em { font-style: normal; font-weight: 600; color: var(--fern); }
+section a { color: var(--forest); text-decoration: none; }
+section code { font-size: .85em; background: var(--tint); color: var(--charcoal); padding: 1px 5px; border-radius: 3px; }
+section .katex { font-size: 1.08em; }
+
+/* ---------- section label (Marp header) ---------- */
+section header {
+  position: absolute; top: 34px; left: 64px; right: 64px; margin: 0;
+  font-family: var(--label); font-size: 17px; letter-spacing: 0; text-transform: none; font-weight: 600; color: #7d8079;
+}
+
+/* ---------- footer strip: name | series · title | site · page ---------- */
+section footer { display: none; }
+section::before { content: none; }
+section::after {
+  content: ""; position: absolute; right: 64px; bottom: 22px; top: auto; height: auto; line-height: 1;
+  font-size: 13px; color: #8c9088; padding: 0; z-index: 2;
+}
+section[data-marpit-pagination]::after { content: attr(data-marpit-pagination); }
+
+/* ---------- source line ---------- */
+section .src { position: absolute; left: 64px; right: 120px; bottom: 20px; margin: 0;
+  font-size: 13px; line-height: 1.35; color: #7d8079; }
+
+/* ---------- grids and regions ---------- */
+.grid { display: grid; gap: 22px 34px; flex: 1 1 auto; min-height: 0; margin-top: 20px; margin-bottom: 26px; }
+.grid.div > .cell + .cell { border-left: 1px solid #dddfd9; padding-left: 32px; }
+.g2 { grid-template-columns: 1fr 1fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+.g2x2 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.gW { grid-template-columns: 1.55fr 1fr; }
+.gL3 { grid-template-columns: 1.4fr 1fr; grid-template-rows: auto auto auto; }
+.gL3 > :first-child { grid-row: 1 / span 3; }
+.gT3 { grid-template-columns: repeat(3, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+.gT3 > :first-child { grid-column: 1 / span 3; }
+.cell { min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.cell > :last-child { margin-bottom: 0; }
+.grid .cell p, .grid .cell li { font-size: 19px; line-height: 1.42; }
+.grid .cell p.note { font-size: 15.5px; }
+.panel { background: #f2f2ef; padding: 16px 20px; border-radius: 10px; }
+.line { border-left: 3px solid var(--moss); padding-left: 18px; }
+.caveat { border-left: 2px solid var(--bark); padding-left: 18px; }
+.caveat h3 { color: var(--bark); }
+.box { background: var(--tint); padding: 16px 20px; border-radius: 4px; }
+.fig { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.fig img { width: 100%; height: 100%; object-fit: contain; }
+.small { font-size: 19px; line-height: 1.42; }
+.note { font-size: 16px; color: var(--muted); }
+.eq { font-size: 24px; margin: 4px 0 10px 0; }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 19px; }
+.kv b { font-weight: 600; color: var(--muted); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; padding-top: 3px; }
+
+
+/* ---------- balance: text-only grids size to content and sit centred; figure grids centre their text ---------- */
+.grid > .line { align-self: start; }
+.grid:has(> .fig) > .cell:not(.fig) { align-self: center; }
+.gT3 > .cell:not(.fig), .grid.gT3:has(> .fig) > .cell:not(.fig) { align-self: start; }
+.gT3 > .cell:not(.fig) p { font-size: 17.5px; line-height: 1.4; }
+.gT3 { row-gap: 16px; }
+.figline { font-size: 20px; border-left: 3px solid var(--moss); padding: 2px 0 2px 18px; margin-top: 6px; }
+.figline b { color: var(--forest); }
+.grid.text { flex: 0 0 auto; margin-top: auto; margin-bottom: auto; grid-template-rows: none; }
+.grid.text .cell p, .grid.text .cell li { font-size: 21.5px; line-height: 1.45; }
+.grid.text .cell p.note { font-size: 15.5px; margin-top: 4px; }
+.grid.text .panel { padding: 20px 24px; }
+.grid.text table { font-size: 20px; }
+section .rows + .note { margin-bottom: auto; }
+
+
+/* ---------- strip: proportional segments (a talk map, a timeline) ---------- */
+.strip { display: flex; gap: 6px; margin-top: 14px; }
+.strip > div { background: var(--tint); padding: 10px 12px; font-size: 16px; line-height: 1.3; }
+.strip > div b { display: block; color: var(--forest); font-weight: 600; font-size: 17px; }
+.strip > div span { color: var(--muted); font-size: 14px; }
+.strip > div.on { background: var(--fern); }
+.strip > div.on b, .strip > div.on span { color: var(--white); }
+
+/* ---------- tables ---------- */
+section table { border-collapse: collapse; width: 100%; font-size: 18px; line-height: 1.35; display: table; margin: 0; }
+section table tr { background: transparent !important; }
+section th { font-family: var(--label); font-size: 14px; letter-spacing: 0; text-transform: none; color: #7d8079; font-weight: 600;
+  text-align: left; background: transparent; border: none; border-bottom: 1.5px solid var(--charcoal); padding: 6px 14px 8px 0; }
+section td { border: none; border-bottom: 1px solid var(--rule); padding: 9px 14px 9px 0; vertical-align: top; background: transparent; }
+section td:first-child { font-weight: 600; }
+
+/* ---------- title ---------- */
+section.title { padding: 70px 80px; justify-content: center; border-left: 14px solid var(--forest); }
+section.title::before, section.title::after, section.title footer, section.title header { display: none; }
+section.title .series { font-family: var(--label); font-size: 18px; letter-spacing: .16em; text-transform: uppercase; font-weight: 700; color: var(--olive); margin-bottom: 28px; }
+section.title h1 { font-size: 56px; line-height: 1.05; max-width: 1120px; hyphens: manual; }
+section.title h2 { font-size: 24px; border: none; padding: 0; margin-top: 18px; max-width: 920px; }
+section.title .meta { margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; gap: 64px; font-size: 16px; color: var(--muted); }
+section.title .meta b { display: block; color: var(--forest); font-weight: 600; font-size: 18px; margin-bottom: 2px; }
+
+/* ---------- divider (section start) ---------- */
+section.divider { background: var(--forest); color: var(--white); justify-content: center; padding: 60px 64px 150px; }
+section.divider h1 { color: var(--white); font-size: 52px; }
+section.divider h2 { color: var(--tint); border: none; font-size: 25px; max-width: 940px; padding: 0; margin-top: 14px; }
+section.divider .outcome { margin-top: 36px; font-size: 19px; max-width: 900px; color: var(--white); }
+section.divider .outcome b { display: block; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--sage); margin-bottom: 6px; }
+section.divider header { color: var(--sage); }
+section.divider footer { color: var(--sage); border-top: 1px solid rgba(255,255,255,.14); }
+section.divider::before { color: var(--white); }
+section.divider::after { color: var(--sage); }
+section.divider .map { position: absolute; left: 64px; right: 64px; bottom: 76px; display: flex; border-top: 1px solid rgba(143,165,136,.45); }
+section.divider .map span { flex: 1; padding-top: 10px; font-size: 13px; color: var(--sage); }
+section.divider .map span.on { color: var(--white); font-weight: 600; border-top: 3px solid var(--sage); margin-top: -2px; padding-top: 8px; }
+
+/* ---------- map (deck sections) ---------- */
+.rows { display: grid; grid-template-columns: 250px 1fr 90px; margin-top: 24px; font-size: 19px; }
+.rows > div { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.rows .n { font-weight: 600; }
+.rows .t { color: var(--muted); text-align: right; font-size: 16px; padding-top: 13px; }
+.rows .hd { font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 600; border-bottom: 1.5px solid var(--charcoal); padding: 4px 0 8px; }
+
+/* ---------- about ---------- */
+section.about .grid { grid-template-columns: .9fr 2fr; }
+section.about .who { border-right: 1px solid var(--rule); padding-right: 30px; }
+section.about .who .name { font-size: 30px; font-weight: 600; line-height: 1.15; margin-bottom: 10px; }
+.ph { color: var(--muted); border-bottom: 1px dashed var(--moss); }
+
+/* ---------- flashcards ---------- */
+.card { background: var(--tint); border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; }
+.card .q { background: var(--forest); color: var(--white); padding: 16px 22px; font-weight: 600; font-size: 21px; }
+.card .a { padding: 16px 22px; font-size: 19px; flex: 1; }
+.card h3 { margin-bottom: 6px; }
+
+/* ---------- reading list ---------- */
+.read p { margin: 0 0 3px 0; }
+.read .t { font-weight: 600; font-size: 18px; line-height: 1.3; }
+.read .c { font-size: 14.5px; color: var(--muted); }
+.read .w { font-size: 15.5px; margin-bottom: 18px; }
+
+/* ---------- prompt (interactive) ---------- */
+section.prompt { background: var(--tint); }
+section.prompt .q { font-size: 38px; line-height: 1.3; font-weight: 600; max-width: 1000px; margin-top: 30px; }
+section.prompt .how { margin-top: 24px; font-size: 20px; color: var(--muted); }
+
+/* ---------- references ---------- */
+section.refs ul { columns: 2; column-gap: 40px; font-size: 14px; line-height: 1.35; list-style: none; padding: 0; margin-top: 20px; }
+section.refs li { margin-bottom: 7px; break-inside: avoid; padding-left: 1.2em; text-indent: -1.2em; }
+
+/* ---------- closing ---------- */
+section.closing .grid > div { border-top: 3px solid var(--moss); padding-top: 14px; font-size: 22px; font-weight: 600; line-height: 1.35; }
+section.closing .grid > div span { display: block; font-weight: 400; font-size: 19px; color: var(--charcoal); margin-top: 8px; }
+
+/* ---------- title with a picture: the painting on the right, faded into green from the left (2026-12-09) ---------- */
+section.title.hero {
+  border-left: none; color: var(--white);
+  background:
+    linear-gradient(90deg, #445e3c 0%, #445e3c 36%, rgba(68,94,60,.85) 48%, rgba(68,94,60,0) 66%),
+    url("figures/sources/socrates-loop.png") right center / auto 100% no-repeat,
+    #445e3c;
+}
+section.title.hero h1 { color: var(--white); max-width: 640px; font-size: 50px; line-height: 1.06; font-weight: 800; }
+section.title.hero h2 { color: #e3ebdc; max-width: 600px; }
+section.title.hero .series { color: #c9d8bf; }
+section.title.hero .meta { border-top-color: rgba(255,255,255,.35); color: #e3ebdc; max-width: 600px; }
+section.title.hero .meta b { color: var(--white); }
+
+/* ---------- v4: a page with a takeaway under the figure ---------- */
+section .take + .src, section .grid + .take { }
+.verdict-help { color: var(--fern); font-weight: 700; }
+.verdict-open { color: var(--bark); font-weight: 700; }
+.verdict-none { color: #8c9088; font-weight: 700; }
+.big { font-size: 92px; font-weight: 800; line-height: 1; color: var(--charcoal); margin: 0 0 14px 0 !important; letter-spacing: -0.02em; }
+.grid.gW > .cell:not(.fig) > p { font-size: 21px; line-height: 1.42; }
+.grid.gW > .cell:not(.fig) > p.note { font-size: 15.5px; margin-top: 14px; color: #5f625c; }
+section table, section table th, section table td { border-left: none !important; border-right: none !important; }
+section table { border: none !important; }
+section table th { border-top: none !important; border-bottom: 1.5px solid var(--charcoal) !important; }
+section table td { border-top: none !important; border-bottom: 1px solid #e4e6e0 !important; }
+section h1, section h2 { text-wrap: balance; }
+.grid .cell > p.big { font-size: 96px; font-weight: 800; line-height: 1; color: var(--charcoal); margin: 0 0 14px 0; letter-spacing: -0.02em; }
+
+/* ---------- v5: legible from the back of the room (2026-12-09). No text under 18 px but the footnote (14). ---------- */
+section h1 { font-size: 37px; }
+section h2 { font-size: 23px; }
+section h3 { font-size: 23px; margin-bottom: 10px; }
+section header { font-size: 18px; }
+.grid { margin-top: 22px; margin-bottom: 14px; }
+.grid .cell p, .grid .cell li { font-size: 22px; line-height: 1.42; }
+.grid.text .cell p, .grid.text .cell li { font-size: 24px; line-height: 1.42; }
+.grid .cell p.note, .grid.text .cell p.note, section .note { font-size: 19px; color: #5f625c; }
+.grid.lg .cell p, .grid.lg .cell li { font-size: 27px; line-height: 1.38; }
+.grid.lg h3 { font-size: 26px; }
+section table, .grid.text table { font-size: 22px; line-height: 1.35; }
+section th { font-size: 18px !important; }
+section td { padding: 11px 16px 11px 0; }
+section table.tight td { padding: 8px 12px 8px 0; }
+section .take { font-size: 23px; margin-top: 10px; }
+section .src { font-size: 14px; }
+section::after { font-size: 14px; }
+.rows { font-size: 23px; grid-template-columns: 250px 1fr 90px; }
+.rows > div { padding: 14px 0; }
+.rows .hd { font-size: 18px; }
+.rows .t { font-size: 19px; padding-top: 16px; }
+.kv { font-size: 22px; }
+.kv b { font-size: 18px; }
+.grid.text .cell p strong { font-weight: 700; }
+/* a chart beside a callout, as in reference 3 */
+.grid.chart { grid-template-columns: 2.05fr 1fr; align-items: center; column-gap: 40px; }
+.grid.chart > .cell:not(.fig) p { font-size: 22px; line-height: 1.4; }
+.grid.chart > .cell:not(.fig) p.ab { font-size: 22px; color: #5f625c; margin-top: 10px; }
+.grid .cell > p.big { font-size: 100px; margin-bottom: 16px; }
+/* the closing */
+section.closing .grid > div { font-size: 27px; }
+section.closing .grid > div span { font-size: 23px; }
+section.closing .grid { margin-top: 40px; }
+.grid.chart > .cell > p.big { font-size: 104px !important; line-height: 1; font-weight: 800; color: var(--charcoal); margin: 0 0 16px 0; letter-spacing: -0.02em; }
+section table.exp td:nth-child(5) { white-space: nowrap; }
+section table.exp { font-size: 23px; }
+section table.exp td { padding: 15px 16px 15px 0; }
+.grid.text table { font-size: 24px; }
+.grid.text table td { padding: 16px 18px 16px 0; }
+.grid.text table th { padding-bottom: 10px; }
+section.closing .grid { margin-top: auto !important; margin-bottom: auto !important; gap: 30px 48px; }
+section.closing .grid > div { font-size: 30px; line-height: 1.3; padding-top: 18px; }
+section.closing .grid > div span { font-size: 24px; margin-top: 12px; }
+
+/* ---------- the worldview card: one page that stands alone (2026-12-09) ---------- */
+section.world { color: #fff; padding: 56px 64px 50px; justify-content: center;
+  background: linear-gradient(90deg, #1f3728 0%, #1f3728 74%, rgba(31,55,40,.5) 83%, rgba(31,55,40,.06) 94%, rgba(31,55,40,0) 100%),
+    url("figures/sources/socrates-loop.png") right center / auto 100% no-repeat, #1f3728; }
+section.world::after, section.world footer, section.world header { display: none; }
+section.world .kicker { font-size: 15px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #c9d8bf; margin: 0 0 12px 0; }
+section.world h1 { color: #fff; font-size: 33px; line-height: 1.17; margin: 0 0 18px 0; text-wrap: balance; }
+section.world .wgrid { display: grid; grid-template-columns: 450px 452px; gap: 0 38px; align-items: center; }
+section.world .wgrid img { width: 100%; margin: 4px 0 18px 0; }
+section.world h3 { color: #c9d8bf; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 10px 0; }
+section.world ul { list-style: none; padding: 0; margin: 0 0 20px 0; }
+section.world li { font-size: 18px; line-height: 1.36; margin: 0 0 9px 0; color: #e3ebdc; padding-left: 17px; position: relative; }
+section.world li::before { content: ""; position: absolute; left: 0; top: .55em; width: 7px; height: 7px; border-radius: 50%; background: #8fbf86; }
+section.world li strong, section.world li b { color: #fff; font-weight: 700; }
+section.world .who { font-size: 17px; color: #e3ebdc; border-top: 1px solid rgba(255,255,255,.28); padding-top: 12px; }
+section.world .who b { color: #fff; font-size: 20px; display: block; }
+/* portrait: the painting as a band on top, fading into the green; all text below it */
+section.world.tall { padding: 0 72px 58px; justify-content: flex-end;
+  background: linear-gradient(180deg, rgba(31,55,40,0) 0%, rgba(31,55,40,.1) 18%, rgba(31,55,40,.75) 27%, #1f3728 33%, #1f3728 100%),
+    url("figures/sources/socrates-loop.png") center top / 100% auto no-repeat, #1f3728; }
+section.world.tall .kicker { font-size: 19px; }
+section.world.tall h1 { font-size: 44px; margin-bottom: 14px; }
+section.world.tall img.stack { width: 68%; margin: 2px 0 18px 0; }
+section.world.tall h3 { font-size: 19px; margin-bottom: 8px; }
+section.world.tall ul { margin-bottom: 16px; }
+section.world.tall li { font-size: 24px; margin-bottom: 9px; }
+section.world.tall .who { font-size: 21px; }
+section.world.tall .who b { font-size: 25px; }
+/* v5.1: three-panel and two-panel text slides fill the body, centred a little above the middle */
+.grid.lg { column-gap: 52px; transform: translateY(-12px); }
+.grid.lg > .cell { border-top: 3px solid var(--lichen); padding-top: 22px; }
+.grid.lg.div > .cell + .cell { border-left: none; padding-left: 0; }
+.grid.lg h3 { font-size: 29px; margin-bottom: 14px; }
+.grid.lg .cell p, .grid.lg .cell li { font-size: 30px; line-height: 1.36; }
+.grid.lg .cell li { margin-bottom: 10px; }
+.grid.lg .cell p.note { font-size: 21px; margin-top: 16px; }
+section.world .credit { position: absolute; right: 26px; top: 18px; font-size: 13px; color: #d5e0cd; text-align: right; line-height: 1.35; }
+.grid.gW > .cell:not(.fig) > p { font-size: 23px; }
+.grid.gW > .cell:not(.fig) > p.note { font-size: 19px; color: #5f625c; margin-top: 14px; }
+/* the company table: a group column with vertical labels */
+section table.who { font-size: 21px; }
+section table.who td { padding: 11px 14px 11px 0; white-space: nowrap; }
+section table.who td.grp { width: 38px; padding: 0 12px 0 0; vertical-align: middle; border-bottom: 1px solid #e4e6e0 !important; }
+section table.who td.grp span { display: block; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 18px; font-weight: 700; margin: 0 auto; white-space: nowrap; }
+section table.who td.sem span { color: var(--fern); }
+section table.who td.sem { border-left: 3px solid var(--fern) !important; }
+section table.who td.ret span { color: #5f625c; }
+section table.who td.ret { border-left: 3px solid #8c9088 !important; }
+section table.who { font-size: 20px; }
+section table.who td, section table.who th { padding: 9px 12px 9px 0; }
+section table.who th { font-size: 18px !important; }
+.grid.text:has(table.who) { margin-top: auto; }
+.grid.text table.who { font-size: 20px; }
+.grid.text table.who td, .grid.text table.who th { padding: 9px 12px 9px 0; }
+.grid.text table.who td.grp { padding: 0 12px 0 4px; }
+
+/* ---------- round 6 (2026-12-09): heavier and darker everywhere a viewer reads ---------- */
+section { color: #1f2420; font-weight: 600; }
+section h1 { font-weight: 800; color: #1f2420; }
+section h2 { font-weight: 600; color: #1f2420; }
+section h3 { font-weight: 700; color: #1f2420; }
+section header { font-weight: 700; color: #3a4038; }
+section p, section li, section td, .grid .cell p, .grid .cell li, .grid.text .cell p, .grid.text .cell li { font-weight: 600; color: #1f2420; }
+section strong, section b { font-weight: 800; color: #1f2420; }
+section em { font-weight: 700; }
+section .take { font-weight: 600; color: #1f2420; }
+section .note, .grid .cell p.note, .grid.text .cell p.note, .grid.gW > .cell:not(.fig) > p.note { font-weight: 600; color: #1f2420; }
+.grid.chart > .cell:not(.fig) p.ab { font-weight: 600; color: #1f2420; }
+section th, section table.who th { font-weight: 700; color: #1f2420 !important; }
+section td:first-child { font-weight: 700; }
+section .src { font-weight: 500; color: #3a4038; }
+section::after { font-weight: 500; color: #3a4038; }
+.rows .hd, .rows .t { color: #1f2420; font-weight: 700; }
+.rows > div { font-weight: 600; color: #1f2420; }
+.rows .n { font-weight: 800; }
+.kv b { color: #1f2420; font-weight: 700; }
+.ph { color: #1f2420; font-weight: 700; }
+.verdict-none { color: #3a4038; font-weight: 800; }
+.verdict-help, .verdict-open { font-weight: 800; }
+section.closing .grid > div { font-weight: 800; color: #1f2420; }
+section.closing .grid > div span { font-weight: 600; color: #1f2420; }
+section table.who td.ret span { color: #3a4038; }
+section table.who td.grp span { font-weight: 800; }
+.grid .cell > p.big, .grid.chart > .cell > p.big { font-weight: 800; color: #1f2420; }
+/* round 7: the modules table and the rule-23 gate band */
+.grid.text table.mods td { padding: 9px 16px 9px 0; }
+.grid.text table.mods { font-size: 22px; }
+.rule23 { margin-top: 22px; background: #eef4ea; border-left: 3px solid var(--fern); border-radius: 8px; padding: 14px 20px; font-size: 22px; font-weight: 600; color: #1f2420; line-height: 1.4; }
+.rule23 b { font-weight: 800; }
+.rule23 .chips { margin-top: 10px; display: flex; gap: 12px; flex-wrap: wrap; }
+.rule23 .chip { font-size: 19px; font-weight: 700; padding: 4px 14px; border-radius: 16px; border: 1.6px solid #1f2420; background: #fff; }
+.rule23 .chip.ok { border-color: var(--fern); color: var(--fern); }
+.rule23 .chip.warn { border-color: var(--bark); color: var(--bark); }
+section table.exp td { padding: 11px 16px 11px 0; }
+section table.exp { font-size: 22px; }
+.grid.text table.exp td { padding: 8px 14px 8px 0; }
+
+/* ---------- round 8 (2026-12-09): the simplified deck ---------- */
+.learn { display: grid; gap: 6px; margin-top: auto; margin-bottom: auto; }
+.learn > div { display: flex; align-items: center; gap: 24px; font-size: 29px; font-weight: 700; color: #1f2420; padding: 12px 0; border-bottom: 1px solid #e4e6e0; }
+.learn > div span { flex: 0 0 48px; height: 48px; border-radius: 50%; background: var(--fern); color: #fff; font-size: 23px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+section p.open { font-size: 22px; font-weight: 600; color: #1f2420; margin: 6px 0 0 0; }
+.grid.chart > .cell > p.big.mid { font-size: 74px !important; }
+/* round 9: the nuances table */
+.grid.text table.nu { font-size: 22px; }
+.grid.text table.nu td { padding: 13px 16px 13px 0; }
+.grid.text table.nu td:nth-child(3) { color: var(--fern); font-weight: 700; white-space: nowrap; }
+.rows { grid-template-columns: 300px 1fr 90px; margin-top: auto; margin-bottom: auto; }

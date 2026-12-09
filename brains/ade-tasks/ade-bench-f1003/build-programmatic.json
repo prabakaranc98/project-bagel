@@ -1,0 +1,762 @@
+{
+  "project": "f1",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-f1003/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-f1003/programmatic.yaml",
+  "datasets": 45,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "stg_f1_dataset__constructor_standings",
+      "text": "One row per constructor per race standings snapshot (raceId, constructorId). points and wins are cumulative championship-to-date values as of that race, and position is the corresponding standings position; do not sum these snapshot values across races.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "stg_f1_dataset__seasons",
+      "text": "year",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "stg_f1_dataset__pit_stops",
+      "text": "One row per pit stop by a driver in a race (race_id, driver_id, stop), with stop numbering the driver's stops in that race. seconds is pit-stop duration in seconds (converted from source milliseconds), an interval measure; sum it only when total stop duration is intended. Coverage is races 841\u20131136 and laps 1\u201378; this event table is not a daily calendar.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "stg_f1_dataset__pit_stops",
+      "text": "race_id, driver_id, stop",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "stg_f1_dataset__seasons",
+      "text": "One row per championship season, keyed by year, with its season URL. The dataset covers 1950\u20132024 with no missing years; a season row is not a race-level record.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "stg_f1_dataset__lap_times",
+      "text": "race_id, driver_id, lap",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "stg_f1_dataset__driver_standings",
+      "text": "One row per driver per race standings snapshot (raceId, driverId). points and wins are cumulative championship-to-date values as of that race, and position is the corresponding standings position; do not sum these snapshot values across races.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "describe",
+      "target": "stg_f1_dataset__constructor_results",
+      "text": "One row per constructor per race, keyed by constructorResultsId. points is the constructor's race-level points result and is additive across races; do not combine this with summed driver result points for the same constructor-race.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "stg_f1_dataset__results",
+      "text": "One row per driver result in a race, keyed by result_id. points and completed laps are race-level measures that can be summed across result rows; positions, grid, rank and lap-time/speed fields are event attributes, not additive measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "describe",
+      "target": "stg_f1_dataset__qualifying",
+      "text": "One row per driver qualifying entry in a race, keyed by qualify_id. position is qualifying classification; q1, q2 and q3 are time strings, not numeric durations. This is an entry-level event table, not a daily time series.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "describe",
+      "target": "stg_f1_dataset__drivers",
+      "text": "One row per driver, keyed by driver_id, with identifying attributes and date of birth. driver_current_age is a derived age value, not a historical age at each race.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "stg_f1_dataset__constructors",
+      "text": "One row per constructor, keyed by constructor_id, with constructor name, reference, nationality and URL attributes. Constructor IDs link constructor-level and driver-result fact records.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "describe",
+      "target": "stg_f1_dataset__races",
+      "text": "One row per race, keyed by race_id, with date, season year, round, circuit and race metadata. Race dates span 1950-05-13 through 2024-12-08; race events are irregularly spaced, not a complete daily calendar.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "stg_f1_dataset__circuits",
+      "text": "One row per circuit, keyed by circuit_id, with location, country, coordinates, elevation and URL attributes. Circuits are a dimension reused by multiple races; circuit_id joins to races.circuit_id.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "stg_f1_dataset__driver_standings",
+      "text": "One row per driver per race standings snapshot, keyed by driverStandingsId. points and wins are championship-to-date snapshot values, not additive across races; historical values can decrease, so do not assume monotonic cumulative series.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "stg_f1_dataset__constructor_standings",
+      "text": "One row per constructor per race standings snapshot, keyed by constructorStandingsId. points and wins are championship-to-date snapshot values, not additive across races; historical values can decrease, so do not assume monotonic cumulative series.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "stg_f1_dataset__lap_times",
+      "text": "One row per driver per lap in a race, keyed by race_id + driver_id + lap. milliseconds is one lap's elapsed duration, not a cumulative time. Coverage spans 1996\u20132024 (lap numbers 1\u201387); do not assume every driver has every lap.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "stg_f1_dataset__status",
+      "text": "One row per result status, keyed by statusId. status is the source description of a driver's race outcome and is used to label result records.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "note",
+      "target": "model",
+      "text": "Independently detailed event tables can fan out when joined directly. In particular, lap_times and pit_stops both have multiple records for a race-driver; joining them on race_id and driver_id pairs every lap with every stop. Aggregate each side to the intended grain before combining, and use entity dimensions for many-to-one enrichment.",
+      "sql": "SELECT l.race_id, l.driver_id, COUNT(*) AS lap_rows, p.stop_rows, COUNT(*) * p.stop_rows AS joined_rows FROM stg_f1_dataset__lap_times l JOIN (SELECT race_id, driver_id, COUNT(*) AS stop_rows FROM stg_f1_dataset__pit_stops GROUP BY race_id, driver_id) p USING (race_id, driver_id) GROUP BY l.race_id, l.driver_id, p.stop_rows HAVING COUNT(*) > 1 AND p.stop_rows > 1 ORDER BY joined_rows DESC LIMIT 5",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "metric",
+      "target": "stg_f1_dataset__results.wins",
+      "text": "Number of driver result rows with classified finishing position 1. Matches the project season win models' count(position) filtered on position = 1; group by driver/constructor and race season for those outputs.",
+      "sql": "count(position) FILTER (WHERE position = 1)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "key",
+      "target": "oldest_race_winners_in_modern_era",
+      "text": "driver_full_name, race_name, race_date",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "key",
+      "target": "construtor_drivers_championships",
+      "text": "constructor_name",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "key",
+      "target": "constructor_retirements_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "key",
+      "target": "constructor_fastest_laps_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "key",
+      "target": "constructor_points",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "key",
+      "target": "driver_podiums_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "key",
+      "target": "constructor_podiums_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "key",
+      "target": "driver_wins_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "key",
+      "target": "most_laps",
+      "text": "rank",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "key",
+      "target": "driver_retirements_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "key",
+      "target": "driver_points",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "key",
+      "target": "driver_pole_positions_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "key",
+      "target": "driver_fastest_laps_by_season",
+      "text": "driver_full_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "key",
+      "target": "most_races",
+      "text": "driver_full_name",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "key",
+      "target": "constructor_pole_positions_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "key",
+      "target": "constructor_wins_by_season",
+      "text": "constructor_name, season",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "describe",
+      "target": "driver_fastest_laps_by_season",
+      "text": "One row per driver full name and season with at least one recorded fastest lap. fastest_laps counts result rows with rank = 1; additive across seasons for a driver. Driver-seasons without a fastest lap are omitted, not zero-filled. Observed data starts in 2004.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "describe",
+      "target": "constructor_pole_positions_by_season",
+      "text": "One row per constructor name and season with at least one grid pole. pole_positions counts result rows with grid = 1; additive across seasons for a constructor. Constructor-seasons with no poles are omitted rather than zero-filled.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "describe",
+      "target": "driver_pole_positions_by_season",
+      "text": "One row per driver full name and season with at least one pole. pole_positions counts result rows with grid = 1; additive across seasons for a driver. Driver-seasons without a pole are omitted, not zero-filled.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "describe",
+      "target": "constructor_points",
+      "text": "One row per constructor name and season with standings data. total_points is the maximum constructor standings points recorded among that season's races, used as the season-end cumulative-points snapshot; do not sum this snapshot across races. Sum across separate seasons only for a career-period total. Observed seasons: 1958\u20132024.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "driver_points",
+      "text": "One row per driver full name and season with standings data. total_points is the maximum driver standings points recorded among that season's races, used as the season-end cumulative-points snapshot; it is not a per-race additive measure. Observed seasons: 1950\u20132024.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "oldest_race_winners_in_modern_era",
+      "text": "One row per driver, race name and race date for wins marked modern-era, limited to the 20 largest age values. age is the calendar-year difference between race_date year and driver date-of-birth year, not age in completed years. This is a top-20 snapshot, not a complete daily or annual series; observed winner dates span 1990\u20132024.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "describe",
+      "target": "constructor_retirements_by_season",
+      "text": "One row per constructor name and season with at least one retirement. retirements counts result rows whose position_desc lowercases to 'retired'; additive across seasons for a constructor. Constructor-seasons with no retirement are omitted, not zero-filled.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "describe",
+      "target": "most_laps",
+      "text": "One row per driver in the model's top-20 lap-record ranking. laps counts lap_times rows joined to drivers, i.e. recorded lap-time records; it is a cumulative historical total in the source data, not a lap-distance measure. rank is calculated from descending laps and is a ranking snapshot.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "describe",
+      "target": "constructor_podiums_by_season",
+      "text": "One row per constructor name and season with at least one podium result. podiums counts constructor result rows whose numeric position is 1\u20133; additive across seasons for a constructor. Constructor-seasons with no podium are omitted, not zero-filled. Observed seasons: 1950\u20132024.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "describe",
+      "target": "constructor_fastest_laps_by_season",
+      "text": "One row per constructor name and season with at least one recorded fastest lap. fastest_laps counts result rows with rank = 1; it is an additive event count across seasons for a constructor. No zero-count rows are generated for constructor-seasons without a fastest lap. Observed seasons: 2004\u20132024.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "describe",
+      "target": "driver_podiums_by_season",
+      "text": "One row per driver full name and season with at least one podium. podiums counts result rows with numeric position 1\u20133; additive across seasons for a driver. Driver-seasons without a podium are omitted, not zero-filled.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "describe",
+      "target": "driver_wins_by_season",
+      "text": "One row per driver full name and season with at least one win. wins counts result rows with position = 1; additive across seasons for a driver. Driver-seasons without a win are omitted, not zero-filled.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "describe",
+      "target": "most_races",
+      "text": "One row per driver in the model's top-120 ranking, ranked by the count of result rows with position_desc IS NULL (named finishes in SQL), not by all result rows. Status columns count result rows with each exact status label. These are cumulative historical counts; rank is a ranking snapshot and ties can share a rank.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": "The model's category columns are counted from position_desc, not status_desc. These rows show the distinction: the model's retired category includes outcomes with status labels such as Collision, Accident, and Transmission, so describing those columns as counts by exact status label is false. (query: SELECT result_id, status_desc, position_desc FROM stg_f1_dataset__results WHERE position_desc = 'retired' AND status_desc <> 'retired' LIMIT 10; 10 rows)"
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "driver_retirements_by_season",
+      "text": "One row per driver full name and season with at least one retirement. retirements counts result rows whose position_desc lowercases to 'retired'; additive across seasons for a driver. Driver-seasons without a retirement are omitted, not zero-filled.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "construtor_drivers_championships",
+      "text": "One row per constructor name awarded at least one driver title under the model's calculation. total_driver_championships counts seasons (excluding the current calendar year) where the constructor ranks first by the maximum driver standings points among its associated drivers. This is a cumulative career count; tied first-place ranks can credit multiple constructors.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "constructor_wins_by_season",
+      "text": "One row per constructor name and season with at least one win. wins counts result rows with position = 1; additive across seasons for a constructor. Constructor-seasons with no wins are omitted, not zero-filled.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "key",
+      "target": "position_descriptions",
+      "text": "position_text",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "key",
+      "target": "lap_times",
+      "text": "raceId, driverId, lap",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "key",
+      "target": "seasons",
+      "text": "year",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "key",
+      "target": "pit_stops",
+      "text": "raceId, driverId, stop",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "pit_stops",
+      "text": "One row per numbered pit stop by a driver in a race, uniquely identified by (raceId, driverId, stop). lap identifies when the stop occurred; milliseconds/duration measure that stop.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "circuits",
+      "text": "One row per circuit, keyed by circuitId. The geographic attributes describe the venue; races reference this stable circuit entity.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "drivers",
+      "text": "One row per driver entity, keyed by driverId. Personal and nationality attributes describe the driver; race-level facts reference the ID.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "constructor_results",
+      "text": "One row per constructor's aggregate result in a race, keyed by constructorResultsId. Points and status belong to the constructor-race result, not to an individual driver finishing row.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "constructors",
+      "text": "One row per constructor entity, keyed by constructorId. Names and nationality are descriptive attributes; race/result tables reference the ID.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "constructor_standings",
+      "text": "One row per constructor at a race standings checkpoint, keyed by constructorStandingsId. Points, wins, and position are cumulative championship-to-date snapshot values at that checkpoint.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "describe",
+      "target": "lap_times",
+      "text": "One row per driver per completed lap in a race, uniquely identified by (raceId, driverId, lap). milliseconds/time are lap durations; position is the driver's place at that lap observation.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "describe",
+      "target": "driver_standings",
+      "text": "One row per driver at a race standings checkpoint, keyed by driverStandingsId. Points, wins, and position are cumulative championship-to-date snapshot values at that checkpoint.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "describe",
+      "target": "results",
+      "text": "One row per driver classified in a Grand Prix race, keyed by resultId. Points, grid, finishing order, laps, and timing/status describe this race entry. This is the Grand Prix-result entity; resultId is a separate namespace from sprint_results.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "describe",
+      "target": "status",
+      "text": "One row per result status code, keyed by statusId. Status labels are descriptive categories for race-result outcomes.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "describe",
+      "target": "position_descriptions",
+      "text": "One row per position-text code, keyed by position_text. This is a lookup translating the result-position text code into its human-readable position_desc; it is a many-to-one dimension for result rows.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "describe",
+      "target": "sprint_results",
+      "text": "One row per driver classified in a sprint event, keyed by resultId within this table. It is a separate sprint-result entity, not a copy of results; resultId values overlap the results table and are not globally unique across the two tables.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "describe",
+      "target": "races",
+      "text": "One row per scheduled Grand Prix event, keyed by raceId. date is the race date; year and round locate it within a season. Session dates are event attributes, not a daily calendar.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "describe",
+      "target": "qualifying",
+      "text": "One row per driver entry in a race's qualifying event, keyed by qualifyId. position is the qualifying outcome, while q1/q2/q3 are session time strings and may be absent when a driver did not reach a session.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "describe",
+      "target": "seasons",
+      "text": "One row per season year, keyed by year. This is a season lookup/metadata table; it does not itself represent daily dates or a complete calendar.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "note",
+      "target": "results",
+      "text": "resultId is only unique within its own table, not a cross-table identifier. Do not join results to sprint_results on resultId: their ID ranges collide while the rows represent different race events; use race/event context and treat them as separate result entities.",
+      "sql": "select count(*) as overlapping_result_ids, count(*) filter (where r.raceId <> s.raceId) as overlaps_from_different_races from results r join sprint_results s using (resultId)",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "note",
+      "target": "seasons",
+      "text": "The season lookup contains one row for every integer year from 1950 through 2024, with no missing years. Its year coverage is annual metadata, not daily coverage.",
+      "sql": "select min(year) as first_year, max(year) as last_year, count(*) as rows, count(distinct year) as distinct_years from seasons",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "note",
+      "target": "pit_stops",
+      "text": "Pit stops are sparse event records, not a continuous daily series: coverage is from 2011-03-27 through 2024-09-01 and dates without a recorded race stop are not zero-activity rows. Daily reports should use a calendar spine and distinguish no event from zero stops.",
+      "sql": "select min(r.date) as first_event_date, max(r.date) as last_event_date, count(distinct r.date) as dates_with_stops, date_diff('day', min(r.date), max(r.date)) + 1 as calendar_days_in_span, (date_diff('day', min(r.date), max(r.date)) + 1) - count(distinct r.date) as dates_without_stop_records from pit_stops p join races r using (raceId)",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 74,
+      "kind": "note",
+      "target": "results",
+      "text": "When associating race results with a driver's standings snapshot, match both raceId and driverId; driverId alone fans one race result out to that driver's snapshots from other races. Likewise match constructorId with raceId for constructor standings.",
+      "sql": "select (select count(*) from results) as result_rows, (select count(*) from results r join driver_standings d on r.driverId=d.driverId) as driver_only_join_rows, (select count(*) from results r join driver_standings d on r.driverId=d.driverId and r.raceId=d.raceId) as race_driver_join_rows",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 75,
+      "kind": "note",
+      "target": "races",
+      "text": "Races is an event calendar, not a daily calendar: race dates cover 1950-05-13 through 2024-12-08 and most calendar days have no race row. Use a generated calendar for daily reporting; only race/event dates are represented.",
+      "sql": "select min(date) as first_race_date, max(date) as last_race_date, count(*) as race_rows, count(distinct date) as dates_with_races, date_diff('day', min(date), max(date)) + 1 as calendar_days_in_span, (date_diff('day', min(date), max(date)) + 1) - count(distinct date) as days_without_race_rows from races",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 76,
+      "kind": "note",
+      "target": "constructor_standings",
+      "text": "points and wins are championship-to-date snapshots at each race checkpoint, and position is the rank at that checkpoint; do not sum these measures across race rows. Use the final checkpoint in a season or the maximum as the project does for season points.",
+      "sql": "select constructorId, r.year, count(*) as checkpoints, min(points) as lowest_checkpoint_points, max(points) as highest_checkpoint_points, min(wins) as lowest_checkpoint_wins, max(wins) as highest_checkpoint_wins from constructor_standings d join races r using (raceId) group by constructorId, r.year having count(*) > 1 and min(points) < max(points) limit 1",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 77,
+      "kind": "note",
+      "target": "lap_times",
+      "text": "Joining lap_times directly to pit_stops on raceId and driverId multiplies records because their grains differ (one row per lap versus one per stop). Aggregate each to the shared race-driver grain before combining them, or filter to one fact table.",
+      "sql": "with l as (select raceId, driverId, count(*) as lap_rows from lap_times group by raceId, driverId), p as (select raceId, driverId, count(*) as stop_rows from pit_stops group by raceId, driverId) select l.raceId, l.driverId, l.lap_rows, p.stop_rows, l.lap_rows * p.stop_rows as joined_rows_per_driver_race from l join p using (raceId, driverId) where l.lap_rows > 1 and p.stop_rows > 1 order by joined_rows_per_driver_race desc limit 1",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 78,
+      "kind": "note",
+      "target": "lap_times",
+      "text": "Lap times are event observations, not a continuous daily series: the available records span 1996-03-10 through 2024-09-01 and occur only on race dates. Daily reports must build a calendar and leave/non-event dates explicit rather than treating missing dates as zero.",
+      "sql": "select min(r.date) as first_event_date, max(r.date) as last_event_date, count(distinct r.date) as dates_with_laps, date_diff('day', min(r.date), max(r.date)) + 1 as calendar_days_in_span, (date_diff('day', min(r.date), max(r.date)) + 1) - count(distinct r.date) as dates_without_lap_records from lap_times l join races r using (raceId)",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 79,
+      "kind": "note",
+      "target": "driver_standings",
+      "text": "points and wins are championship-to-date snapshots at each race checkpoint, and position is the rank at that checkpoint; do not sum these measures across race rows. Use the final checkpoint in a season or the maximum as the project does for season points.",
+      "sql": "select driverId, r.year, count(*) as checkpoints, min(points) as lowest_checkpoint_points, max(points) as highest_checkpoint_points, min(wins) as lowest_checkpoint_wins, max(wins) as highest_checkpoint_wins from driver_standings d join races r using (raceId) group by driverId, r.year having count(*) > 1 and min(points) < max(points) limit 1",
+      "by": "proposer-2",
+      "refuted": ""
+    }
+  ],
+  "kept": 79,
+  "refuted": 1,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 13,
+      "parts": 20,
+      "usd": 0.0203,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 17,
+      "parts": 32,
+      "usd": 0.0242,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 15,
+      "parts": 28,
+      "usd": 0.0212,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 1,
+      "usd": 0.0112,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0769,
+  "model_calls": 48,
+  "programs": true
+}

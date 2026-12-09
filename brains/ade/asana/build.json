@@ -1,0 +1,252 @@
+{
+  "project": "asana",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/asana/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/asana/semantic_model.yaml",
+  "datasets": 11,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "team_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "task_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "task_section_data",
+      "text": "task_id, section_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "task_tag_data",
+      "text": "task_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "project_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "project_task_data",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "section_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "story_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "task_follower_data",
+      "text": "task_id, user_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "tag_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "user_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "project_task_data",
+      "text": "One row per project\u2013task membership (composite key project_id, task_id); tasks can be in multiple projects. This is a bridge, not a project-level summary. _fivetran_synced is extraction metadata.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "describe",
+      "target": "project_data",
+      "text": "One current source record per Asana project, keyed by id. Project attributes and status fields describe the latest extracted project state, not history; archived/public are snapshots. created_at, due_date, and modified_at are timestamps, not additive measures. _fivetran_synced is extraction metadata.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "task_tag_data",
+      "text": "One row per task\u2013tag association (composite key task_id, tag_id). Tasks can have multiple tags; this is a many-to-many bridge.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "task_follower_data",
+      "text": "One row per task\u2013follower user membership (composite key task_id, user_id); a task can have multiple followers. Do not treat this bridge as one row per task.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "user_data",
+      "text": "One current source record per Asana user, keyed by id, with name and email. These are user entity records, not assignment or activity facts.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "section_data",
+      "text": "One source record per Asana section, keyed by id, with the parent project_id and section attributes. Section rows are entities, not task memberships; created_at is a timestamp, not an additive measure.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "task_data",
+      "text": "One source task record per id. completed, assignee_id, due/start values, and other task attributes describe the extracted task state, not a historical state series; completed is a snapshot flag. Date/timestamp columns are not additive measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "One current source record per Asana team, keyed by id, with team name and organization_id. This is an entity dimension, not a team activity fact.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "task_section_data",
+      "text": "One row per task\u2013section association (composite key task_id, section_id). Tasks and sections can each participate in multiple associations; this is a many-to-many bridge.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "story_data",
+      "text": "One Asana story/activity record per id. Stories represent events or comments, with target_id and created_by_id references. created_at is event time; num_hearts and hearted describe the current story state (snapshot), not additive event measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "One source record per Asana tag, keyed by id. Tag attributes apply to the tag entity; created_at is a timestamp. This is not a task-tag bridge.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "join",
+      "target": "project_data__team_id__team_data",
+      "text": "project_data|team_id|team_data|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "join",
+      "target": "task_tag_data__tag_id__tag_data",
+      "text": "task_tag_data|tag_id|tag_data|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "note",
+      "target": "task_section_data",
+      "text": "Do not assume section_id in this bridge resolves to section_data.id; current bridge IDs do not fully match the section dimension, so treat the relationship as partial until source scopes are reconciled.",
+      "sql": "SELECT b.section_id FROM task_section_data b LEFT JOIN section_data s ON s.id=b.section_id WHERE s.id IS NULL",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 25,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 11,
+      "parts": 25,
+      "usd": 0.0154,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0062,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0216,
+  "model_calls": 19
+}

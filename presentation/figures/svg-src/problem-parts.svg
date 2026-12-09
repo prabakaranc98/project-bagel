@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 336" font-family="Avenir Next, Avenir, Helvetica Neue, Arial, sans-serif">
+  <!-- The problem in four parts, on one row of equal blocks. Flat blocks: one fill, no border.
+       Blocks at x = 0, 315, 630, 945; width 255; height 236. Arrows sit in the 60 gaps.
+       forest #1F3B2D, fern #2F6B2E, olive #666C3A, sage #8FA588, tint #F1F4EC, charcoal #23261F, muted #5D6157 -->
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2F6B2E"/></marker>
+  </defs>
+
+  <g font-size="13" font-weight="600" letter-spacing="1.6" fill="#666C3A">
+    <text x="0" y="26">WHAT IS THERE</text>
+    <text x="315" y="26">WHAT IT MEANS</text>
+    <text x="630" y="26">WHO DOES THE WORK</text>
+    <text x="945" y="26">WHO SAYS IT IS RIGHT</text>
+  </g>
+
+  <rect x="0" y="40" width="255" height="236" rx="4" fill="#F1F4EC"/>
+  <rect x="315" y="40" width="255" height="236" rx="4" fill="#2F6B2E"/>
+  <rect x="630" y="40" width="255" height="236" rx="4" fill="#F1F4EC"/>
+  <rect x="945" y="40" width="255" height="236" rx="4" fill="#1F3B2D"/>
+
+  <g stroke="#2F6B2E" stroke-width="2" marker-end="url(#a)">
+    <line x1="263" y1="158" x2="307" y2="158"/>
+    <line x1="578" y1="158" x2="622" y2="158"/>
+    <line x1="893" y1="158" x2="937" y2="158"/>
+  </g>
+
+  <!-- the estate -->
+  <text x="20" y="88" font-size="24" font-weight="600" fill="#1F3B2D">The estate</text>
+  <g font-size="18" fill="#23261F">
+    <text x="20" y="128">thousands of tables,</text>
+    <text x="20" y="153">many sources and</text>
+    <text x="20" y="178">many destinations</text>
+  </g>
+  <g font-size="15.5" fill="#5D6157">
+    <text x="20" y="232">more than one reader</text>
+    <text x="20" y="253">can hold</text>
+  </g>
+
+  <!-- the meaning -->
+  <text x="335" y="88" font-size="24" font-weight="600" fill="#FFFFFF">The meaning</text>
+  <g font-size="18" fill="#FFFFFF">
+    <text x="335" y="128">what a column, a code</text>
+    <text x="335" y="153">or a number means</text>
+  </g>
+  <g font-size="15.5" fill="#DCE5D6">
+    <text x="335" y="232">it lives in people, code</text>
+    <text x="335" y="253">and documents</text>
+  </g>
+
+  <!-- the agent -->
+  <text x="650" y="88" font-size="24" font-weight="600" fill="#1F3B2D">The agent</text>
+  <g font-size="18" fill="#23261F">
+    <text x="650" y="128">writes correct SQL</text>
+    <text x="650" y="153">and builds pipelines</text>
+  </g>
+  <g font-size="15.5" fill="#5D6157">
+    <text x="650" y="232">it knows only what</text>
+    <text x="650" y="253">it is given</text>
+  </g>
+
+  <!-- the check -->
+  <text x="965" y="88" font-size="24" font-weight="600" fill="#FFFFFF">The check</text>
+  <g font-size="18" fill="#FFFFFF">
+    <text x="965" y="128">something outside the</text>
+    <text x="965" y="153">agent says whether</text>
+    <text x="965" y="178">the work is right</text>
+  </g>
+  <g font-size="15.5" fill="#8FA588">
+    <text x="965" y="232">a test, a person,</text>
+    <text x="965" y="253">a hidden check</text>
+  </g>
+
+  <text x="442.5" y="316" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="1.6" fill="#2F6B2E">THIS TALK IS ABOUT THIS PART, AND HOW THE AGENT GETS IT</text>
+</svg>

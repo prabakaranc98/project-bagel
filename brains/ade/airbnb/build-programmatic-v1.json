@@ -1,0 +1,109 @@
+{
+  "project": "airbnb",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/airbnb/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/airbnb/programmatic.yaml",
+  "datasets": 3,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "raw_listings",
+      "text": "One row per listing entity in the source extract (17,499 listings); ID is the listing identifier, separate from raw_hosts.ID, and HOST_ID identifies the listing's host. Listing attributes include room type, minimum nights, and PRICE stored as a currency-formatted string. CREATED_AT and UPDATED_AT span 2009-06-05 through 2021-11-19. This is a listing snapshot, not a listing-change history.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "raw_hosts",
+      "text": "One row per host entity in the source extract (14,111 hosts); ID is the host identifier, not a copy of raw_listings.ID, which belongs to a separate listing-ID namespace. Host name and superhost status are attributes; CREATED_AT and UPDATED_AT span 2009-06-05 through 2021-11-19. This is an entity snapshot, not a host-event history.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "join",
+      "target": "raw_listings__host_id__raw_hosts",
+      "text": "raw_listings|HOST_ID|raw_hosts|ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "join",
+      "target": "raw_reviews__listing_id__raw_listings",
+      "text": "raw_reviews|LISTING_ID|raw_listings|ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "raw_reviews",
+      "text": "One row per source review record for a listing (410,284 rows), with DATE from 2009-06-20 through 2021-10-22. Review counts are additive over disjoint groups. No unique row key exists: at least one pair is identical across all five fields.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "note",
+      "target": "raw_reviews.DATE",
+      "text": "Review dates are sparse: the observed range is 2009-06-20 to 2021-10-22, with missing calendar days between observed dates. Daily reporting that requires continuous dates must use a calendar spine and preserve zero-review dates rather than infer them from this table.",
+      "sql": "WITH d AS (SELECT DISTINCT CAST(DATE AS DATE) AS review_day FROM main.RAW_REVIEWS), gaps AS (SELECT review_day, lag(review_day) OVER (ORDER BY review_day) AS prior_day FROM d) SELECT min(review_day) AS first_review_day, max(review_day) AS last_review_day, count(*) FILTER (WHERE review_day-prior_day>1) AS gap_intervals, sum(CAST(review_day-prior_day AS INTEGER)-1) AS missing_calendar_days, max(review_day-prior_day) AS largest_gap_days FROM gaps",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "note",
+      "target": "raw_reviews",
+      "text": "The five available columns do not form a unique key: at least one pair of rows is identical in every field. Treat this as review-record grain, and do not deduplicate or count distinct field combinations unless that is an explicit business rule.",
+      "sql": "SELECT LISTING_ID, DATE, REVIEWER_NAME, COMMENTS, SENTIMENT, count(*) AS copies FROM main.RAW_REVIEWS GROUP BY ALL HAVING count(*) > 1",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "note",
+      "target": "raw_listings.PRICE",
+      "text": "PRICE is a currency-formatted text attribute on each listing, not an additive transaction or revenue amount. Do not sum it across listings as revenue; parse to a numeric value and use a suitable listing-level statistic (such as an average) when that is the intended analysis.",
+      "sql": "SELECT typeof(PRICE) AS source_type, count(*) AS listing_rows, count(DISTINCT PRICE) AS distinct_price_strings, min(PRICE) AS lowest_string, max(PRICE) AS highest_string FROM main.RAW_LISTINGS GROUP BY typeof(PRICE)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "metric",
+      "target": "raw_reviews.review_totals",
+      "text": "Count of review rows with non-null comments. The project fct_reviews model excludes null comments, and daily/monthly REVIEW_TOTALS count those remaining rows by review date and sentiment; this is a row count, not a distinct-review count.",
+      "sql": "count(*) FILTER (WHERE comments IS NOT NULL)",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 9,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 3,
+      "parts": 9,
+      "usd": 0.0114,
+      "stopped": null
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0049,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0163,
+  "model_calls": 17,
+  "programs": true
+}

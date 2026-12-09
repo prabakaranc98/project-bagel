@@ -1,0 +1,1953 @@
+version: 0.3.0.dev0
+name: kramabench_legal
+description: 'Discovered from the database alone, with no model: 131 tables and views,
+  0 keys and 0 joins found by profiling. Files in the lake that are not tables here
+  (read them directly): /app/data/metropolitan_statistics.html.'
+datasets:
+- name: alabama
+  source: main.alabama
+  description: File /app/data/State MSA Fraud and Other data/Alabama.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: alabama_2
+  source: main.alabama_2
+  description: File /app/data/State MSA Identity Theft data/Alabama.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: alaska
+  source: main.alaska
+  description: File /app/data/State MSA Fraud and Other data/Alaska.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: alaska_2
+  source: main.alaska_2
+  description: File /app/data/State MSA Identity Theft data/Alaska.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: arizona
+  source: main.arizona
+  description: File /app/data/State MSA Fraud and Other data/Arizona.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 12 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: arizona_2
+  source: main.arizona_2
+  description: File /app/data/State MSA Identity Theft data/Arizona.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 12 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: arkansas
+  source: main.arkansas
+  description: File /app/data/State MSA Fraud and Other data/Arkansas.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: arkansas_2
+  source: main.arkansas_2
+  description: File /app/data/State MSA Identity Theft data/Arkansas.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: california
+  source: main.california
+  description: File /app/data/State MSA Fraud and Other data/California.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 31 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: california_2
+  source: main.california_2
+  description: File /app/data/State MSA Identity Theft data/California.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 31 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: colorado
+  source: main.colorado
+  description: File /app/data/State MSA Fraud and Other data/Colorado.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: colorado_2
+  source: main.colorado_2
+  description: File /app/data/State MSA Identity Theft data/Colorado.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: connecticut
+  source: main.connecticut
+  description: File /app/data/State MSA Fraud and Other data/Connecticut.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: connecticut_2
+  source: main.connecticut_2
+  description: File /app/data/State MSA Identity Theft data/Connecticut.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: delaware
+  source: main.delaware
+  description: File /app/data/State MSA Fraud and Other data/Delaware.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: delaware_2
+  source: main.delaware_2
+  description: File /app/data/State MSA Identity Theft data/Delaware.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: districtofcolumbia
+  source: main.districtofcolumbia
+  description: File /app/data/State MSA Fraud and Other data/DistrictofColumbia.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: districtofcolumbia_2
+  source: main.districtofcolumbia_2
+  description: File /app/data/State MSA Identity Theft data/DistrictofColumbia.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: florida
+  source: main.florida
+  description: File /app/data/State MSA Fraud and Other data/Florida.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 26 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: florida_2
+  source: main.florida_2
+  description: File /app/data/State MSA Identity Theft data/Florida.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 26 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: georgia
+  source: main.georgia
+  description: File /app/data/State MSA Fraud and Other data/Georgia.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: georgia_2
+  source: main.georgia_2
+  description: File /app/data/State MSA Identity Theft data/Georgia.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: hawaii
+  source: main.hawaii
+  description: File /app/data/State MSA Fraud and Other data/Hawaii.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: hawaii_2
+  source: main.hawaii_2
+  description: File /app/data/State MSA Identity Theft data/Hawaii.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: idaho
+  source: main.idaho
+  description: File /app/data/State MSA Fraud and Other data/Idaho.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: idaho_2
+  source: main.idaho_2
+  description: File /app/data/State MSA Identity Theft data/Idaho.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: illinois
+  source: main.illinois
+  description: File /app/data/State MSA Fraud and Other data/Illinois.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 16 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: illinois_2
+  source: main.illinois_2
+  description: File /app/data/State MSA Identity Theft data/Illinois.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 16 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: indiana
+  source: main.indiana
+  description: File /app/data/State MSA Fraud and Other data/Indiana.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 17 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: indiana_2
+  source: main.indiana_2
+  description: File /app/data/State MSA Identity Theft data/Indiana.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 17 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: iowa
+  source: main.iowa
+  description: File /app/data/State MSA Fraud and Other data/Iowa.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 12 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: iowa_2
+  source: main.iowa_2
+  description: File /app/data/State MSA Identity Theft data/Iowa.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 12 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: kansas
+  source: main.kansas
+  description: File /app/data/State MSA Fraud and Other data/Kansas.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: kansas_2
+  source: main.kansas_2
+  description: File /app/data/State MSA Identity Theft data/Kansas.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: kentucky
+  source: main.kentucky
+  description: File /app/data/State MSA Fraud and Other data/Kentucky.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 15 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: kentucky_2
+  source: main.kentucky_2
+  description: File /app/data/State MSA Identity Theft data/Kentucky.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 15 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: louisiana
+  source: main.louisiana
+  description: File /app/data/State MSA Fraud and Other data/Louisiana.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 14 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: louisiana_2
+  source: main.louisiana_2
+  description: File /app/data/State MSA Identity Theft data/Louisiana.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 14 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: maine
+  source: main.maine
+  description: File /app/data/State MSA Fraud and Other data/Maine.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: maine_2
+  source: main.maine_2
+  description: File /app/data/State MSA Identity Theft data/Maine.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: maryland
+  source: main.maryland
+  description: File /app/data/State MSA Fraud and Other data/Maryland.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: maryland_2
+  source: main.maryland_2
+  description: File /app/data/State MSA Identity Theft data/Maryland.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: massachusetts
+  source: main.massachusetts
+  description: File /app/data/State MSA Fraud and Other data/Massachusetts.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: massachusetts_2
+  source: main.massachusetts_2
+  description: File /app/data/State MSA Identity Theft data/Massachusetts.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: michigan
+  source: main.michigan
+  description: File /app/data/State MSA Fraud and Other data/Michigan.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 20 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: michigan_2
+  source: main.michigan_2
+  description: File /app/data/State MSA Identity Theft data/Michigan.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 20 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: minnesota
+  source: main.minnesota
+  description: File /app/data/State MSA Fraud and Other data/Minnesota.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 13 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: minnesota_2
+  source: main.minnesota_2
+  description: File /app/data/State MSA Identity Theft data/Minnesota.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 13 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: mississippi
+  source: main.mississippi
+  description: File /app/data/State MSA Fraud and Other data/Mississippi.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: mississippi_2
+  source: main.mississippi_2
+  description: File /app/data/State MSA Identity Theft data/Mississippi.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: missouri
+  source: main.missouri
+  description: File /app/data/State MSA Fraud and Other data/Missouri.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: missouri_2
+  source: main.missouri_2
+  description: File /app/data/State MSA Identity Theft data/Missouri.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: montana
+  source: main.montana
+  description: File /app/data/State MSA Fraud and Other data/Montana.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: montana_2
+  source: main.montana_2
+  description: File /app/data/State MSA Identity Theft data/Montana.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: nebraska
+  source: main.nebraska
+  description: File /app/data/State MSA Fraud and Other data/Nebraska.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: nebraska_2
+  source: main.nebraska_2
+  description: File /app/data/State MSA Identity Theft data/Nebraska.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: nevada
+  source: main.nevada
+  description: File /app/data/State MSA Fraud and Other data/Nevada.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 6 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: nevada_2
+  source: main.nevada_2
+  description: File /app/data/State MSA Identity Theft data/Nevada.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 6 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: new_england_states
+  source: main.new_england_states
+  description: File /app/data/new_england_states.csv. A view, 6 rows.
+  fields:
+  - name: Name
+    expression:
+      sql: '"Name"'
+    datatype: String
+- name: newhampshire
+  source: main.newhampshire
+  description: File /app/data/State MSA Fraud and Other data/NewHampshire.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newhampshire_2
+  source: main.newhampshire_2
+  description: File /app/data/State MSA Identity Theft data/NewHampshire.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newjersey
+  source: main.newjersey
+  description: File /app/data/State MSA Fraud and Other data/NewJersey.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newjersey_2
+  source: main.newjersey_2
+  description: File /app/data/State MSA Identity Theft data/NewJersey.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newmexico
+  source: main.newmexico
+  description: File /app/data/State MSA Fraud and Other data/NewMexico.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newmexico_2
+  source: main.newmexico_2
+  description: File /app/data/State MSA Identity Theft data/NewMexico.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newyork
+  source: main.newyork
+  description: File /app/data/State MSA Fraud and Other data/NewYork.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newyork_2
+  source: main.newyork_2
+  description: File /app/data/State MSA Identity Theft data/NewYork.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: northcarolina
+  source: main.northcarolina
+  description: File /app/data/State MSA Fraud and Other data/NorthCarolina.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 24 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: northcarolina_2
+  source: main.northcarolina_2
+  description: File /app/data/State MSA Identity Theft data/NorthCarolina.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 24 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: northdakota
+  source: main.northdakota
+  description: File /app/data/State MSA Fraud and Other data/NorthDakota.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: northdakota_2
+  source: main.northdakota_2
+  description: File /app/data/State MSA Identity Theft data/NorthDakota.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: ohio
+  source: main.ohio
+  description: File /app/data/State MSA Fraud and Other data/Ohio.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 21 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: ohio_2
+  source: main.ohio_2
+  description: File /app/data/State MSA Identity Theft data/Ohio.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 21 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: oklahoma
+  source: main.oklahoma
+  description: File /app/data/State MSA Fraud and Other data/Oklahoma.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: oklahoma_2
+  source: main.oklahoma_2
+  description: File /app/data/State MSA Identity Theft data/Oklahoma.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: oregon
+  source: main.oregon
+  description: File /app/data/State MSA Fraud and Other data/Oregon.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: oregon_2
+  source: main.oregon_2
+  description: File /app/data/State MSA Identity Theft data/Oregon.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: pennsylvania
+  source: main.pennsylvania
+  description: File /app/data/State MSA Fraud and Other data/Pennsylvania.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 24 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: pennsylvania_2
+  source: main.pennsylvania_2
+  description: File /app/data/State MSA Identity Theft data/Pennsylvania.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 24 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: puertorico
+  source: main.puertorico
+  description: File /app/data/State MSA Fraud and Other data/PuertoRico.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: puertorico_2
+  source: main.puertorico_2
+  description: File /app/data/State MSA Identity Theft data/PuertoRico.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: rhodeisland
+  source: main.rhodeisland
+  description: File /app/data/State MSA Fraud and Other data/RhodeIsland.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: rhodeisland_2
+  source: main.rhodeisland_2
+  description: File /app/data/State MSA Identity Theft data/RhodeIsland.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: southcarolina
+  source: main.southcarolina
+  description: File /app/data/State MSA Fraud and Other data/SouthCarolina.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 14 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: southcarolina_2
+  source: main.southcarolina_2
+  description: File /app/data/State MSA Identity Theft data/SouthCarolina.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 14 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: southdakota
+  source: main.southdakota
+  description: File /app/data/State MSA Fraud and Other data/SouthDakota.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: southdakota_2
+  source: main.southdakota_2
+  description: File /app/data/State MSA Identity Theft data/SouthDakota.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_data_contributors
+  source: main.t_2024_csn_data_contributors
+  description: File /app/data/2024_CSN_Data_Contributors.csv. Read with pandas.read_csv(path,
+    skiprows=3, thousands=','). A view, 139 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: Data Contributor
+    expression:
+      sql: '"Data Contributor"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: String
+  - name: '%'
+    expression:
+      sql: '"%"'
+    datatype: String
+- name: t_2024_csn_detailed_report_categories_over_three_years
+  source: main.t_2024_csn_detailed_report_categories_over_three_years
+  description: File /app/data/2024_CSN_Detailed_Report_Categories_over_Three_Years.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 304 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: SubCategory
+    expression:
+      sql: '"SubCategory"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_fraud_identity_theft_and_other_reports_by_military_consumers
+  source: main.t_2024_csn_fraud_identity_theft_and_other_reports_by_military_consumers
+  description: File /app/data/2024_CSN_Fraud, Identity Theft, and Other Reports by
+    Military Consumers.csv. Read with pandas.read_csv(path, skiprows=2, thousands=',').
+    A view, 23 rows.
+  fields:
+  - name: Military Status
+    expression:
+      sql: '"Military Status"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: String
+  - name: '# of Fraud Reports'
+    expression:
+      sql: '"# of Fraud Reports"'
+    datatype: String
+  - name: '% Reporting Fraud Loss'
+    expression:
+      sql: '"% Reporting Fraud Loss"'
+    datatype: String
+  - name: Total Fraud Loss
+    expression:
+      sql: '"Total Fraud Loss"'
+    datatype: String
+  - name: Median Fraud Loss
+    expression:
+      sql: '"Median Fraud Loss"'
+    datatype: String
+- name: t_2024_csn_fraud_reports_by_amount_lost
+  source: main.t_2024_csn_fraud_reports_by_amount_lost
+  description: File /app/data/2024_CSN_Fraud_Reports_by_Amount_Lost.csv. Read with
+    pandas.read_csv(path, skiprows=3, thousands=','). A view, 33 rows.
+  fields:
+  - name: Reports with $ Loss
+    expression:
+      sql: '"Reports with $ Loss"'
+    datatype: String
+  - name: 987,520
+    expression:
+      sql: '"987,520"'
+    datatype: String
+  - name: 38% of the total
+    expression:
+      sql: '"38% of the total"'
+    datatype: String
+- name: t_2024_csn_fraud_reports_by_contact_method
+  source: main.t_2024_csn_fraud_reports_by_contact_method
+  description: File /app/data/2024_CSN_Fraud_Reports_by_Contact_Method.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 14 rows.
+  fields:
+  - name: Contact Method
+    expression:
+      sql: '"Contact Method"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage of all Fraud Reports with a Contact Method identified
+    expression:
+      sql: '"Percentage of all Fraud Reports with a Contact Method identified"'
+    datatype: String
+  - name: Of those reports, the percentage with a dollar loss reported
+    expression:
+      sql: '"Of those reports, the percentage with a dollar loss reported"'
+    datatype: String
+  - name: Total $ Lost
+    expression:
+      sql: '"Total $ Lost"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+- name: t_2024_csn_fraud_reports_by_payment_method
+  source: main.t_2024_csn_fraud_reports_by_payment_method
+  description: File /app/data/2024_CSN_Fraud_Reports_by_Payment_Method.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 15 rows.
+  fields:
+  - name: Payment Method
+    expression:
+      sql: '"Payment Method"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Total $ Loss
+    expression:
+      sql: '"Total $ Loss"'
+    datatype: String
+- name: t_2024_csn_identity_theft_reports_by_age
+  source: main.t_2024_csn_identity_theft_reports_by_age
+  description: File /app/data/2024_CSN_Identity_Theft_Reports_by_Age.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 12 rows.
+  fields:
+  - name: Age Range
+    expression:
+      sql: '"Age Range"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_identity_theft_reports_by_type
+  source: main.t_2024_csn_identity_theft_reports_by_type
+  description: File /app/data/2024_CSN_Identity_Theft_Reports_by_Type.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 34 rows.
+  fields:
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: Theft Subtype
+    expression:
+      sql: '"Theft Subtype"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: '% Difference From Previous Year'
+    expression:
+      sql: '"% Difference From Previous Year"'
+    datatype: String
+- name: t_2024_csn_identity_theft_types_by_age
+  source: main.t_2024_csn_identity_theft_types_by_age
+  description: File /app/data/2024_CSN_Identity_Theft_Types_by_Age.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 11 rows.
+  fields:
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: 19 and Under
+    expression:
+      sql: '"19 and Under"'
+    datatype: Integer
+  - name: 20 - 29
+    expression:
+      sql: '"20 - 29"'
+    datatype: Integer
+  - name: 30 - 39
+    expression:
+      sql: '"30 - 39"'
+    datatype: Integer
+  - name: 40 - 49
+    expression:
+      sql: '"40 - 49"'
+    datatype: Integer
+  - name: 50 - 59
+    expression:
+      sql: '"50 - 59"'
+    datatype: Integer
+  - name: 60 - 69
+    expression:
+      sql: '"60 - 69"'
+    datatype: Integer
+  - name: 70 - 79
+    expression:
+      sql: '"70 - 79"'
+    datatype: Integer
+  - name: 80 and Over
+    expression:
+      sql: '"80 and Over"'
+    datatype: Integer
+- name: t_2024_csn_major_data_contributors
+  source: main.t_2024_csn_major_data_contributors
+  description: File /app/data/2024_CSN_Major_Data_Contributors.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 17 rows.
+  fields:
+  - name: Data Contributor
+    expression:
+      sql: '"Data Contributor"'
+    datatype: String
+  - name: Data Contributor Type
+    expression:
+      sql: '"Data Contributor Type"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: '%'
+    expression:
+      sql: '"%"'
+    datatype: String
+- name: t_2024_csn_metropolitan_areas_fraud_and_other_reports
+  source: main.t_2024_csn_metropolitan_areas_fraud_and_other_reports
+  description: File /app/data/2024_CSN_Metropolitan_Areas_Fraud_and_Other_Reports.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 404 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: Reports per 100K Population
+    expression:
+      sql: '"Reports per 100K Population"'
+    datatype: Integer
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_metropolitan_areas_identity_theft_reports
+  source: main.t_2024_csn_metropolitan_areas_identity_theft_reports
+  description: File /app/data/2024_CSN_Metropolitan_Areas_Identity_Theft_Reports.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 405 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: Reports per 100K Population
+    expression:
+      sql: '"Reports per 100K Population"'
+    datatype: Integer
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_military_consumer_identity_theft_reports_by_type
+  source: main.t_2024_csn_military_consumer_identity_theft_reports_by_type
+  description: File /app/data/2024_CSN_Military_Consumer_Identity_Theft_Reports_by_Type.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 34 rows.
+  fields:
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: Theft Subtype
+    expression:
+      sql: '"Theft Subtype"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: '% Difference from Previous Year'
+    expression:
+      sql: '"% Difference from Previous Year"'
+    datatype: String
+- name: t_2024_csn_number_of_reports_by_type
+  source: main.t_2024_csn_number_of_reports_by_type
+  description: File /app/data/2024_CSN_Number_of_Reports_by_Type.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 26 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: Fraud
+    expression:
+      sql: '"Fraud"'
+    datatype: Integer
+  - name: Identity Theft
+    expression:
+      sql: '"Identity Theft"'
+    datatype: Integer
+  - name: Other
+    expression:
+      sql: '"Other"'
+    datatype: Integer
+- name: t_2024_csn_report_categories
+  source: main.t_2024_csn_report_categories
+  description: File /app/data/2024_CSN_Report_Categories.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 32 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_report_categories_over_three_years
+  source: main.t_2024_csn_report_categories_over_three_years
+  description: File /app/data/2024_CSN_Report_Categories_over_Three_Years.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 97 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_report_count
+  source: main.t_2024_csn_report_count
+  description: File /app/data/2024_CSN_Report_Count.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 28 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_report_type
+  source: main.t_2024_csn_report_type
+  description: File /app/data/2024_CSN_Report_Type.csv. Read with pandas.read_csv(path,
+    skiprows=8, thousands=','). A view, 37 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: String
+  - name: '% Reporting $ Loss'
+    expression:
+      sql: '"% Reporting $ Loss"'
+    datatype: String
+  - name: Total $ Loss
+    expression:
+      sql: '"Total $ Loss"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+- name: t_2024_csn_reported_frauds_and_losses_by_age
+  source: main.t_2024_csn_reported_frauds_and_losses_by_age
+  description: File /app/data/2024_CSN_Reported_Frauds_and_Losses_by_Age.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 13 rows.
+  fields:
+  - name: Age Range
+    expression:
+      sql: '"Age Range"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+  - name: Total $ Lost
+    expression:
+      sql: '"Total $ Lost"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+  - name: Percentage Reporting $ Loss
+    expression:
+      sql: '"Percentage Reporting $ Loss"'
+    datatype: String
+- name: t_2024_csn_reports_by_military_consumers
+  source: main.t_2024_csn_reports_by_military_consumers
+  description: File /app/data/2024_CSN_Reports_by_Military_Consumers.csv. Read with
+    pandas.read_csv(path, skiprows=13, thousands=','). A view, 37 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: String
+  - name: '% Reporting $ Loss'
+    expression:
+      sql: '"% Reporting $ Loss"'
+    datatype: String
+  - name: Total $ Loss
+    expression:
+      sql: '"Total $ Loss"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+- name: t_2024_csn_state_fraud_reports_and_losses
+  source: main.t_2024_csn_state_fraud_reports_and_losses
+  description: File /app/data/2024_CSN_State_Fraud_Reports_and_Losses.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 55 rows.
+  fields:
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: '% Reporting $ Loss'
+    expression:
+      sql: '"% Reporting $ Loss"'
+    datatype: String
+  - name: Total $ Loss
+    expression:
+      sql: '"Total $ Loss"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+- name: t_2024_csn_state_identity_theft_reports
+  source: main.t_2024_csn_state_identity_theft_reports
+  description: File /app/data/2024_CSN_State_Identity_Theft_Reports.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 368 rows.
+  fields:
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_state_rankings_fraud_and_other_reports
+  source: main.t_2024_csn_state_rankings_fraud_and_other_reports
+  description: File /app/data/2024_CSN_State_Rankings_Fraud_and_Other_Reports.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 55 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: Reports per 100K Population
+    expression:
+      sql: '"Reports per 100K Population"'
+    datatype: Integer
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_state_rankings_identity_theft_reports
+  source: main.t_2024_csn_state_rankings_identity_theft_reports
+  description: File /app/data/2024_CSN_State_Rankings_Identity_Theft_Reports.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 55 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: Reports per 100K Population
+    expression:
+      sql: '"Reports per 100K Population"'
+    datatype: Integer
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_state_top_ten_report_categories
+  source: main.t_2024_csn_state_top_ten_report_categories
+  description: File /app/data/2024_CSN_State_Top_Ten_Report_Categories.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 524 rows.
+  fields:
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_top_three_identity_theft_reports_by_year
+  source: main.t_2024_csn_top_three_identity_theft_reports_by_year
+  description: File /app/data/2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv.
+    Read with pandas.read_csv(path, skiprows=2, thousands=','). A view, 20 rows.
+  fields:
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: tennessee
+  source: main.tennessee
+  description: File /app/data/State MSA Fraud and Other data/Tennessee.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 15 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: tennessee_2
+  source: main.tennessee_2
+  description: File /app/data/State MSA Identity Theft data/Tennessee.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 15 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: texas
+  source: main.texas
+  description: File /app/data/State MSA Fraud and Other data/Texas.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 28 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: texas_2
+  source: main.texas_2
+  description: File /app/data/State MSA Identity Theft data/Texas.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 28 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: utah
+  source: main.utah
+  description: File /app/data/State MSA Fraud and Other data/Utah.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: utah_2
+  source: main.utah_2
+  description: File /app/data/State MSA Identity Theft data/Utah.csv. Read with pandas.read_csv(path,
+    skiprows=2, thousands=','). A view, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: vermont
+  source: main.vermont
+  description: File /app/data/State MSA Fraud and Other data/Vermont.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 6 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: vermont_2
+  source: main.vermont_2
+  description: File /app/data/State MSA Identity Theft data/Vermont.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 6 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: virginia
+  source: main.virginia
+  description: File /app/data/State MSA Fraud and Other data/Virginia.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 16 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: virginia_2
+  source: main.virginia_2
+  description: File /app/data/State MSA Identity Theft data/Virginia.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 16 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: washington
+  source: main.washington
+  description: File /app/data/State MSA Fraud and Other data/Washington.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 16 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: washington_2
+  source: main.washington_2
+  description: File /app/data/State MSA Identity Theft data/Washington.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 16 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: westvirginia
+  source: main.westvirginia
+  description: File /app/data/State MSA Fraud and Other data/WestVirginia.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 13 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: westvirginia_2
+  source: main.westvirginia_2
+  description: File /app/data/State MSA Identity Theft data/WestVirginia.csv. Read
+    with pandas.read_csv(path, skiprows=2, thousands=','). A view, 13 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: wisconsin
+  source: main.wisconsin
+  description: File /app/data/State MSA Fraud and Other data/Wisconsin.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 20 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: wisconsin_2
+  source: main.wisconsin_2
+  description: File /app/data/State MSA Identity Theft data/Wisconsin.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 20 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: wyoming
+  source: main.wyoming
+  description: File /app/data/State MSA Fraud and Other data/Wyoming.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: wyoming_2
+  source: main.wyoming_2
+  description: File /app/data/State MSA Identity Theft data/Wyoming.csv. Read with
+    pandas.read_csv(path, skiprows=2, thousands=','). A view, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer

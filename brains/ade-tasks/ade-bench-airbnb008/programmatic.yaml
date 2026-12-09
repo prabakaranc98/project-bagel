@@ -1,0 +1,151 @@
+# Built by agents for airbnb: 12 parts kept of 14 proposed; 1 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: airbnb
+description: 'Discovered from the database and the project''s own files, with no model: 3 tables and views, 2 keys
+  and 0 joins found by profiling.'
+datasets:
+- name: raw_hosts
+  source: main.RAW_HOSTS
+  description: 'Grain: one row represents one Airbnb host entity. ID is the host''s identifier, distinct in meaning
+    from raw_listings.ID; listings reference this host through raw_listings.HOST_ID. One row per host entity in
+    the Airbnb source. ID is the host identifier (aliased as HOST_ID in the source model); listings refer to hosts
+    through raw_listings.HOST_ID. A table, 14,111 rows. ID is unique and never null, so it is taken as the key.
+    A dbt source. In dbt SQL write {{ source(''airbnb'', ''hosts'') }}, not the table''s name.'
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_listings
+  source: main.RAW_LISTINGS
+  description: 'Grain: one row represents one Airbnb listing entity. ID identifies the listing; HOST_ID identifies
+    its host. PRICE is currency-formatted text in this raw source. One row per listing entity in the Airbnb source.
+    ID is the listing identifier (aliased as LISTING_ID in the source model); HOST_ID identifies its host. PRICE
+    is source text, not a numeric measure. A table, 17,499 rows. ID is unique and never null, so it is taken as
+    the key. A dbt source. In dbt SQL write {{ source(''airbnb'', ''listings'') }}, not the table''s name.'
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+  ai_context:
+    instructions: PRICE and MINIMUM_NIGHTS are per-listing attributes, not additive totals or cumulative measures;
+      use them as listing-level snapshot values (for price comparisons, aggregate an appropriate statistic rather
+      than summing). PRICE is currency-formatted text in this source; dim_listings removes '$' and casts it to numeric.
+      That model also changes zero MINIMUM_NIGHTS to 1, so source and dimension values differ.
+- name: raw_reviews
+  source: main.RAW_REVIEWS
+  description: One source row per listing review event, with its review date, reviewer, comment, and sentiment.
+    Some source rows are exact duplicates across all five fields, so the available columns do not provide a unique
+    row key. A table, 410,284 rows. A dbt source. In dbt SQL write {{ source('airbnb', 'reviews') }}, not the table's
+    name.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: DATE
+    expression:
+      sql: '"DATE"'
+    datatype: DateTime
+    ai_context:
+      instructions: 'Review dates span 2009-06-20 through 2021-10-22, but are not a complete daily calendar: there
+        are 3,786 distinct review dates and 722 calendar dates in that span with no review rows. Reports needing
+        a row for every day must use a calendar/date spine and decide how to represent zero-review days; the source
+        itself has no such rows.'
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: COMMENTS
+    expression:
+      sql: '"COMMENTS"'
+    datatype: String
+  - name: SENTIMENT
+    expression:
+      sql: '"SENTIMENT"'
+    datatype: String
+  ai_context:
+    instructions: 'Review counts in the project are counts of rows, not distinct reviewers or deduplicated review
+      events. fct_reviews removes rows where COMMENTS is NULL; daily_agg_reviews then counts retained rows by calendar
+      review date and sentiment, and monthly_agg_reviews counts by calendar month and sentiment. Those base counts
+      are additive only across disjoint groups. wow_agg_reviews and mom_agg_reviews use overlapping trailing 7-
+      and 30-calendar-day windows; their percent changes are non-additive. Their LAG comparisons use 6 and 29 prior
+      rows, respectively, among dates represented in the aggregate, not guaranteed exact prior-week/month dates.
+      The available columns cannot form a unique key: at least one full five-column row is duplicated. Treat the
+      grain as a source review row/event, and do not use the listed attributes alone as a row identifier; exact
+      duplicate rows count separately.'
+ai_context:
+  instructions: 'ID is an entity identifier in each source, not a shared key domain: raw_hosts.ID identifies hosts;
+    raw_listings.ID identifies listings (aliased HOST_ID and LISTING_ID in source models). Link listings to hosts
+    using raw_listings.HOST_ID = raw_hosts.ID, and reviews to listings using raw_reviews.LISTING_ID = raw_listings.ID;
+    do not join the two ID columns to one another.'
+relationships:
+- name: raw_listings__host_id__raw_hosts
+  from: raw_listings
+  to: raw_hosts
+  from_columns:
+  - HOST_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne
+- name: raw_reviews__listing_id__raw_listings
+  from: raw_reviews
+  to: raw_listings
+  from_columns:
+  - LISTING_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne

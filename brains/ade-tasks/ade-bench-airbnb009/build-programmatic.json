@@ -1,0 +1,614 @@
+{
+  "project": "airbnb",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-airbnb009/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-airbnb009/programmatic.yaml",
+  "datasets": 15,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "monthly_agg_reviews",
+      "text": "One row per calendar YEAR \u00d7 MONTH \u00d7 REVIEW_SENTIMENT, with REVIEW_TOTALS counting source reviews in that month-and-sentiment group. MONTH_YEAR is a formatted display field for that month.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The monthly model counts rows from fct_reviews, which filters out source rows with null REVIEW_TEXT; it therefore does not count all source reviews in a month/sentiment group as claimed. These rows show source counts exceeding the monthly totals by the null-text records. (query: WITH s AS (SELECT EXTRACT(YEAR FROM REVIEW_DATE)::INT y, EXTRACT(MONTH FROM REVIEW_DATE)::INT m, REVIEW_SENTIMENT, COUNT(*) source_rows, COUNT(*) FILTER (WHERE REVIEW_TEXT IS NULL) null_text_rows FROM src_reviews GROUP BY 1,2,3) SELECT s.y,s.m,s.REVIEW_SENTIMENT,s.source_rows,s.null_text_rows,COALES; 10 rows)"
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "daily_agg_reviews",
+      "text": "One row per REVIEW_DATE \u00d7 REVIEW_SENTIMENT, with REVIEW_TOTALS counting source reviews in that date-and-sentiment group. This is a daily count, not a cumulative total.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The daily model counts fct_reviews rows, and fct_reviews excludes source rows with null REVIEW_TEXT. These date/sentiment groups show the claimed source-review counts exceed the model totals by excluded source records. (query: WITH s AS (SELECT REVIEW_DATE::DATE d, REVIEW_SENTIMENT, COUNT(*) source_rows, COUNT(*) FILTER (WHERE REVIEW_TEXT IS NULL) null_text_rows FROM src_reviews GROUP BY 1,2) SELECT s.d,s.REVIEW_SENTIMENT,s.source_rows,s.null_text_rows,COALESCE(a.REVIEW_TOTALS,0) model_total FROM s LEFT JOIN daily_agg_rev; 10 rows)"
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "wow_agg_reviews",
+      "text": "One row per AGGREGATION_DATE \u00d7 REVIEW_SENTIMENT. REVIEW_TOTALS counts reviews in the inclusive 7-calendar-day window ending on AGGREGATION_DATE; WOW is the change computed against the row 6 positions earlier for that sentiment (see metric note), not a daily value.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "mom_agg_reviews",
+      "text": "One row per AGGREGATION_DATE \u00d7 REVIEW_SENTIMENT. REVIEW_TOTALS counts reviews in the inclusive 30-calendar-day window ending on AGGREGATION_DATE; MOM is the change computed against the row 29 positions earlier for that sentiment (see metric note), not a daily value.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "wow_agg_reviews",
+      "text": "DATE_SENTIMENT_ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "daily_agg_reviews",
+      "text": "DATE_SENTIMENT_ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "monthly_agg_reviews",
+      "text": "DATE_SENTIMENT_ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "mom_agg_reviews",
+      "text": "DATE_SENTIMENT_ID",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "note",
+      "target": "model",
+      "text": "DATE_SENTIMENT_ID is not a universal join key. MoM is the canonical key domain for AGGREGATION_DATE \u00d7 REVIEW_SENTIMENT; WoW reproduces those IDs for matching date/sentiment rows (its IDs are copies, not a separate identifier). Daily hashes sentiment/date and monthly hashes month/year/sentiment, so their IDs are separate domains even though the column name matches. Join these models on business grain only with explicit date handling, never on DATE_SENTIMENT_ID across all four.",
+      "sql": "SELECT 'mom-wow' pair, COUNT(*) shared_ids FROM mom_agg_reviews m JOIN wow_agg_reviews w USING (DATE_SENTIMENT_ID) UNION ALL SELECT 'daily-mom', COUNT(*) FROM daily_agg_reviews d JOIN mom_agg_reviews m USING (DATE_SENTIMENT_ID) UNION ALL SELECT 'daily-monthly', COUNT(*) FROM daily_agg_reviews d JOIN monthly_agg_reviews m USING (DATE_SENTIMENT_ID) UNION ALL SELECT 'monthly-mom', COUNT(*) FROM monthly_agg_reviews d JOIN mom_agg_reviews m USING (DATE_SENTIMENT_ID)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "note",
+      "target": "monthly_agg_reviews",
+      "text": "The monthly aggregate is not a complete calendar-month spine: some months between its minimum and maximum represented periods have no rows. For month-by-month reporting that must include zero-review months, join to a month/calendar spine and supply zero or null intentionally.",
+      "sql": "WITH months AS (SELECT DISTINCT YEAR y,MONTH m FROM monthly_agg_reviews), b AS (SELECT MIN(y*12+m) lo,MAX(y*12+m) hi FROM months), cal AS (SELECT generate_series n FROM b,generate_series(lo,hi)), missing AS (SELECT CAST((n-1)//12 AS INTEGER) y,CAST(n-((n-1)//12)*12 AS INTEGER) m FROM cal LEFT JOIN months ON months.y*12+months.m=n WHERE months.y IS NULL) SELECT y,m FROM missing ORDER BY y,m",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "note",
+      "target": "model",
+      "text": "Daily and monthly REVIEW_TOTALS are additive counts across their disjoint date/month and sentiment groups. MoM and WoW REVIEW_TOTALS are rolling-window snapshots: each adjacent aggregation date overlaps earlier windows, so do not sum the value across dates; a time-series report should use a single date/window per sentiment or otherwise account for overlap.",
+      "sql": "SELECT 'mom' src,a.AGGREGATION_DATE::DATE start_date,b.AGGREGATION_DATE::DATE end_date,a.REVIEW_SENTIMENT,a.REVIEW_TOTALS start_total,b.REVIEW_TOTALS end_total FROM mom_agg_reviews a JOIN mom_agg_reviews b ON a.REVIEW_SENTIMENT=b.REVIEW_SENTIMENT AND b.AGGREGATION_DATE>a.AGGREGATION_DATE AND b.AGGREGATION_DATE<=a.AGGREGATION_DATE+INTERVAL 29 DAY UNION ALL SELECT 'wow',a.AGGREGATION_DATE::DATE,b.AGGREGATION_DATE::DATE,a.REVIEW_SENTIMENT,a.REVIEW_TOTALS,b.REVIEW_TOTALS FROM wow_agg_reviews a JOIN wow_agg_reviews b ON a.REVIEW_SENTIMENT=b.REVIEW_SENTIMENT AND b.AGGREGATION_DATE>a.AGGREGATION_DATE AND b.AGGREGATION_DATE<=a.AGGREGATION_DATE+INTERVAL 6 DAY LIMIT 8",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "note",
+      "target": "mom_agg_reviews.MOM",
+      "text": "MOM is computed as ROUND((REVIEW_TOTALS * 100 / LAG(REVIEW_TOTALS, 29) over the same REVIEW_SENTIMENT ordered by AGGREGATION_DATE) - 100, 2). The lag is 29 preceding rows, not necessarily 29 calendar days: rows exist only for dates represented in the model. Treat MOM as a percentage change, not an additive measure.",
+      "sql": "WITH x AS (SELECT AGGREGATION_DATE,REVIEW_SENTIMENT,REVIEW_TOTALS,MOM,ROUND((REVIEW_TOTALS*100/LAG(REVIEW_TOTALS,29) OVER (PARTITION BY REVIEW_SENTIMENT ORDER BY AGGREGATION_DATE)-100),2) expected FROM mom_agg_reviews) SELECT AGGREGATION_DATE,REVIEW_SENTIMENT,REVIEW_TOTALS,MOM,expected FROM x WHERE MOM IS NOT NULL ORDER BY AGGREGATION_DATE,REVIEW_SENTIMENT LIMIT 5",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "note",
+      "target": "wow_agg_reviews.WOW",
+      "text": "WOW is computed as ROUND((REVIEW_TOTALS * 100 / LAG(REVIEW_TOTALS, 6) over the same REVIEW_SENTIMENT ordered by AGGREGATION_DATE) - 100, 2). The lag is 6 preceding rows, not necessarily 6 calendar days: rows exist only for dates represented in the model. Treat WOW as a percentage change, not an additive measure.",
+      "sql": "WITH x AS (SELECT AGGREGATION_DATE,REVIEW_SENTIMENT,REVIEW_TOTALS,WOW,ROUND((REVIEW_TOTALS*100/LAG(REVIEW_TOTALS,6) OVER (PARTITION BY REVIEW_SENTIMENT ORDER BY AGGREGATION_DATE)-100),2) expected FROM wow_agg_reviews) SELECT AGGREGATION_DATE,REVIEW_SENTIMENT,REVIEW_TOTALS,WOW,expected FROM x WHERE WOW IS NOT NULL ORDER BY AGGREGATION_DATE,REVIEW_SENTIMENT LIMIT 5",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "note",
+      "target": "model",
+      "text": "Daily, MoM, and WoW models contain rows only for observed review dates, not a complete calendar. Their observed date ranges span 2009-06-20 through 2021-10-22, with 722 absent days in that range. For daily reporting that requires every date, join to a calendar spine and decide explicitly whether absent dates should display zero or null.",
+      "sql": "WITH observed AS (SELECT 'daily' src,REVIEW_DATE::DATE d FROM daily_agg_reviews UNION SELECT 'mom',AGGREGATION_DATE::DATE FROM mom_agg_reviews UNION SELECT 'wow',AGGREGATION_DATE::DATE FROM wow_agg_reviews), b AS (SELECT MIN(d) lo,MAX(d) hi FROM observed), cal AS (SELECT CAST(generate_series AS DATE) d FROM b,generate_series(lo,hi,INTERVAL 1 DAY)), gaps AS (SELECT s.src,c.d FROM (SELECT DISTINCT src FROM observed) s CROSS JOIN cal c LEFT JOIN observed o ON o.src=s.src AND o.d=c.d WHERE o.d IS NULL) SELECT src,d missing_date FROM gaps ORDER BY src,d LIMIT 9",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "metric",
+      "target": "daily_agg_reviews.review_count",
+      "text": "Total count of reviews across the selected daily date and sentiment groups. REVIEW_TOTALS is an additive count at the date \u00d7 sentiment grain; use a calendar spine if zero-review dates must appear.",
+      "sql": "sum(REVIEW_TOTALS)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "metric",
+      "target": "monthly_agg_reviews.review_count",
+      "text": "Total count of reviews across selected calendar month and sentiment groups. REVIEW_TOTALS is additive across disjoint months and sentiments; the model omits months with no represented review groups.",
+      "sql": "sum(REVIEW_TOTALS)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "join",
+      "target": "wow_agg_reviews__aggregation_date__dim_dates",
+      "text": "wow_agg_reviews|AGGREGATION_DATE|dim_dates|DATE_ACTUAL",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "join",
+      "target": "daily_agg_reviews__review_date__dim_dates",
+      "text": "daily_agg_reviews|REVIEW_DATE|dim_dates|DATE_ACTUAL",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "join",
+      "target": "mom_agg_reviews__aggregation_date__dim_dates",
+      "text": "mom_agg_reviews|AGGREGATION_DATE|dim_dates|DATE_ACTUAL",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "note",
+      "target": "model",
+      "text": "For date-dimension joins, daily_agg_reviews.REVIEW_DATE is DATE while dim_dates.DATE_ACTUAL is TIMESTAMP; MoM/WoW AGGREGATION_DATE and DATE_ACTUAL are TIMESTAMP. Normalize to DATE for unions/comparisons that should use calendar-day grain. All rows currently match the unique calendar date, so the many-to-one joins are valid.",
+      "sql": "SELECT 'daily' src,agg_date_type,calendar_date_type FROM (SELECT typeof(REVIEW_DATE) agg_date_type,typeof(DATE_ACTUAL) calendar_date_type FROM daily_agg_reviews CROSS JOIN dim_dates LIMIT 1) UNION ALL SELECT 'mom',agg_date_type,calendar_date_type FROM (SELECT typeof(AGGREGATION_DATE) agg_date_type,typeof(DATE_ACTUAL) calendar_date_type FROM mom_agg_reviews CROSS JOIN dim_dates LIMIT 1) UNION ALL SELECT 'wow',agg_date_type,calendar_date_type FROM (SELECT typeof(AGGREGATION_DATE) agg_date_type,typeof(DATE_ACTUAL) calendar_date_type FROM wow_agg_reviews CROSS JOIN dim_dates LIMIT 1)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "note",
+      "target": "monthly_agg_reviews",
+      "text": "A month \u00d7 sentiment row is not many-to-one to dim_dates: joining on YEAR/MONTH matches every calendar day in that month, fanning out each monthly REVIEW_TOTALS across roughly 28\u201331 rows. Do not sum the monthly measure after such a join; aggregate the date dimension to month first or retain the monthly grain.",
+      "sql": "SELECT m.YEAR,m.MONTH,m.REVIEW_SENTIMENT,COUNT(d.DATE_ACTUAL) matched_calendar_days FROM monthly_agg_reviews m JOIN dim_dates d ON m.YEAR=d.YEAR_ACTUAL AND m.MONTH=d.MONTH_ACTUAL GROUP BY m.YEAR,m.MONTH,m.REVIEW_SENTIMENT ORDER BY m.YEAR,m.MONTH LIMIT 5",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "key",
+      "target": "dim_listings_hosts",
+      "text": "LISTING_HOST_ID",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "join",
+      "target": "dim_listings_hosts__listing_id__dim_listings",
+      "text": "dim_listings_hosts|LISTING_ID|dim_listings|LISTING_ID",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "join",
+      "target": "dim_listings__host_id__dim_hosts",
+      "text": "dim_listings|HOST_ID|dim_hosts|HOST_ID",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "join",
+      "target": "dim_listings_hosts__host_id__dim_hosts",
+      "text": "dim_listings_hosts|HOST_ID|dim_hosts|HOST_ID",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "join",
+      "target": "daily_agg_reviews__review_date__dim_dates",
+      "text": "daily_agg_reviews|REVIEW_DATE|dim_dates|DATE_ACTUAL",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "dim_listings",
+      "text": "One row per listing (LISTING_ID), the canonical listing entity, with its current listing attributes and associated HOST_ID. MINIMUM_NIGHTS is normalized from zero to one; PRICE is the listing's per-night price. CREATED_AT and UPDATED_AT are source timestamps; this is not a historical version table.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "dim_dates",
+      "text": "One row per calendar date, keyed by DATE_ID encoded as the integer YYYYMMDD; DATE_ACTUAL is that date at midnight. This is a complete, gap-free daily calendar from 1970-01-01 through 2049-12-31, with date, week, month, quarter, and year attributes. Use DATE_ACTUAL (cast to DATE or timestamp as appropriate) to join to date-valued fields; DATE_ID is an encoded integer, not a date type.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "dim_hosts",
+      "text": "One row per host (HOST_ID), with host name and superhost status plus source creation/update timestamps. HOST_NAME is normalized to 'anonymous' when the source value is null. This is a current dimensional record, not a host-history table.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "dim_listings_hosts",
+      "text": "One denormalized row per listing-host association. Listing attributes are copied from dim_listings and host attributes from dim_hosts; UPDATED_AT is the later source update timestamp. LISTING_ID is a copy of the canonical listing key in dim_listings, not a separate listing entity. LISTING_HOST_ID is the surrogate key. Not a history table.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "note",
+      "target": "dim_listings_hosts",
+      "text": "Treat dim_listings as the canonical listing entity. LISTING_ID in dim_listings_hosts is a copied listing identifier in the denormalized listing-host model, not another independent listing entity; use LISTING_HOST_ID as that model's declared key. Avoid counting listings from both models as separate entities.",
+      "sql": "SELECT (SELECT COUNT(*) FROM main.dim_listings) AS listings, (SELECT COUNT(DISTINCT LISTING_ID) FROM main.dim_listings) AS canonical_distinct_listing_ids, (SELECT COUNT(*) FROM main.dim_listings_hosts) AS listing_host_rows, (SELECT COUNT(DISTINCT LISTING_ID) FROM main.dim_listings_hosts) AS copied_distinct_listing_ids, (SELECT COUNT(DISTINCT LISTING_HOST_ID) FROM main.dim_listings_hosts) AS relationship_keys",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "note",
+      "target": "dim_dates",
+      "text": "This dimension is a continuous daily calendar, not a list limited to dates observed in facts. It spans 1970-01-01 to 2049-12-31 with one row per day; use it as a date spine when reports require zero-activity dates, and decide explicitly whether missing fact values should display as zero or null.",
+      "sql": "WITH ordered AS (SELECT DATE_ACTUAL::DATE AS d, LAG(DATE_ACTUAL::DATE) OVER (ORDER BY DATE_ACTUAL) AS prior_d FROM main.dim_dates) SELECT MIN(d) AS start_date, MAX(d) AS end_date, COUNT(*) AS days, COUNT(*) FILTER (WHERE prior_d IS NOT NULL AND d - prior_d <> 1) AS gap_count FROM ordered",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "note",
+      "target": "dim_hosts",
+      "text": "A host may manage multiple listings. The admitted many-to-one join runs from listing rows to one host row; joining hosts to listing-level data therefore fans out each host across its listings. Aggregate host-level measures before that reverse-direction join or count distinct hosts when host counts are intended.",
+      "sql": "SELECT HOST_ID, COUNT(*) AS listings_for_host FROM main.dim_listings GROUP BY HOST_ID HAVING COUNT(*) > 1 ORDER BY listings_for_host DESC LIMIT 10",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "key",
+      "target": "fct_reviews",
+      "text": "LISTING_ID, REVIEW_DATE, REVIEWER_NAME, REVIEW_TEXT",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "join",
+      "target": "fct_reviews__listing_id__dim_listings",
+      "text": "fct_reviews|LISTING_ID|dim_listings|LISTING_ID",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "metric",
+      "target": "fct_reviews.review_count",
+      "text": "Number of retained review records (rows with non-null REVIEW_TEXT) in the selected slice.",
+      "sql": "count(*)",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "join",
+      "target": "fct_reviews__listing_id__dim_listings_hosts",
+      "text": "fct_reviews|LISTING_ID|dim_listings_hosts|LISTING_ID",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "note",
+      "target": "fct_reviews.REVIEW_DATE",
+      "text": "Review records occur on observed dates only, not every calendar day. For daily reports requiring a continuous axis, join to dim_dates and explicitly choose how to display dates with no retained reviews.",
+      "sql": "SELECT MIN(REVIEW_DATE)::DATE AS first_review_date, MAX(REVIEW_DATE)::DATE AS last_review_date, COUNT(DISTINCT REVIEW_DATE::DATE) AS observed_dates, DATE_DIFF('day', MIN(REVIEW_DATE)::DATE, MAX(REVIEW_DATE)::DATE) + 1 - COUNT(DISTINCT REVIEW_DATE::DATE) AS absent_dates FROM main.fct_reviews",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "describe",
+      "target": "fct_reviews",
+      "text": "One row per retained review record, identified in this data by LISTING_ID, REVIEW_DATE, REVIEWER_NAME and REVIEW_TEXT (the source has no review ID). REVIEW_TEXT is non-null. Review dates span 2009-06-20 to 2021-10-22; row counts are additive across disjoint slices.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "note",
+      "target": "fct_reviews.LISTING_ID",
+      "text": "Joining listing-level rows to fct_reviews fans each listing out to its review records. Keep review counts at review grain; when reporting listing counts after this join, count distinct LISTING_ID or aggregate reviews before joining.",
+      "sql": "SELECT LISTING_ID, COUNT(*) AS review_rows FROM main.fct_reviews GROUP BY LISTING_ID HAVING COUNT(*) > 1 ORDER BY review_rows DESC LIMIT 5",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "src_hosts",
+      "text": "One source row per HOST_ID (14,111 hosts), with host name, superhost flag, and source created/updated timestamps. This is a host-level source snapshot, not a host-history table; timestamps describe the source record and are not additive measures.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "src_reviews",
+      "text": "One row per imported source review record (410,284 rows), with listing, review date, reviewer, text, and sentiment. No unique source-row key is available: identical rows occur, and REVIEW_TEXT is null for some rows. Review dates span 2009-06-20 through 2021-10-22; this is sparse event data, not a complete daily series.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "describe",
+      "target": "src_listings",
+      "text": "One source row per LISTING_ID (17,499 listings), with listing attributes, its HOST_ID, raw price string, and source created/updated timestamps. Listing-level attributes are not additive across listings; PRICE_STR is stored as text and must be converted to a numeric currency value before arithmetic.",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "note",
+      "target": "src_reviews.REVIEW_DATE",
+      "text": "Review dates are sparse: 2009-06-20 through 2021-10-22 includes 722 calendar dates with no source reviews. Daily reports requiring a continuous series should join a calendar spine and choose whether missing-day values are zero or null; do not interpret missing dates as omitted zeroes without that decision.",
+      "sql": "WITH days AS (SELECT CAST(d AS DATE) AS dt FROM generate_series(DATE '2009-06-20', DATE '2021-10-22', INTERVAL 1 DAY) AS t(d)), observed AS (SELECT DISTINCT CAST(REVIEW_DATE AS DATE) AS dt FROM main.src_reviews) SELECT MIN(dt) AS range_start, MAX(dt) AS range_end, COUNT(*) FILTER (WHERE o.dt IS NULL) AS absent_calendar_days FROM days LEFT JOIN observed o USING (dt)",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "note",
+      "target": "src_reviews",
+      "text": "No key identifies every source row: one fully identical duplicate row exists, and REVIEW_TEXT is null on 587 rows (including the duplicate); REVIEW_SENTIMENT is null on 385 rows. Counts of raw rows count imported records, not necessarily distinct reviews. The downstream fct_reviews model filters out null REVIEW_TEXT, leaving 409,697 retained rows; treat those fact counts as additive across disjoint slices only after that filter/deduplication choice is understood.",
+      "sql": "SELECT COUNT(*) AS source_rows, COUNT(*) FILTER (WHERE REVIEW_TEXT IS NULL) AS null_text_rows, COUNT(*) FILTER (WHERE REVIEW_SENTIMENT IS NULL) AS null_sentiment_rows, COUNT(*) - COUNT(DISTINCT (LISTING_ID, REVIEW_DATE, REVIEWER_NAME, REVIEW_TEXT, REVIEW_SENTIMENT)) AS exact_duplicate_excess, COUNT(*) FILTER (WHERE REVIEW_TEXT IS NOT NULL) AS rows_retained_by_fact_filter FROM main.src_reviews",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "note",
+      "target": "src_listings.PRICE_STR",
+      "text": "PRICE_STR is source currency text, not a numeric measure; normalize and cast it before arithmetic or aggregation. Keep listing prices at listing grain rather than summing repeated prices after joins to reviews or other one-to-many data.",
+      "sql": "SELECT COUNT(*) AS listing_rows, COUNT(*) FILTER (WHERE PRICE_STR IS NULL) AS null_prices, COUNT(DISTINCT PRICE_STR) AS distinct_price_strings, COUNT(*) FILTER (WHERE TRY_CAST(REPLACE(REPLACE(PRICE_STR, '$', ''), ',', '') AS DECIMAL(12,2)) IS NULL) AS values_not_convertible_after_currency_cleanup FROM main.src_listings",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "join",
+      "target": "src_listings__host_id__src_hosts",
+      "text": "src_listings|HOST_ID|src_hosts|HOST_ID",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "join",
+      "target": "src_reviews__listing_id__src_listings",
+      "text": "src_reviews|LISTING_ID|src_listings|LISTING_ID",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "note",
+      "target": "src_reviews.LISTING_ID",
+      "text": "A listing can have multiple source review rows, so joining listing-level rows to src_reviews fans each listing out to its reviews. Keep review counts at review grain and use distinct listing counts or aggregate reviews before combining them with listing-level measures.",
+      "sql": "SELECT LISTING_ID, COUNT(*) AS review_rows FROM main.src_reviews GROUP BY LISTING_ID HAVING COUNT(*) > 1 ORDER BY review_rows DESC LIMIT 10",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "note",
+      "target": "src_listings.HOST_ID",
+      "text": "HOST_ID is many-to-one from listings to hosts, but a host can own multiple listings. Joining host-level rows to listing-level rows fans out host rows; aggregate host measures before the join or count distinct hosts afterward.",
+      "sql": "SELECT HOST_ID, COUNT(*) AS listing_count FROM main.src_listings GROUP BY HOST_ID HAVING COUNT(*) > 1 ORDER BY listing_count DESC LIMIT 10",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "raw_hosts",
+      "text": "One row per source host entity, keyed by this table's HOSTS.ID column. ID is the host identifier within the host entity domain; it is not a shared entity key merely because some numeric values also occur in raw_listings.ID. NAME, IS_SUPERHOST, CREATED_AT, and UPDATED_AT are host attributes/source timestamps; this source is a current record set, not a dated host-history grain.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "raw_listings",
+      "text": "One row per source listing entity, keyed by this table's LISTINGS.ID column. ID identifies a listing, distinct in meaning from raw_hosts.ID; HOST_ID is a reference to the host entity and is not the listing key. Listing details and source timestamps are attributes of the listing row, not measures to sum.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "join",
+      "target": "raw_reviews__listing_id__raw_listings",
+      "text": "raw_reviews|LISTING_ID|raw_listings|ID",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "key",
+      "target": "raw_listings",
+      "text": "ID",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "join",
+      "target": "raw_listings__host_id__raw_hosts",
+      "text": "raw_listings|HOST_ID|raw_hosts|ID",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "key",
+      "target": "raw_hosts",
+      "text": "ID",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "note",
+      "target": "raw_hosts.ID",
+      "text": "Host IDs and listing IDs are entity keys in separate domains; an equal numeric ID in raw_hosts and raw_listings does not mean the rows identify the same entity. Join listings to hosts using raw_listings.HOST_ID = raw_hosts.ID. This is many listings to one host; joining hosts to listings fans a host out by its listings.",
+      "sql": "SELECT COUNT(*) AS overlapping_numeric_ids FROM main.raw_hosts h INNER JOIN main.raw_listings l ON h.ID = l.ID",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "note",
+      "target": "raw_reviews",
+      "text": "The available review columns do not form a unique key: the complete source row (including SENTIMENT) is duplicated. Exact duplicate records cannot be distinguished; do not treat the four review attributes as a guaranteed key or assume source rows are deduplicated.",
+      "sql": "SELECT LISTING_ID, DATE, REVIEWER_NAME, COMMENTS, SENTIMENT, COUNT(*) AS copies FROM main.raw_reviews GROUP BY ALL HAVING COUNT(*) > 1",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "raw_reviews",
+      "text": "One row per source review record; LISTING_ID references the listing entity. No source review ID exists, and identical complete rows occur twice, so no reliable unique row key is available. DATE spans 2009-06-20 through 2021-10-22; daily records are sparse.",
+      "sql": "",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "note",
+      "target": "raw_reviews.DATE",
+      "text": "Review rows are observed only on a subset of days between the minimum and maximum review dates. For daily reporting that requires every day, join to a calendar spine and explicitly choose whether absent-date counts should be zero or null; a missing date means no source row, not necessarily an explicit zero.",
+      "sql": "SELECT MIN(DATE)::DATE AS first_date, MAX(DATE)::DATE AS last_date, COUNT(DISTINCT DATE::DATE) AS observed_dates, DATE_DIFF('day', MIN(DATE)::DATE, MAX(DATE)::DATE) + 1 AS calendar_days, (DATE_DIFF('day', MIN(DATE)::DATE, MAX(DATE)::DATE) + 1) - COUNT(DISTINCT DATE::DATE) AS missing_dates FROM main.raw_reviews",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "note",
+      "target": "raw_reviews.LISTING_ID",
+      "text": "Joining listing-grain rows to raw_reviews fans each listing out across its review records (and duplicate source records can add another repeated row). Keep review counts at review grain; when reporting listing counts after the join, count distinct LISTING_ID or aggregate reviews first.",
+      "sql": "SELECT COUNT(*) AS review_rows, COUNT(DISTINCT LISTING_ID) AS listings_with_reviews, COUNT(*) - COUNT(DISTINCT LISTING_ID) AS rows_beyond_one_per_listing FROM main.raw_reviews",
+      "by": "proposer-4",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "note",
+      "target": "raw_reviews",
+      "text": "A COUNT(*) of source review rows is additive across disjoint date or listing slices, but it counts source records, including the exact duplicate rows noted above. It is not a deduplicated count of distinct real-world reviews.",
+      "sql": "SELECT COUNT(*) AS source_rows, COUNT(DISTINCT (LISTING_ID, DATE, REVIEWER_NAME, COMMENTS, SENTIMENT)) AS distinct_full_rows, COUNT(*) - COUNT(DISTINCT (LISTING_ID, DATE, REVIEWER_NAME, COMMENTS, SENTIMENT)) AS duplicate_excess_rows FROM main.raw_reviews",
+      "by": "proposer-4",
+      "refuted": ""
+    }
+  ],
+  "kept": 59,
+  "refuted": 2,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 4,
+      "parts": 21,
+      "usd": 0.0399,
+      "stopped": null
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 4,
+      "parts": 12,
+      "usd": 0.0145,
+      "stopped": null
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 1,
+      "parts": 7,
+      "usd": 0.0082,
+      "stopped": null
+    },
+    {
+      "who": "proposer-3",
+      "datasets": 3,
+      "parts": 10,
+      "usd": 0.0085,
+      "stopped": null
+    },
+    {
+      "who": "proposer-4",
+      "datasets": 3,
+      "parts": 12,
+      "usd": 0.0088,
+      "stopped": null
+    },
+    {
+      "who": "critic",
+      "refuted": 2,
+      "usd": 0.0124,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0924,
+  "model_calls": 70,
+  "programs": true
+}

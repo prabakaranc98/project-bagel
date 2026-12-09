@@ -1,0 +1,644 @@
+{
+  "project": "quickbooks",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/quickbooks/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/quickbooks/semantic_model.yaml",
+  "datasets": 42,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "quickbooks__ap_ar_enhanced",
+      "text": "transaction_type, transaction_id, source_relation",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "quickbooks__ap_ar_enhanced",
+      "text": "One row per bill (accounts payable) or invoice (accounts receivable), enriched with counterparty and available address/department details. The robust grain is transaction_type + transaction_id + source_relation; transaction_id alone is unique only in this sample and may overlap across transaction types or source relations. Amounts and payments are transaction-level; balances are snapshots.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "quickbooks__expenses_sales_enhanced",
+      "text": "Project-defined union of eligible expense and sales transaction lines with account and available customer/vendor/department details; grain is one transaction line, identified by transaction source/type, transaction ID, source relation and line ID. This dbt model exists but currently returns zero rows. Its SQL retains only lines whose accounts join to Expense or Income classifications.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced.total_amount",
+      "text": "Transaction-level document amount; additive across distinct bill/invoice rows at this dataset's transaction grain. Do not sum after joining to a line-grain table without first aggregating that table to the transaction.",
+      "sql": "SELECT count(*) AS transaction_rows, count(DISTINCT (transaction_type, transaction_id, source_relation)) AS distinct_transactions, count(*) - count(DISTINCT (transaction_type, transaction_id, source_relation)) AS duplicate_grain_rows FROM quickbooks__ap_ar_enhanced",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced.due_date",
+      "text": "Due dates are sparse transaction attributes, not a complete daily calendar. The current records cover only observed due dates; use a calendar/date spine and preserve missing days when a report requires daily continuity.",
+      "sql": "SELECT min(due_date) AS first_due_date, max(due_date) AS last_due_date, count(DISTINCT due_date) AS observed_due_dates, date_diff('day', min(due_date), max(due_date)) + 1 AS days_in_span FROM quickbooks__ap_ar_enhanced",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced.total_converted_amount",
+      "text": "Transaction-level document amount converted using the transaction exchange rate (or 1 when absent); additive across distinct transaction rows. Avoid summing after joining to a lower-grain table unless that table is first aggregated to transaction grain.",
+      "sql": "SELECT count(*) AS transaction_rows, count(DISTINCT (transaction_type, transaction_id, source_relation)) AS distinct_transactions FROM quickbooks__ap_ar_enhanced",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced.current_balance",
+      "text": "Remaining balance copied from the bill/invoice and therefore a current-state snapshot at the source/model refresh, not a historical daily balance series. It can be summed across distinct transactions for a point-in-time portfolio balance, but not across time snapshots.",
+      "sql": "SELECT count(*) AS rows, count(current_balance) AS populated_balances, min(current_balance) AS min_balance, max(current_balance) AS max_balance FROM quickbooks__ap_ar_enhanced",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced.customer_vendor_balance",
+      "text": "Current account balance of the associated vendor or customer, repeated on every related bill/invoice; this is a counterparty-level snapshot and is non-additive across transaction rows. Deduplicate to one row per transaction_with and counterparty before aggregating it.",
+      "sql": "SELECT transaction_with, customer_vendor_name, count(*) AS transaction_rows, min(customer_vendor_balance) AS min_balance, max(customer_vendor_balance) AS max_balance FROM quickbooks__ap_ar_enhanced GROUP BY transaction_with, customer_vendor_name HAVING count(*) > 1",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced",
+      "text": "The line is built by dbt, but the current output is empty because no source rows survive its required account-classification joins: sales require an Income account and expenses require an Expense account. In the loaded sample there are no Income accounts and purchase/bill line account references do not match Expense account IDs; do not interpret the empty enhanced model as absence of raw transaction records.",
+      "sql": "SELECT (SELECT count(*) FROM quickbooks__expenses_sales_enhanced) AS output_rows, (SELECT count(*) FROM account_data WHERE account_type = 'Income') AS income_accounts, (SELECT count(*) FROM account_data WHERE account_type = 'Expense') AS expense_accounts, (SELECT count(*) FROM purchase_line_data p WHERE CAST(p.account_expense_account_id AS VARCHAR) IN (SELECT CAST(id AS VARCHAR) FROM account_data WHERE account_type = 'Expense')) AS purchase_lines_matching_expense, (SELECT count(*) FROM bill_line_data b WHERE CAST(b.account_expense_account_id AS VARCHAR) IN (SELECT CAST(id AS VARCHAR) FROM account_data WHERE account_type = 'Expense')) AS bill_lines_matching_expense",
+      "by": "proposer-0",
+      "refuted": "This note is attached to quickbooks__ap_ar_enhanced, but says that its output is empty due to account-classification filtering. That describes quickbooks__expenses_sales_enhanced instead: AP/AR has five rows, and its dbt model unions bill and invoice joins without those account-classification joins. (query: SELECT 'quickbooks__ap_ar_enhanced' AS dataset, count(*) AS rows FROM quickbooks__ap_ar_enhanced UNION ALL SELECT 'quickbooks__expenses_sales_enhanced', count(*) FROM quickbooks__expenses_sales_enhanced; 2 rows)"
+    },
+    {
+      "id": 9,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced.total_current_payment",
+      "text": "Payment amount aggregated to the bill/invoice grain from linked payment lines; additive across distinct documents in this output, but not over repeated joins to lower-grain payment lines. This records model-linked payments rather than a daily payment flow.",
+      "sql": "SELECT count(*) AS rows, count(DISTINCT (transaction_type, transaction_id, source_relation)) AS distinct_documents, sum(total_current_payment) AS recorded_payment_amount FROM quickbooks__ap_ar_enhanced",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "note",
+      "target": "quickbooks__ap_ar_enhanced",
+      "text": "The AP/AR model is not empty: its current output has five rows (four bills and one invoice). The zero-row result discussed for account-classification filtering belongs to quickbooks__expenses_sales_enhanced, not this dataset.",
+      "sql": "SELECT count(*) AS rows, count(*) FILTER (WHERE transaction_type = 'bill') AS bill_rows, count(*) FILTER (WHERE transaction_type = 'invoice') AS invoice_rows FROM quickbooks__ap_ar_enhanced",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "metric",
+      "target": "quickbooks__ap_ar_enhanced.outstanding_document_balance",
+      "text": "Sum of the current remaining balance across bill and invoice transaction rows in the dataset; a point-in-time total, not a trend across refreshes.",
+      "sql": "sum(current_balance)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "metric",
+      "target": "quickbooks__ap_ar_enhanced.overdue_document_count",
+      "text": "Number of bill/invoice rows marked is_overdue by the model, which requires a nonzero current balance and its due-date/payment-date rule.",
+      "sql": "count(*) FILTER (WHERE is_overdue)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "note",
+      "target": "quickbooks__expenses_sales_enhanced",
+      "text": "This dbt model is defined in models/quickbooks__expenses_sales_enhanced.sql and is materialized in the project; its current output is empty because no expense/sales lines survive the required account-classification joins. Sales require Income accounts (none are present in the loaded account data); the tested purchase/bill line account references also do not match Expense accounts. An empty enhanced result does not mean the raw transaction tables are empty.",
+      "sql": "SELECT (SELECT count(*) FROM quickbooks__expenses_sales_enhanced) AS enhanced_rows, (SELECT count(*) FROM account_data WHERE account_type = 'Income') AS income_accounts, (SELECT count(*) FROM account_data WHERE account_type = 'Expense') AS expense_accounts, (SELECT count(*) FROM purchase_line_data p WHERE CAST(p.account_expense_account_id AS VARCHAR) IN (SELECT CAST(id AS VARCHAR) FROM account_data WHERE account_type = 'Expense')) AS purchase_lines_matching_expense, (SELECT count(*) FROM bill_line_data b WHERE CAST(b.account_expense_account_id AS VARCHAR) IN (SELECT CAST(id AS VARCHAR) FROM account_data WHERE account_type = 'Expense')) AS bill_lines_matching_expense",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "key",
+      "target": "bill_linked_txn_data",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "key",
+      "target": "invoice_linked_txn_data",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "key",
+      "target": "estimate_line_data",
+      "text": "estimate_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "key",
+      "target": "deposit_line_data",
+      "text": "deposit_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "key",
+      "target": "invoice_line_data",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "key",
+      "target": "invoice_line_bundle_data",
+      "text": "invoice_id, index, invoice_line_index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "key",
+      "target": "bill_line_data",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "key",
+      "target": "credit_memo_line_data",
+      "text": "credit_memo_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "key",
+      "target": "bundle_item_data",
+      "text": "bundle_id, item_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "key",
+      "target": "bill_payment_line_data",
+      "text": "bill_payment_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "key",
+      "target": "journal_entry_line_data",
+      "text": "journal_entry_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "credit_memo_line_data",
+      "text": "One row per credit memo line, identified by (credit_memo_id, index); amounts and item detail are at line grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "bill_payment_data",
+      "text": "One row per payment transaction made against vendor bills, identified by id. total_amount is payment-header grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "bundle_item_data",
+      "text": "One row per bundle-to-item membership, identified by (bundle_id, item_id); item_quantity is the quantity of that component in the bundle.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "bill_linked_txn_data",
+      "text": "One row per linked transaction entry on a bill, identified by (bill_id, index); bill_id is repeated across line entries and is not an entity id here.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "bundle_data",
+      "text": "One row per product/service bundle definition, identified by id.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "bill_data",
+      "text": "One row per vendor bill (accounts-payable transaction), keyed by id. Header-level amount and balance/date attributes describe the bill, not its individual expense lines.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "customer_data",
+      "text": "One row per customer entity, identified by id. Balance fields describe the customer's current account balance rather than a dated transaction flow.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "describe",
+      "target": "bill_payment_line_data",
+      "text": "One row per bill-payment application/detail entry, identified by (bill_payment_id, index). bill_payment_id alone is not the line key; bill_id can identify the bill applied to.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "describe",
+      "target": "bill_line_data",
+      "text": "One row per bill line, identified by (bill_id, index). bill_id is the parent reference, not a unique line key; line amounts are at line grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "describe",
+      "target": "address_data",
+      "text": "One row per QuickBooks address record, identified by id; address records are separate entities and are referenced from customer and transaction headers.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "describe",
+      "target": "credit_memo_data",
+      "text": "One row per customer credit memo/refund transaction, identified by id. Header totals and remaining balance are transaction-level values.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "describe",
+      "target": "credit_card_payment_txn_data",
+      "text": "One row per credit-card payment transaction, identified by id; amount and transaction_date describe the transaction.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "describe",
+      "target": "account_data",
+      "text": "One row per QuickBooks chart-of-accounts account, identified by id. The entity key is account_data.id; do not assume id values are globally unique across other entity tables.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "describe",
+      "target": "deposit_data",
+      "text": "One row per bank deposit transaction, identified by id. total_amount is header-level deposit amount and transaction_date is the posting date.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "describe",
+      "target": "deposit_line_data",
+      "text": "One row per deposit detail line, identified by (deposit_id, index); line-level amount and source transaction references make up the deposit.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "department_data",
+      "text": "One row per department/location or sales region, identified by id; parent_department_id represents the department hierarchy.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "estimate_data",
+      "text": "One row per customer estimate/proposal, identified by id. Header-level total_amount and transaction_date describe the estimate.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "key",
+      "target": "sales_receipt_line_data",
+      "text": "sales_receipt_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "key",
+      "target": "purchase_order_linked_txn_data",
+      "text": "purchase_order_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "key",
+      "target": "purchase_order_line_data",
+      "text": "purchase_order_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "key",
+      "target": "refund_receipt_line_data",
+      "text": "refund_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "key",
+      "target": "vendor_credit_line_data",
+      "text": "vendor_credit_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "key",
+      "target": "purchase_line_data",
+      "text": "purchase_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "key",
+      "target": "payment_line_data",
+      "text": "payment_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "refund_receipt_line_data",
+      "text": "One row per refund-receipt detail line, identified by refund_id and index. amount and sales-item/discount fields describe the refunded line.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "purchase_line_data",
+      "text": "One row per purchase expense line, identified by purchase_id and index. amount is the line-level expense amount; account- and item-expense columns hold line-specific coding.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "purchase_order_data",
+      "text": "One row per QuickBooks purchase order, identified by this table's id. Header-level total_amount, transaction_date, and due_date describe the order; a purchase order is a commitment, not itself a posted purchase.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "purchase_order_linked_txn_data",
+      "text": "One row per linked transaction reference on a purchase order, identified by purchase_order_id and index. bill_id, purchase_id, and vendor_credit_id are alternative transaction links; this is a mapping table, not a purchase-order header.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "describe",
+      "target": "vendor_credit_line_data",
+      "text": "One row per vendor-credit expense detail line, identified by vendor_credit_id and index. amount and account/item-expense fields describe the line.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "payment_data",
+      "text": "One row per QuickBooks customer payment transaction, identified by this table's id. Header-level total_amount is the payment's recorded amount; transaction_date dates the transaction.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "describe",
+      "target": "sales_receipt_line_data",
+      "text": "One row per sales-receipt detail line, identified by sales_receipt_id and index. amount and sales-item/discount fields describe the line.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "refund_receipt_data",
+      "text": "One row per QuickBooks refund receipt header, identified by this table's id. Header-level total_amount and transaction_date describe the refund receipt.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "sales_receipt_data",
+      "text": "One row per QuickBooks sales receipt header, identified by this table's id. Header-level total_amount and transaction_date describe the receipt.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "payment_line_data",
+      "text": "One row per payment-application line, identified by payment_id and index. amount is the portion of the payment allocated to a referenced transaction; it is not the payment header total.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "purchase_data",
+      "text": "One row per QuickBooks purchase transaction, identified by this table's id. Header-level total_amount and transaction_date describe the purchase; credit indicates a credit/refund purchase whose signs are adjusted in transaction models.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "purchase_order_line_data",
+      "text": "One row per purchase-order detail line, identified by purchase_order_id and index. amount and item/expense attributes describe the ordered line.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "vendor_credit_data",
+      "text": "One row per QuickBooks vendor credit header, identified by this table's id. Header-level total_amount, balance, and transaction_date describe the credit and its outstanding balance.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "describe",
+      "target": "transfer_data",
+      "text": "One row per QuickBooks transfer between accounts, identified by this table's id. amount is the transaction amount; transaction_date dates the transfer.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "describe",
+      "target": "vendor_data",
+      "text": "One row per vendor entity, identified by this table's id. This is a vendor directory record; balance is the vendor's recorded outstanding balance, not transaction activity.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "join",
+      "target": "refund_receipt_line_data__refund_id__refund_receipt_data",
+      "text": "refund_receipt_line_data|refund_id|refund_receipt_data|id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "join",
+      "target": "purchase_line_data__purchase_id__purchase_data",
+      "text": "purchase_line_data|purchase_id|purchase_data|id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "join",
+      "target": "vendor_credit_line_data__vendor_credit_id__vendor_credit_data",
+      "text": "vendor_credit_line_data|vendor_credit_id|vendor_credit_data|id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    }
+  ],
+  "kept": 66,
+  "refuted": 1,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 2,
+      "parts": 14,
+      "usd": 0.0296,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 25,
+      "parts": 28,
+      "usd": 0.02,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 15,
+      "parts": 25,
+      "usd": 0.0179,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 1,
+      "usd": 0.0072,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0746,
+  "model_calls": 38
+}

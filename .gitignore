@@ -22,3 +22,12 @@ __pycache__/
 
 # os
 .DS_Store
+
+# test and tool caches, generated synthetic data
+.pytest_cache/
+.ruff_cache/
+workbench/out/
+
+# deck tooling and rendered output (regenerate with make in presentation/)
+presentation/node_modules/
+presentation/build/

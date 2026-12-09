@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 760" width="1100" height="760" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The whole idea: from sources to clean execution</title><desc id="d">A stack read from the bottom. Sources: tables and data lakes, ERP and other application systems, code, documents, logs and traces. Discover extracts four kinds of statement from them: structure, meaning, logic and policy, actions and dynamics. The engine has three parts: a representation, which is the brain; a runtime with no model inside that checks, compiles, guards, acts and refreshes; and serving. Agents, pipelines, and workflows and apps use the engine through three contracts: read what things mean, compute from tested logic, act through a guard.</desc>
+<defs><marker id="a0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2B2B28"/></marker><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1E4D2B"/></marker><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4F7942"/></marker><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7A2A"/></marker><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5C6157"/></marker></defs>
+<rect width="1100" height="760" fill="#FFFFFF"/>
+<text x="40" y="44" font-size="22" fill="#2B2B28" text-anchor="start" font-weight="700">The whole idea: from sources to clean execution</text>
+<line x1="40" y1="58" x2="1060" y2="58" stroke="#1E4D2B" stroke-width="2"/>
+<text x="40" y="84" font-size="14" fill="#5C6157" text-anchor="start">Four kinds of statement are extracted. One engine holds and runs them. Everything else works through it.</text>
+<text x="40" y="118" font-size="14.5" fill="#2B2B28" text-anchor="start" font-weight="700">Who uses it</text>
+<rect x="40" y="130" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.8"/>
+<text x="200.0" y="158.815" font-size="13.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Agents</text>
+<text x="200.0" y="176.635" font-size="13.5" fill="#2B2B28" text-anchor="middle">ours, and other people's</text>
+<line x1="200" y1="198" x2="200" y2="250" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<rect x="390" y="130" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.8"/>
+<text x="550.0" y="158.815" font-size="13.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Pipelines</text>
+<text x="550.0" y="176.635" font-size="13.5" fill="#2B2B28" text-anchor="middle">scheduled jobs and their tests</text>
+<line x1="550" y1="198" x2="550" y2="250" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<rect x="740" y="130" width="320" height="66" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.8"/>
+<text x="900.0" y="158.815" font-size="13.5" fill="#2B2B28" text-anchor="middle" font-weight="700">Workflows and apps</text>
+<text x="900.0" y="176.635" font-size="13.5" fill="#2B2B28" text-anchor="middle">with people in the loop</text>
+<line x1="900" y1="198" x2="900" y2="250" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<rect x="40" y="252" width="1020" height="216" rx="10" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.4"/>
+<text x="60" y="278" font-size="15" fill="#2B2B28" text-anchor="start" font-weight="700">The engine</text>
+<text x="1040" y="278" font-size="13" fill="#1E4D2B" text-anchor="end" font-weight="700">three ways in:  read what things mean  ·  compute from tested logic  ·  act through a guard</text>
+<rect x="60" y="292" width="310" height="158" rx="10" fill="#1E4D2B" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="215.0" y="341.23" font-size="13" fill="#FFFFFF" text-anchor="middle" font-weight="700">Representation</text>
+<text x="215.0" y="358.39000000000004" font-size="13" fill="#FFFFFF" text-anchor="middle">typed statements, each with</text>
+<text x="215.0" y="375.55" font-size="13" fill="#FFFFFF" text-anchor="middle">evidence and a test;</text>
+<text x="215.0" y="392.71000000000004" font-size="13" fill="#FFFFFF" text-anchor="middle">graph and pages built from them</text>
+<text x="215.0" y="409.87" font-size="13" fill="#FFFFFF" text-anchor="middle">state: the core exists</text>
+<rect x="395" y="292" width="310" height="158" rx="10" fill="#DCE9DF" stroke="#1E4D2B" stroke-width="1.8"/>
+<text x="550.0" y="341.23" font-size="13" fill="#2B2B28" text-anchor="middle" font-weight="700">Runtime</text>
+<text x="550.0" y="358.39000000000004" font-size="13" fill="#2B2B28" text-anchor="middle">check · compile · guard</text>
+<text x="550.0" y="375.55" font-size="13" fill="#2B2B28" text-anchor="middle">act · refresh</text>
+<text x="550.0" y="392.71000000000004" font-size="13" fill="#2B2B28" text-anchor="middle">no model inside</text>
+<text x="550.0" y="409.87" font-size="13" fill="#2B2B28" text-anchor="middle">state: check only</text>
+<rect x="730" y="292" width="310" height="158" rx="10" fill="#FFFFFF" stroke="#2B2B28" stroke-width="1.8"/>
+<text x="885.0" y="341.23" font-size="13" fill="#2B2B28" text-anchor="middle" font-weight="700">Serving</text>
+<text x="885.0" y="358.39000000000004" font-size="13" fill="#2B2B28" text-anchor="middle">Python calls, agent tools,</text>
+<text x="885.0" y="375.55" font-size="13" fill="#2B2B28" text-anchor="middle">files, a tool server,</text>
+<text x="885.0" y="392.71000000000004" font-size="13" fill="#2B2B28" text-anchor="middle">standard exports</text>
+<text x="885.0" y="409.87" font-size="13" fill="#2B2B28" text-anchor="middle">state: Python calls only</text>
+<text x="40" y="512" font-size="14.5" fill="#2B2B28" text-anchor="start" font-weight="700">What Discover extracts</text>
+<rect x="40" y="524" width="240" height="70" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="160.0" y="554.9699999999999" font-size="13" fill="#2B2B28" text-anchor="middle" font-weight="700">Structure</text>
+<text x="160.0" y="572.1299999999999" font-size="13" fill="#2B2B28" text-anchor="middle">schema, metadata, lineage</text>
+<rect x="300" y="524" width="240" height="70" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="420.0" y="554.9699999999999" font-size="13" fill="#2B2B28" text-anchor="middle" font-weight="700">Meaning</text>
+<text x="420.0" y="572.1299999999999" font-size="13" fill="#2B2B28" text-anchor="middle">entities, codes, joins</text>
+<rect x="560" y="524" width="240" height="70" rx="10" fill="#E3EEDD" stroke="#4F7942" stroke-width="1.8"/>
+<text x="680.0" y="554.9699999999999" font-size="13" fill="#2B2B28" text-anchor="middle" font-weight="700">Logic and policy</text>
+<text x="680.0" y="572.1299999999999" font-size="13" fill="#2B2B28" text-anchor="middle">metrics, rules, permissions</text>
+<rect x="820" y="524" width="240" height="70" rx="10" fill="#EEF0D8" stroke="#6B7A2A" stroke-width="1.8"/>
+<text x="940.0" y="554.9699999999999" font-size="13" fill="#2B2B28" text-anchor="middle" font-weight="700">Actions and dynamics</text>
+<text x="940.0" y="572.1299999999999" font-size="13" fill="#2B2B28" text-anchor="middle">what can be done; what changes</text>
+<line x1="215" y1="522" x2="215" y2="470" stroke="#1E4D2B" stroke-width="1.8" marker-end="url(#a1)"/>
+<text x="227" y="500" font-size="13" fill="#1E4D2B" text-anchor="start" font-weight="700">statements</text>
+<text x="940" y="614" font-size="12.5" fill="#6B7A2A" text-anchor="middle" font-weight="700">new: not in the brain yet</text>
+<text x="40" y="614" font-size="12.5" fill="#5C6157" text-anchor="start">the first three are tested by a query that returns no rows</text>
+<line x1="550" y1="654" x2="550" y2="598" stroke="#5C6157" stroke-width="1.8" marker-end="url(#a4)"/>
+<text x="562" y="638" font-size="12.5" fill="#5C6157" text-anchor="start">Discover reads and never writes</text>
+<rect x="40" y="656" width="1020" height="46" rx="10" fill="#F5F4EE" stroke="#7E8378" stroke-width="1.4"/>
+<text x="550" y="684" font-size="13.5" fill="#2B2B28" text-anchor="middle">tables and data lakes   ·   ERP and other application systems   ·   code   ·   documents   ·   logs and traces</text>
+<text x="550" y="736" font-size="14.5" fill="#2B2B28" text-anchor="middle" font-weight="700">The brain stays knowledge only. Connections and actions live in the runtime.</text>
+</svg>

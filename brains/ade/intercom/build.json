@@ -1,0 +1,162 @@
+{
+  "project": "intercom",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/intercom/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/intercom/semantic_model.yaml",
+  "datasets": 13,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "contact_company_history_data",
+      "text": "company_id, contact_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "team_admin_data",
+      "text": "admin_id, team_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "contact_tag_history_data",
+      "text": "contact_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "conversation_tag_history_data",
+      "text": "conversation_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "company_tag_history_data",
+      "text": "company_id, tag_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "conversation_contact_history_data",
+      "text": "contact_id, conversation_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "conversation_history_data",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "describe",
+      "target": "company_tag_history_data",
+      "text": "One row per captured company-tag association (company_id, tag_id), with company update time and Fivetran history metadata. The composite association is the practical grain; company_id alone is not an association key. Data has one observed association per company in this sample. The company IDs do not match company_history_data.company_id here, so validate coverage before joining.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The description says company_id alone is not an association key, but every company_id has exactly one row in this extract, so it is unique and sufficient as a key here. (query: SELECT company_id, COUNT(*) AS rows_for_company FROM company_tag_history_data GROUP BY company_id ORDER BY company_id; 9 rows)"
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "One row per team entity (`id`) with team name and Fivetran sync/deletion metadata. `id` is the team identifier and is the parent key for team_admin_data.team_id.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "describe",
+      "target": "contact_tag_history_data",
+      "text": "One row per captured contact-tag association (contact_id, tag_id), with contact update time and Fivetran active/start/end metadata. The pair is the observed association grain (10 distinct non-null pairs); either column alone is not a safe key. Filter on _fivetran_active for current associations when appropriate. Tag IDs do not match tag_data.id in this extract.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "describe",
+      "target": "conversation_tag_history_data",
+      "text": "One row per captured conversation-tag association, keyed by (conversation_id, tag_id) in this sample, with conversation update time and Fivetran history metadata. Use the pair, not tag_id alone, as relationship grain. Validate IDs and cast behavior before joining to conversation_history_data or tag_data; observed foreign-key coverage is partial.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "One row per tag entity (`id`) with tag name and Fivetran sync/deletion metadata. `id` is the tag identifier; it is not the same key as tag_id in every observed association extract, so check referential coverage before enrichment.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "describe",
+      "target": "admin_data",
+      "text": "One row per Intercom admin entity (`id`), with name, email, and job title plus Fivetran sync/deletion metadata. `id` is the admin identifier; this is an entity table, not an admin-history copy. Job title is typed as integer in this extract and is often null; do not assume it is a descriptive string.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "conversation_contact_history_data",
+      "text": "One row per captured conversation-contact association, keyed by (contact_id, conversation_id) in this sample, with conversation update time and Fivetran history metadata. This is a relationship table, not one row per contact or conversation; joining it to entity-level data can multiply rows. Neither side's observed identifiers reliably match the corresponding history table IDs in this extract.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The description says this is not one row per contact or conversation, but each contact_id and each conversation_id occurs exactly once in the current extract; the observed table is one-to-one at either entity grain. (query: SELECT contact_id, conversation_id, COUNT(*) AS rows_for_pair FROM conversation_contact_history_data GROUP BY contact_id, conversation_id ORDER BY contact_id; 9 rows)"
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "team_admin_data",
+      "text": "One row per admin-team membership (admin_id, team_id), a mapping rather than one row per admin or team. Aggregate or deduplicate memberships before joining team-level data to an admin-grain measure. In the current extract each admin has one team, but the relationship is modeled as many-to-many.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 13,
+  "refuted": 2,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 13,
+      "parts": 15,
+      "usd": 0.0192,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 2,
+      "usd": 0.0091,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0283,
+  "model_calls": 17
+}

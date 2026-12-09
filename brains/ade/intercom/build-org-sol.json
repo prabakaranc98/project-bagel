@@ -1,0 +1,629 @@
+{
+  "project": "intercom",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/intercom/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/intercom/org-sol.yaml",
+  "datasets": 46,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "join",
+      "target": "intercom__conversation_metrics__conversation_id__int_intercom__conversation_part_aggregates",
+      "text": "intercom__conversation_metrics|conversation_id|int_intercom__conversation_part_aggregates|conversation_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "intercom__contact_enhanced",
+      "text": "One row per Intercom contact (contact_id) from contact history filtered by coalesce(_fivetran_active, true). Optional tags and associated company names are aggregated as distinct comma-separated strings before joining; the names are not company IDs or one company per contact.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "join",
+      "target": "intercom__conversation_metrics__conversation_id__intercom__conversation_enhanced",
+      "text": "intercom__conversation_metrics|conversation_id|intercom__conversation_enhanced|conversation_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "int_intercom__conversation_part_events",
+      "text": "One row per conversation_id present in staged part history, not one row per event. Conversation-level first/last close, author and team attributes are selected by part created_at within the conversation and deduplicated; this model has no active-flag filter of its own. Equal event timestamps have no independent author/team tie-breaker. IDs need not be present in the active conversation entity.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "int_intercom__conversation_part_aggregates",
+      "text": "One row per active conversation, grouped in SQL by conversation_id and conversation creation timestamp. Anchored on active conversation history; active part history is left joined (both treat null active flags as true), retaining conversations with zero parts. A derived conversation-level rollup, not the conversation entity or a part-grain fact.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "int_intercom__conversation_string_aggregates",
+      "text": "One row per conversation_id with an admin-authored part in staged part history. Distinct admin author IDs are comma-separated; distinct user/lead author IDs are optionally left joined as a comma-separated list. Conversations with only contact authors do not get a row. No model-level active filter; a derived part-history lookup, not the active conversation entity.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "intercom__conversation_enhanced",
+      "text": "Canonical conversation entity for these models: one row per conversation_id from conversation history filtered by coalesce(_fivetran_active, true). Tags, part-event milestones and author lists are optional left-joined enrichments. Company names come from the first contact author, not all participants. Current state and rating are not a daily history.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "describe",
+      "target": "intercom__company_enhanced",
+      "text": "One row per Intercom company (company_id, the dbt-tested key) in the staged company history, with company attributes and optional distinct tag names. The model passes through company history without its own active-row filter or deduplication; if upstream starts emitting multiple versions, recheck this key. Not a periodic company snapshot series.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "intercom__conversation_metrics",
+      "text": "One row per active conversation, anchored on the conversation part aggregates and left joining the canonical intercom__conversation_enhanced on conversation_id. The projected conversation_id comes from enhanced; it matches the aggregate key in the data. Measures are whole-conversation part counts and timestamp-to-timestamp durations, not daily increments or business-hours SLAs.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "note",
+      "target": "intercom__conversation_enhanced",
+      "text": "Join part events and author strings by conversation_id with LEFT JOIN: the active cohort and both part-history lookups have no overlapping IDs in this load. For optional first-contact enrichment use first_contact_author_id = contact_id; for first/last team use CAST(team ID AS VARCHAR) = first_team_id/last_team_id. These nullable event author/team IDs are strings, unlike the numeric team source ID. Do not filter out the null lookup matches.",
+      "sql": "select c.conversation_id,e.conversation_id as has_events,s.conversation_id as has_author_list,x.contact_id as has_first_contact,t.id as has_first_team,typeof(c.first_team_id) as first_team_type,typeof(t.id) as source_team_type from intercom__conversation_enhanced c left join int_intercom__conversation_part_events e using(conversation_id) left join int_intercom__conversation_string_aggregates s using(conversation_id) left join intercom__contact_enhanced x on x.contact_id=c.first_contact_author_id left join team_data t on cast(t.id as varchar)=c.first_team_id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "note",
+      "target": "int_intercom__conversation_part_events",
+      "text": "Raw part history can repeat conversation_id and fans out conversation-level measures; join its rollups or preaggregate parts before joining. In the current event SQL last_close_by_author_id is sourced from first_close_by_author_id, even though last_close_at is the latest close timestamp. Do not attribute the last close to the copied author field; timestamp ties also lack an independent tie-breaker.",
+      "sql": "select e.conversation_id,count(*) as raw_parts,e.first_close_by_author_id,e.last_close_by_author_id,e.first_close_at,e.last_close_at from int_intercom__conversation_part_events e join conversation_part_history_data p using(conversation_id) group by all having count(*)>1",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "note",
+      "target": "intercom__contact_enhanced",
+      "text": "Company names are a display list from the contact\u2013company bridge, not a join key. For company attribution use contact_id and company_id through that bridge, test coverage, and account for possible multiple memberships before summing contact measures. Neither bridge leg is a complete match in the loaded data; do not publish a required join.",
+      "sql": "select count(*) as bridge_rows,count(c.contact_id) as contact_matches,count(y.company_id) as company_matches from contact_company_history_data b left join intercom__contact_enhanced c on c.contact_id=b.contact_id left join intercom__company_enhanced y on y.company_id=b.company_id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "note",
+      "target": "model",
+      "text": "Creation dates are sparse, not a date spine. Loaded company creations span 2020-06-07\u20132020-10-20 (6 distinct days), contact creations 2020-06-04\u20132020-09-08 (8), and active conversation creations 2020-10-28\u20132020-11-04 (2, also the metrics and part-rollup cohort). For daily reports start from a dense calendar and left join date-level aggregates. Fill missing counts with zero only within known coverage; leave missing durations null.",
+      "sql": "select 'company' as entity,min(created_at)::date as first_day,max(created_at)::date as last_day,count(distinct created_at::date) as observed_days from intercom__company_enhanced union all select 'contact',min(created_at)::date,max(created_at)::date,count(distinct created_at::date) from intercom__contact_enhanced union all select 'conversation',min(conversation_created_at)::date,max(conversation_created_at)::date,count(distinct conversation_created_at::date) from intercom__conversation_metrics",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.count_assignments",
+      "text": "Number of active part rows whose part_type matches LIKE '%assignment%'; includes reassignments. Additive across conversations.|sum|assignment count",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.conversation_rating",
+      "text": "Rating value copied from the active conversation record. Null is unrated; an average includes only rated conversations and is not a positive-rating percentage.|avg|satisfaction rating,CSAT score",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "field",
+      "target": "intercom__company_enhanced.monthly_spend",
+      "text": "Reported monthly spend level for this company, passed through from company history. Not a monthly transaction or a series of monthly revenue observations; do not sum across versions or dates.|none|company monthly spend",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "field",
+      "target": "intercom__company_enhanced.user_count",
+      "text": "Reported company user headcount as of the source record. A level, not new users in a period; summing across companies is not a distinct user count.|none|company users,user headcount",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "field",
+      "target": "int_intercom__conversation_part_aggregates.count_assignments",
+      "text": "Count of matching active part rows with part_type LIKE '%assignment%', including reassignments; additive across conversations.|sum|assignment count",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.count_reopens",
+      "text": "Number of active part rows with part_type = 'open'. Additive across conversations; does not count open conversation states.|sum|reopen count,times reopened",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.count_total_parts",
+      "text": "Count of non-null matched active conversation part IDs, not a distinct count or just messages. Includes zero-part conversations; additive across conversations, not after a part-grain join.|sum|part count,number of conversation parts",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "field",
+      "target": "int_intercom__conversation_part_aggregates.count_total_parts",
+      "text": "Count of non-null part IDs in matching active part-history rows (not DISTINCT). Zero when no parts match; additive across different conversations, not after joining to parts.|sum|part count",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "field",
+      "target": "intercom__company_enhanced.session_count",
+      "text": "Reported cumulative sessions for the company as of the source record, not sessions during the row's creation or update date. Do not sum across historical versions.|none|company sessions,lifetime sessions",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "field",
+      "target": "intercom__conversation_enhanced.conversation_rating",
+      "text": "Rating value from the selected active conversation record; missing means unrated, not zero. Average rated conversations only; do not sum ratings.|avg|satisfaction rating,CSAT score",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "field",
+      "target": "int_intercom__conversation_part_aggregates.count_reopens",
+      "text": "Count of matching active part rows with part_type = 'open'; not a count of currently open conversations. Additive across conversations.|sum|reopen count",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.time_to_first_close_minutes",
+      "text": "Elapsed seconds from the first active user/lead comment part to the earliest close part by any author in staged part history, divided by 60 and rounded to 2 decimals. Starts at the first contact reply, not conversation creation. Null if either milestone is absent.|avg|first close time",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.time_to_first_assignment_minutes",
+      "text": "Elapsed seconds from conversation creation to the earliest active part with part_type LIKE '%assignment%', divided by 60 and rounded to 2 decimals per conversation. Null without the milestone; not business time or additive.|avg|first assignment latency",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.time_to_last_assignment_minutes",
+      "text": "Elapsed seconds from conversation creation to the latest active part with part_type LIKE '%assignment%', divided by 60 and rounded to 2 decimals per conversation. Null without the milestone; not additive.|avg|last assignment latency",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.time_to_admin_first_close_minutes",
+      "text": "Elapsed seconds from the first active user/lead comment part to the earliest admin-authored close part in staged part history, divided by 60 and rounded to 2 decimals. Null if either milestone is absent; not time from creation.|avg|first admin close time",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.time_to_last_close_minutes",
+      "text": "Elapsed seconds from the first active user/lead comment part to the latest close part by any author in staged part history, divided by 60 and rounded to 2 decimals. Starts at first contact reply, not conversation creation. Null if either milestone is absent.|avg|last close time",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "metric",
+      "target": "intercom__conversation_metrics.average_last_close_minutes",
+      "text": "Equal-weight mean of per-conversation elapsed minutes from the first active user/lead comment to the last close part by any author. Each input is computed in seconds, divided by 60 and rounded to 2 decimals; conversations missing either milestone are excluded.",
+      "sql": "avg(time_to_last_close_minutes)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "metric",
+      "target": "intercom__conversation_metrics.total_conversation_parts",
+      "text": "Sum of per-conversation counts of non-null active part IDs in the active conversation cohort, without distinct deduplication. Conversations without matching active parts contribute zero.",
+      "sql": "sum(count_total_parts)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.time_to_admin_last_close_minutes",
+      "text": "Elapsed seconds from the first active user/lead comment part to the latest admin-authored close part in staged part history, divided by 60 and rounded to 2 decimals. Null if either milestone is absent. Uses the close timestamp, not the last-close author field.|avg|last admin close time",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "field",
+      "target": "intercom__conversation_metrics.time_to_first_response_minutes",
+      "text": "Elapsed seconds from conversation creation to the earliest active part authored by an admin with part_type IN ('comment','assignment') and a non-null body, divided by 60 and rounded to 2 decimals per conversation. Null without the milestone; not business time.|avg|first response time,FRT",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "metric",
+      "target": "intercom__conversation_metrics.average_first_response_minutes",
+      "text": "Equal-weight mean across conversations with a qualifying response. Each input is seconds from conversation creation to the first active admin-authored comment or assignment with a non-null body, divided by 60 and rounded to 2 decimals. Missing milestones are excluded.",
+      "sql": "avg(time_to_first_response_minutes)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "key",
+      "target": "conversation_contact_history_data",
+      "text": "conversation_id, contact_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history_tmp",
+      "text": "conversation_id, contact_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "key",
+      "target": "conversation_tag_history_data",
+      "text": "conversation_id, tag_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "key",
+      "target": "stg_intercom__company_tag_history",
+      "text": "company_id, tag_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "key",
+      "target": "stg_intercom__contact_tag_history_tmp",
+      "text": "contact_id, tag_id, contact_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "key",
+      "target": "stg_intercom__company_tag_history_tmp",
+      "text": "company_id, tag_id, company_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "key",
+      "target": "conversation_history_data",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "key",
+      "target": "contact_company_history_data",
+      "text": "contact_id, company_id, contact_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "key",
+      "target": "stg_intercom__contact_company_history_tmp",
+      "text": "contact_id, company_id, contact_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "key",
+      "target": "stg_intercom__conversation_history_tmp",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "key",
+      "target": "stg_intercom__conversation_history",
+      "text": "conversation_id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "key",
+      "target": "stg_intercom__conversation_contact_history",
+      "text": "conversation_id, contact_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "key",
+      "target": "stg_intercom__contact_tag_history",
+      "text": "contact_id, tag_id, contact_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "key",
+      "target": "stg_intercom__contact_company_history",
+      "text": "contact_id, company_id, contact_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "key",
+      "target": "contact_tag_history_data",
+      "text": "contact_id, tag_id, contact_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "key",
+      "target": "company_tag_history_data",
+      "text": "company_id, tag_id, company_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "key",
+      "target": "stg_intercom__conversation_tag_history_tmp",
+      "text": "conversation_id, tag_id, conversation_updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "key",
+      "target": "team_admin_data",
+      "text": "team_id, admin_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "key",
+      "target": "stg_intercom__team_admin_tmp",
+      "text": "team_id, admin_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "key",
+      "target": "stg_intercom__conversation_tag_history",
+      "text": "conversation_id, tag_id, _fivetran_start",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "key",
+      "target": "stg_intercom__team_admin",
+      "text": "team_id, admin_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "key",
+      "target": "stg_intercom__company_history_tmp",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "key",
+      "target": "contact_history_data",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "key",
+      "target": "stg_intercom__contact_history",
+      "text": "contact_id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "join",
+      "target": "stg_intercom__team_admin__team_id__stg_intercom__team",
+      "text": "stg_intercom__team_admin|team_id|stg_intercom__team|team_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "metric",
+      "target": "stg_intercom__team_admin.distinct_team_admins",
+      "text": "Number of distinct admins with a non-deleted team membership in staging. An admin on multiple teams counts once across those teams, so team counts are not additive.",
+      "sql": "count(distinct admin_id)",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "join",
+      "target": "stg_intercom__team_admin__admin_id__stg_intercom__admin",
+      "text": "stg_intercom__team_admin|admin_id|stg_intercom__admin|admin_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "key",
+      "target": "company_history_data",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "key",
+      "target": "stg_intercom__contact_history_tmp",
+      "text": "id, updated_at",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "note",
+      "target": "model",
+      "text": "Keep unmatched rows with LEFT JOIN when enriching staged contact/company/tag/conversation links or parts: endpoint coverage is incomplete, and staged tag excludes deleted IDs. Join to an active, unique entity view (or a matching version), not all history by entity ID. Aggregate or deduplicate bridges before returning to entity grain; counting rows after a reverse bridge join can inflate totals. Staged admin IDs are VARCHAR; raw admin and staged part author IDs are numeric. Normalize ID types explicitly and use author_type before treating a part author as an admin.",
+      "sql": "select (select count(*) from main_stg_intercom.stg_intercom__conversation_tag_history a anti join main_stg_intercom.stg_intercom__tag b using(tag_id)) as unmatched_tag_links,(select count(*) from main_stg_intercom.stg_intercom__contact_company_history a anti join main_stg_intercom.stg_intercom__company_history b using(company_id)) as unmatched_company_links,(select max(n) from (select count(*) n from conversation_history_data group by id)) as max_versions,(select max(n) from (select count(*) n from contact_tag_history_data group by contact_id)) as max_tag_links, (select typeof(any_value(admin_id)) from main_stg_intercom.stg_intercom__admin) as staged_admin_type,(select typeof(any_value(author_id)) from main_stg_intercom.stg_intercom__conversation_part_history) as part_author_type",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "note",
+      "target": "model",
+      "text": "Company monthly_spend is a monthly level, user_count a snapshot, and session_count a recorded total, not sessions during the row\u2019s day. Do not sum any across versions or dates; select one company observation per reporting point before aggregating across companies. Conversation rating is a score, not an additive total; average non-null ratings after selecting one version per conversation. Part history is at conversation-part grain in the load; part created_at spans 2020-06-08\u20132020-10-29 on six dates, so it cannot supply a daily calendar.",
+      "sql": "select (select count(monthly_spend) from company_history_data) as spend_observations,(select max(user_count) from company_history_data) as max_reported_users,(select max(session_count) from company_history_data) as max_reported_sessions,(select count(conversation_rating_value) from conversation_history_data) as rated_versions,count(*) as part_rows,count(distinct id) as part_ids,min(created_at::date) as first_part_day,max(created_at::date) as last_part_day,count(distinct created_at::date) as part_days from conversation_part_history_data",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "note",
+      "target": "model",
+      "text": "For each Intercom family, *_data is the source and stg_intercom__*_tmp is its unfiltered copy, not a second fact. Generic id means the family\u2019s entity, not a cross-table key: admin, company, contact, conversation, conversation part, tag or team. Final staging admin/tag/team are one non-deleted entity each; company history is one active company per ID. Contact and conversation histories are entity versions, not entity counts. Team-admin is a membership pair, not an admin dimension. Other relationship histories are endpoint pairs at a parent version, except active company tags (one current pair).",
+      "sql": "select 'tag source / staged' as comparison,(select count(*) from tag_data) as source_rows,(select count(*) from main_stg_intercom.stg_intercom__tag_tmp) as tmp_rows,(select count(*) from main_stg_intercom.stg_intercom__tag) as staged_rows union all select 'conversation source / staged', (select count(*) from conversation_history_data),(select count(*) from main_stg_intercom.stg_intercom__conversation_history_tmp),(select count(*) from main_stg_intercom.stg_intercom__conversation_history)",
+      "by": "proposer-1",
+      "refuted": ""
+    }
+  ],
+  "kept": 66,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 7,
+      "parts": 34,
+      "usd": 0.3408,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 39,
+      "parts": 32,
+      "usd": 0.4383,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.4418,
+      "stopped": null
+    }
+  ],
+  "usd": 1.2209,
+  "model_calls": 34,
+  "programs": true
+}

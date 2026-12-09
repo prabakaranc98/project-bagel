@@ -1,0 +1,2183 @@
+version: 0.3.0.dev0
+name: legal
+description: 'Discovered from the database and the project''s own files, with no model:
+  131 tables and views, 0 keys and 0 joins found by profiling.'
+datasets:
+- name: alabama
+  source: main.alabama
+  description: File /app/data/State MSA Fraud and Other data/Alabama.csv. A table,
+    18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: alabama_2
+  source: main.alabama_2
+  description: File /app/data/State MSA Identity Theft data/Alabama.csv. A table,
+    18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: alaska
+  source: main.alaska
+  description: File /app/data/State MSA Fraud and Other data/Alaska.csv. A table,
+    5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: alaska_2
+  source: main.alaska_2
+  description: File /app/data/State MSA Identity Theft data/Alaska.csv. A table, 5
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: arizona
+  source: main.arizona
+  description: File /app/data/State MSA Fraud and Other data/Arizona.csv. A table,
+    12 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: arizona_2
+  source: main.arizona_2
+  description: File /app/data/State MSA Identity Theft data/Arizona.csv. A table,
+    12 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: arkansas
+  source: main.arkansas
+  description: File /app/data/State MSA Fraud and Other data/Arkansas.csv. A table,
+    11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: arkansas_2
+  source: main.arkansas_2
+  description: File /app/data/State MSA Identity Theft data/Arkansas.csv. A table,
+    11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: california
+  source: main.california
+  description: File /app/data/State MSA Fraud and Other data/California.csv. A table,
+    31 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: california_2
+  source: main.california_2
+  description: File /app/data/State MSA Identity Theft data/California.csv. A table,
+    31 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: colorado
+  source: main.colorado
+  description: File /app/data/State MSA Fraud and Other data/Colorado.csv. A table,
+    11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: colorado_2
+  source: main.colorado_2
+  description: File /app/data/State MSA Identity Theft data/Colorado.csv. A table,
+    11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: connecticut
+  source: main.connecticut
+  description: File /app/data/State MSA Fraud and Other data/Connecticut.csv. A table,
+    10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: connecticut_2
+  source: main.connecticut_2
+  description: File /app/data/State MSA Identity Theft data/Connecticut.csv. A table,
+    10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: delaware
+  source: main.delaware
+  description: File /app/data/State MSA Fraud and Other data/Delaware.csv. A table,
+    7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: delaware_2
+  source: main.delaware_2
+  description: File /app/data/State MSA Identity Theft data/Delaware.csv. A table,
+    7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: districtofcolumbia
+  source: main.districtofcolumbia
+  description: File /app/data/State MSA Fraud and Other data/DistrictofColumbia.csv.
+    A table, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: districtofcolumbia_2
+  source: main.districtofcolumbia_2
+  description: File /app/data/State MSA Identity Theft data/DistrictofColumbia.csv.
+    A table, 5 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: florida
+  source: main.florida
+  description: File /app/data/State MSA Fraud and Other data/Florida.csv. A table,
+    26 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: florida_2
+  source: main.florida_2
+  description: File /app/data/State MSA Identity Theft data/Florida.csv. A table,
+    26 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: georgia
+  source: main.georgia
+  description: File /app/data/State MSA Fraud and Other data/Georgia.csv. A table,
+    18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: georgia_2
+  source: main.georgia_2
+  description: File /app/data/State MSA Identity Theft data/Georgia.csv. A table,
+    18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: hawaii
+  source: main.hawaii
+  description: File /app/data/State MSA Fraud and Other data/Hawaii.csv. A table,
+    7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: hawaii_2
+  source: main.hawaii_2
+  description: File /app/data/State MSA Identity Theft data/Hawaii.csv. A table, 7
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: idaho
+  source: main.idaho
+  description: File /app/data/State MSA Fraud and Other data/Idaho.csv. A table, 9
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: idaho_2
+  source: main.idaho_2
+  description: File /app/data/State MSA Identity Theft data/Idaho.csv. A table, 9
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: illinois
+  source: main.illinois
+  description: File /app/data/State MSA Fraud and Other data/Illinois.csv. A table,
+    16 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: illinois_2
+  source: main.illinois_2
+  description: File /app/data/State MSA Identity Theft data/Illinois.csv. A table,
+    16 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: indiana
+  source: main.indiana
+  description: File /app/data/State MSA Fraud and Other data/Indiana.csv. A table,
+    17 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: indiana_2
+  source: main.indiana_2
+  description: File /app/data/State MSA Identity Theft data/Indiana.csv. A table,
+    17 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: iowa
+  source: main.iowa
+  description: File /app/data/State MSA Fraud and Other data/Iowa.csv. A table, 12
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: iowa_2
+  source: main.iowa_2
+  description: File /app/data/State MSA Identity Theft data/Iowa.csv. A table, 12
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: kansas
+  source: main.kansas
+  description: File /app/data/State MSA Fraud and Other data/Kansas.csv. A table,
+    11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: kansas_2
+  source: main.kansas_2
+  description: File /app/data/State MSA Identity Theft data/Kansas.csv. A table, 11
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: kentucky
+  source: main.kentucky
+  description: File /app/data/State MSA Fraud and Other data/Kentucky.csv. A table,
+    15 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: kentucky_2
+  source: main.kentucky_2
+  description: File /app/data/State MSA Identity Theft data/Kentucky.csv. A table,
+    15 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: louisiana
+  source: main.louisiana
+  description: File /app/data/State MSA Fraud and Other data/Louisiana.csv. A table,
+    14 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: louisiana_2
+  source: main.louisiana_2
+  description: File /app/data/State MSA Identity Theft data/Louisiana.csv. A table,
+    14 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: maine
+  source: main.maine
+  description: File /app/data/State MSA Fraud and Other data/Maine.csv. A table, 8
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: maine_2
+  source: main.maine_2
+  description: File /app/data/State MSA Identity Theft data/Maine.csv. A table, 8
+    rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: maryland
+  source: main.maryland
+  description: File /app/data/State MSA Fraud and Other data/Maryland.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Maryland
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: maryland_2
+  source: main.maryland_2
+  description: File /app/data/State MSA Identity Theft data/Maryland.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Maryland
+    (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: massachusetts
+  source: main.massachusetts
+  description: File /app/data/State MSA Fraud and Other data/Massachusetts.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Massachusetts
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: massachusetts_2
+  source: main.massachusetts_2
+  description: File /app/data/State MSA Identity Theft data/Massachusetts.csv. State
+    MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Massachusetts
+    (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: michigan
+  source: main.michigan
+  description: File /app/data/State MSA Fraud and Other data/Michigan.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Michigan
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 20 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: michigan_2
+  source: main.michigan_2
+  description: File /app/data/State MSA Identity Theft data/Michigan.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Michigan
+    (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 20 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: minnesota
+  source: main.minnesota
+  description: File /app/data/State MSA Fraud and Other data/Minnesota.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Minnesota
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 13 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: minnesota_2
+  source: main.minnesota_2
+  description: File /app/data/State MSA Identity Theft data/Minnesota.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Minnesota
+    (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 13 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: mississippi
+  source: main.mississippi
+  description: File /app/data/State MSA Fraud and Other data/Mississippi.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Mississippi
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: mississippi_2
+  source: main.mississippi_2
+  description: File /app/data/State MSA Identity Theft data/Mississippi.csv. State
+    MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Mississippi
+    (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: missouri
+  source: main.missouri
+  description: File /app/data/State MSA Fraud and Other data/Missouri.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Missouri
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: missouri_2
+  source: main.missouri_2
+  description: File /app/data/State MSA Identity Theft data/Missouri.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Missouri
+    (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: montana
+  source: main.montana
+  description: File /app/data/State MSA Fraud and Other data/Montana.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Montana
+    and its report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: montana_2
+  source: main.montana_2
+  description: File /app/data/State MSA Identity Theft data/Montana.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Montana
+    and its identity-theft report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: nebraska
+  source: main.nebraska
+  description: File /app/data/State MSA Fraud and Other data/Nebraska.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Nebraska
+    and its report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: nebraska_2
+  source: main.nebraska_2
+  description: File /app/data/State MSA Identity Theft data/Nebraska.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Nebraska
+    and its identity-theft report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: nevada
+  source: main.nevada
+  description: File /app/data/State MSA Fraud and Other data/Nevada.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Nevada
+    and its report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 6 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: nevada_2
+  source: main.nevada_2
+  description: File /app/data/State MSA Identity Theft data/Nevada.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Nevada
+    and its identity-theft report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 6 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: new_england_states
+  source: main.new_england_states
+  description: File /app/data/new_england_states.csv. Reference list of the six New
+    England states (Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island,
+    and Vermont), one row per state name. A table, 6 rows.
+  fields:
+  - name: Name
+    expression:
+      sql: '"Name"'
+    datatype: String
+- name: newhampshire
+  source: main.newhampshire
+  description: File /app/data/State MSA Fraud and Other data/NewHampshire.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with New
+    Hampshire (including cross-state MSAs) and its report count; the imported CSV
+    also retains blank and explanatory/source rows, which are not observations. A
+    table, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newhampshire_2
+  source: main.newhampshire_2
+  description: File /app/data/State MSA Identity Theft data/NewHampshire.csv. State
+    MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with New
+    Hampshire (including cross-state MSAs) and its identity-theft report count; the
+    imported CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newjersey
+  source: main.newjersey
+  description: File /app/data/State MSA Fraud and Other data/NewJersey.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with New
+    Jersey (including cross-state MSAs) and its report count; the imported CSV also
+    retains blank and explanatory/source rows, which are not observations. A table,
+    10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newjersey_2
+  source: main.newjersey_2
+  description: File /app/data/State MSA Identity Theft data/NewJersey.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with New
+    Jersey (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 10 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newmexico
+  source: main.newmexico
+  description: File /app/data/State MSA Fraud and Other data/NewMexico.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with New
+    Mexico (including cross-state MSAs) and its report count; the imported CSV also
+    retains blank and explanatory/source rows, which are not observations. A table,
+    8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newmexico_2
+  source: main.newmexico_2
+  description: File /app/data/State MSA Identity Theft data/NewMexico.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with New
+    Mexico (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newyork
+  source: main.newyork
+  description: File /app/data/State MSA Fraud and Other data/NewYork.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with New
+    York (including cross-state MSAs) and its report count; the imported CSV also
+    retains blank and explanatory/source rows, which are not observations. A table,
+    18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: newyork_2
+  source: main.newyork_2
+  description: File /app/data/State MSA Identity Theft data/NewYork.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with New
+    York (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 18 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: northcarolina
+  source: main.northcarolina
+  description: File /app/data/State MSA Fraud and Other data/NorthCarolina.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with North
+    Carolina (including cross-state MSAs) and its report count; the imported CSV also
+    retains blank and explanatory/source rows, which are not observations. A table,
+    24 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: northcarolina_2
+  source: main.northcarolina_2
+  description: File /app/data/State MSA Identity Theft data/NorthCarolina.csv. State
+    MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with North
+    Carolina (including cross-state MSAs) and its identity-theft report count; the
+    imported CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 24 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: northdakota
+  source: main.northdakota
+  description: File /app/data/State MSA Fraud and Other data/NorthDakota.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with North
+    Dakota and its report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: northdakota_2
+  source: main.northdakota_2
+  description: File /app/data/State MSA Identity Theft data/NorthDakota.csv. State
+    MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with North
+    Dakota and its identity-theft report count; the imported CSV also retains blank
+    and explanatory/source rows, which are not observations. A table, 7 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: ohio
+  source: main.ohio
+  description: File /app/data/State MSA Fraud and Other data/Ohio.csv. State MSA Fraud
+    and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each
+    report row represents one metropolitan statistical area associated with Ohio (including
+    cross-state MSAs) and its report count; the imported CSV also retains blank and
+    explanatory/source rows, which are not observations. A table, 21 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: ohio_2
+  source: main.ohio_2
+  description: File /app/data/State MSA Identity Theft data/Ohio.csv. State MSA Identity
+    Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book. Each report
+    row represents one metropolitan statistical area associated with Ohio (including
+    cross-state MSAs) and its identity-theft report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 21 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: oklahoma
+  source: main.oklahoma
+  description: File /app/data/State MSA Fraud and Other data/Oklahoma.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Oklahoma
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: oklahoma_2
+  source: main.oklahoma_2
+  description: File /app/data/State MSA Identity Theft data/Oklahoma.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Oklahoma
+    and its identity-theft report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 8 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: oregon
+  source: main.oregon
+  description: File /app/data/State MSA Fraud and Other data/Oregon.csv. State MSA
+    Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Oregon
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: oregon_2
+  source: main.oregon_2
+  description: File /app/data/State MSA Identity Theft data/Oregon.csv. State MSA
+    Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Oregon
+    and its identity-theft report count; the imported CSV also retains blank and explanatory/source
+    rows, which are not observations. A table, 11 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: pennsylvania
+  source: main.pennsylvania
+  description: File /app/data/State MSA Fraud and Other data/Pennsylvania.csv. State
+    MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Pennsylvania
+    (including cross-state MSAs) and its report count; the imported CSV also retains
+    blank and explanatory/source rows, which are not observations. A table, 24 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: pennsylvania_2
+  source: main.pennsylvania_2
+  description: File /app/data/State MSA Identity Theft data/Pennsylvania.csv. State
+    MSA Identity Theft Reports from the 2024 FTC Consumer Sentinel Network Data Book.
+    Each report row represents one metropolitan statistical area associated with Pennsylvania
+    (including cross-state MSAs) and its identity-theft report count; the imported
+    CSV also retains blank and explanatory/source rows, which are not observations.
+    A table, 24 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: puertorico
+  source: main.puertorico
+  description: File /app/data/State MSA Fraud and Other data/PuertoRico.csv. Puerto
+    Rico MSA Fraud and Other Reports from the 2024 FTC Consumer Sentinel Network Data
+    Book. Each report row represents one metropolitan statistical area associated
+    with Puerto Rico and its report count; the imported CSV also retains blank and
+    explanatory/source rows, which are not observations. A table, 9 rows.
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: puertorico_2
+  source: main.puertorico_2
+  description: 'File /app/data/State MSA Identity Theft data/PuertoRico.csv. One row
+    per Puerto Rico metropolitan area for Consumer Sentinel Network 2024 fraud and
+    other reports, plus source-document note/footer rows. # of Reports is the reported
+    area-level count; nulls identify non-data footer rows, which must be excluded
+    from analysis. A table, 9 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: rhodeisland
+  source: main.rhodeisland
+  description: 'File /app/data/State MSA Fraud and Other data/RhodeIsland.csv. One
+    row per Rhode Island metropolitan area for Consumer Sentinel Network 2024 fraud
+    and other reports, plus source-document note/footer rows. # of Reports is the
+    reported area-level count; nulls identify non-data footer rows, which must be
+    excluded from analysis. A table, 5 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: rhodeisland_2
+  source: main.rhodeisland_2
+  description: 'File /app/data/State MSA Identity Theft data/RhodeIsland.csv. One
+    row per Rhode Island metropolitan area for Consumer Sentinel Network 2024 identity
+    theft reports, plus source-document note/footer rows. # of Reports is the reported
+    area-level count; nulls identify non-data footer rows, which must be excluded
+    from analysis. A table, 5 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: southcarolina
+  source: main.southcarolina
+  description: 'File /app/data/State MSA Fraud and Other data/SouthCarolina.csv. One
+    row per South Carolina metropolitan area for Consumer Sentinel Network 2024 fraud
+    and other reports, plus source-document note/footer rows. # of Reports is the
+    reported area-level count; nulls identify non-data footer rows, which must be
+    excluded from analysis. A table, 14 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: southcarolina_2
+  source: main.southcarolina_2
+  description: 'File /app/data/State MSA Identity Theft data/SouthCarolina.csv. One
+    row per South Carolina metropolitan area for Consumer Sentinel Network 2024 identity
+    theft reports, plus source-document note/footer rows. # of Reports is the reported
+    area-level count; nulls identify non-data footer rows, which must be excluded
+    from analysis. A table, 14 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: southdakota
+  source: main.southdakota
+  description: 'File /app/data/State MSA Fraud and Other data/SouthDakota.csv. One
+    row per South Dakota metropolitan area for Consumer Sentinel Network 2024 fraud
+    and other reports, plus source-document note/footer rows. # of Reports is the
+    reported area-level count; nulls identify non-data footer rows, which must be
+    excluded from analysis. A table, 7 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: southdakota_2
+  source: main.southdakota_2
+  description: 'File /app/data/State MSA Identity Theft data/SouthDakota.csv. One
+    row per South Dakota metropolitan area for Consumer Sentinel Network 2024 identity
+    theft reports, plus source-document note/footer rows. # of Reports is the reported
+    area-level count; nulls identify non-data footer rows, which must be excluded
+    from analysis. A table, 7 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_data_contributors
+  source: main.t_2024_csn_data_contributors
+  description: File /app/data/2024_CSN_Data_Contributors.csv. A table, 139 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: Data Contributor
+    expression:
+      sql: '"Data Contributor"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: String
+  - name: '%'
+    expression:
+      sql: '"%"'
+    datatype: String
+- name: t_2024_csn_detailed_report_categories_over_three_years
+  source: main.t_2024_csn_detailed_report_categories_over_three_years
+  description: File /app/data/2024_CSN_Detailed_Report_Categories_over_Three_Years.csv.
+    One row per year, report category, and subcategory with reported count and percentage,
+    plus source notes/footer rows. Counts are annual detail totals; percentages are
+    rates and should not be summed. Null-year rows are non-data. A table, 274 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: SubCategory
+    expression:
+      sql: '"SubCategory"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_fraud_identity_theft_and_other_reports_by_military_consumers
+  source: main.t_2024_csn_fraud_identity_theft_and_other_reports_by_military_consumers
+  description: File /app/data/2024_CSN_Fraud, Identity Theft, and Other Reports by
+    Military Consumers.csv. A table, 23 rows.
+  fields:
+  - name: Military Status
+    expression:
+      sql: '"Military Status"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: String
+  - name: '# of Fraud Reports'
+    expression:
+      sql: '"# of Fraud Reports"'
+    datatype: String
+  - name: '% Reporting Fraud Loss'
+    expression:
+      sql: '"% Reporting Fraud Loss"'
+    datatype: String
+  - name: Total Fraud Loss
+    expression:
+      sql: '"Total Fraud Loss"'
+    datatype: String
+  - name: Median Fraud Loss
+    expression:
+      sql: '"Median Fraud Loss"'
+    datatype: String
+- name: t_2024_csn_fraud_reports_by_amount_lost
+  source: main.t_2024_csn_fraud_reports_by_amount_lost
+  description: File /app/data/2024_CSN_Fraud_Reports_by_Amount_Lost.csv. A table,
+    33 rows.
+  fields:
+  - name: Reports with $ Loss
+    expression:
+      sql: '"Reports with $ Loss"'
+    datatype: String
+  - name: 987,520
+    expression:
+      sql: '"987,520"'
+    datatype: String
+  - name: 38% of the total
+    expression:
+      sql: '"38% of the total"'
+    datatype: String
+- name: t_2024_csn_fraud_reports_by_contact_method
+  source: main.t_2024_csn_fraud_reports_by_contact_method
+  description: File /app/data/2024_CSN_Fraud_Reports_by_Contact_Method.csv. A table,
+    14 rows.
+  fields:
+  - name: Contact Method
+    expression:
+      sql: '"Contact Method"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage of all Fraud Reports with a Contact Method identified
+    expression:
+      sql: '"Percentage of all Fraud Reports with a Contact Method identified"'
+    datatype: String
+  - name: Of those reports, the percentage with a dollar loss reported
+    expression:
+      sql: '"Of those reports, the percentage with a dollar loss reported"'
+    datatype: String
+  - name: Total $ Lost
+    expression:
+      sql: '"Total $ Lost"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+- name: t_2024_csn_fraud_reports_by_payment_method
+  source: main.t_2024_csn_fraud_reports_by_payment_method
+  description: File /app/data/2024_CSN_Fraud_Reports_by_Payment_Method.csv. A table,
+    15 rows.
+  fields:
+  - name: Payment Method
+    expression:
+      sql: '"Payment Method"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Total $ Loss
+    expression:
+      sql: '"Total $ Loss"'
+    datatype: String
+- name: t_2024_csn_identity_theft_reports_by_age
+  source: main.t_2024_csn_identity_theft_reports_by_age
+  description: File /app/data/2024_CSN_Identity_Theft_Reports_by_Age.csv. A table,
+    12 rows.
+  fields:
+  - name: Age Range
+    expression:
+      sql: '"Age Range"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_identity_theft_reports_by_type
+  source: main.t_2024_csn_identity_theft_reports_by_type
+  description: File /app/data/2024_CSN_Identity_Theft_Reports_by_Type.csv. A table,
+    28 rows.
+  fields:
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: Theft Subtype
+    expression:
+      sql: '"Theft Subtype"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: '% Difference From Previous Year'
+    expression:
+      sql: '"% Difference From Previous Year"'
+    datatype: String
+- name: t_2024_csn_identity_theft_types_by_age
+  source: main.t_2024_csn_identity_theft_types_by_age
+  description: File /app/data/2024_CSN_Identity_Theft_Types_by_Age.csv. A table, 11
+    rows.
+  fields:
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: 19 and Under
+    expression:
+      sql: '"19 and Under"'
+    datatype: Integer
+  - name: 20 - 29
+    expression:
+      sql: '"20 - 29"'
+    datatype: Integer
+  - name: 30 - 39
+    expression:
+      sql: '"30 - 39"'
+    datatype: Integer
+  - name: 40 - 49
+    expression:
+      sql: '"40 - 49"'
+    datatype: Integer
+  - name: 50 - 59
+    expression:
+      sql: '"50 - 59"'
+    datatype: Integer
+  - name: 60 - 69
+    expression:
+      sql: '"60 - 69"'
+    datatype: Integer
+  - name: 70 - 79
+    expression:
+      sql: '"70 - 79"'
+    datatype: Integer
+  - name: 80 and Over
+    expression:
+      sql: '"80 and Over"'
+    datatype: Integer
+- name: t_2024_csn_major_data_contributors
+  source: main.t_2024_csn_major_data_contributors
+  description: File /app/data/2024_CSN_Major_Data_Contributors.csv. A table, 17 rows.
+  fields:
+  - name: Data Contributor
+    expression:
+      sql: '"Data Contributor"'
+    datatype: String
+  - name: Data Contributor Type
+    expression:
+      sql: '"Data Contributor Type"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: '%'
+    expression:
+      sql: '"%"'
+    datatype: String
+- name: t_2024_csn_metropolitan_areas_fraud_and_other_reports
+  source: main.t_2024_csn_metropolitan_areas_fraud_and_other_reports
+  description: File /app/data/2024_CSN_Metropolitan_Areas_Fraud_and_Other_Reports.csv.
+    A table, 402 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: Reports per 100K Population
+    expression:
+      sql: '"Reports per 100K Population"'
+    datatype: Integer
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_metropolitan_areas_identity_theft_reports
+  source: main.t_2024_csn_metropolitan_areas_identity_theft_reports
+  description: File /app/data/2024_CSN_Metropolitan_Areas_Identity_Theft_Reports.csv.
+    A table, 403 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: Reports per 100K Population
+    expression:
+      sql: '"Reports per 100K Population"'
+    datatype: Integer
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_military_consumer_identity_theft_reports_by_type
+  source: main.t_2024_csn_military_consumer_identity_theft_reports_by_type
+  description: File /app/data/2024_CSN_Military_Consumer_Identity_Theft_Reports_by_Type.csv.
+    A table, 28 rows.
+  fields:
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: Theft Subtype
+    expression:
+      sql: '"Theft Subtype"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: '% Difference from Previous Year'
+    expression:
+      sql: '"% Difference from Previous Year"'
+    datatype: String
+- name: t_2024_csn_number_of_reports_by_type
+  source: main.t_2024_csn_number_of_reports_by_type
+  description: File /app/data/2024_CSN_Number_of_Reports_by_Type.csv. One row per
+    calendar year with counts separated into fraud, identity theft, and other reports;
+    source notes/footer rows are also retained. Each count is an annual period total,
+    not a cumulative value; null-year rows are non-data. A table, 26 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: Fraud
+    expression:
+      sql: '"Fraud"'
+    datatype: Integer
+  - name: Identity Theft
+    expression:
+      sql: '"Identity Theft"'
+    datatype: Integer
+  - name: Other
+    expression:
+      sql: '"Other"'
+    datatype: Integer
+- name: t_2024_csn_report_categories
+  source: main.t_2024_csn_report_categories
+  description: File /app/data/2024_CSN_Report_Categories.csv. A table, 32 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_report_categories_over_three_years
+  source: main.t_2024_csn_report_categories_over_three_years
+  description: File /app/data/2024_CSN_Report_Categories_over_Three_Years.csv. One
+    row per year and report category with reported count and percentage, plus source
+    notes/footer rows. Counts are annual category totals; percentages are rates and
+    should not be summed. Null-year rows are non-data. A table, 97 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_report_count
+  source: main.t_2024_csn_report_count
+  description: File /app/data/2024_CSN_Report_Count.csv. One row per calendar year
+    with the Consumer Sentinel Network report count, with source notes/footer rows
+    also retained. The annual count is a period total, not a running total or daily
+    series; null-year rows are non-data and must be excluded. A table, 28 rows.
+  fields:
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_report_type
+  source: main.t_2024_csn_report_type
+  description: File /app/data/2024_CSN_Report_Type.csv. A table, 37 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: String
+  - name: '% Reporting $ Loss'
+    expression:
+      sql: '"% Reporting $ Loss"'
+    datatype: String
+  - name: Total $ Loss
+    expression:
+      sql: '"Total $ Loss"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+- name: t_2024_csn_reported_frauds_and_losses_by_age
+  source: main.t_2024_csn_reported_frauds_and_losses_by_age
+  description: File /app/data/2024_CSN_Reported_Frauds_and_Losses_by_Age.csv. A table,
+    13 rows.
+  fields:
+  - name: Age Range
+    expression:
+      sql: '"Age Range"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+  - name: Total $ Lost
+    expression:
+      sql: '"Total $ Lost"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+  - name: Percentage Reporting $ Loss
+    expression:
+      sql: '"Percentage Reporting $ Loss"'
+    datatype: String
+- name: t_2024_csn_reports_by_military_consumers
+  source: main.t_2024_csn_reports_by_military_consumers
+  description: File /app/data/2024_CSN_Reports_by_Military_Consumers.csv. A table,
+    37 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: String
+  - name: '% Reporting $ Loss'
+    expression:
+      sql: '"% Reporting $ Loss"'
+    datatype: String
+  - name: Total $ Loss
+    expression:
+      sql: '"Total $ Loss"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+- name: t_2024_csn_state_fraud_reports_and_losses
+  source: main.t_2024_csn_state_fraud_reports_and_losses
+  description: File /app/data/2024_CSN_State_Fraud_Reports_and_Losses.csv. One row
+    per state or territory in the 2024 state fraud reports and losses summary, with
+    report count, loss-rate, total loss and median loss; source notes/footer rows
+    are retained. State counts are 2024 period totals; dollar-formatted fields are
+    stored as text. A table, 55 rows.
+  fields:
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: '% Reporting $ Loss'
+    expression:
+      sql: '"% Reporting $ Loss"'
+    datatype: String
+  - name: Total $ Loss
+    expression:
+      sql: '"Total $ Loss"'
+    datatype: String
+  - name: Median $ Loss
+    expression:
+      sql: '"Median $ Loss"'
+    datatype: String
+- name: t_2024_csn_state_identity_theft_reports
+  source: main.t_2024_csn_state_identity_theft_reports
+  description: File /app/data/2024_CSN_State_Identity_Theft_Reports.csv. One row per
+    state or territory and identity-theft type in the 2024 summary, with report count
+    and percentage; source notes/footer rows are retained. Counts are 2024 period
+    totals; percentages are rates, not additive. A table, 368 rows.
+  fields:
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_state_rankings_fraud_and_other_reports
+  source: main.t_2024_csn_state_rankings_fraud_and_other_reports
+  description: File /app/data/2024_CSN_State_Rankings_Fraud_and_Other_Reports.csv.
+    One row per state or territory in the 2024 fraud and other reports ranking, with
+    rank, population-normalized report rate and total report count; source notes/footer
+    rows are retained. Rank and per-100K rate are not additive. A table, 55 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: Reports per 100K Population
+    expression:
+      sql: '"Reports per 100K Population"'
+    datatype: Integer
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_state_rankings_identity_theft_reports
+  source: main.t_2024_csn_state_rankings_identity_theft_reports
+  description: File /app/data/2024_CSN_State_Rankings_Identity_Theft_Reports.csv.
+    One row per state or territory in the 2024 identity theft reports ranking, with
+    rank, population-normalized report rate and total report count; source notes/footer
+    rows are retained. Rank and per-100K rate are not additive. A table, 55 rows.
+  fields:
+  - name: Rank
+    expression:
+      sql: '"Rank"'
+    datatype: String
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: Reports per 100K Population
+    expression:
+      sql: '"Reports per 100K Population"'
+    datatype: Integer
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: t_2024_csn_state_top_ten_report_categories
+  source: main.t_2024_csn_state_top_ten_report_categories
+  description: File /app/data/2024_CSN_State_Top_Ten_Report_Categories.csv. One row
+    per state or territory and listed report category in the 2024 top-ten category
+    table, with category report count and percentage; source notes/footer rows are
+    retained. Counts represent category totals and percentages are non-additive rates.
+    A table, 524 rows.
+  fields:
+  - name: State
+    expression:
+      sql: '"State"'
+    datatype: String
+  - name: Category
+    expression:
+      sql: '"Category"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+  - name: Percentage
+    expression:
+      sql: '"Percentage"'
+    datatype: String
+- name: t_2024_csn_top_three_identity_theft_reports_by_year
+  source: main.t_2024_csn_top_three_identity_theft_reports_by_year
+  description: File /app/data/2024_CSN_Top_Three_Identity_Theft_Reports_by_Year.csv.
+    A table, 20 rows.
+  fields:
+  - name: Theft Type
+    expression:
+      sql: '"Theft Type"'
+    datatype: String
+  - name: Year
+    expression:
+      sql: '"Year"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: tennessee
+  source: main.tennessee
+  description: 'File /app/data/State MSA Fraud and Other data/Tennessee.csv. One row
+    per Tennessee metropolitan area for Consumer Sentinel Network 2024 fraud and other
+    reports, plus source-document note/footer rows. # of Reports is the reported area-level
+    count; nulls identify non-data footer rows, which must be excluded from analysis.
+    A table, 15 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: tennessee_2
+  source: main.tennessee_2
+  description: 'File /app/data/State MSA Identity Theft data/Tennessee.csv. One row
+    per Tennessee metropolitan area for Consumer Sentinel Network 2024 identity theft
+    reports, plus source-document note/footer rows. # of Reports is the reported area-level
+    count; nulls identify non-data footer rows, which must be excluded from analysis.
+    A table, 15 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: texas
+  source: main.texas
+  description: 'File /app/data/State MSA Fraud and Other data/Texas.csv. One row per
+    Texas metropolitan area for Consumer Sentinel Network 2024 fraud and other reports,
+    plus source-document note/footer rows. # of Reports is the reported area-level
+    count; nulls identify non-data footer rows, which must be excluded from analysis.
+    A table, 28 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: texas_2
+  source: main.texas_2
+  description: 'File /app/data/State MSA Identity Theft data/Texas.csv. One row per
+    Texas metropolitan area for Consumer Sentinel Network 2024 identity theft reports,
+    plus source-document note/footer rows. # of Reports is the reported area-level
+    count; nulls identify non-data footer rows, which must be excluded from analysis.
+    A table, 28 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: utah
+  source: main.utah
+  description: 'File /app/data/State MSA Fraud and Other data/Utah.csv. One row per
+    Utah metropolitan area for Consumer Sentinel Network 2024 fraud and other reports,
+    plus source-document note/footer rows. # of Reports is the reported area-level
+    count; nulls identify non-data footer rows, which must be excluded from analysis.
+    A table, 9 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: utah_2
+  source: main.utah_2
+  description: 'File /app/data/State MSA Identity Theft data/Utah.csv. One row per
+    Utah metropolitan area for Consumer Sentinel Network 2024 identity theft reports,
+    plus source-document note/footer rows. # of Reports is the reported area-level
+    count; nulls identify non-data footer rows, which must be excluded from analysis.
+    A table, 9 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: vermont
+  source: main.vermont
+  description: 'File /app/data/State MSA Fraud and Other data/Vermont.csv. One row
+    per Vermont metropolitan area for Consumer Sentinel Network 2024 fraud and other
+    reports, plus source-document note/footer rows. # of Reports is the reported area-level
+    count; nulls identify non-data footer rows, which must be excluded from analysis.
+    A table, 6 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: vermont_2
+  source: main.vermont_2
+  description: 'File /app/data/State MSA Identity Theft data/Vermont.csv. Vermont
+    identity-theft reports by OMB metropolitan/micropolitan area; intended grain is
+    one area per row. 2024 Data Book extract: 2 valid area rows plus 4 imported blank/source-note
+    rows, so no key is non-null across stored rows. Annual summary, no date column.
+    Population estimates use 2023 Census figures. A table, 6 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: virginia
+  source: main.virginia
+  description: 'File /app/data/State MSA Fraud and Other data/Virginia.csv. Virginia
+    fraud and other reports by OMB metropolitan/micropolitan area; intended grain
+    is one area per row. 2024 Data Book extract: 12 valid area rows plus 4 imported
+    blank/source-note rows, so no key is non-null across stored rows. Report counts
+    exclude state-specific data-contributor reports. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 16 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: virginia_2
+  source: main.virginia_2
+  description: 'File /app/data/State MSA Identity Theft data/Virginia.csv. Virginia
+    identity-theft reports by OMB metropolitan/micropolitan area; intended grain is
+    one area per row. 2024 Data Book extract: 12 valid area rows plus 4 imported blank/source-note
+    rows, so no key is non-null across stored rows. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 16 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: washington
+  source: main.washington
+  description: 'File /app/data/State MSA Fraud and Other data/Washington.csv. Washington
+    fraud and other reports by OMB metropolitan/micropolitan area; intended grain
+    is one area per row. 2024 Data Book extract: 12 valid area rows plus 4 imported
+    blank/source-note rows, so no key is non-null across stored rows. Report counts
+    exclude state-specific data-contributor reports. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 16 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: washington_2
+  source: main.washington_2
+  description: 'File /app/data/State MSA Identity Theft data/Washington.csv. Washington
+    identity-theft reports by OMB metropolitan/micropolitan area; intended grain is
+    one area per row. 2024 Data Book extract: 12 valid area rows plus 4 imported blank/source-note
+    rows, so no key is non-null across stored rows. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 16 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: westvirginia
+  source: main.westvirginia
+  description: 'File /app/data/State MSA Fraud and Other data/WestVirginia.csv. West
+    Virginia fraud and other reports by OMB metropolitan/micropolitan area; intended
+    grain is one area per row. 2024 Data Book extract: 9 valid area rows plus 4 imported
+    blank/source-note rows, so no key is non-null across stored rows. Report counts
+    exclude state-specific data-contributor reports. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 13 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: westvirginia_2
+  source: main.westvirginia_2
+  description: 'File /app/data/State MSA Identity Theft data/WestVirginia.csv. West
+    Virginia identity-theft reports by OMB metropolitan/micropolitan area; intended
+    grain is one area per row. 2024 Data Book extract: 9 valid area rows plus 4 imported
+    blank/source-note rows, so no key is non-null across stored rows. Annual summary,
+    no date column; population estimates use 2023 Census figures. A table, 13 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: wisconsin
+  source: main.wisconsin
+  description: 'File /app/data/State MSA Fraud and Other data/Wisconsin.csv. Wisconsin
+    fraud and other reports by OMB metropolitan/micropolitan area; intended grain
+    is one area per row. 2024 Data Book extract: 16 valid area rows plus 4 imported
+    blank/source-note rows, so no key is non-null across stored rows. Report counts
+    exclude state-specific data-contributor reports. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 20 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: wisconsin_2
+  source: main.wisconsin_2
+  description: 'File /app/data/State MSA Identity Theft data/Wisconsin.csv. Wisconsin
+    identity-theft reports by OMB metropolitan/micropolitan area; intended grain is
+    one area per row. 2024 Data Book extract: 16 valid area rows plus 4 imported blank/source-note
+    rows, so no key is non-null across stored rows. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 20 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: wyoming
+  source: main.wyoming
+  description: 'File /app/data/State MSA Fraud and Other data/Wyoming.csv. Wyoming
+    fraud and other reports by OMB metropolitan/micropolitan area; intended grain
+    is one area per row. 2024 Data Book extract: 1 valid area row plus 4 imported
+    blank/source-note rows, so no key is non-null across stored rows. Report counts
+    exclude state-specific data-contributor reports. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 5 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
+- name: wyoming_2
+  source: main.wyoming_2
+  description: 'File /app/data/State MSA Identity Theft data/Wyoming.csv. Wyoming
+    identity-theft reports by OMB metropolitan/micropolitan area; intended grain is
+    one area per row. 2024 Data Book extract: 1 valid area row plus 4 imported blank/source-note
+    rows, so no key is non-null across stored rows. Annual summary, no date column;
+    population estimates use 2023 Census figures. A table, 5 rows.'
+  fields:
+  - name: Metropolitan Area
+    expression:
+      sql: '"Metropolitan Area"'
+    datatype: String
+  - name: '# of Reports'
+    expression:
+      sql: '"# of Reports"'
+    datatype: Integer
