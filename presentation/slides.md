@@ -28,7 +28,7 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 
 <!-- header: About me -->
 
-# From decision science to agents that build BI
+# From decision science to foundation models and LLMs
 
 ## What I did, 2019 to now, and the road ahead
 
