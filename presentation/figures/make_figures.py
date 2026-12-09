@@ -1837,9 +1837,59 @@ def formats_anatomy():
             s.line(0, y + 16, W, y + 16, G4, 1.0)
     s.save()
 
+def streamhouse():
+    """IBM's streamhouse (IBM Think, Aquino and Scapicchio, 2026-10-22, read in full), redrawn in charcoal, with our
+    two layers marked in fern where IBM adds context and where agents ask, and the gap we did not test in bark.
+    Quotes are IBM's words from the page; "MCP, API, SQL" is a label on IBM's figure, not in its text."""
+    W, H = 1150, 400
+    s = Svg("streamhouse", W, H, "IBM's streamhouse flow (connect, prepare, contextualize, use) redrawn, with our "
+                                 "context layer at the contextualize stage, our semantic layer on the edge where "
+                                 "agents ask, and freshness, which we did not test.")
+    Y, xs = 118, [80, 330, 590, 820]
+    stages = [("Connect", ["databases, apps,", "event streams"]),
+              ("Prepare", ["filter, join, enrich", "as data is created"]),
+              ("Contextualize", ["topics and tables", "with business context"]),
+              ("Use", ["served by", "MCP, API, SQL"])]
+    for a, b in zip(xs, xs[1:]):
+        s.line(a + 15, Y, b - 17, Y, CHARCOAL, 1.4, marker="cs")
+    for x, (title, lines) in zip(xs, stages):
+        ours = title == "Contextualize"
+        if ours:
+            s.circle(x, Y, 12, FERN)
+        else:
+            s.circle(x, Y, 12, WHITE, CHARCOAL, 1.8)
+        lab(s, x, Y - 34, title, FERN if ours else CHARCOAL, "middle", 22, 800)
+        for k, line in enumerate(lines):
+            lab(s, x, Y + 46 + k * 24, line, CHARCOAL, "middle", 19, 600)
+    # Use fans out to IBM's four consumers; the edge to agents is where the semantic layer answers
+    for k, (name, ours) in enumerate([("AI agents", True), ("applications", False),
+                                      ("analytics", False), ("lakehouses", False)]):
+        y = Y - 48 + k * 32
+        if ours:
+            s.bez(xs[3] + 14, Y, 902, y, FERN, w=2.2)
+        else:
+            s.bez(xs[3] + 14, Y, 902, y, CHARCOAL, w=1.2)
+        lab(s, 914, y + 7, name, FERN if ours else CHARCOAL, size=20, weight=800 if ours else 600)
+    s.line(0, 224, W, 224, G4, 1.2)
+    notes = [(0, BARK, "Freshness", ["Streams change the data continuously;", "both layers must keep up"],
+              ["our benchmarks were snapshots:", "not tested by us"]),
+             (430, FERN, "Context layer", ["“origin, ownership, meaning", "and permitted uses” (IBM)"],
+              ["ours: OKF notes with a source,", "a trust tier, a stale_after date"]),
+             (800, FERN, "Semantic layer", ["“consistent business", "definitions” (IBM)"],
+              ["ours: one Ossie file; the agent", "names, the layer computes"])]
+    for x, colour, title, theirs, ours in notes:
+        s.line(x, 246, x + 34, 246, colour, 4)
+        lab(s, x, 278, title, colour, size=22, weight=800)
+        for k, line in enumerate(theirs):
+            lab(s, x, 310 + k * 25, line, CHARCOAL, size=19, weight=600)
+        for k, line in enumerate(ours):
+            lab(s, x, 366 + k * 25, line, colour, size=19, weight=700)
+    s.save()
+
+
 if __name__ == "__main__":
     for make in (stack, decodes, lifecycle, propose_check, neuro_symbolic, dabstep_result, dabstep_delta,
                  bridge_in_harbor, layer_map, small_models, trace_work, small_models_test, learning_delta,
-                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama, intro_timeline, layer_tree, formats_anatomy):
+                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama, intro_timeline, layer_tree, formats_anatomy, streamhouse):
         make()
     print("wrote", len(list(OUT.glob("*.svg"))), "figures in", OUT)

@@ -183,6 +183,12 @@ public listing.
 | Snowflake, semantic views and verified query repository. https://docs.snowflake.com/en/user-guide/views-semantic/overview | Semantic view plus verified queries; Autopilot drafts | Read in part |
 | Omni, *Improving AI quality with context*, 25 Feb 2026. https://omni.co/blog/improving-ai-quality-with-context | Semantic layer plus AI context at four levels; edits guided by usage | Read in part |
 
+**Context in a streaming data stack.** Read on 2026-12-09 for one slide that marks our two layers on a vendor's architecture. A vendor explainer, not evidence for our claims.
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| Aquino and Scapicchio, *What is a streamhouse?*, IBM Think, 22 October 2026. https://www.ibm.com/think/topics/streamhouse | A data flow from sources through processing to "Add business context" and then to "AI agents, applications, dashboards and reports". Metadata describes "origin, ownership, meaning and permitted uses"; "consistent business definitions" travel with the data. We read the metadata as our context layer and the definitions as our semantic layer; the page never says "semantic layer". Its figure labels "MCP, API, SQL"; its text does not mention MCP. Streaming freshness is outside what our benchmarks test | Read in full through a fetch tool; the figure seen as an image |
+
 **Agent harnesses.** Read on 2026-12-06 for the lean agent kit ([DESIGN.md](DESIGN.md) section 18).
 
 | Source | What we take from it | Read status |

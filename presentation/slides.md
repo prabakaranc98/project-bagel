@@ -161,23 +161,23 @@ once skills send the agent to a semantic layer first.
 
 <p class="src">Shankar 2026 (read in full); Databricks and Microsoft documentation; DABstep's manual, section 5</p>
 
-<!-- Footnote detail: On DABstep, the manual as context alone gave 43%; with the semantic layer that computes its rule, 64–80% (slide 18) · context passages paraphrase the manual, section 5 · Shankar 2026 (read in full) · references 31, 41 · "run only by finance" is illustrative -->
+<!-- Footnote detail: On DABstep, the manual as context alone gave 43%; with the semantic layer that computes its rule, 64–80% (slide 19) · context passages paraphrase the manual, section 5 · Shankar 2026 (read in full) · references 31, 41 · "run only by finance" is illustrative -->
 
 ---
 
-# Every platform ships a layer; agents pick a first path
+# In a live data stack, context and definitions travel with the data
 
-## Semantic layer first, or retrieval over metadata and docs
+## IBM's streamhouse, redrawn; our two layers and one gap marked
 
 <div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/industry.svg"></div>
+<div class="cell fig"><img src="figures/svg-src/streamhouse.svg"></div>
 </div>
 
-<p class="take">In-house teams let a model refresh the layer; vendors have people write it.</p>
+<p class="take">Context is attached as data flows; the number is computed where the agent asks.</p>
 
-<p class="src">Vendors' documentation and company posts, read in part, 2026-12-09</p>
+<p class="src">Aquino and Scapicchio 2026, IBM Think (read in full); figure redrawn, annotations ours</p>
 
-<!-- Platforms: references 26 to 43, checked 2026-12-09. Companies: all rows read in part through a fetch tool's extraction, quotes not checked by eye; Meta from Analytics at Meta's Medium post, 2026-03-30. Omni also routes through its semantic layer. Replit: no published layer found; its agent explores the schema. The full tables are in the appendix. -->
+<!-- IBM's page, "What is a streamhouse?", published 2026-10-22, read in full through a fetch tool. Its words: a streamhouse "continuously captures, transports, transforms, governs and serves the changing state of a business"; "metadata can be attached to datasets to describe their origin, ownership, meaning and permitted uses"; "consistent business definitions"; "the policies, metadata and business definitions applied earlier in the data flow can continue to accompany it"; it gives "applications and AI agents access to current, trusted context". The page never says "semantic layer"; mapping its metadata to our context layer and its business definitions to our semantic layer is our reading. "MCP, API, SQL" is a label on IBM's figure; the page's text does not mention MCP. Freshness is the gap: DABstep, ADE-bench and KramaBench are fixed snapshots, so nothing here tests a layer under streaming change. -->
 
 ---
 
@@ -334,7 +334,7 @@ A 4 KB document of measures adds 17 to 23 points.
 </div>
 </div>
 
-<p class="src">Our runs, gpt-6-luna unless stated · larger estates are work in progress (slide 20)</p>
+<p class="src">Our runs, gpt-6-luna unless stated · larger estates are work in progress (slide 22)</p>
 
 <!-- Intervals: DABstep v2 minus none on 413 questions never tuned on +21.5 [16.9, 25.9] by known verdicts; small models Inkling Mini +33 [24, 43], Qwen +31 [21, 41]; learning round 2 +7.9 [5.6, 10.4], round 3 three runs +6.5 [4.1, 9.0]; ADE clean, three attempts, 48 entries: documented +4.9 [-3.5, 14.6], Sol +4.9 [-5.6, 14.6]. KramaBench legal, no shortlist, realistic harness, two attempts: no layer 82%, code layer 82%, MADS layer 80%; files opened 5 against 2. The full table with build tasks and the first ADE run is in the appendix. -->
 
@@ -486,6 +486,7 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 <ul>
 <li>Ai, Y. (2026). Bounded semantic planning and deterministic compilation for reliable enterprise text-to-SQL. arXiv:2608.16663. Abstract read.</li>
 <li>Apache Ossie (incubating). (2026). ossie.apache.org. Home page read.</li>
+<li>Aquino, J., &amp; Scapicchio, M. (2026, October 22). What is a streamhouse? <i>IBM Think</i>. Read in full.</li>
 <li>Adyen with Hugging Face. (2025). DABstep: Data Agent Benchmark for multi-step reasoning. Data, scorer and manual read.</li>
 <li>dbt Labs. ADE-bench. GitHub. README and design post read in part.</li>
 <li>Chang, C., Peng, C., Leder, J., Jiao, J., &amp; Cherry, J. (2026, June 3). How Anthropic enables self-service data analytics with Claude. <i>Anthropic</i>. Read in part.</li>
@@ -594,6 +595,22 @@ points with Sol’s layer, +4 with the documented one; inside the noise.
 <p class="take">Either way, the agent names metrics and the compiler writes the SQL.</p>
 
 <p class="src">Formats: dbt, Looker and Snowflake documentation, references 26, 33 and 36, and Apache Ossie · verified queries: Google's docs, reference 38, and Snowflake's, read in part · our builder and bridge: slides 13 and 14</p>
+
+---
+
+# Every platform ships a layer; agents pick a first path
+
+## Semantic layer first, or retrieval over metadata and docs
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/industry.svg"></div>
+</div>
+
+<p class="take">In-house teams let a model refresh the layer; vendors have people write it.</p>
+
+<p class="src">Vendors' documentation and company posts, read in part, 2026-12-09</p>
+
+<!-- Platforms: references 26 to 43, checked 2026-12-09. Companies: all rows read in part through a fetch tool's extraction, quotes not checked by eye; Meta from Analytics at Meta's Medium post, 2026-03-30. Omni also routes through its semantic layer. Replit: no published layer found; its agent explores the schema. The full tables are in the appendix. -->
 
 ---
 
