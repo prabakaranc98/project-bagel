@@ -19,9 +19,9 @@
 <circle cx="410.0" cy="66.0" r="8" fill="#2B2F28"/>
 <text x="662" y="73.0" font-size="21" font-weight="800" fill="#1F2420" text-anchor="start">-3.0</text>
 <text x="272" y="157.0" font-size="20" font-weight="600" fill="#1F2420" text-anchor="end">Documented minus none</text>
-<line x1="388.0" y1="150.0" x2="579.0" y2="150.0" stroke="#2F6B2E" stroke-width="3" stroke-linecap="round"/>
-<circle cx="478.0" cy="150.0" r="8" fill="#2F6B2E"/>
-<text x="662" y="157.0" font-size="21" font-weight="800" fill="#2F6B2E" text-anchor="start">+3.8</text>
+<line x1="405.0" y1="150.0" x2="586.0" y2="150.0" stroke="#2F6B2E" stroke-width="3" stroke-linecap="round"/>
+<circle cx="489.0" cy="150.0" r="8" fill="#2F6B2E"/>
+<text x="662" y="157.0" font-size="21" font-weight="800" fill="#2F6B2E" text-anchor="start">+4.9</text>
 <text x="272" y="241.0" font-size="20" font-weight="600" fill="#1F2420" text-anchor="end">Sol's layer minus none</text>
 <line x1="384.0" y1="234.0" x2="586.0" y2="234.0" stroke="#2F6B2E" stroke-width="3" stroke-linecap="round"/>
 <circle cx="489.0" cy="234.0" r="8" fill="#2F6B2E"/>

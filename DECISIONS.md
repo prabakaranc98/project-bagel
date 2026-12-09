@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 2026-12-09 — Correction: ADE ran three attempts, not four; KramaBench complete
+- Found, our own error: ADE attempt 4 never ran. At 16:14, during a network outage, Harbor could not be installed and every arm failed within seconds, but the launcher only waited on its arms and logged "attempt 4 done". The ADE results reported above as "four attempts" rest on three.
+  - Fixed: `experiments/freeze.sh` now has a `check` that reports any job with fewer trials than expected, and both launchers call it after every attempt.
+  - Attempt 4 is running again from the same frozen copy.
+- Measured, ADE clean protocol, three attempts complete (36 trials that failed to start were rerun; 144 trials an arm):
+  - no layer 59.7%, documented 64.6%, Sol 64.6%;
+  - documented minus none +4.9 points (interval −3.5 to +14.6);
+  - Sol minus none +4.9 (−5.6 to +14.6);
+  - pass@1 against pass@3: 62% against 73% with no layer, 69% against 79% documented, 71% against 82% with Sol.
+- Measured, KramaBench legal fair run, complete (two attempts, 43 failed starts rerun, 60 trials an arm):
+  - no layer 82% (exact-answer tasks 76%), code layer 82% (78%), MADS layer 80% (74%);
+  - paired differences 0 to +1.7, inside the noise;
+  - median files opened 5, 2 and 2; median tokens 39k, 87k and 103k.
+- Read: unchanged. On ADE, a small gain inside the noise; on KramaBench, the same accuracy with fewer files opened.
+
 ## 2026-12-09 — The talk presents DABstep as results, and larger estates as work in progress
 - Decided (by us): the talk's results are the DABstep experiments, which are complete.
   - ADE-bench, KramaBench, TACO and the candidates (BEAVER, LiveSQLBench, data-eng-bench) are shown as "scaling up, work in progress": what each tests, what we built for it, and its first signal, with no claim.

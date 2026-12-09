@@ -1413,7 +1413,7 @@ def mads():
 def ade_clean():
     """ADE-bench, the clean protocol, interim: the agent against itself, and each layer minus none."""
     rows = [("The same agent, run again", -3.0, -12.1, 6.1, "noise"),
-            ("Documented minus none", 3.8, -5.2, 13.9, "layer"),
+            ("Documented minus none", 4.9, -3.5, 14.6, "layer"),
             ("Sol's layer minus none", 4.9, -5.6, 14.6, "layer")]
     W, H, left, right, top, row = 760, 350, 290, 640, 24, 84
     s = Svg("ade-clean", W, H, "ADE-bench, clean protocol, interim: paired differences in points with 95% intervals.")
@@ -1464,7 +1464,7 @@ def krama_check():
     lab(s, X, 26, "The fair run, 131 files", CHARCOAL, size=21, weight=700)
     lab(s, X + 214, 62, "pass", CHARCOAL, size=17, weight=700)
     lab(s, X + 290, 62, "files", CHARCOAL, size=17, weight=700)
-    arms = (("no layer", 80, 5, CHARCOAL), ("code layer", 82, 2, FERN), ("MADS layer", 79, 2, FERN))
+    arms = (("no layer", 82, 5, CHARCOAL), ("code layer", 82, 2, FERN), ("MADS layer", 80, 2, FERN))
     for k, (name, v, files, color) in enumerate(arms):
         y = 100 + k * 56
         lab(s, X, y + 6, name, CHARCOAL, size=19, weight=700 if k else 600)
@@ -1475,7 +1475,7 @@ def krama_check():
     s.line(X, 268, 1150, 268, G4, 1.1)
     lab(s, X, 304, "Same accuracy; the layer cut", FERN, size=19, weight=700)
     lab(s, X, 330, "the files opened from 5 to 2", FERN, size=19, weight=700)
-    lab(s, X, 362, "preliminary: about 30 trials an arm", CHARCOAL, size=17)
+    lab(s, X, 362, "two attempts, 60 trials an arm", CHARCOAL, size=17)
     s.save()
 
 

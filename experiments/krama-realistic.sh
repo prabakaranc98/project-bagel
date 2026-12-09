@@ -16,5 +16,6 @@ arm() {  # arm LAYER ATTEMPT LAKE_LAYER
 }
 for k in $(seq "$FIRST" "$LAST"); do
   arm none $k code & arm lake $k code & arm lake $k built & wait
+  for j in none-code lake-code lake-built; do check krama-v4 $j-k$k 30; done
   (cd "$P" && uv run bh harbor-collect krama-v4)
 done

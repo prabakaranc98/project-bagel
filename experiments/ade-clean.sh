@@ -14,5 +14,6 @@ arm() {
 }
 for k in $(seq "$FIRST" "$LAST"); do
   arm none $k & arm documented $k & arm org $k & wait
+  for a in none documented org; do check ade-v2 $a-c$k 48; done
   (cd "$P" && uv run bh harbor-collect ade-v2)
 done

@@ -15,3 +15,13 @@ freeze() {
   fi
   echo "$F"
 }
+
+# check RUN JOB EXPECTED: report a job that produced fewer trials than it should have. A launcher that only waits
+# on its arms reports "done" even when an arm failed to start (found 2026-12-09: a network outage stopped Harbor
+# from installing, and the attempt was logged as done with no trials).
+check() {
+  local n
+  n=$(ls -d "$P/runs/$1/harbor/$2"/*/ 2>/dev/null | wc -l | tr -d ' ')
+  if [ "$n" -lt "$3" ]; then echo "WARNING: $2 has $n of $3 trials; run it again" >&2; return 1; fi
+  echo "$2: $n trials"
+}
