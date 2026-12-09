@@ -1,0 +1,325 @@
+# A very basic semantic layer for DABstep, in the Apache Ossie format.
+#
+# Version 1, 2026-12-08. Version 0 is kept in versions/semantic_model.v0.yaml. It was
+# written by hand from three things only: the benchmark's manual, its payments readme, and
+# the data itself, before any benchmark question or answer was read.
+# Changed in version 1, from development traces only: the note on the fees dataset now
+# tells a fee "in general" (rules alone, averaged) from the fee of payments that happened.
+# Version 0 made the agent match payments for both, and lost questions it got right
+# with no layer at all.
+# Check it against the data with:  uv run bh semantic check brains/dabstep/semantic_model.yaml
+#
+# What this format holds: datasets, fields, keys, equality joins and metrics.
+# What it cannot hold: how a fee rule matches a payment. That is not an equality join, so
+# it sits in `ai_context` as prose, and is the first thing a context layer has to take over.
+
+version: "0.3.0.dev0"
+name: dabstep_payments
+description: >-
+  One year of card payments for a few merchants, the merchants' account data, and the
+  payment processor's fee rules.
+ai_context:
+  instructions: >-
+    All payments are from 2023. There is no date column: a payment's day is day_of_year,
+    and months are natural calendar months. Amounts are in euros. A fee is not stored on a
+    payment. It is computed by matching the payment and its merchant against the fee rules
+    (see the fees dataset) and summing fixed_amount + rate * eur_amount / 10000.
+
+datasets:
+  - name: payments
+    source: main.payments
+    primary_key: [psp_reference]
+    description: One row per payment processed for a merchant.
+    ai_context:
+      synonyms: [transactions, payment transactions]
+      instructions: >-
+        The readme's lists of values for card_scheme and acquirer_country do not match the
+        data. Trust the values stated on each field here.
+    fields:
+      - name: psp_reference
+        expression: {sql: psp_reference}
+        datatype: Integer
+        description: Unique payment identifier.
+      - name: merchant
+        expression: {sql: merchant}
+        datatype: String
+        description: Merchant name. Five merchants have payments.
+      - name: card_scheme
+        expression: {sql: card_scheme}
+        datatype: String
+        description: Card network. One of GlobalCard, NexPay, TransactPlus, SwiftCharge.
+      - name: year
+        expression: {sql: year}
+        datatype: Integer
+        description: Year the payment was started. Always 2023.
+      - name: day_of_year
+        expression: {sql: day_of_year}
+        datatype: Integer
+        description: Day of the year the payment was started, from 1 to 365.
+      - name: hour_of_day
+        expression: {sql: hour_of_day}
+        datatype: Integer
+        description: Hour the payment was started.
+      - name: minute_of_hour
+        expression: {sql: minute_of_hour}
+        datatype: Integer
+        description: Minute the payment was started.
+      - name: is_credit
+        expression: {sql: is_credit}
+        datatype: Boolean
+        description: True for a credit card, false for a debit card.
+      - name: eur_amount
+        expression: {sql: eur_amount}
+        datatype: Float
+        description: Payment amount in euros.
+        ai_context:
+          synonyms: [transaction value, volume, amount]
+      - name: ip_country
+        expression: {sql: ip_country}
+        datatype: String
+        description: Country the shopper was in, from the IP address.
+      - name: issuing_country
+        expression: {sql: issuing_country}
+        datatype: String
+        description: Country of the bank that issued the card.
+      - name: device_type
+        expression: {sql: device_type}
+        datatype: String
+        description: Device used. One of Windows, Linux, MacOS, iOS, Android, Other.
+      - name: ip_address
+        expression: {sql: ip_address}
+        datatype: String
+        description: Hashed IP address of the shopper. Missing on about one payment in five.
+      - name: email_address
+        expression: {sql: email_address}
+        datatype: String
+        description: Hashed email of the shopper. Missing on about one payment in ten.
+      - name: card_number
+        expression: {sql: card_number}
+        datatype: String
+        description: Hashed card number.
+      - name: shopper_interaction
+        expression: {sql: shopper_interaction}
+        datatype: String
+        description: Ecommerce, or POS for a payment made in person.
+      - name: card_bin
+        expression: {sql: card_bin}
+        datatype: Integer
+        description: Bank identification number of the card.
+      - name: has_fraudulent_dispute
+        expression: {sql: has_fraudulent_dispute}
+        datatype: Boolean
+        description: True if the issuing bank reported the payment as fraud.
+        ai_context:
+          synonyms: [fraud, fraudulent]
+      - name: is_refused_by_adyen
+        expression: {sql: is_refused_by_adyen}
+        datatype: Boolean
+        description: True if the processor refused the payment.
+      - name: aci
+        expression: {sql: aci}
+        datatype: String
+        description: >-
+          Authorization Characteristics Indicator: how the payment was sent to the acquirer.
+          A card present, not authenticated. B card present, authenticated. C tokenized
+          card with a mobile device. D card not present, card on file. E card not present,
+          recurring bill payment. F card not present, 3-D Secure. G card not present, no
+          3-D Secure.
+      - name: acquirer_country
+        expression: {sql: acquirer_country}
+        datatype: String
+        description: Country of the acquiring bank. One of NL, IT, US, FR, GB.
+      - name: is_intracountry
+        expression: {sql: issuing_country = acquirer_country}
+        datatype: Boolean
+        description: >-
+          True for a domestic payment: the issuing country and the acquirer country are
+          the same.
+        ai_context:
+          synonyms: [domestic, local acquiring, intracountry]
+    metrics:
+      - name: payment_count
+        expression: {sql: COUNT(psp_reference)}
+        datatype: Integer
+        description: Number of payments.
+        ai_context:
+          synonyms: [number of transactions, transaction count]
+      - name: total_volume
+        expression: {sql: SUM(eur_amount)}
+        datatype: Float
+        description: Total amount of payments, in euros.
+        ai_context:
+          synonyms: [volume, total amount, processed volume]
+      - name: fraud_volume
+        expression: {sql: SUM(CASE WHEN has_fraudulent_dispute THEN eur_amount ELSE 0 END)}
+        datatype: Float
+        description: Amount of the payments reported as fraud, in euros.
+      - name: fraud_rate
+        expression: {sql: SUM(CASE WHEN has_fraudulent_dispute THEN eur_amount ELSE 0 END) / SUM(eur_amount)}
+        datatype: Float
+        description: >-
+          Fraudulent volume over total volume. This is the manual's definition: it is a
+          share of euros, not a share of payments.
+        ai_context:
+          synonyms: [fraud level, fraud ratio]
+
+  - name: merchants
+    source: main.merchants
+    primary_key: [merchant]
+    description: One row per merchant, with the account settings that decide its fees.
+    fields:
+      - name: merchant
+        expression: {sql: merchant}
+        datatype: String
+        description: Merchant name. Joins to payments.merchant.
+      - name: account_type
+        expression: {sql: account_type}
+        datatype: String
+        description: >-
+          R enterprise retail. D enterprise digital. H enterprise hospitality. F platform
+          franchise. S platform SaaS. O other.
+      - name: capture_delay
+        expression: {sql: capture_delay}
+        datatype: String
+        description: >-
+          How long the merchant takes from authorization to settlement: immediate, manual,
+          or a number of days written as text (1, 2 or 7).
+      - name: merchant_category_code
+        expression: {sql: merchant_category_code}
+        datatype: Integer
+        description: Four-digit code for the merchant's type of business.
+        ai_context:
+          synonyms: [MCC]
+      - name: acquirers
+        expression: {sql: acquirers}
+        datatype: Opaque
+        description: List of the acquiring banks the merchant uses.
+
+  - name: fees
+    source: main.fees
+    primary_key: [ID]
+    description: One row per fee rule. A payment can match several rules.
+    ai_context:
+      instructions: >-
+        There are two kinds of question about fees. The first is about payments that
+        happened. A rule matches a payment when every condition on the rule holds for the
+        payment and its merchant, and the fee from one rule is
+        fixed_amount + rate * eur_amount / 10000. Monthly volume and monthly fraud level
+        are measured per merchant over a natural calendar month. A merchant's capture_delay
+        in days has to be mapped to the rule's bucket: under 3 days is '<3', 3 to 5 days is
+        '3-5', over 5 days is '>5'. The second kind is about a fee in general: the question
+        gives a transaction value, perhaps some conditions, and no payment. Then no payment
+        is matched. Take the rules that fit the stated conditions and average
+        fixed_amount + rate * value / 10000 over those rules. "Most expensive" and
+        "cheapest" in general compare these averages. In both kinds, a null or an empty
+        list on a rule means the rule fits every value of that field. That also holds for a
+        condition the question states: a rule with no is_credit fits a credit transaction,
+        and a rule with an empty account_type fits every account type.
+    fields:
+      - name: ID
+        expression: {sql: ID}
+        datatype: Integer
+        description: Identifier of the fee rule.
+      - name: card_scheme
+        expression: {sql: card_scheme}
+        datatype: String
+        description: Card network the rule applies to. Never null.
+      - name: account_type
+        expression: {sql: account_type}
+        datatype: Opaque
+        description: List of merchant account types. Empty means every account type.
+      - name: capture_delay
+        expression: {sql: capture_delay}
+        datatype: String
+        description: One of immediate, '<3', '3-5', '>5', manual. Null means any.
+      - name: monthly_fraud_level
+        expression: {sql: monthly_fraud_level}
+        datatype: String
+        description: >-
+          A range of the merchant's monthly fraud rate, such as '7.7%-8.3%' or '>8.3%'.
+          Null means any.
+      - name: monthly_volume
+        expression: {sql: monthly_volume}
+        datatype: String
+        description: >-
+          A range of the merchant's monthly volume in euros, such as '100k-1m' or '>5m'.
+          Null means any.
+      - name: merchant_category_code
+        expression: {sql: merchant_category_code}
+        datatype: Opaque
+        description: List of merchant category codes. Empty means every code.
+      - name: is_credit
+        expression: {sql: is_credit}
+        datatype: Boolean
+        description: True if the rule is for credit cards, false for debit. Null means both.
+      - name: aci
+        expression: {sql: aci}
+        datatype: Opaque
+        description: List of ACI values. Empty means every value.
+      - name: fixed_amount
+        expression: {sql: fixed_amount}
+        datatype: Float
+        description: Fixed part of the fee, in euros per payment.
+      - name: rate
+        expression: {sql: rate}
+        datatype: Integer
+        description: Variable part of the fee. Multiply by the amount and divide by 10000.
+      - name: intracountry
+        expression: {sql: intracountry}
+        datatype: Float
+        description: 1 for domestic payments only, 0 for international only. Null means both.
+    metrics:
+      - name: rule_count
+        expression: {sql: COUNT(ID)}
+        datatype: Integer
+        description: Number of fee rules.
+
+  - name: merchant_category_codes
+    source: main.merchant_category_codes
+    primary_key: [mcc]
+    description: One row per merchant category code, with its name.
+    fields:
+      - name: mcc
+        expression: {sql: mcc}
+        datatype: Integer
+        description: Four-digit merchant category code.
+      - name: description
+        expression: {sql: description}
+        datatype: String
+        description: Name of the type of business.
+
+  - name: acquirer_countries
+    source: main.acquirer_countries
+    primary_key: [acquirer]
+    description: One row per acquiring bank, with its country.
+    fields:
+      - name: acquirer
+        expression: {sql: acquirer}
+        datatype: String
+        description: Name of the acquiring bank.
+      - name: country_code
+        expression: {sql: country_code}
+        datatype: String
+        description: Two-letter country code of the bank.
+
+relationships:
+  - name: payments_to_merchants
+    from: payments
+    to: merchants
+    from_columns: [merchant]
+    to_columns: [merchant]
+    cardinality: ManyToOne
+  - name: merchants_to_category
+    from: merchants
+    to: merchant_category_codes
+    from_columns: [merchant_category_code]
+    to_columns: [mcc]
+    cardinality: ManyToOne
+
+metrics:
+  - name: volume_per_merchant_category
+    expression: {sql: SUM(payments.eur_amount)}
+    datatype: Float
+    description: >-
+      Total payment volume in euros, to be grouped by a field of merchants or of
+      merchant_category_codes through the two relationships.

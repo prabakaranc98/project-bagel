@@ -1,0 +1,605 @@
+version: 0.3.0.dev0
+name: airbnb
+description: 'Discovered from the database and the project''s own files, with no model: 15 tables and views, 12
+  keys and 0 joins found by profiling.'
+datasets:
+- name: daily_agg_reviews
+  source: main.daily_agg_reviews
+  description: 'This model aggregates the total number of reviews and their sentiment for each day. It is an incremental
+    model that processes new data daily.
+
+    A surrogate key is generated based on the review sentiment and review date to ensure uniqueness. The model only
+    processes reviews from the current date when running incrementally. A table, 10,005 rows. DATE_SENTIMENT_ID
+    is unique and never null, so it is taken as the key. A dbt model in models/agg, reading fct_reviews. In dbt
+    SQL write {{ ref(''daily_agg_reviews'') }}.'
+  fields:
+  - name: REVIEW_TOTALS
+    expression:
+      sql: '"REVIEW_TOTALS"'
+    datatype: Integer
+    description: The total count of reviews for a specific sentiment on a given date.
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+    description: The sentiment of the review (e.g., positive, neutral, or negative).
+  - name: REVIEW_DATE
+    expression:
+      sql: '"REVIEW_DATE"'
+    datatype: Date
+    description: The date on which the review was submitted.
+  - name: DATE_SENTIMENT_ID
+    expression:
+      sql: '"DATE_SENTIMENT_ID"'
+    datatype: String
+    description: A surrogate key generated from the review sentiment and the review date, ensuring uniqueness for
+      each date-sentiment combination.
+  primary_key:
+  - DATE_SENTIMENT_ID
+- name: dim_dates
+  source: main.dim_dates
+  description: A table, 29,220 rows. DATE_ID is unique and never null, so it is taken as the key. A dbt model in
+    models/dim. In dbt SQL write {{ ref('dim_dates') }}.
+  fields:
+  - name: DATE_ID
+    expression:
+      sql: '"DATE_ID"'
+    datatype: Integer
+  - name: DATE_ACTUAL
+    expression:
+      sql: '"DATE_ACTUAL"'
+    datatype: DateTime
+  - name: EPOCH
+    expression:
+      sql: '"EPOCH"'
+    datatype: Float
+  - name: DAY_SUFFIX
+    expression:
+      sql: '"DAY_SUFFIX"'
+    datatype: String
+  - name: DAY_NAME
+    expression:
+      sql: '"DAY_NAME"'
+    datatype: String
+  - name: DAY_OF_WEEK
+    expression:
+      sql: '"DAY_OF_WEEK"'
+    datatype: Integer
+  - name: DAY_OF_MONTH
+    expression:
+      sql: '"DAY_OF_MONTH"'
+    datatype: Integer
+  - name: DAY_OF_QUARTER
+    expression:
+      sql: '"DAY_OF_QUARTER"'
+    datatype: Integer
+  - name: DAY_OF_YEAR
+    expression:
+      sql: '"DAY_OF_YEAR"'
+    datatype: Integer
+  - name: WEEK_OF_MONTH
+    expression:
+      sql: '"WEEK_OF_MONTH"'
+    datatype: Integer
+  - name: WEEK_OF_YEAR
+    expression:
+      sql: '"WEEK_OF_YEAR"'
+    datatype: Integer
+  - name: WEEK_OF_YEAR_ISO
+    expression:
+      sql: '"WEEK_OF_YEAR_ISO"'
+    datatype: String
+  - name: MONTH_ACTUAL
+    expression:
+      sql: '"MONTH_ACTUAL"'
+    datatype: Integer
+  - name: MONTH_NAME
+    expression:
+      sql: '"MONTH_NAME"'
+    datatype: String
+  - name: MONTH_NAME_ABBREVIATED
+    expression:
+      sql: '"MONTH_NAME_ABBREVIATED"'
+    datatype: String
+  - name: QUARTER_ACTUAL
+    expression:
+      sql: '"QUARTER_ACTUAL"'
+    datatype: Integer
+  - name: QUARTER_NAME
+    expression:
+      sql: '"QUARTER_NAME"'
+    datatype: String
+  - name: year_actual
+    expression:
+      sql: '"year_actual"'
+    datatype: Integer
+  - name: FIRST_DAY_OF_WEEK
+    expression:
+      sql: '"FIRST_DAY_OF_WEEK"'
+    datatype: DateTime
+  - name: LAST_DAY_OF_WEEK
+    expression:
+      sql: '"LAST_DAY_OF_WEEK"'
+    datatype: DateTime
+  - name: FIRST_DAY_OF_MONTH
+    expression:
+      sql: '"FIRST_DAY_OF_MONTH"'
+    datatype: DateTime
+  - name: LAST_DAY_OF_MONTH
+    expression:
+      sql: '"LAST_DAY_OF_MONTH"'
+    datatype: Date
+  - name: FIRST_DAY_OF_YEAR
+    expression:
+      sql: '"FIRST_DAY_OF_YEAR"'
+    datatype: Date
+  - name: LAST_DAY_OF_YEAR
+    expression:
+      sql: '"LAST_DAY_OF_YEAR"'
+    datatype: Date
+  - name: MMYYYY
+    expression:
+      sql: '"MMYYYY"'
+    datatype: String
+  - name: MMDDYYYY
+    expression:
+      sql: '"MMDDYYYY"'
+    datatype: String
+  - name: WEEKEND_INDR
+    expression:
+      sql: '"WEEKEND_INDR"'
+    datatype: Boolean
+  primary_key:
+  - DATE_ID
+- name: dim_hosts
+  source: main.dim_hosts
+  description: A table, 14,111 rows. HOST_ID is unique and never null, so it is taken as the key. A dbt model in
+    models/dim, reading src_hosts. In dbt SQL write {{ ref('dim_hosts') }}.
+  fields:
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: HOST_NAME
+    expression:
+      sql: '"HOST_NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - HOST_ID
+- name: dim_listings
+  source: main.dim_listings
+  description: A table, 17,499 rows. LISTING_ID is unique and never null, so it is taken as the key. A dbt model
+    in models/dim, reading src_listings. In dbt SQL write {{ ref('dim_listings') }}.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: LISTING_NAME
+    expression:
+      sql: '"LISTING_NAME"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: Decimal
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - LISTING_ID
+- name: dim_listings_hosts
+  source: main.dim_listings_hosts
+  description: 'This model combines listing information with host details by joining the `dim_listings` and `dim_hosts`
+    tables.
+
+    It merges the data based on `HOST_ID`, ensuring the most recent `UPDATED_AT` timestamp between the two tables
+    is captured.
+
+    A surrogate key is generated for each unique combination of `LISTING_ID` and `HOST_ID`. A table, 17,499 rows.
+    LISTING_ID is unique and never null, so it is taken as the key. A dbt model in models/dim, reading dim_hosts,
+    dim_listings. In dbt SQL write {{ ref(''dim_listings_hosts'') }}.'
+  fields:
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+    description: The date and time when the listing was created.
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+    description: 'The most recent update time between the listing and the host.
+
+      It takes the greater value of `listings_cte.UPDATED_AT` and `hosts_cte.UPDATED_AT`.'
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+    description: The unique identifier for the listing.
+  - name: LISTING_NAME
+    expression:
+      sql: '"LISTING_NAME"'
+    datatype: String
+    description: The name of the listing, typically used to describe the property.
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+    description: The type of room being offered (e.g., entire home, private room, etc.).
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+    description: The minimum number of nights required to book the listing.
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: Decimal
+    description: The price per night for the listing.
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+    description: The unique identifier for the host of the listing.
+  - name: HOST_NAME
+    expression:
+      sql: '"HOST_NAME"'
+    datatype: String
+    description: The name of the host managing the listing.
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+    description: Indicates whether the host is a 'Superhost', a status awarded for high ratings and performance.
+  - name: LISTING_HOST_ID
+    expression:
+      sql: '"LISTING_HOST_ID"'
+    datatype: String
+    description: 'A surrogate key generated for each unique combination of `LISTING_ID` and `HOST_ID`.
+
+      This key is used to uniquely identify the relationship between a listing and its host.'
+  primary_key:
+  - LISTING_ID
+- name: fct_reviews
+  source: main.fct_reviews
+  description: A table, 409,697 rows. A dbt model in models/fact, reading src_reviews. In dbt SQL write {{ ref('fct_reviews')
+    }}.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: REVIEW_DATE
+    expression:
+      sql: '"REVIEW_DATE"'
+    datatype: DateTime
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: REVIEW_TEXT
+    expression:
+      sql: '"REVIEW_TEXT"'
+    datatype: String
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+- name: mom_agg_reviews
+  source: main.mom_agg_reviews
+  description: 'This model calculates the total number of reviews and their sentiment over a rolling 30-day window,
+    providing month-over-month (MoM) comparison metrics.
+
+    The model aggregates review data over the past 30 days and calculates the percentage change in review totals
+    compared to the previous month.
+
+    It uses a surrogate key generated from the aggregation date and review sentiment to ensure uniqueness. A table,
+    11,135 rows. DATE_SENTIMENT_ID is unique and never null, so it is taken as the key. A dbt model in models/agg,
+    reading dim_dates, fct_reviews. In dbt SQL write {{ ref(''mom_agg_reviews'') }}.'
+  fields:
+  - name: REVIEW_TOTALS
+    expression:
+      sql: '"REVIEW_TOTALS"'
+    datatype: Integer
+    description: The total count of reviews for a specific sentiment during the 30-day aggregation window.
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+    description: The sentiment of the review (e.g., positive, neutral, or negative).
+  - name: AGGREGATION_DATE
+    expression:
+      sql: '"AGGREGATION_DATE"'
+    datatype: DateTime
+    description: The aggregation date representing the date on which the 30-day rolling aggregation was calculated.
+  - name: MOM
+    expression:
+      sql: '"MOM"'
+    datatype: Float
+    description: The month-over-month (MoM) percentage change in review totals compared to the previous 30 days.
+  - name: DATE_SENTIMENT_ID
+    expression:
+      sql: '"DATE_SENTIMENT_ID"'
+    datatype: String
+    description: A surrogate key generated from the aggregation date and review sentiment, ensuring uniqueness for
+      each date-sentiment combination.
+  primary_key:
+  - DATE_SENTIMENT_ID
+- name: monthly_agg_reviews
+  source: main.monthly_agg_reviews
+  description: A table, 398 rows. DATE_SENTIMENT_ID is unique and never null, so it is taken as the key. A dbt model
+    in models/agg, reading fct_reviews. In dbt SQL write {{ ref('monthly_agg_reviews') }}.
+  fields:
+  - name: REVIEW_TOTALS
+    expression:
+      sql: '"REVIEW_TOTALS"'
+    datatype: Integer
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+  - name: MONTH_YEAR
+    expression:
+      sql: '"MONTH_YEAR"'
+    datatype: String
+  - name: MONTH
+    expression:
+      sql: '"MONTH"'
+    datatype: Integer
+  - name: YEAR
+    expression:
+      sql: '"YEAR"'
+    datatype: Integer
+  - name: DATE_SENTIMENT_ID
+    expression:
+      sql: '"DATE_SENTIMENT_ID"'
+    datatype: String
+  primary_key:
+  - DATE_SENTIMENT_ID
+- name: raw_hosts
+  source: main.RAW_HOSTS
+  description: A table, 14,111 rows. ID is unique and never null, so it is taken as the key. A dbt source. In dbt
+    SQL write {{ source('airbnb', 'hosts') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_listings
+  source: main.RAW_LISTINGS
+  description: A table, 17,499 rows. ID is unique and never null, so it is taken as the key. A dbt source. In dbt
+    SQL write {{ source('airbnb', 'listings') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_reviews
+  source: main.RAW_REVIEWS
+  description: A table, 410,284 rows. A dbt source. In dbt SQL write {{ source('airbnb', 'reviews') }}, not the
+    table's name.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: DATE
+    expression:
+      sql: '"DATE"'
+    datatype: DateTime
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: COMMENTS
+    expression:
+      sql: '"COMMENTS"'
+    datatype: String
+  - name: SENTIMENT
+    expression:
+      sql: '"SENTIMENT"'
+    datatype: String
+- name: src_hosts
+  source: main.src_hosts
+  description: A table, 14,111 rows. HOST_ID is unique and never null, so it is taken as the key. A dbt model in
+    models/source, reading hosts. In dbt SQL write {{ ref('src_hosts') }}.
+  fields:
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: HOST_NAME
+    expression:
+      sql: '"HOST_NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - HOST_ID
+- name: src_listings
+  source: main.src_listings
+  description: A table, 17,499 rows. LISTING_ID is unique and never null, so it is taken as the key. A dbt model
+    in models/source, reading listings. In dbt SQL write {{ ref('src_listings') }}.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: LISTING_NAME
+    expression:
+      sql: '"LISTING_NAME"'
+    datatype: String
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: PRICE_STR
+    expression:
+      sql: '"PRICE_STR"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - LISTING_ID
+- name: src_reviews
+  source: main.src_reviews
+  description: A table, 410,284 rows. A dbt model in models/source, reading reviews. In dbt SQL write {{ ref('src_reviews')
+    }}.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: REVIEW_DATE
+    expression:
+      sql: '"REVIEW_DATE"'
+    datatype: DateTime
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: REVIEW_TEXT
+    expression:
+      sql: '"REVIEW_TEXT"'
+    datatype: String
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+- name: wow_agg_reviews
+  source: main.wow_agg_reviews
+  description: A table, 10,851 rows. DATE_SENTIMENT_ID is unique and never null, so it is taken as the key. A dbt
+    model in models/agg, reading dim_dates, fct_reviews. In dbt SQL write {{ ref('wow_agg_reviews') }}.
+  fields:
+  - name: REVIEW_TOTALS
+    expression:
+      sql: '"REVIEW_TOTALS"'
+    datatype: Integer
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+  - name: AGGREGATION_DATE
+    expression:
+      sql: '"AGGREGATION_DATE"'
+    datatype: DateTime
+  - name: WOW
+    expression:
+      sql: '"WOW"'
+    datatype: Float
+  - name: DATE_SENTIMENT_ID
+    expression:
+      sql: '"DATE_SENTIMENT_ID"'
+    datatype: String
+  primary_key:
+  - DATE_SENTIMENT_ID

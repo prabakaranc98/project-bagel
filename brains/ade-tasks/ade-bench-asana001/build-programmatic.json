@@ -1,0 +1,771 @@
+{
+  "project": "asana",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-asana001/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-asana001/programmatic.yaml",
+  "datasets": 38,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "int_asana__task_followers",
+      "text": "One row per task with at least one follower whose user ID matches a user; followers concatenates user names and number_of_followers counts matched follower rows. The count is additive across distinct task rows, not cumulative or a snapshot. This is a derived aggregate, not the task entity; no date coverage.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "int_asana__task_first_modifier",
+      "text": "One row per task with at least one story having a non-null creator ID; selects the earliest such story and its creator as a proxy for task creator. This is a derived task-level attribute, not the task entity. No measures or date coverage. The current source has no creator-matched story events.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "int_asana__task_story",
+      "text": "One row per retained story event (story_id), with task, timestamp, creator, optional comment and categorized action. An inner join to users by creator ID and action filtering means raw stories may be omitted. created_at is event time; this extract has no retained events or date coverage. No additive measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "int_asana__task_projects",
+      "text": "One row per task with a project-task link that joins to a project and a task section belonging to that same project. Lists project/section labels and counts joined project-section rows; number_of_projects is not guaranteed distinct projects when a task has multiple sections. The count is additive across distinct task rows, not cumulative or a snapshot. No date coverage.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "int_asana__task_comments",
+      "text": "One row per task with at least one non-null comment in int_asana__task_story; conversation concatenates timestamp, author and comment text, and number_of_comments counts those comment rows. The count is additive across distinct task rows, not cumulative or a snapshot. No date coverage is exposed. This is a derived aggregate, not the task entity.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "int_asana__task_tags",
+      "text": "One row per task with at least one task-tag link matching a tag; tags concatenates tag names and number_of_tags counts matched links. The count is additive across distinct task rows, not cumulative or a snapshot. This is a derived aggregate, not the task entity; no date coverage.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "note",
+      "target": "int_asana__task_followers",
+      "text": "This project-built dbt aggregate inner-joins task-follower links to users. Unmatched user IDs remove follower links before grouping, so an empty result can reflect incomplete/mismatched user references rather than tasks having no followers.",
+      "sql": "select count(*) as follower_links, count(u.user_id) as links_with_matching_user, (select count(*) from int_asana__task_followers) as aggregate_rows from main_stg_asana.stg_asana__task_follower f left join main_stg_asana.stg_asana__user u on f.user_id = u.user_id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "note",
+      "target": "int_asana__task_tags",
+      "text": "The model groups matching task-tag links by task_id, so its key is task-grain by construction, not an accidental uniqueness result from a single task in this extract. The bridge is finer-grained and has multiple rows per task; joining it directly fans task rows out to one row per tag link. number_of_tags counts matched links, not distinct tag names.",
+      "sql": "select task_id, count(*) as task_tag_links, count(distinct tag_id) as distinct_tags from main_stg_asana.stg_asana__task_tag group by task_id having count(*) > 1",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "note",
+      "target": "int_asana__task_first_modifier",
+      "text": "This project-built dbt model chooses the earliest int_asana__task_story event with a non-null creator per task. It has no rows when the upstream story model contains no creator-resolved events; this is not evidence that tasks have no creator/modifier.",
+      "sql": "select (select count(*) from int_asana__task_story) as upstream_story_rows, (select count(*) from int_asana__task_story where created_by_user_id is not null) as eligible_story_rows, (select count(*) from int_asana__task_first_modifier) as first_modifier_rows",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "note",
+      "target": "int_asana__task_comments",
+      "text": "This is a project-built dbt model that aggregates comments from int_asana__task_story by target task. It has no rows when that upstream model has no comment-bearing events; the current story model is empty because its creator-to-user inner join matches none of the source stories.",
+      "sql": "select (select count(*) from int_asana__task_story) as upstream_story_rows, (select count(*) from int_asana__task_story where comment_content is not null) as comment_rows, (select count(*) from int_asana__task_comments) as comment_aggregate_rows",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "note",
+      "target": "int_asana__task_story",
+      "text": "This model is built from source stories, but its inner join to users on creator ID removes any story whose creator does not resolve; action filtering may exclude further rows. Do not interpret an empty result as proof that no source events occurred.",
+      "sql": "select count(*) as source_story_rows, count(u.user_id) as stories_with_matching_creator, (select count(*) from int_asana__task_story) as retained_story_rows from main_stg_asana.stg_asana__story s left join main_stg_asana.stg_asana__user u on s.created_by_user_id = u.user_id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "note",
+      "target": "model",
+      "text": "task_data.id is the task entity key. task_id columns in link tables and task-level derived aggregates are references/copies of that identifier, not separate task entities; matching column names/types alone do not guarantee matching values. These IDs are VARCHAR, but the current task-tag relation references a different ID than the task_data entity row, so validate actual value coverage before joining.",
+      "sql": "select 'task_data.id' as source, id as task_id, typeof(id) as key_type from task_data union all select 'project_task_data.task_id', task_id, typeof(task_id) from project_task_data union all select 'task_section_data.task_id', task_id, typeof(task_id) from task_section_data union all select 'task_follower_data.task_id', task_id, typeof(task_id) from task_follower_data union all select 'task_tag_data.task_id', task_id, typeof(task_id) from task_tag_data union all select 'int_asana__task_tags.task_id', task_id, typeof(task_id) from int_asana__task_tags",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "note",
+      "target": "int_asana__task_projects",
+      "text": "This project-built aggregate requires a project-task link to match a project, a task section for the same task, and a section belonging to that project. Any failed inner join drops the combination; an empty result does not establish that tasks have no project assignments.",
+      "sql": "select (select count(*) from main_stg_asana.stg_asana__project_task) as project_task_links, (select count(*) from main_stg_asana.stg_asana__project_task pt join main_stg_asana.stg_asana__project p on p.project_id = pt.project_id) as links_matching_project, (select count(*) from int_asana__task_projects) as aggregate_rows",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "metric",
+      "target": "int_asana__task_comments.comment_count",
+      "text": "Comment rows counted by the task-level conversation aggregates; rows must have non-null comment_content in int_asana__task_story. This is additive across distinct tasks.",
+      "sql": "sum(number_of_comments)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "metric",
+      "target": "int_asana__task_tags.tag_link_count",
+      "text": "Task-tag links with a matching tag, counted across task aggregates; additive across distinct tasks.",
+      "sql": "sum(number_of_tags)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "metric",
+      "target": "int_asana__task_projects.project_section_count",
+      "text": "Matched task-project/task-section/project rows. A task with multiple sections in a project contributes multiple rows, so this is not necessarily a distinct-project count.",
+      "sql": "sum(number_of_projects)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "metric",
+      "target": "int_asana__task_followers.follower_count",
+      "text": "Task-follower links counted after each follower user ID matches a user; additive across distinct task rows.",
+      "sql": "sum(number_of_followers)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "int_asana__task_comments",
+      "text": "One row per task with at least one non-null comment in int_asana__task_story. conversation concatenates timestamp, author and comment text; number_of_comments counts comment rows. This count is additive across distinct task rows, not cumulative or a snapshot. No date coverage is exposed; this is a derived aggregate, not the task entity.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "int_asana__task_first_modifier",
+      "text": "One row per task with at least one story having a non-null creator ID; selects the earliest such story and creator as a proxy for task creator. This is a derived task-level attribute, not the task entity. No measures or date coverage.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "int_asana__task_followers",
+      "text": "One row per task with at least one follower whose user ID matches a user. followers concatenates matched user names; number_of_followers counts matched follower rows and is additive across distinct task rows, not cumulative or a snapshot. This is a derived aggregate, not the task entity; no date coverage.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "int_asana__task_story",
+      "text": "One row per retained story event (story_id), with task, timestamp, creator, optional comment and categorized action. An inner join to users by creator ID and action filtering mean raw stories may be omitted. created_at is event time; no retained events or date coverage are present. No additive measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "int_asana__task_projects",
+      "text": "One row per task with a matched project-task link, task section and section in the same project. Lists project/section labels and counts matched project-section rows; the count may count one project more than once when it has multiple task sections. It is additive across distinct task rows, not cumulative or a snapshot. No date coverage.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "key",
+      "target": "task_tag_data",
+      "text": "tag_id, task_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "key",
+      "target": "stg_asana__task_follower",
+      "text": "task_id, user_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "key",
+      "target": "stg_asana__task_follower_tmp",
+      "text": "task_id, user_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "key",
+      "target": "project_task_data",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "key",
+      "target": "task_follower_data",
+      "text": "task_id, user_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "key",
+      "target": "stg_asana__project_task",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "key",
+      "target": "stg_asana__task_section",
+      "text": "section_id, task_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "key",
+      "target": "stg_asana__project_task_tmp",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "key",
+      "target": "stg_asana__task_section_tmp",
+      "text": "section_id, task_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "key",
+      "target": "task_section_data",
+      "text": "section_id, task_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "describe",
+      "target": "stg_asana__project_tmp",
+      "text": "Temporary raw-shaped staging copy of project_data: one row per project id. This is an intermediate representation of the same project entities, not an independent project table.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "describe",
+      "target": "task_tag_data",
+      "text": "Raw task-tag association: one row per (tag_id, task_id) pair. A task may have multiple tags; tag_id alone is not the relationship grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "describe",
+      "target": "story_data",
+      "text": "Raw Asana story/event extract: one row per story, identified by id. created_at is the event timestamp, target_id identifies the target task, and created_by_id identifies the actor; this is an event history, not a daily snapshot table.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "describe",
+      "target": "stg_asana__project",
+      "text": "Normalized staging projection of the Asana project entity: one row per project_id. This renames and selects fields from the source project extract; it is a representation of the same projects, not an independent entity.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "describe",
+      "target": "task_follower_data",
+      "text": "Raw task-follower association: one row per (task_id, user_id) pair. Both identifiers can repeat across rows; task_id alone is only unique in this small extract and is not the relationship grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "describe",
+      "target": "task_section_data",
+      "text": "Raw task-section association: one row per (section_id, task_id) pair. A task may be associated with multiple sections, so section_id alone is not the relationship grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "describe",
+      "target": "task_data",
+      "text": "Raw Asana task entity extract: one row per task, identified by id. completed and the assignment/date fields describe the task state captured in this extract; counts should be task-level counts, not summed across task attributes.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "Raw Asana tag entity extract: one row per tag, identified by id. Tag attributes such as name and created_at belong to the tag entity; _fivetran_synced is ingestion metadata.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "project_data",
+      "text": "Raw Asana project entity extract: one row per project, identified by id. Project attributes and created/modified/due timestamps are project-level fields; _fivetran_synced records ingestion time, not project activity. This is the source-form table, not a duplicate staging projection.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "Raw Asana team entity extract: one row per team, identified by id. organization_id is a team attribute; _fivetran_synced is ingestion metadata.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "describe",
+      "target": "stg_asana__project_task",
+      "text": "Normalized staging projection of the project-task membership association: one row per (project_id, task_id) pair, not one row per project.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "describe",
+      "target": "project_task_data",
+      "text": "Raw Asana project-task membership association: one row per (project_id, task_id) pair. A project and a task can each occur in many association rows; project_id alone is not a key.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "describe",
+      "target": "stg_asana__project_task_tmp",
+      "text": "Temporary raw-shaped staging copy of the project-task source association: one row per (project_id, task_id) pair. This is not a separate relationship from project_task_data or stg_asana__project_task.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "describe",
+      "target": "section_data",
+      "text": "Raw Asana section entity extract: one row per section, identified by id. project_id is the owning-project reference; it is not guaranteed to resolve to a project row in this extract.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "describe",
+      "target": "stg_asana__section",
+      "text": "Normalized staging projection of the Asana section entity: one row per section_id, with its parent project_id. This represents the same sections as section_data rather than a second set of entities.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "describe",
+      "target": "user_data",
+      "text": "Raw Asana user entity extract: one row per user, identified by id. User name and email are descriptive attributes; _fivetran_synced is ingestion metadata.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "describe",
+      "target": "stg_asana__story",
+      "text": "Normalized staging projection of Asana story events: one row per story_id. created_at remains the event time; this is the same event population as story_data, not a daily snapshot.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "stg_asana__section_tmp",
+      "text": "Temporary raw-shaped staging copy of section_data: one row per section id. It is an intermediate representation of the same section entities, not an independent table of sections.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "stg_asana__story_tmp",
+      "text": "Temporary raw-shaped staging copy of story_data: one row per story id. This is an intermediate representation of the same story events, not an independent event population.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "stg_asana__task_follower",
+      "text": "Normalized staging projection of the task-follower association: one row per (task_id, user_id) pair. It is the same relationship data as task_follower_data, not one record per task.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "stg_asana__tag",
+      "text": "Normalized staging projection of the Asana tag entity: one row per tag_id. It represents the same tags as tag_data, not an independent tag population.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "describe",
+      "target": "stg_asana__tag_tmp",
+      "text": "Temporary raw-shaped staging copy of tag_data: one row per tag id. This is an intermediate representation of the same tag entities, not an independent tag population.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "stg_asana__task_follower_tmp",
+      "text": "Temporary raw-shaped staging copy of task_follower_data: one row per (task_id, user_id) pair, not an independent follower relationship.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "describe",
+      "target": "stg_asana__task_section_tmp",
+      "text": "Temporary raw-shaped staging copy of task_section_data: one row per (section_id, task_id) pair; it is not an independent relationship population.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "stg_asana__task_section",
+      "text": "Normalized staging projection of task-section membership: one row per (section_id, task_id) pair, not one row per section.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "key",
+      "target": "stg_asana__user_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "key",
+      "target": "stg_asana__user",
+      "text": "user_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "key",
+      "target": "stg_asana__team",
+      "text": "team_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "key",
+      "target": "stg_asana__team_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "key",
+      "target": "stg_asana__task_tag",
+      "text": "task_id, tag_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "key",
+      "target": "stg_asana__task_tag_tmp",
+      "text": "task_id, tag_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "key",
+      "target": "stg_asana__task_tmp",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "describe",
+      "target": "stg_asana__task_tmp",
+      "text": "Task entity extract, one row per task (`id`), with task attributes and dates such as created_at, completed_at, and due_on. These are attributes of the extracted task, not a daily task snapshot series; the table has no daily coverage.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "describe",
+      "target": "stg_asana__team_tmp",
+      "text": "Raw Fivetran landing copy of the team entity, one row per team (`id`), including ingestion/deletion metadata. stg_asana__team is the normalized semantic representation; `_fivetran_synced` is ingestion metadata, not a historical team snapshot series.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "describe",
+      "target": "stg_asana__user_tmp",
+      "text": "Raw Fivetran landing copy of the user entity, one row per user (`id`), including ingestion/deletion metadata. stg_asana__user is the normalized semantic representation; `_fivetran_synced` is ingestion metadata, not a historical user snapshot series.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "describe",
+      "target": "stg_asana__user",
+      "text": "Normalized user entity relation, one row per user (`user_id`), with email and user name. This is the semantic staging representation; stg_asana__user_tmp is the corresponding Fivetran landing copy. No effective-dated history or daily coverage is exposed.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "describe",
+      "target": "stg_asana__task_tag_tmp",
+      "text": "Raw Fivetran copy of task-tag associations, one row per (task_id, tag_id) pair, plus `_fivetran_synced` ingestion metadata. This is a landing copy, not the canonical relationship representation; sync timestamps are not an association history or date spine.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "describe",
+      "target": "stg_asana__team",
+      "text": "Normalized team entity relation, one row per team (`team_id`), with the team name. This is the semantic staging representation; stg_asana__team_tmp is the corresponding Fivetran landing copy. No effective-dated history or daily coverage is exposed.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "describe",
+      "target": "stg_asana__task_tag",
+      "text": "Task-tag association relation: one row per (task_id, tag_id) link. `task_id` alone can repeat as a task has multiple tags; tag_id alone is not the relationship grain. This normalized staging relation has no event date or daily coverage.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "note",
+      "target": "stg_asana__task_tag",
+      "text": "Use (task_id, tag_id) as the assignment grain. Joining task-grain rows to these links on task_id can fan out; aggregate task-level measures before the join or re-aggregate by task_id. In this extract one task has four tag links.",
+      "sql": "SELECT task_id, count(*) AS tag_links, count(DISTINCT tag_id) AS distinct_tags FROM main_stg_asana.stg_asana__task_tag GROUP BY task_id HAVING count(*) > 1",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "note",
+      "target": "stg_asana__user",
+      "text": "This is the normalized user entity representation; stg_asana__user_tmp is a landing copy, not an independent set of users. Observed IDs, email addresses, and names match one-to-one, with no value differences.",
+      "sql": "SELECT count(*) AS normalized_users, count(*) FILTER (WHERE b.id IS NOT NULL) AS matched_landing_rows, count(*) FILTER (WHERE a.email IS DISTINCT FROM b.email OR a.user_name IS DISTINCT FROM b.name) AS differing_attributes FROM main_stg_asana.stg_asana__user a LEFT JOIN main_stg_asana.stg_asana__user_tmp b ON a.user_id = b.id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "note",
+      "target": "stg_asana__task_tmp",
+      "text": "`parent_id` and `completed_by_id` are stored as INTEGER, while the corresponding task/user identifiers (`id`, `user_id`) are VARCHAR. Normalize these identifier representations before joining; the current row has null parent/completer values, so this data does not validate those relationships.",
+      "sql": "SELECT 'parent_id' AS field, 'INTEGER' AS stored_type, count(parent_id) AS populated_values FROM main_stg_asana.stg_asana__task_tmp UNION ALL SELECT 'completed_by_id', 'INTEGER', count(completed_by_id) FROM main_stg_asana.stg_asana__task_tmp UNION ALL SELECT 'task id', 'VARCHAR', count(id) FROM main_stg_asana.stg_asana__task_tmp UNION ALL SELECT 'user id', 'VARCHAR', count(user_id) FROM main_stg_asana.stg_asana__user",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 74,
+      "kind": "note",
+      "target": "stg_asana__task_tag_tmp",
+      "text": "This is a raw landing copy of the normalized task-tag association relation: observed (task_id, tag_id) pairs match stg_asana__task_tag exactly. Use the normalized relation for semantic analysis; `_fivetran_synced` is ingestion metadata, not another assignment or history row.",
+      "sql": "SELECT (SELECT count(*) FROM main_stg_asana.stg_asana__task_tag) AS normalized_rows, (SELECT count(*) FROM main_stg_asana.stg_asana__task_tag_tmp) AS landing_rows, (SELECT count(*) FROM main_stg_asana.stg_asana__task_tag a JOIN main_stg_asana.stg_asana__task_tag_tmp b USING (task_id, tag_id)) AS matching_pairs",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 75,
+      "kind": "note",
+      "target": "stg_asana__team",
+      "text": "This is the normalized team entity representation; stg_asana__team_tmp is a landing copy, not an independent set of teams. Observed IDs and names match one-to-one, with no value differences.",
+      "sql": "SELECT count(*) AS normalized_teams, count(*) FILTER (WHERE b.id IS NOT NULL) AS matched_landing_rows, count(*) FILTER (WHERE a.team_name IS DISTINCT FROM b.name) AS differing_names FROM main_stg_asana.stg_asana__team a LEFT JOIN main_stg_asana.stg_asana__team_tmp b ON a.team_id = b.id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 76,
+      "kind": "note",
+      "target": "stg_asana__task_tag",
+      "text": "The association's task_id values do not resolve to id in the one-row stg_asana__task_tmp extract. An inner join would discard these links; preserve them with an outer join or use a task extract with matching IDs, and do not read this sample as proof there are no task-tag assignments.",
+      "sql": "SELECT a.task_id FROM main_stg_asana.stg_asana__task_tag a LEFT JOIN main_stg_asana.stg_asana__task_tmp t ON a.task_id = t.id WHERE t.id IS NULL",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 77,
+      "kind": "note",
+      "target": "stg_asana__task_tmp",
+      "text": "The populated assignee_id in this extract does not resolve to stg_asana__user.user_id. An inner join would drop this task; preserve the task with a left join and treat the unmatched assignee as unresolved rather than as evidence that the task has no assignee.",
+      "sql": "SELECT t.id, t.assignee_id FROM main_stg_asana.stg_asana__task_tmp t LEFT JOIN main_stg_asana.stg_asana__user u ON t.assignee_id = u.user_id WHERE t.assignee_id IS NOT NULL AND u.user_id IS NULL",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 78,
+      "kind": "describe",
+      "target": "stg_asana__task_tmp",
+      "text": "Task entity extract, one row per task (`id`), with task attributes and dates such as created_at, completed_at, and due_on. These are attributes of the extracted task, not a daily task snapshot series; the table has no daily coverage.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 79,
+      "kind": "describe",
+      "target": "stg_asana__task_tag_tmp",
+      "text": "Raw Fivetran copy of task-tag associations, one row per (task_id, tag_id) pair, plus `_fivetran_synced` ingestion metadata. This is a landing copy, not the canonical relationship representation; sync timestamps are not an association history or date spine.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 80,
+      "kind": "describe",
+      "target": "stg_asana__team",
+      "text": "Normalized team entity relation, one row per team (`team_id`), with the team name. This is the semantic staging representation; stg_asana__team_tmp is the corresponding Fivetran landing copy. No effective-dated history or daily coverage is exposed.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    }
+  ],
+  "kept": 81,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 6,
+      "parts": 22,
+      "usd": 0.0535,
+      "stopped": "model call limit (24)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 25,
+      "parts": 35,
+      "usd": 0.0252,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 7,
+      "parts": 24,
+      "usd": 0.0441,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0089,
+      "stopped": null
+    }
+  ],
+  "usd": 0.1318,
+  "model_calls": 63,
+  "programs": true
+}

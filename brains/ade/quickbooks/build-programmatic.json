@@ -1,0 +1,879 @@
+{
+  "project": "quickbooks",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/quickbooks/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/quickbooks/programmatic.yaml",
+  "datasets": 42,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "quickbooks__ap_ar_enhanced",
+      "text": "transaction_type, transaction_id, source_relation",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "quickbooks__ap_ar_enhanced",
+      "text": "One row per bill or invoice transaction, keyed by transaction_type, transaction_id, and source_relation, with customer/vendor, department, estimate, and payment context. Amounts are transaction-level; payment values summarize linked payments in the current extract. Dates are transaction attributes, not a continuous daily series. Current sample has 5 bill/invoice rows.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "quickbooks__expenses_sales_enhanced",
+      "text": "Intended grain is one row per expense or sales transaction line, identified by transaction_source, transaction_type, transaction_id, transaction_line_id, and source_relation. The project model unions eligible expense and sales lines and enriches them with account and party details. This materialized sample is empty; it has no date coverage or observed measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.total_converted_amount",
+      "text": "Bill or invoice total after applying the available exchange rate.|sum|converted total,base currency amount",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.total_current_converted_payment",
+      "text": "Sum of linked payment-line amounts after applying available exchange rates.|sum|converted payments,paid amount in base currency",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.due_date",
+      "text": "Due date for the bill or invoice; sparse transaction date, not a daily reporting calendar.|none|payment due date",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.transaction_type",
+      "text": "Transaction family, bill or invoice; part of the transaction identity.|none|type,transaction category",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.total_current_payment",
+      "text": "Sum of linked payment-line amounts for this bill or invoice in the source extract.|sum|payments to date,paid amount",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.customer_vendor_balance",
+      "text": "Current overall balance of the associated customer or vendor; repeated across that party's transactions, so do not sum across rows.|none|party balance,customer balance,vendor balance",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.transaction_id",
+      "text": "QuickBooks identifier for the bill or invoice; identify a record with transaction_type and source_relation as well.|count_distinct|transaction id,bill id,invoice id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.source_relation",
+      "text": "Source instance for unioned QuickBooks entities; part of transaction identity when multiple sources are combined.|none|source,company",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.current_balance",
+      "text": "Remaining amount due on this bill or invoice in the current source extract; a transaction-level outstanding balance, not a time series.|sum|open balance,amount due,outstanding balance",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.total_amount",
+      "text": "Original-currency total for one bill or invoice.|sum|transaction amount,bill total,invoice total",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.days_overdue",
+      "text": "Days overdue as calculated by the model for an unpaid balance; a per-transaction duration, not additive.|none|overdue days,days late",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.estimate_total_amount",
+      "text": "Original-currency total of the estimate associated with an invoice, when available.|none|estimate amount",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.estimate_total_converted_amount",
+      "text": "Associated estimate total after applying the available exchange rate.|none|converted estimate amount",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.is_overdue",
+      "text": "Model-derived flag indicating an outstanding balance is overdue under its due-date/payment-date logic.|none|overdue,past due",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.recent_payment_date",
+      "text": "Latest linked payment date for this bill or invoice; null when no linked payment date is available.|none|last payment date,most recent payment",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "field",
+      "target": "quickbooks__ap_ar_enhanced.initial_payment_date",
+      "text": "Earliest linked payment date for this bill or invoice; null when no linked payment date is available.|none|first payment date",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "field",
+      "target": "quickbooks__expenses_sales_enhanced.total_converted_amount",
+      "text": "Full converted transaction total repeated on the transaction's lines; not additive at line grain.|none|converted transaction total",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "field",
+      "target": "quickbooks__expenses_sales_enhanced.total_amount",
+      "text": "Full transaction total repeated on the transaction's lines; not additive at line grain.|none|transaction total",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "field",
+      "target": "quickbooks__expenses_sales_enhanced.item_unit_price",
+      "text": "Unit price recorded on a sales line; do not sum across lines.|none|unit price,price per item",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "field",
+      "target": "quickbooks__expenses_sales_enhanced.converted_amount",
+      "text": "Transaction-line amount after applying the available exchange rate; additive across eligible lines.|sum|converted line amount,base currency amount",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "field",
+      "target": "quickbooks__expenses_sales_enhanced.item_quantity",
+      "text": "Quantity recorded on a transaction line; additive when quantities are compatible.|sum|quantity,units sold",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "field",
+      "target": "quickbooks__expenses_sales_enhanced.transaction_date",
+      "text": "Date the expense or sale transaction occurred; sparse transaction-date coverage, not a complete calendar.|none|date,transaction day",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "field",
+      "target": "quickbooks__expenses_sales_enhanced.amount",
+      "text": "Transaction-line amount in its original currency; additive across eligible lines.|sum|line amount,expense amount,sales amount",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "field",
+      "target": "quickbooks__expenses_sales_enhanced.transaction_id",
+      "text": "QuickBooks transaction identifier; use with transaction_source, transaction_type, transaction_line_id, and source_relation for line identity.|count_distinct|transaction id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "metric",
+      "target": "quickbooks__ap_ar_enhanced.total_outstanding_balance",
+      "text": "Sum of the current remaining balances across bill and invoice transactions in the current source extract.",
+      "sql": "sum(current_balance)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "metric",
+      "target": "quickbooks__ap_ar_enhanced.total_payments_applied",
+      "text": "Sum of linked payment-line amounts attributed to bills and invoices in the current source extract.",
+      "sql": "sum(total_current_payment)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "note",
+      "target": "quickbooks__expenses_sales_enhanced",
+      "text": "This is a project-defined dbt model, not a missing table: its final SQL unions enabled expense and sales transaction-line inputs. Those inputs are filtered by inner joins to accounts classified as Expense or Income, respectively, so an empty result indicates no qualifying rows survived the enabled-source and account-classification filters; check those inputs and classifications before interpreting the empty output as no business activity.",
+      "sql": "SELECT 'quickbooks__expenses_sales_enhanced' AS model_name, COUNT(*) AS output_rows FROM main.quickbooks__expenses_sales_enhanced",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "key",
+      "target": "credit_memo_line_data",
+      "text": "credit_memo_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "key",
+      "target": "bill_payment_line_data",
+      "text": "bill_payment_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "key",
+      "target": "bill_linked_txn_data",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "key",
+      "target": "deposit_line_data",
+      "text": "deposit_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "key",
+      "target": "estimate_line_data",
+      "text": "estimate_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "key",
+      "target": "invoice_line_data",
+      "text": "invoice_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "key",
+      "target": "bundle_item_data",
+      "text": "bundle_id, item_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "key",
+      "target": "invoice_line_bundle_data",
+      "text": "invoice_id, index, invoice_line_index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "key",
+      "target": "journal_entry_line_data",
+      "text": "journal_entry_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "key",
+      "target": "bill_line_data",
+      "text": "bill_id, index",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "bundle_item_data",
+      "text": "One row per bundle-item membership pair (bundle_id, item_id), with the quantity of that item included in the bundle.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "deposit_data",
+      "text": "One row per deposit header (id), with transaction date, deposit account, currency, total amount, and cash-back fields.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "describe",
+      "target": "department_data",
+      "text": "One row per department/location entity (id), including its name, active status, and optional parent department.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "describe",
+      "target": "deposit_line_data",
+      "text": "One row per indexed deposit detail line, keyed by deposit_id and index; amount is the line-level amount and optional transaction IDs identify its source.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "describe",
+      "target": "address_data",
+      "text": "One row per address record (id), containing address and geospatial attributes; it is referenced by address ID fields on other entities.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "describe",
+      "target": "credit_memo_data",
+      "text": "One row per credit memo header (id), with customer, dates, header totals, and current credit/balance fields.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "describe",
+      "target": "credit_card_payment_txn_data",
+      "text": "One row per credit-card payment transaction (id), with transaction date, amount, bank account, and credit-card account.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "describe",
+      "target": "bill_data",
+      "text": "One row per bill header (id), with vendor, payable account, dates, amounts, and current outstanding balance. Header totals and balance are at bill grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "describe",
+      "target": "credit_memo_line_data",
+      "text": "One row per indexed detail line within a credit memo, keyed by credit_memo_id and index; amount is a line-level credit memo amount.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "bill_payment_line_data",
+      "text": "One row per indexed allocation line within a bill payment, keyed by bill_payment_id and index; amount is the allocated payment amount and bill_id identifies the bill when applicable.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "account_data",
+      "text": "One row per QuickBooks account entity (id); includes account classification, hierarchy, status, and current balance fields. Balance fields are account-level snapshots, not transaction flows.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "bill_line_data",
+      "text": "One row per indexed detail line within a bill, keyed by bill_id and index. Amount is a line-level bill amount; sum across line rows for line totals.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "bill_payment_data",
+      "text": "One row per bill-payment header (id), with payment date, vendor, payment account, currency, and header amount.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "describe",
+      "target": "customer_data",
+      "text": "One row per customer entity (id), including contact, hierarchy, account settings, and current balance fields. Balances are snapshots at the customer grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "bundle_data",
+      "text": "One row per item bundle entity (id), describing its status and displayed/purchase prices.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "describe",
+      "target": "bill_linked_txn_data",
+      "text": "One row per indexed transaction link recorded for a bill, keyed by bill_id and index; a row associates the bill with a linked bill-payment transaction.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "invoice_line_bundle_data",
+      "text": "One row per indexed component of an invoice line bundle, identified by invoice_id, index, and invoice_line_index; component amount, quantity, and price are at component grain.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "estimate_data",
+      "text": "One row per estimate header (id), with customer, transaction/due dates, status, and estimate totals.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "estimate_line_data",
+      "text": "One row per indexed detail line within an estimate, keyed by estimate_id and index; amount and quantity/pricing values are line-grain measures.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "invoice_line_data",
+      "text": "One row per indexed detail line within an invoice, keyed by invoice_id and index; amount and quantity/pricing values are line-level measures.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "item_data",
+      "text": "One row per item entity (id), with item type, status, prices, inventory settings, and account references. Quantity on hand is an inventory snapshot, not additive over time.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "journal_entry_data",
+      "text": "One row per journal-entry header (id), with transaction date, currency, and header totals.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "describe",
+      "target": "journal_entry_line_data",
+      "text": "One row per indexed posting line within a journal entry, keyed by journal_entry_id and index; amount and tax amount are line-level measures, with posting_type indicating debit or credit.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "describe",
+      "target": "invoice_linked_txn_data",
+      "text": "One row per indexed transaction relationship for an invoice; includes optional linked estimate, payment, and other transaction identifiers.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "describe",
+      "target": "invoice_data",
+      "text": "One row per invoice header (id), with customer, transaction and due dates, header total, and current open balance.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "key",
+      "target": "purchase_order_line_data",
+      "text": "purchase_order_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 66,
+      "kind": "key",
+      "target": "sales_receipt_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 67,
+      "kind": "key",
+      "target": "purchase_order_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 68,
+      "kind": "key",
+      "target": "refund_receipt_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 69,
+      "kind": "key",
+      "target": "purchase_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 70,
+      "kind": "key",
+      "target": "vendor_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 71,
+      "kind": "key",
+      "target": "purchase_order_linked_txn_data",
+      "text": "purchase_order_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 72,
+      "kind": "key",
+      "target": "purchase_line_data",
+      "text": "purchase_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 73,
+      "kind": "key",
+      "target": "refund_receipt_line_data",
+      "text": "refund_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 74,
+      "kind": "key",
+      "target": "sales_receipt_line_data",
+      "text": "sales_receipt_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 75,
+      "kind": "key",
+      "target": "payment_line_data",
+      "text": "payment_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 76,
+      "kind": "key",
+      "target": "payment_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 77,
+      "kind": "key",
+      "target": "vendor_credit_line_data",
+      "text": "vendor_credit_id, index",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 78,
+      "kind": "key",
+      "target": "vendor_credit_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 79,
+      "kind": "key",
+      "target": "transfer_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 80,
+      "kind": "describe",
+      "target": "purchase_order_linked_txn_data",
+      "text": "One row per purchase-order linked-transaction record (purchase_order_id, index), containing optional bill, purchase or vendor-credit references. This is a mapping/relationship table, not a monetary fact table. The present data does not establish purchase_order_id as matching purchase_order_data.id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 81,
+      "kind": "describe",
+      "target": "vendor_data",
+      "text": "One row per vendor entity (id), with display/company names, contact attributes, active/1099 flags, currency, and current balance. `balance` is a current-state snapshot, not a flow: do not sum it over time or after joins that duplicate vendors. No transaction-date coverage applies.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 82,
+      "kind": "describe",
+      "target": "purchase_line_data",
+      "text": "One row per purchase expense line (purchase_id, index), with line amount, description, account/item details and classifications. Amount is additive at line grain. The purchase transaction model signs both line amount and converted amount negative for credit purchases; do not also add header totals to line totals.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 83,
+      "kind": "describe",
+      "target": "vendor_credit_line_data",
+      "text": "One row per vendor credit line (vendor_credit_id, index), with amount, expense/item details and classifications. `amount` is additive at line grain; the transaction model emits a negative line amount and converted amount. Do not add line amounts and header total together.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 84,
+      "kind": "describe",
+      "target": "vendor_credit_data",
+      "text": "One row per vendor credit transaction header (id), with vendor, date, payable account and total. `total_amount` is header-level; do not aggregate after a line fanout. The vendor-credit transaction model derives signed total as negative total_amount and signs each line negative. Observed date coverage is 2020-06-30 only.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 85,
+      "kind": "describe",
+      "target": "sales_receipt_line_data",
+      "text": "One row per sales receipt line (sales_receipt_id, index), with line amount and sales-item/discount details. `amount` is additive at line grain; the transaction model reverses the sign for discount-account lines. Do not add header total to line amounts.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 86,
+      "kind": "describe",
+      "target": "purchase_order_line_data",
+      "text": "One row per purchase-order line (purchase_order_id, index), with amount, description and expense/item details. `amount` is additive at line grain. Header id matching is not established in the present extract; see the relationship caveat.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 87,
+      "kind": "describe",
+      "target": "refund_receipt_data",
+      "text": "One row per refund receipt transaction header (id), with customer, date, payment details and header total when populated. `total_amount` is a header-level value, not additive after a line join. Transaction dates and total amounts are unpopulated in this extract, so no date coverage can be inferred.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 88,
+      "kind": "describe",
+      "target": "sales_receipt_data",
+      "text": "One row per sales receipt header (id), with customer, transaction date, payment details and header total when populated. `total_amount` is a header-level transaction value and must not be summed across line joins. Transaction dates and totals are unpopulated in this extract.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 89,
+      "kind": "describe",
+      "target": "refund_receipt_line_data",
+      "text": "One row per refund receipt line (refund_id, index), with amount and sales-item/discount details. `amount` is additive at line grain; the refund receipt transaction model reports line amount and converted amount with a negative sign. Date comes from the header, whose transaction dates are null here.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 90,
+      "kind": "describe",
+      "target": "purchase_order_data",
+      "text": "One row per purchase order header (id), including vendor, status, transaction/due dates, and header total. `total_amount` is a header-level value, additive only across distinct orders; joins to lines or linked transactions can fan out. Observed transaction dates span 2019-10-02 to 2050-12-31; source rows are sparse and this is not a daily date spine.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 91,
+      "kind": "describe",
+      "target": "transfer_data",
+      "text": "One row per transfer transaction (id), with source and destination accounts, date and transferred amount. `amount` is additive across distinct transfers; the double-entry model emits a debit and credit row per transfer, so summing both ledger sides without accounting for transaction_type double-counts the transfer. Observed dates: 2020-07-23 through 2020-10-28; not daily-complete.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 92,
+      "kind": "describe",
+      "target": "payment_line_data",
+      "text": "One row per payment line (payment_id, index), with amount and optional references to the transaction being paid (invoice, deposit, etc.). `amount` is additive across distinct lines. It is not keyed by payment_id alone in the general line-item grain.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    }
+  ],
+  "kept": 93,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 2,
+      "parts": 30,
+      "usd": 0.0279,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 25,
+      "parts": 35,
+      "usd": 0.0235,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 15,
+      "parts": 28,
+      "usd": 0.0196,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0227,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0938,
+  "model_calls": 49,
+  "programs": true
+}

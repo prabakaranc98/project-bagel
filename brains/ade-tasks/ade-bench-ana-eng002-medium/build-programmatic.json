@@ -1,0 +1,526 @@
+{
+  "project": "analytics_engineering",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-ana-eng002-medium/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-ana-eng002-medium/programmatic.yaml",
+  "datasets": 46,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "obt_sales_overview",
+      "text": "order_id, quantity, unit_price",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "obt_sales_overview",
+      "text": "One row per sales order-detail line from fact_sales, enriched with customer, employee, and product descriptive attributes. The model retains the fact_sales grain; the validated composite key (order_id, quantity, unit_price) is a data-derived proxy because no source line identifier is projected. Rows can have product attributes null when product_id has no matching product dimension record.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "note",
+      "target": "obt_sales_overview",
+      "text": "The fact-to-dimension joins are not complete for every row: use LEFT JOIN semantics when attaching product or inventory details. Some sales have no matching dim_products row (product attributes stay null), and some have no inventory_id; an INNER JOIN drops those sales. The referenced dimension keys are unique, so these joins do not fan out when joined on their IDs.",
+      "sql": "SELECT 'product' AS relationship, COUNT(*) AS total_rows, COUNT(*) FILTER (WHERE p.product_id IS NOT NULL) AS matched_rows, COUNT(*) FILTER (WHERE p.product_id IS NULL) AS unmatched_rows FROM obt_sales_overview o LEFT JOIN dim_products p ON o.product_id=p.product_id UNION ALL SELECT 'inventory', COUNT(*), COUNT(*) FILTER (WHERE i.inventory_id IS NOT NULL), COUNT(*) FILTER (WHERE o.inventory_id IS NULL) FROM obt_sales_overview o LEFT JOIN fact_inventory i ON o.inventory_id=i.inventory_id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "note",
+      "target": "obt_sales_overview",
+      "text": "quantity is additive across sales lines. unit_price is a per-unit rate, not a standalone additive sales measure; this model does not compute an extended/net sales amount. Derive any revenue metric from validated line-level quantity and pricing/discount semantics rather than summing unit_price.",
+      "sql": "SELECT COUNT(*) AS line_rows, SUM(quantity) AS total_units, SUM(unit_price) AS sum_of_unit_prices, SUM(quantity * unit_price) AS undiscounted_extended_amount FROM obt_sales_overview",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "note",
+      "target": "obt_sales_overview.order_date",
+      "text": "order_date covers 2006-01-15 through 2006-06-23 but is sparse: only 23 distinct dates occur in that interval. Daily reporting that must include zero-activity days needs a calendar/date spine; missing dates are not represented as zero-valued rows.",
+      "sql": "SELECT MIN(order_date) AS first_order_date, MAX(order_date) AS last_order_date, COUNT(order_date) AS dated_rows, COUNT(DISTINCT order_date) AS active_dates, DATE_DIFF('day', MIN(order_date), MAX(order_date)) + 1 AS calendar_days_inclusive, (DATE_DIFF('day', MIN(order_date), MAX(order_date)) + 1) - COUNT(DISTINCT order_date) AS absent_calendar_dates FROM obt_sales_overview",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "stg_products",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "stg_purchase_order_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "stg_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "stg_employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "stg_orders_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "stg_purchase_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "key",
+      "target": "stg_privileges",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "key",
+      "target": "stg_suppliers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "key",
+      "target": "stg_orders_tax_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "key",
+      "target": "stg_order_details_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "key",
+      "target": "stg_inventory_transaction_types",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "key",
+      "target": "stg_invoices",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "key",
+      "target": "stg_shippers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "key",
+      "target": "stg_employees",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "stg_orders",
+      "text": "One row is one source order header, identified by id; order-level fees, taxes, and payment/status fields are order-level values, not additive across joined order-detail lines without deduplicating orders. order_date is the order's date; this is a sparse event table, not a daily calendar.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "stg_order_details",
+      "text": "One row is one order line, keyed by id. quantity is a line-level quantity (additive across distinct lines); unit_price is a per-unit rate and is not additive. Do not confuse this source line identifier with orders.id, the order-header key.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "stg_customer",
+      "text": "One row is one copied source customer record, not reliably one distinct customer: the source contains 30 rows but only 29 distinct full records, because one row is an exact duplicate. id is repeated for that duplicate, so there is no unique row key in this staging copy. dim_customer deduplicates by id; use that for one-row-per-customer analysis.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "key",
+      "target": "fact_sales",
+      "text": "order_id, product_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "key",
+      "target": "dim_customer",
+      "text": "customer_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "key",
+      "target": "dim_employees",
+      "text": "employee_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "key",
+      "target": "dim_products",
+      "text": "product_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "fact_inventory",
+      "text": "One row per inventory transaction (inventory_id). Rows represent transaction events, with transaction type, created date, product, quantity, and optional purchase/customer order references; quantity is a transaction amount, not an on-hand inventory snapshot.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "dim_customer",
+      "text": "One row per customer_id (customer entity). The model deduplicates source rows by customer_id; this is a customer dimension, not a customer-event history.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "fact_sales",
+      "text": "One row per order line, identified in this model by the observed composite key (order_id, product_id). Contains order-line product, quantity, unit price, discount/status and order/customer/employee/shipper references plus order/shipped/paid dates. It retains only rows with a matching order detail and deduplicates by a broader order/header/detail attribute set.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "describe",
+      "target": "dim_date",
+      "text": "One row per calendar date from 2014-01-01 through 2050-01-01 inclusive. id is the date formatted as YYYY-MM-DD; full_date is its DATE-typed equivalent. Calendar attributes are derived from that date; fiscal_year is currently calendar year and fiscal_qtr is calendar quarter.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "describe",
+      "target": "dim_employees",
+      "text": "One row per employee_id (employee entity). The model deduplicates source rows by employee_id; this is a current single-row employee dimension, not an employee history.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "describe",
+      "target": "dim_products",
+      "text": "One row per product_id (product entity), with supplier company and descriptive/product planning attributes. The model deduplicates by product_id after joining supplier details; it is not a product-event or inventory snapshot table.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "note",
+      "target": "fact_sales",
+      "text": "quantity is an additive order-line measure; unit_price is a per-unit amount and should not be summed as a revenue total, and discount is not additive. The model does not calculate extended sales, gross revenue, or net revenue, so such metrics require an explicit formula and discount interpretation. For daily reporting, order_date has activity on only 23 dates between 2006-01-15 and 2006-06-23; use a date spine to show zero-activity dates.",
+      "sql": "SELECT COUNT(*) AS lines, SUM(quantity) AS units, COUNT(DISTINCT order_date) AS active_dates, MIN(order_date) AS first_order_date, MAX(order_date) AS last_order_date, COUNT(*) FILTER (WHERE order_date IS NULL) AS null_order_dates FROM fact_sales",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "note",
+      "target": "fact_inventory.transaction_created_date",
+      "text": "Transaction dates are sparse: the fact has records on only six distinct dates from 2006-03-22 through 2006-04-25, not a daily series. Use a date spine for daily reporting, and note the available dim_date begins in 2014 so it does not cover this fact's dates.",
+      "sql": "SELECT COUNT(*) AS transactions, COUNT(DISTINCT transaction_created_date) AS active_dates, MIN(transaction_created_date) AS first_transaction_date, MAX(transaction_created_date) AS last_transaction_date FROM fact_inventory",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "note",
+      "target": "fact_sales.product_id",
+      "text": "The relationship to dim_products is only partial: some order-line product_ids have no matching product dimension row. A left join preserves all sales lines but leaves product attributes null; an inner join drops those lines, so do not treat this dimension join as complete.",
+      "sql": "SELECT COUNT(*) AS sales_lines, COUNT(*) FILTER (WHERE p.product_id IS NULL) AS lines_without_product_dimension, COUNT(DISTINCT f.product_id) FILTER (WHERE p.product_id IS NULL) AS unmatched_product_ids FROM fact_sales f LEFT JOIN dim_products p ON f.product_id = p.product_id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "note",
+      "target": "fact_inventory.quantity",
+      "text": "quantity is a transaction amount, not an on-hand stock snapshot or cumulative balance. It can be summed within transaction type as event volume; do not interpret its raw cross-type sum as inventory change because transaction types have different meanings (Purchased, Sold, On Hold, Waste) and the model does not apply signed movement logic.",
+      "sql": "SELECT t.type_name, COUNT(*) AS transaction_count, SUM(i.quantity) AS quantity_total, MIN(i.quantity) AS min_quantity, MAX(i.quantity) AS max_quantity FROM fact_inventory i JOIN inventory_transaction_types t ON i.transaction_type = t.id GROUP BY t.type_name ORDER BY t.type_name",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "note",
+      "target": "dim_date",
+      "text": "The calendar has uninterrupted daily coverage from 2014-01-01 through 2050-01-01, but it does not cover the 2006 sales or inventory dates. fact_sales.order_date / fact_inventory.transaction_created_date are DATE values; dim_date.full_date is the DATE join field, whereas dim_date.id is a YYYY-MM-DD VARCHAR and should not be joined to a DATE without an explicit cast. Joining the current facts to full_date yields no matches.",
+      "sql": "SELECT MIN(d.full_date) AS calendar_start, MAX(d.full_date) AS calendar_end, COUNT(*) AS calendar_rows, COUNT(DISTINCT d.full_date) AS distinct_calendar_dates, (SELECT COUNT(*) FROM fact_sales f LEFT JOIN dim_date x ON f.order_date = x.full_date WHERE x.full_date IS NULL) AS sales_dates_without_calendar_match, (SELECT COUNT(*) FROM fact_inventory i LEFT JOIN dim_date x ON i.transaction_created_date = x.full_date WHERE x.full_date IS NULL) AS inventory_dates_without_calendar_match FROM dim_date d",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "note",
+      "target": "fact_inventory.product_id",
+      "text": "The relationship to dim_products is only partial: some inventory transactions have product_ids with no matching product dimension row. A left join retains those transactions with null product attributes; an inner join would remove them.",
+      "sql": "SELECT COUNT(*) AS inventory_transactions, COUNT(*) FILTER (WHERE p.product_id IS NULL) AS transactions_without_product_dimension, COUNT(DISTINCT i.product_id) FILTER (WHERE p.product_id IS NULL) AS unmatched_product_ids FROM fact_inventory i LEFT JOIN dim_products p ON i.product_id = p.product_id",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "key",
+      "target": "employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "key",
+      "target": "employees",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "key",
+      "target": "orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "key",
+      "target": "orders_tax_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "key",
+      "target": "shippers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "key",
+      "target": "order_details_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "key",
+      "target": "orders_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "key",
+      "target": "sales_reports",
+      "text": "group_by",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "key",
+      "target": "products",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "key",
+      "target": "purchase_order_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "key",
+      "target": "privileges",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "key",
+      "target": "purchase_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "key",
+      "target": "invoices",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "key",
+      "target": "suppliers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "key",
+      "target": "inventory_transaction_types",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-3",
+      "refuted": ""
+    }
+  ],
+  "kept": 53,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 1,
+      "parts": 5,
+      "usd": 0.0129,
+      "stopped": null
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 19,
+      "parts": 17,
+      "usd": 0.0152,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 6,
+      "parts": 16,
+      "usd": 0.0133,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-3",
+      "datasets": 20,
+      "parts": 15,
+      "usd": 0.0139,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0129,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0682,
+  "model_calls": 57,
+  "programs": true
+}

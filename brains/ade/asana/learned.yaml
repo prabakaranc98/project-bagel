@@ -1,0 +1,456 @@
+# Learned from 3 ADE-bench learning tasks: 6 parts kept of 6; built on semantic_model.yaml. Alpha A17, stage 8.
+version: 0.3.0.dev0
+name: asana
+description: 'Discovered from the database and the project''s own files, with no model: 11 tables and views, 11
+  keys and 3 joins found by profiling.'
+datasets:
+- name: project_data
+  source: main.project_data
+  description: One current source record per Asana project, keyed by id. Project attributes and status fields describe
+    the latest extracted project state, not history; archived/public are snapshots. created_at, due_date, and modified_at
+    are timestamps, not additive measures. _fivetran_synced is extraction metadata. A table, 16 rows. id is unique
+    and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: archived
+    expression:
+      sql: '"archived"'
+    datatype: Boolean
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: owner_id
+    expression:
+      sql: '"owner_id"'
+    datatype: String
+  - name: public
+    expression:
+      sql: '"public"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: project_task_data
+  source: main.project_task_data
+  description: One row per project–task membership (composite key project_id, task_id); tasks can be in multiple
+    projects. This is a bridge, not a project-level summary. _fivetran_synced is extraction metadata. A table, 2
+    rows. project_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - project_id
+  - task_id
+  ai_context:
+    instructions: 'Treat this as a project–task bridge, not a project-user fact: a task can occur under multiple
+      projects, and one task may contribute multiple membership rows. When deriving project-level contributors,
+      resolve users through task assignments and aggregate at project_id; count distinct user IDs rather than task
+      or role rows.'
+- name: section_data
+  source: main.section_data
+  description: One source record per Asana section, keyed by id, with the parent project_id and section attributes.
+    Section rows are entities, not task memberships; created_at is a timestamp, not an additive measure. A table,
+    13 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: story_data
+  source: main.story_data
+  description: One Asana story/activity record per id. Stories represent events or comments, with target_id and
+    created_by_id references. created_at is event time; num_hearts and hearted describe the current story state
+    (snapshot), not additive event measures. A table, 3 rows. id is unique and never null, so it is taken as the
+    key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_id
+    expression:
+      sql: '"created_by_id"'
+    datatype: String
+  - name: hearted
+    expression:
+      sql: '"hearted"'
+    datatype: Integer
+  - name: num_hearts
+    expression:
+      sql: '"num_hearts"'
+    datatype: Integer
+  - name: source
+    expression:
+      sql: '"source"'
+    datatype: String
+  - name: target_id
+    expression:
+      sql: '"target_id"'
+    datatype: String
+  - name: text
+    expression:
+      sql: '"text"'
+    datatype: String
+  - name: type
+    expression:
+      sql: '"type"'
+    datatype: String
+  primary_key:
+  - id
+- name: tag_data
+  source: main.tag_data
+  description: One source record per Asana tag, keyed by id. Tag attributes apply to the tag entity; created_at
+    is a timestamp. This is not a task-tag bridge. A table, 17 rows. id is unique and never null, so it is taken
+    as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: message
+    expression:
+      sql: '"message"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: task_data
+  source: main.task_data
+  description: One source task record per id. completed, assignee_id, due/start values, and other task attributes
+    describe the extracted task state, not a historical state series; completed is a snapshot flag. Date/timestamp
+    columns are not additive measures. A table, 1 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: String
+  - name: completed
+    expression:
+      sql: '"completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+  - name: completed_by_id
+    expression:
+      sql: '"completed_by_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: due_on
+    expression:
+      sql: '"due_on"'
+    datatype: DateTime
+    description: Task due-date value. Current source type is TIMESTAMP; verify types before coalescing with other
+      task date columns. Task due-date value. In the current source table this is typed TIMESTAMP; do not assume
+      all task date fields share this type.
+  - name: due_at
+    expression:
+      sql: '"due_at"'
+    datatype: DateTime
+    description: Task due timestamp value. In the current source table this is typed TIMESTAMP and matches due_on;
+      inspect/cast types explicitly when coalescing with other task date fields.
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_id
+    expression:
+      sql: '"parent_id"'
+    datatype: Integer
+  - name: start_on
+    expression:
+      sql: '"start_on"'
+    datatype: Integer
+    description: Task start-date value. Current source type is INTEGER, unlike due_on and due_at (TIMESTAMP); explicitly
+      normalize types before combining date fields. Task start-date value. In the current source table this is typed
+      INTEGER, unlike due_on and due_at (TIMESTAMP); explicitly normalize types before combining date fields.
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: task_follower_data
+  source: main.task_follower_data
+  description: One row per task–follower user membership (composite key task_id, user_id); a task can have multiple
+    followers. Do not treat this bridge as one row per task. A table, 1 rows. task_id is unique and never null,
+    so it is taken as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+  - user_id
+- name: task_section_data
+  source: main.task_section_data
+  description: One row per task–section association (composite key task_id, section_id). Tasks and sections can
+    each participate in multiple associations; this is a many-to-many bridge. A table, 2 rows. section_id is unique
+    and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+  - section_id
+  ai_context:
+    instructions: Do not assume section_id in this bridge resolves to section_data.id; current bridge IDs do not
+      fully match the section dimension, so treat the relationship as partial until source scopes are reconciled.
+- name: task_tag_data
+  source: main.task_tag_data
+  description: One row per task–tag association (composite key task_id, tag_id). Tasks can have multiple tags; this
+    is a many-to-many bridge. A table, 4 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+  - tag_id
+- name: team_data
+  source: main.team_data
+  description: One current source record per Asana team, keyed by id, with team name and organization_id. This is
+    an entity dimension, not a team activity fact. A table, 25 rows. id is unique and never null, so it is taken
+    as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: organization_id
+    expression:
+      sql: '"organization_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: user_data
+  source: main.user_data
+  description: One current source record per Asana user, keyed by id, with name and email. These are user entity
+    records, not assignment or activity facts. A table, 20 rows. id is unique and never null, so it is taken as
+    the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+relationships:
+- name: project_task_data__task_id
+  from: project_task_data
+  to: task_follower_data
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: task_section_data__task_id
+  from: task_section_data
+  to: task_follower_data
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: task_tag_data__task_id
+  from: task_tag_data
+  to: task_follower_data
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: project_data__team_id__team_data
+  from: project_data
+  to: team_data
+  from_columns:
+  - team_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: task_tag_data__tag_id__tag_data
+  from: task_tag_data
+  to: tag_data
+  from_columns:
+  - tag_id
+  to_columns:
+  - id
+  cardinality: ManyToOne

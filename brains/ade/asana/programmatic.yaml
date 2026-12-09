@@ -1,0 +1,471 @@
+# Built by agents for asana: 24 parts kept of 24 proposed; 0 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: asana
+description: 'Discovered from the database and the project''s own files, with no model: 11 tables and views, 11
+  keys and 3 joins found by profiling.'
+datasets:
+- name: project_data
+  source: main.project_data
+  description: One row per Asana project entity. `id` is the project identifier; rows contain the current project
+    attributes, not project-task assignments. A table, 16 rows. id is unique and never null, so it is taken as the
+    key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: archived
+    expression:
+      sql: '"archived"'
+    datatype: Boolean
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: owner_id
+    expression:
+      sql: '"owner_id"'
+    datatype: String
+  - name: public
+    expression:
+      sql: '"public"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: project_task_data
+  source: main.project_task_data
+  description: One row per project–task association (composite key `project_id`, `task_id`); this is a bridge table,
+    not one row per project. A table, 2 rows. project_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  primary_key:
+  - project_id
+  - task_id
+- name: section_data
+  source: main.section_data
+  description: One row per Asana section entity; `id` identifies a section and `project_id` records its owning project.
+    A table, 13 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: story_data
+  source: main.story_data
+  description: One row per Asana story/event; `id` identifies the event, `target_id` identifies its target object,
+    and `created_at` is event time. A table, 3 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: created_by_id
+    expression:
+      sql: '"created_by_id"'
+    datatype: String
+  - name: hearted
+    expression:
+      sql: '"hearted"'
+    datatype: Integer
+  - name: num_hearts
+    expression:
+      sql: '"num_hearts"'
+    datatype: Integer
+  - name: source
+    expression:
+      sql: '"source"'
+    datatype: String
+  - name: target_id
+    expression:
+      sql: '"target_id"'
+    datatype: String
+  - name: text
+    expression:
+      sql: '"text"'
+    datatype: String
+  - name: type
+    expression:
+      sql: '"type"'
+    datatype: String
+  primary_key:
+  - id
+- name: tag_data
+  source: main.tag_data
+  description: One row per Asana tag entity; `id` identifies a tag, with descriptive attributes and its workspace.
+    A table, 17 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: message
+    expression:
+      sql: '"message"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: task_data
+  source: main.task_data
+  description: One row per Asana task entity; `id` identifies the task and columns describe its current state and
+    task dates. A table, 1 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: String
+  - name: completed
+    expression:
+      sql: '"completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: completed_by_id
+    expression:
+      sql: '"completed_by_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: due_on
+    expression:
+      sql: '"due_on"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: due_at
+    expression:
+      sql: '"due_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_id
+    expression:
+      sql: '"parent_id"'
+    datatype: Integer
+  - name: start_on
+    expression:
+      sql: '"start_on"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: task_follower_data
+  source: main.task_follower_data
+  description: One row per task–user follower association (composite key `task_id`, `user_id`); this is a bridge,
+    not a task-level summary. A table, 1 rows. task_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  primary_key:
+  - task_id
+  - user_id
+- name: task_section_data
+  source: main.task_section_data
+  description: One row per task–section association (composite key `task_id`, `section_id`); this is a bridge table.
+    A table, 2 rows. section_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  primary_key:
+  - task_id
+  - section_id
+- name: task_tag_data
+  source: main.task_tag_data
+  description: One row per task–tag association (composite key `task_id`, `tag_id`); this is a bridge table. A table,
+    4 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  primary_key:
+  - task_id
+  - tag_id
+- name: team_data
+  source: main.team_data
+  description: One row per Asana team entity; `id` identifies the team, and `organization_id` records its organization.
+    A table, 25 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: organization_id
+    expression:
+      sql: '"organization_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: user_data
+  source: main.user_data
+  description: One row per Asana user entity; `id` identifies the user, with name and email attributes. A table,
+    20 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+    dimension:
+      is_time: true
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+relationships:
+- name: project_task_data__task_id
+  from: project_task_data
+  to: task_follower_data
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: task_section_data__task_id
+  from: task_section_data
+  to: task_follower_data
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: task_tag_data__task_id
+  from: task_tag_data
+  to: task_follower_data
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: task_tag_data__tag_id__tag_data
+  from: task_tag_data
+  to: tag_data
+  from_columns:
+  - tag_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: project_data__team_id__team_data
+  from: project_data
+  to: team_data
+  from_columns:
+  - team_id
+  to_columns:
+  - id
+  cardinality: ManyToOne

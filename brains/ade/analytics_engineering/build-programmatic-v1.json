@@ -1,0 +1,298 @@
+{
+  "project": "analytics_engineering",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/analytics_engineering/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/analytics_engineering/programmatic.yaml",
+  "datasets": 20,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "purchase_order_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "order_details_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "privileges",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "employees",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "invoices",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "inventory_transaction_types",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "shippers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "orders_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "purchase_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "key",
+      "target": "orders_tax_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "key",
+      "target": "products",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "key",
+      "target": "suppliers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "key",
+      "target": "sales_reports",
+      "text": "group_by",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "join",
+      "target": "orders__status_id__orders_status",
+      "text": "orders|status_id|orders_status|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "join",
+      "target": "purchase_order_details__product_id__products",
+      "text": "purchase_order_details|product_id|products|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "join",
+      "target": "invoices__order_id__orders",
+      "text": "invoices|order_id|orders|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "join",
+      "target": "employee_privileges__privilege_id__privileges",
+      "text": "employee_privileges|privilege_id|privileges|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "join",
+      "target": "order_details__product_id__products",
+      "text": "order_details|product_id|products|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "join",
+      "target": "inventory_transactions__product_id__products",
+      "text": "inventory_transactions|product_id|products|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "join",
+      "target": "order_details__status_id__order_details_status",
+      "text": "order_details|status_id|order_details_status|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "join",
+      "target": "inventory_transactions__transaction_type__inventory_transaction_types",
+      "text": "inventory_transactions|transaction_type|inventory_transaction_types|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "join",
+      "target": "employee_privileges__employee_id__employees",
+      "text": "employee_privileges|employee_id|employees|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "join",
+      "target": "order_details__order_id__orders",
+      "text": "order_details|order_id|orders|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "join",
+      "target": "orders__tax_status_id__orders_tax_status",
+      "text": "orders|tax_status_id|orders_tax_status|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "No order in this dataset has a tax_status_id, so this asserted join produces no relationships at all; the lookup contains IDs 0 and 1, but the source FK is null in all 48 orders. (query: SELECT o.id AS order_id, o.tax_status_id, s.id AS matched_tax_status_id FROM orders o LEFT JOIN orders_tax_status s ON o.tax_status_id = s.id ORDER BY o.id; 48 rows)"
+    },
+    {
+      "id": 26,
+      "kind": "join",
+      "target": "purchase_orders__supplier_id__suppliers",
+      "text": "purchase_orders|supplier_id|suppliers|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "join",
+      "target": "purchase_orders__status_id__purchase_order_status",
+      "text": "purchase_orders|status_id|purchase_order_status|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "join",
+      "target": "orders__employee_id__employees",
+      "text": "orders|employee_id|employees|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "join",
+      "target": "purchase_order_details__purchase_order_id__purchase_orders",
+      "text": "purchase_order_details|purchase_order_id|purchase_orders|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 29,
+  "refuted": 1,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 20,
+      "parts": 30,
+      "usd": 0.0114,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 1,
+      "usd": 0.0087,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0201,
+  "model_calls": 23,
+  "programs": true
+}

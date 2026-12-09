@@ -1,0 +1,636 @@
+{
+  "project": "analytics_engineering",
+  "documented": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-ana-eng007/documented.yaml",
+  "built": "/private/tmp/claude-501/s/325247098327/scratchpad/bh-frozen-7/brains/ade-tasks/ade-bench-ana-eng007/programmatic.yaml",
+  "datasets": 45,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "stg_purchase_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "stg_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "stg_suppliers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "stg_orders_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "stg_orders_tax_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "stg_employees",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "stg_privileges",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "stg_invoices",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "stg_employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "stg_shippers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "stg_order_details_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "key",
+      "target": "stg_purchase_order_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "key",
+      "target": "stg_inventory_transaction_types",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "key",
+      "target": "stg_products",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "key",
+      "target": "dim_customer",
+      "text": "customer_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "key",
+      "target": "dim_employees",
+      "text": "employee_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "key",
+      "target": "dim_products",
+      "text": "product_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "key",
+      "target": "fact_sales",
+      "text": "order_id, product_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "dim_customer",
+      "text": "One row per customer_id (one customer entity); duplicate source IDs are reduced to one row by row_number, so this is a customer dimension rather than a historical-version table.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "fact_inventory",
+      "text": "One row per inventory transaction (inventory_id), representing a dated inventory movement/event, not an on-hand inventory balance snapshot.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "dim_date",
+      "text": "One row per calendar date, keyed by the ISO-formatted date string id (also available as full_date). This is a generated date dimension, not a record of observed business events.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "fact_sales",
+      "text": "One row per sales order line, identified in this model by the order_id and product_id combination. It carries order-level context repeated across lines and line-level quantity/price/discount data.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "dim_products",
+      "text": "One row per product_id (one product entity); supplier company is joined as descriptive product context and duplicate product IDs are reduced to one row, not tracked as product history.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "dim_employees",
+      "text": "One row per employee_id (one employee entity); duplicate source IDs are reduced to one row, with no employee history/versioning.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "note",
+      "target": "fact_inventory.quantity",
+      "text": "Quantity is recorded on inventory transaction rows (a movement/event), not as a cumulative balance or periodic on-hand snapshot. It is additive across selected transactions when the relevant transaction types and date scope are preserved; a stock balance requires movement logic rather than interpreting an individual row as current stock.",
+      "sql": "SELECT transaction_type, count(*) AS transactions, sum(quantity) AS transaction_quantity, min(transaction_created_date) AS first_transaction_date, max(transaction_created_date) AS last_transaction_date FROM fact_inventory GROUP BY transaction_type ORDER BY transaction_type",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "note",
+      "target": "dim_date.fiscal_qtr",
+      "text": "This field is computed as ((month - 1) / 3 + 1) without flooring, so it is a fractional quarter position (for example 4.6667 in December), not a conventional integer quarter number. Use month or derive the intended quarter explicitly for quarter grouping.",
+      "sql": "SELECT month, fiscal_qtr FROM dim_date WHERE month IN (1,3,4,6,7,9,10,12) ORDER BY month LIMIT 8",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "note",
+      "target": "fact_sales.unit_price",
+      "text": "Unit price is a per-unit rate, not additive. Do not sum it across sales lines; for a weighted realized price use an appropriate quantity-weighted calculation, with the row-level quantity and any applicable discount treatment made explicit.",
+      "sql": "SELECT count(*) AS lines, count(DISTINCT unit_price) AS distinct_unit_prices, min(unit_price) AS min_unit_price, max(unit_price) AS max_unit_price, sum(quantity) AS units FROM fact_sales",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "note",
+      "target": "dim_date",
+      "text": "The calendar is gap-free at daily grain from 2014-01-01 through 2050-01-01 inclusive, but does not span the historical fact dates in this project. Do not assume every fact date joins to this dimension; extend or otherwise handle the calendar when reporting those periods.",
+      "sql": "SELECT min(full_date) AS first_day, max(full_date) AS last_day, count(*) AS rows, count(DISTINCT full_date) AS distinct_days, count(*) - date_diff('day', min(full_date), max(full_date)) - 1 AS missing_days, (SELECT count(*) FROM fact_sales WHERE order_date NOT BETWEEN (SELECT min(full_date) FROM dim_date) AND (SELECT max(full_date) FROM dim_date)) AS sales_dates_outside, (SELECT count(*) FROM fact_inventory WHERE transaction_created_date NOT BETWEEN (SELECT min(full_date) FROM dim_date) AND (SELECT max(full_date) FROM dim_date)) AS inventory_dates_outside FROM dim_date",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "note",
+      "target": "dim_date.year_day",
+      "text": "Despite its name, this field is extracted with DAY from the date and therefore represents day-of-month (1\u201331), not ordinal day-of-year.",
+      "sql": "SELECT full_date, year_day, extract(doy FROM full_date) AS actual_day_of_year FROM dim_date WHERE full_date IN (DATE '2014-01-01', DATE '2014-12-31') ORDER BY full_date",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "note",
+      "target": "fact_sales.quantity",
+      "text": "Quantity is a line-level additive measure: sum it across distinct sales lines or groups to total units. The fact is one row per order/product line, so do not first aggregate repeated order-level context as if it were line-level.",
+      "sql": "SELECT count(*) AS lines, sum(quantity) AS units, count(DISTINCT (order_id, product_id)) AS order_product_pairs FROM fact_sales",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "note",
+      "target": "fact_inventory.product_id",
+      "text": "This field is INTEGER while dim_products.product_id is VARCHAR, and a string cast does not match every inventory transaction. Product enrichment through dim_products is partial; preserve unmatched transactions and validate identifier normalization instead of assuming a complete join.",
+      "sql": "SELECT typeof(i.product_id) AS fact_type, typeof(d.product_id) AS dimension_type, count(*) AS inventory_rows, count(d.product_id) AS matched_rows, count(*)-count(d.product_id) AS unmatched_rows FROM fact_inventory i LEFT JOIN dim_products d ON CAST(i.product_id AS VARCHAR)=d.product_id GROUP BY 1,2",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "note",
+      "target": "fact_sales.product_id",
+      "text": "This foreign-key-like field is INTEGER while dim_products.product_id is VARCHAR, and casting to VARCHAR still matches only a subset of sales rows. Do not assume an inner join to dim_products is complete; unmatched lines must be retained or explicitly handled, and normalize/check IDs before using this relationship.",
+      "sql": "SELECT typeof(s.product_id) AS fact_type, typeof(d.product_id) AS dimension_type, count(*) AS sales_lines, count(d.product_id) AS matched_lines, count(*)-count(d.product_id) AS unmatched_lines FROM fact_sales s LEFT JOIN dim_products d ON CAST(s.product_id AS VARCHAR)=d.product_id GROUP BY 1,2",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "key",
+      "target": "employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "key",
+      "target": "invoices",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "key",
+      "target": "orders_tax_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "key",
+      "target": "employees",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "key",
+      "target": "order_details_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "key",
+      "target": "purchase_orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "key",
+      "target": "orders",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "key",
+      "target": "inventory_transaction_types",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "key",
+      "target": "suppliers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "key",
+      "target": "sales_reports",
+      "text": "group_by",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "key",
+      "target": "privileges",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "key",
+      "target": "purchase_order_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "key",
+      "target": "orders_status",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "key",
+      "target": "shippers",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "describe",
+      "target": "inventory_transactions",
+      "text": "Inventory event ledger at one row per transaction id. Each row records transaction type, product, timestamp, quantity and optional purchase/customer-order association.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "describe",
+      "target": "order_details",
+      "text": "Sales order lines at one row per detail id, with product, quantity, price, discount and fulfillment status. Multiple rows can belong to an order; quantity is a line-level measure.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "describe",
+      "target": "inventory_transaction_types",
+      "text": "Reference table of inventory transaction categories, one row per transaction type keyed by id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "purchase_orders",
+      "text": "Purchase order headers at one row per purchase_order id. Supplier, creation/submission, payment and status fields are header-level; purchase_order_details contains the lines.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "customer",
+      "text": "Source customer master data; each row is a customer record, but the source contains an exact duplicate for id=1, so it is not one unique row per customer id and has no safe row key. dim_customer deduplicates ids to one current customer row.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "invoices",
+      "text": "Invoice header table, one row per invoice id; order_id associates the invoice with an order. Invoice amounts are header-level, not order-detail measures.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "employee_privileges",
+      "text": "Bridge table at one row per employee\u2013privilege assignment. The two columns together identify the assignment; the observed single row does not make privilege_id alone a general key.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "describe",
+      "target": "orders",
+      "text": "Sales order headers at one row per order id. Customer, employee, shipping, payment and status attributes are order-level; an order can have multiple order_details rows.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "purchase_order_details",
+      "text": "Purchase order line table, one row per detail id with product, ordered quantity, unit cost and receipt/inventory fields. Many lines can belong to one purchase order.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "describe",
+      "target": "order_details_status",
+      "text": "Reference list of order-line fulfillment statuses, one row per status id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "describe",
+      "target": "orders_status",
+      "text": "Reference list of sales-order statuses, one row per status id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "describe",
+      "target": "products",
+      "text": "Product master source at one row per product id (stored as VARCHAR). supplier_ids is a semicolon-delimited multi-supplier field rather than a single supplier foreign key.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "privileges",
+      "text": "Reference list of employee privilege types, one row per privilege id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "orders_tax_status",
+      "text": "Reference list of sales-order tax statuses, one row per tax-status id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "employees",
+      "text": "Employee master table, one row per employee entity keyed by id; this is a source entity table, not a copy of the warehouse dim_employees.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "describe",
+      "target": "purchase_order_status",
+      "text": "Reference list of purchase-order statuses, one row per status id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 62,
+      "kind": "describe",
+      "target": "strings",
+      "text": "Lookup table of application string identifiers and their text values, one row per string_id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 63,
+      "kind": "describe",
+      "target": "shippers",
+      "text": "Shipping-company master table, one row per shipper id.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 64,
+      "kind": "describe",
+      "target": "sales_reports",
+      "text": "Sales report configuration metadata, one row per group_by report definition; it describes report labels and filter SQL, not sales transactions.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    },
+    {
+      "id": 65,
+      "kind": "describe",
+      "target": "suppliers",
+      "text": "Supplier master table, one row per supplier id; supplier details are attributes of the supplier entity.",
+      "sql": "",
+      "by": "proposer-2",
+      "refuted": ""
+    }
+  ],
+  "kept": 66,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 19,
+      "parts": 14,
+      "usd": 0.0144,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 6,
+      "parts": 18,
+      "usd": 0.0168,
+      "stopped": null
+    },
+    {
+      "who": "proposer-2",
+      "datasets": 20,
+      "parts": 34,
+      "usd": 0.0133,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0062,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0506,
+  "model_calls": 36,
+  "programs": true
+}

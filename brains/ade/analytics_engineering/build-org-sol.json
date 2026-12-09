@@ -1,0 +1,593 @@
+{
+  "project": "analytics_engineering",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/analytics_engineering/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/analytics_engineering/org-sol.yaml",
+  "datasets": 47,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "stg_employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "fact_sales",
+      "text": "order_id, product_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": "The pair is unique in the current extract, but is not a key guaranteed by the dbt model. This read-only regression test adds one distinct line for an existing order/product using another actual purchase order for that product. The model's exact join and deduplication partition retain both lines, yie (query: WITH extra_line AS (SELECT s.* REPLACE ((SELECT max(id) + 1 FROM stg_order_details) AS id, p.purchase_order_id AS purchase_order_id, NULL::INTEGER AS inventory_id) FROM stg_order_details s JOIN purchase_order_details p ON p.product_id = s.product_id AND p.purchase_order_id = 90 WHERE s.id = 27 LIMIT; 1 rows)"
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "stg_orders",
+      "text": "One row per sales order header, keyed by the copied orders.id. Shipping fee and taxes are header-level amounts; do not sum them after joining to lines unless first restoring header grain. tax_rate is not additive. Order, shipping, and payment timestamps are source text.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "stg_order_details",
+      "text": "One row per sales order detail, identified by order_details.id as copied here. order_id repeats; status_id refers to the detail status lookup, not the header status. Quantity is additive at line grain; unit_price and discount are not additive.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "stg_employees",
+      "text": "One row per employee, copied from employees; id is the employee entity ID and becomes dim_employees.employee_id.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "stg_orders_status",
+      "text": "One row per sales order header status code, copied from orders_status; id is used by stg_orders.status_id, not by order line status.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "stg_employee_privileges",
+      "text": "One row per employee\u2013privilege assignment copied from employee_privileges. The assignment key is (employee_id, privilege_id); the current single row does not make privilege_id alone an assignment key.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "describe",
+      "target": "stg_customer",
+      "text": "One row per incoming customer source record, not necessarily one per customer. Pass-through of customer, including exact duplicate rows; no reliable row key is exposed. id identifies the customer entity, not the staging row. Use dim_customer for a keyed customer lookup.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "stg_inventory_transaction_types",
+      "text": "One row per inventory transaction type code, copied from inventory_transaction_types. id is the code used in inventory transaction_type, not a transaction ID.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "describe",
+      "target": "stg_orders_tax_status",
+      "text": "One row per sales order tax status code, copied from orders_tax_status. id belongs to the tax-status domain; the corresponding stg_orders.tax_status_id is currently unpopulated.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "describe",
+      "target": "stg_shippers",
+      "text": "One row per shipper, copied from shippers. id identifies the shipping carrier; shipper references on sales orders may be null.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "stg_invoices",
+      "text": "One row per invoice, keyed by invoices.id as copied here, not by order_id. Tax and shipping are invoice-level charges; amount_due is the invoice's due amount, not a payment. Joining through order_id to order lines can repeat invoice values.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "describe",
+      "target": "stg_purchase_orders",
+      "text": "One row per purchase order header, keyed by purchase_orders.id as copied here. Supplier and employee references are roles on the header. Shipping fee, tax, and payment amount are header amounts; summing them after a join to multiple lines overcounts them.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "stg_inventory_transactions",
+      "text": "One row per source inventory transaction. id is copied from inventory_transactions.id and becomes fact_inventory.inventory_id. Quantity is an unsigned movement magnitude in the observed data, not stock on hand; interpret it by transaction_type. Created and modified timestamps are retained as text.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "stg_privileges",
+      "text": "One row per privilege definition copied from privileges. id identifies the privilege, not the employee\u2013privilege assignment.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "stg_purchase_order_details",
+      "text": "One row per purchase order line, keyed by purchase_order_details.id as copied here. purchase_order_id identifies the header and can repeat. Quantity is additive at line grain; unit_cost is a per-unit amount and must not be summed. date_received is source text.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "stg_purchase_order_status",
+      "text": "One row per purchase order header status code, copied from purchase_order_status. id belongs to the purchase order status domain, not either sales status domain.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "stg_order_details_status",
+      "text": "One row per sales order line status code, copied from order_details_status. id identifies a detail status used by stg_order_details.status_id, not an order header status.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "stg_strings",
+      "text": "One row per source string lookup entry, copied from strings and identified by string_id; string_data contains its text.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "stg_suppliers",
+      "text": "One row per supplier, copied from suppliers. id is the supplier entity ID and has the same integer domain as stg_products.supplier_id after casting.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "fact_sales",
+      "text": "One row per retained order detail group; unmatched headers are dropped. The SQL keeps one row per (customer_id, employee_id, order_id, product_id, shipper_id, purchase_order_id, order_date), without a tie-breaker within that group. (order_id, product_id) is unique in current data, not guaranteed if a product occurs with multiple purchase orders. order_date is DATE.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "dim_products",
+      "text": "One row per retained product_id, copied from stg_products.id and enriched with supplier company. The single-supplier staging filter limits coverage. Costs and prices are catalog values; reorder and target levels and minimum order quantity are product settings, not transaction measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "describe",
+      "target": "dim_employees",
+      "text": "One row per employee_id, renamed from stg_employees.id. The model keeps one row per ID; this is an employee lookup, not a history of employee changes.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "describe",
+      "target": "stg_products",
+      "text": "One row per retained source product, keyed by copied products.id. Semicolon-separated and null supplier lists are excluded; retained supplier_ids are cast from text to integer supplier_id. Standard cost and list price are per-unit amounts; reorder level, target level, and minimum reorder quantity are product settings, not additive measures.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "describe",
+      "target": "obt_sales_overview",
+      "text": "One row per retained fact_sales detail group, with customer, employee, and product attributes attached by left joins. No stable key is exposed: product_id comes from dim_products and is null on unmatched lines. Project the original fact product ID or a stable detail ID before declaring a key. Catalog prices and settings repeat across sales rows.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "describe",
+      "target": "dim_date",
+      "text": "One row per calendar day, inclusive 2014-01-01 through 2050-01-01 with no gaps. id is YYYY-MM-DD text; full_date is DATE. This range does not cover the 2006 facts. year_day is day of month, and fiscal_qtr is a fractional month-derived value, not an integer quarter.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "describe",
+      "target": "fact_inventory",
+      "text": "One row per inventory transaction, keyed by inventory_id renamed from stg_inventory_transactions.id and copied into obt_product_inventory. Created date is parsed to DATE; modified timestamp stays text. Quantity is movement magnitude, not a snapshot or running stock balance; use transaction type to distinguish movements.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "describe",
+      "target": "obt_product_inventory",
+      "text": "One row per fact_inventory transaction, with its inventory_id copied unchanged. Left-joined product attributes may be missing; ipd preserves the original transaction product ID. Product prices, costs and policy levels repeat across transactions and must not be summed. Quantity is movement magnitude, not stock on hand.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "describe",
+      "target": "dim_customer",
+      "text": "One row per customer_id, renamed from stg_customer.id. The model keeps one row per ID with no tie-breaker beyond the ID itself; this is a deduplicated lookup, not customer history.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "metric",
+      "target": "fact_inventory.inventory_transaction_units",
+      "text": "Sum of recorded quantity across selected inventory transaction rows. Group or filter by transaction type to distinguish movements; this is gross recorded volume, not a signed stock change or a balance.",
+      "sql": "sum(quantity)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 30,
+      "kind": "note",
+      "target": "dim_products",
+      "text": "This is a partial product lookup: staging excludes products whose source supplier_ids contains a semicolon (and excludes NULL). Use a left join from transaction facts, preserve the original fact product ID, and retain unmatched rows in overall totals. Grouping on the denormalized product_id alone merges unmatched products into NULL.",
+      "sql": "WITH tx AS (SELECT 'sales' AS fact, product_id FROM fact_sales UNION ALL SELECT 'inventory',product_id FROM fact_inventory) SELECT fact, tx.product_id, p.supplier_ids, count(*) AS unmatched_rows FROM tx JOIN products p ON p.id=tx.product_id LEFT JOIN dim_products d ON d.product_id=tx.product_id WHERE d.product_id IS NULL GROUP BY fact, tx.product_id,p.supplier_ids",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 31,
+      "kind": "field",
+      "target": "fact_inventory.quantity",
+      "text": "Recorded transaction quantity. Add within a transaction type to measure movement; adding across types gives gross recorded volume, not net movement or stock on hand.|sum|movement units,transaction quantity",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 32,
+      "kind": "join",
+      "target": "fact_inventory__transaction_type__stg_inventory_transaction_types",
+      "text": "fact_inventory|transaction_type|stg_inventory_transaction_types|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 33,
+      "kind": "note",
+      "target": "dim_date",
+      "text": "For gap-free daily reporting, generate or extend a date spine over the requested reporting range and left join facts on typed DATE. The existing calendar starts in 2014 and misses both historical fact ranges; its id is formatted text. The facts contain activity days rather than every day in their observed spans. Zero-fill only when absent activity should mean zero.",
+      "sql": "WITH days AS (SELECT 'sales' AS fact, order_date AS d FROM fact_sales UNION ALL SELECT 'inventory', transaction_created_date FROM fact_inventory) SELECT fact, min(d) AS first_day, max(d) AS last_day, count(DISTINCT d) AS observed_days, date_diff('day',min(d),max(d))+1-count(DISTINCT d) AS missing_days, count(c.id) AS matched_rows, (SELECT min(full_date) FROM dim_date) AS calendar_start FROM days LEFT JOIN dim_date c ON days.d=c.full_date GROUP BY fact",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 34,
+      "kind": "field",
+      "target": "fact_sales.quantity",
+      "text": "Units on the retained sales detail row. Add across retained detail rows; includes all retained line statuses by default and does not imply units shipped.|sum|ordered units,line quantity",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 35,
+      "kind": "key",
+      "target": "employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 36,
+      "kind": "note",
+      "target": "customer",
+      "text": "Raw grain is one loaded customer record, not one row per customer ID. Exact duplicate rows prevent even a full-row natural key. Use dim_customer.customer_id for a customer lookup or deduplicate before joining orders; a raw join on id can multiply orders.",
+      "sql": "select id, count(*) as raw_rows, count(distinct customer) as distinct_records from customer group by id having count(*) > 1",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 37,
+      "kind": "key",
+      "target": "sales_reports",
+      "text": "group_by",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 38,
+      "kind": "describe",
+      "target": "customer",
+      "text": "One loaded customer contact record per row, including exact duplicates. ID identifies the customer entity but not the raw row; use dim_customer for a keyed lookup. Not customer history. Source: {{ source('northwind', 'customer') }}.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 39,
+      "kind": "describe",
+      "target": "orders_tax_status",
+      "text": "One sales-order tax classification per id (0 Tax Exempt, 1 Taxable). This is a lookup domain distinct from order lifecycle status. No orders have tax_status_id populated in the current extract; do not infer exempt from null.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 40,
+      "kind": "describe",
+      "target": "suppliers",
+      "text": "One supplier contact record per suppliers.id, copied into purchase_orders.supplier_id. Products can refer to multiple supplier IDs in a text list, so the raw product-to-supplier relationship is not a scalar lookup.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 41,
+      "kind": "describe",
+      "target": "inventory_transaction_types",
+      "text": "One inventory movement type per id (Purchased, Sold, On Hold, Waste). This lookup owns the type-code domain copied into inventory_transactions.transaction_type; it is not the transaction identifier.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 42,
+      "kind": "describe",
+      "target": "shippers",
+      "text": "One carrier contact record per shippers.id, copied into orders.shipper_id where a carrier is assigned. A missing shipper on an order is not a carrier record.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 43,
+      "kind": "describe",
+      "target": "privileges",
+      "text": "One permission definition per privileges.id, copied into employee_privileges.privilege_id. The one observed permission is Purchase Approvals; the row grants nothing by itself without an employee assignment.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 44,
+      "kind": "describe",
+      "target": "purchase_order_details",
+      "text": "One purchase-order line per id, with the header identifier in purchase_order_id. Quantity is additive in comparable product units; unit_cost is non-additive per-unit cost. Posted_to_inventory is a 0/1 flag, not a quantity; inventory_id is an optional movement reference. Date_received is text (M/D/YYYY H:MM:SS); populated receipts span 2006-01-22 to 2006-04-17 with 6 active days and 80 gaps.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 45,
+      "kind": "describe",
+      "target": "employees",
+      "text": "One employee contact record per employees.id. This is the source employee identifier copied as dim_employees.employee_id and referenced by employee assignments, sales orders, and purchase-order employee roles. Not a dated employee history.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 46,
+      "kind": "describe",
+      "target": "order_details_status",
+      "text": "One sales-line status code per id, referenced by order_details.status_id. This code domain is separate from the sales-order and purchase-order status domains; zero means None, not a missing join key.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 47,
+      "kind": "describe",
+      "target": "orders_status",
+      "text": "One sales-order header status per id, referenced by orders.status_id. This owns the header-state codes (0 New, 1 Invoiced, 2 Shipped, 3 Closed), distinct from sales-line and purchase-order codes.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 48,
+      "kind": "describe",
+      "target": "purchase_order_status",
+      "text": "One purchase-order header state per id, referenced by purchase_orders.status_id (0 New, 1 Submitted, 2 Approved, 3 Closed). These codes are not interchangeable with sales-order status codes.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 49,
+      "kind": "describe",
+      "target": "employee_privileges",
+      "text": "One assignment of a privilege to an employee, keyed by (employee_id, privilege_id). The columns reference employees.id and privileges.id respectively; neither ID alone identifies an assignment even though this extract has only one row.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 50,
+      "kind": "describe",
+      "target": "strings",
+      "text": "One application string entry per string_id, with its display/message text in string_data. The ID is copied through stg_strings, not a key shared with other lookups.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 51,
+      "kind": "describe",
+      "target": "sales_reports",
+      "text": "One saved sales-report configuration per group_by selector. Display and title are labels, filter_row_source stores SQL text for filter choices, and default is a 0/1 selector flag. Not sales facts or aggregate sales results; group_by is a selector, not a foreign key.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 52,
+      "kind": "describe",
+      "target": "products",
+      "text": "One catalog product per id, copied to sales lines, purchase lines and movements. Product_code is not unique. Standard_cost and list_price are per-unit values; reorder_level, target_level and minimum_reorder_quantity are non-additive policy settings. Supplier_ids is text, not a scalar key: stg_products drops 5 semicolon-list products before casting to integer.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 53,
+      "kind": "field",
+      "target": "order_details.quantity",
+      "text": "Units on the sales line. Sum for comparable product units; this includes all line statuses, not just shipments.|sum|ordered units,line quantity",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 54,
+      "kind": "describe",
+      "target": "purchase_orders",
+      "text": "One purchase order header per id, copied to lines as purchase_order_id. Shipping_fee, taxes and payment_amount sum at header grain only; line joins repeat them. Supplier_id references suppliers; created_by, approved_by and submitted_by are employee roles. Creation_date is M/D/YYYY H:MM:SS text, 2006-01-22 to 2006-04-26 (5 active days, 90 gaps). Expected_date and payment_date are all null.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 55,
+      "kind": "describe",
+      "target": "inventory_transactions",
+      "text": "One inventory movement per id, copied as fact_inventory.inventory_id. Quantity is unsigned: sum within comparable units and movement types, not as net stock. Created and modified text timestamps each cover 2006-03-22 to 2006-04-25 (6 active days, 29 gaps); use a date spine. Both order reference columns are entirely null.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 56,
+      "kind": "join",
+      "target": "purchase_order_details__purchase_order_id__purchase_orders",
+      "text": "purchase_order_details|purchase_order_id|purchase_orders|id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 57,
+      "kind": "metric",
+      "target": "order_details.ordered_units",
+      "text": "Sum of ordered units on raw sales lines across all line statuses; interpret within comparable product units.",
+      "sql": "sum(quantity)",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 58,
+      "kind": "describe",
+      "target": "order_details",
+      "text": "One sales line per id; order_id copies the header ID and status_id uses the line status lookup. Quantity adds in comparable units; unit_price and discount do not sum. Inventory_id and purchase_order_id are optional references; date_allocated is all null. Derive order day from the parent header.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 59,
+      "kind": "describe",
+      "target": "invoices",
+      "text": "One invoice header per invoice id. Order_id references orders.id; its uniqueness here is not the invoice grain. Invoice_date is M/D/YYYY H:MM:SS text, 2006-03-22 to 2006-04-04 (4 active days, 10 gaps). Due_date is entirely null. Tax and shipping are additive invoice charges; amount_due is a recorded due amount, not line revenue. All three amounts are zero here.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 60,
+      "kind": "describe",
+      "target": "orders",
+      "text": "One sales order header per id, copied to lines and invoices as order_id. Shipping_fee and taxes sum at header grain, not after joining raw lines; tax_rate does not sum. Use dim_customer for customer_id. Shipper_id is optional; tax_status_id is all null. Order_date is M/D/YYYY H:MM:SS text, 2006-01-15 to 2006-06-23 (26 active days, 134 gaps); use a date spine.",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    },
+    {
+      "id": 61,
+      "kind": "join",
+      "target": "order_details__order_id__orders",
+      "text": "order_details|order_id|orders|id",
+      "sql": "",
+      "by": "proposer-1",
+      "refuted": ""
+    }
+  ],
+  "kept": 61,
+  "refuted": 1,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 27,
+      "parts": 35,
+      "usd": 0.3925,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "proposer-1",
+      "datasets": 20,
+      "parts": 27,
+      "usd": 0.2074,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 1,
+      "usd": 0.3987,
+      "stopped": "money limit ($0.39)"
+    }
+  ],
+  "usd": 0.9986,
+  "model_calls": 30,
+  "programs": true
+}

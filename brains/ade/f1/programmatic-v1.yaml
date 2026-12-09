@@ -1,0 +1,2099 @@
+# Built by agents for f1: 77 parts kept of 78 proposed; 1 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: f1
+description: 'Discovered from the database and the project''s own files, with no model: 45 tables and views, 22
+  keys and 38 joins found by profiling.'
+datasets:
+- name: circuits
+  source: main.circuits
+  description: One row per circuit in the circuit reference list, identified by circuitId; descriptive attributes
+    and coordinates/elevation, not event measures. A table, 77 rows. circuitId is unique and never null, so it is
+    taken as the key. A dbt source. In dbt SQL write {{ source('f1_dataset', 'circuits') }}, not the table's name.
+  fields:
+  - name: circuitId
+    expression:
+      sql: '"circuitId"'
+    datatype: Integer
+  - name: circuitRef
+    expression:
+      sql: '"circuitRef"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: location
+    expression:
+      sql: '"location"'
+    datatype: String
+  - name: country
+    expression:
+      sql: '"country"'
+    datatype: String
+  - name: lat
+    expression:
+      sql: '"lat"'
+    datatype: Float
+  - name: lng
+    expression:
+      sql: '"lng"'
+    datatype: Float
+  - name: alt
+    expression:
+      sql: '"alt"'
+    datatype: Integer
+  - name: url
+    expression:
+      sql: '"url"'
+    datatype: String
+  primary_key:
+  - circuitId
+- name: constructor_fastest_laps_by_season
+  source: main.constructor_fastest_laps_by_season
+  description: One row per constructor name and season with at least one fastest lap (result rank = 1); fastest_laps
+    counts matching result rows. Count measure is additive across constructor-season rows; absent combinations are
+    not represented. A view, 94 rows. Built from main.stg_f1_dataset__constructors, main.stg_f1_dataset__races,
+    main.stg_f1_dataset__results. A dbt model in models/stats, reading stg_f1_dataset__constructors, stg_f1_dataset__races,
+    stg_f1_dataset__results. In dbt SQL write {{ ref('constructor_fastest_laps_by_season') }}.
+  fields:
+  - name: constructor_name
+    expression:
+      sql: '"constructor_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: fastest_laps
+    expression:
+      sql: '"fastest_laps"'
+    datatype: Integer
+  primary_key:
+  - constructor_name
+  - season
+- name: constructor_podiums_by_season
+  source: main.constructor_podiums_by_season
+  description: One row per constructor name and season with at least one podium; podiums counts result rows whose
+    numeric finishing position is 1–3. This event count is additive across constructor-season rows; absent combinations
+    are not represented. A view, 480 rows. Built from main.stg_f1_dataset__constructors, main.stg_f1_dataset__races,
+    main.stg_f1_dataset__results. A dbt model in models/stats, reading stg_f1_dataset__constructors, stg_f1_dataset__races,
+    stg_f1_dataset__results. In dbt SQL write {{ ref('constructor_podiums_by_season') }}.
+  fields:
+  - name: constructor_name
+    expression:
+      sql: '"constructor_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: podiums
+    expression:
+      sql: '"podiums"'
+    datatype: Integer
+  primary_key:
+  - constructor_name
+  - season
+- name: constructor_points
+  source: main.constructor_points
+  description: A view, 920 rows. Built from main.stg_f1_dataset__constructor_standings, main.stg_f1_dataset__constructors,
+    main.stg_f1_dataset__races. A dbt model in models/stats, reading stg_f1_dataset__constructor_standings, stg_f1_dataset__constructors,
+    stg_f1_dataset__races. In dbt SQL write {{ ref('constructor_points') }}.
+  fields:
+  - name: constructor_name
+    expression:
+      sql: '"constructor_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: total_points
+    expression:
+      sql: '"total_points"'
+    datatype: Float
+  primary_key:
+  - constructor_name
+  - season
+- name: constructor_pole_positions_by_season
+  source: main.constructor_pole_positions_by_season
+  description: One row per constructor name and season with at least one pole; pole_positions counts result rows
+    whose grid value is 1. This event count is additive across constructor-season rows; absent combinations are
+    not represented. A view, 267 rows. Built from main.stg_f1_dataset__constructors, main.stg_f1_dataset__races,
+    main.stg_f1_dataset__results. A dbt model in models/stats, reading stg_f1_dataset__constructors, stg_f1_dataset__races,
+    stg_f1_dataset__results. In dbt SQL write {{ ref('constructor_pole_positions_by_season') }}.
+  fields:
+  - name: constructor_name
+    expression:
+      sql: '"constructor_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: pole_positions
+    expression:
+      sql: '"pole_positions"'
+    datatype: Integer
+  primary_key:
+  - constructor_name
+  - season
+- name: constructor_results
+  source: main.constructor_results
+  description: One row per constructor's recorded result for a race (constructorId × raceId). points is the points
+    credited for that constructor in that race and is additive across race records; status is a race result status,
+    not a cumulative state. A table, 12,545 rows. constructorResultsId is unique and never null, so it is taken
+    as the key. A dbt source. In dbt SQL write {{ source('f1_dataset', 'constructor_results') }}, not the table's
+    name.
+  fields:
+  - name: constructorResultsId
+    expression:
+      sql: '"constructorResultsId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: constructorId
+    expression:
+      sql: '"constructorId"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Float
+  - name: status
+    expression:
+      sql: '"status"'
+    datatype: String
+  primary_key:
+  - constructorResultsId
+- name: constructor_retirements_by_season
+  source: main.constructor_retirements_by_season
+  description: One row per constructor name and season with at least one retirement; retirements counts result rows
+    whose position_desc lowercases to 'retired'. This event count is additive across constructor-season rows; absent
+    combinations are not represented. A view, 996 rows. Built from main.stg_f1_dataset__constructors, main.stg_f1_dataset__races,
+    main.stg_f1_dataset__results. A dbt model in models/stats, reading stg_f1_dataset__constructors, stg_f1_dataset__races,
+    stg_f1_dataset__results. In dbt SQL write {{ ref('constructor_retirements_by_season') }}.
+  fields:
+  - name: constructor_name
+    expression:
+      sql: '"constructor_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: retirements
+    expression:
+      sql: '"retirements"'
+    datatype: Integer
+  primary_key:
+  - constructor_name
+  - season
+- name: constructor_standings
+  source: main.constructor_standings
+  description: One row per constructor after a race (constructorId × raceId), containing the championship standings
+    snapshot at that point. points and wins are cumulative-to-date snapshot measures, not additive across races;
+    use the latest race snapshot for season-end totals. A table, 13,311 rows. constructorStandingsId is unique and
+    never null, so it is taken as the key. A dbt source. In dbt SQL write {{ source('f1_dataset', 'constructor_standings')
+    }}, not the table's name.
+  fields:
+  - name: constructorStandingsId
+    expression:
+      sql: '"constructorStandingsId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: constructorId
+    expression:
+      sql: '"constructorId"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Float
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: positionText
+    expression:
+      sql: '"positionText"'
+    datatype: String
+  - name: wins
+    expression:
+      sql: '"wins"'
+    datatype: Integer
+  primary_key:
+  - constructorStandingsId
+- name: constructor_wins_by_season
+  source: main.constructor_wins_by_season
+  description: One row per constructor name and season with at least one win; wins counts result rows whose position
+    is 1. This event count is additive across constructor-season rows; absent combinations are not represented.
+    A view, 277 rows. Built from main.stg_f1_dataset__constructors, main.stg_f1_dataset__races, main.stg_f1_dataset__results.
+    A dbt model in models/stats, reading stg_f1_dataset__constructors, stg_f1_dataset__races, stg_f1_dataset__results.
+    In dbt SQL write {{ ref('constructor_wins_by_season') }}.
+  fields:
+  - name: constructor_name
+    expression:
+      sql: '"constructor_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: wins
+    expression:
+      sql: '"wins"'
+    datatype: Integer
+  primary_key:
+  - constructor_name
+  - season
+- name: constructors
+  source: main.constructors
+  description: One row per constructor/team entity, identified by constructorId; descriptive attributes, not event-level
+    measures. A table, 212 rows. constructorId is unique and never null, so it is taken as the key. A dbt source.
+    In dbt SQL write {{ source('f1_dataset', 'constructors') }}, not the table's name.
+  fields:
+  - name: constructorId
+    expression:
+      sql: '"constructorId"'
+    datatype: Integer
+  - name: constructorRef
+    expression:
+      sql: '"constructorRef"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: nationality
+    expression:
+      sql: '"nationality"'
+    datatype: String
+  - name: url
+    expression:
+      sql: '"url"'
+    datatype: String
+  primary_key:
+  - constructorId
+- name: construtor_drivers_championships
+  source: main.construtor_drivers_championships
+  description: 'One row per constructor name with at least one driver championship attributed by this model. The
+    count is championship-winning seasons: for each non-current race year, it assigns the maximum driver-standings
+    points among drivers linked to constructor results, ranks constructor-season totals (including ties), and counts
+    rank-1 seasons. Not a constructor championship measure. A view, 19 rows. Built from main.driver_points, main.stg_f1_dataset__constructors,
+    main.stg_f1_dataset__driver_standings, main.stg_f1_dataset__races, main.stg_f1_dataset__results. A dbt model
+    in models/stats, reading stg_f1_dataset__constructors, stg_f1_dataset__driver_standings, stg_f1_dataset__races,
+    stg_f1_dataset__results. In dbt SQL write {{ ref(''construtor_drivers_championships'') }}.'
+  fields:
+  - name: constructor_name
+    expression:
+      sql: '"constructor_name"'
+    datatype: String
+  - name: total_driver_championships
+    expression:
+      sql: '"total_driver_championships"'
+    datatype: Integer
+  primary_key:
+  - constructor_name
+- name: driver_fastest_laps_by_season
+  source: main.driver_fastest_laps_by_season
+  description: One row per driver full name and season with at least one fastest lap (result rank = 1); fastest_laps
+    counts matching result rows. Count measure is additive across driver-season rows; absent combinations are not
+    represented. A view, 151 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__races, main.stg_f1_dataset__results.
+    A dbt model in models/stats, reading stg_f1_dataset__drivers, stg_f1_dataset__races, stg_f1_dataset__results.
+    In dbt SQL write {{ ref('driver_fastest_laps_by_season') }}.
+  fields:
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: fastest_laps
+    expression:
+      sql: '"fastest_laps"'
+    datatype: Integer
+  primary_key:
+  - driver_full_name
+  - season
+- name: driver_podiums_by_season
+  source: main.driver_podiums_by_season
+  description: One row per driver full name and season with at least one podium; podiums counts result rows whose
+    numeric finishing position is 1–3. This event count is additive across driver-season rows; absent combinations
+    are not represented. A view, 853 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__races,
+    main.stg_f1_dataset__results. A dbt model in models/stats, reading stg_f1_dataset__drivers, stg_f1_dataset__races,
+    stg_f1_dataset__results. In dbt SQL write {{ ref('driver_podiums_by_season') }}.
+  fields:
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: podiums
+    expression:
+      sql: '"podiums"'
+    datatype: Integer
+  primary_key:
+  - driver_full_name
+  - season
+- name: driver_points
+  source: main.driver_points
+  description: One row per driver full name and season represented in driver standings. total_points is the maximum
+    points value recorded for that driver in the season, i.e. the final cumulative season-standings snapshot, not
+    points to sum across standings rows. A view, 3,190 rows. Built from main.stg_f1_dataset__driver_standings, main.stg_f1_dataset__drivers,
+    main.stg_f1_dataset__races. A dbt model in models/stats, reading stg_f1_dataset__driver_standings, stg_f1_dataset__drivers,
+    stg_f1_dataset__races. In dbt SQL write {{ ref('driver_points') }}.
+  fields:
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: total_points
+    expression:
+      sql: '"total_points"'
+    datatype: Float
+  primary_key:
+  - driver_full_name
+  - season
+- name: driver_pole_positions_by_season
+  source: main.driver_pole_positions_by_season
+  description: One row per driver full name and season with at least one pole; pole_positions counts result rows
+    whose grid value is 1. This event count is additive across driver-season rows; absent combinations are not represented.
+    A view, 370 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__races, main.stg_f1_dataset__results.
+    A dbt model in models/stats, reading stg_f1_dataset__drivers, stg_f1_dataset__races, stg_f1_dataset__results.
+    In dbt SQL write {{ ref('driver_pole_positions_by_season') }}.
+  fields:
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: pole_positions
+    expression:
+      sql: '"pole_positions"'
+    datatype: Integer
+  primary_key:
+  - driver_full_name
+  - season
+- name: driver_retirements_by_season
+  source: main.driver_retirements_by_season
+  description: One row per driver full name and season with at least one retirement; retirements counts result rows
+    whose position_desc lowercases to 'retired'. This event count is additive across driver-season rows; absent
+    combinations are not represented. A view, 2,420 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__races,
+    main.stg_f1_dataset__results. A dbt model in models/stats, reading stg_f1_dataset__drivers, stg_f1_dataset__races,
+    stg_f1_dataset__results. In dbt SQL write {{ ref('driver_retirements_by_season') }}.
+  fields:
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: retirements
+    expression:
+      sql: '"retirements"'
+    datatype: Integer
+  primary_key:
+  - driver_full_name
+  - season
+- name: driver_standings
+  source: main.driver_standings
+  description: One row per driver after a race (driverId × raceId), containing the championship standings snapshot
+    at that point. points and wins are cumulative-to-date snapshot measures, not additive across races; use the
+    latest race snapshot for season-end totals. A table, 34,680 rows. driverStandingsId is unique and never null,
+    so it is taken as the key. A dbt source. In dbt SQL write {{ source('f1_dataset', 'driver_standings') }}, not
+    the table's name.
+  fields:
+  - name: driverStandingsId
+    expression:
+      sql: '"driverStandingsId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: driverId
+    expression:
+      sql: '"driverId"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Float
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: positionText
+    expression:
+      sql: '"positionText"'
+    datatype: String
+  - name: wins
+    expression:
+      sql: '"wins"'
+    datatype: Integer
+  primary_key:
+  - driverStandingsId
+- name: driver_wins_by_season
+  source: main.driver_wins_by_season
+  description: One row per driver full name and season with at least one win; wins counts result rows whose position
+    is 1. This event count is additive across driver-season rows; absent combinations are not represented. A view,
+    403 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__races, main.stg_f1_dataset__results.
+    A dbt model in models/stats, reading stg_f1_dataset__drivers, stg_f1_dataset__races, stg_f1_dataset__results.
+    In dbt SQL write {{ ref('driver_wins_by_season') }}.
+  fields:
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: season
+    expression:
+      sql: '"season"'
+    datatype: Integer
+  - name: wins
+    expression:
+      sql: '"wins"'
+    datatype: Integer
+  primary_key:
+  - driver_full_name
+  - season
+- name: drivers
+  source: main.drivers
+  description: One row per driver entity, identified by driverId; descriptive attributes including date of birth,
+    not event-level measures. A table, 860 rows. driverId is unique and never null, so it is taken as the key. A
+    dbt source. In dbt SQL write {{ source('f1_dataset', 'drivers') }}, not the table's name.
+  fields:
+  - name: driverId
+    expression:
+      sql: '"driverId"'
+    datatype: Integer
+  - name: driverRef
+    expression:
+      sql: '"driverRef"'
+    datatype: String
+  - name: number
+    expression:
+      sql: '"number"'
+    datatype: Integer
+  - name: code
+    expression:
+      sql: '"code"'
+    datatype: String
+  - name: forename
+    expression:
+      sql: '"forename"'
+    datatype: String
+  - name: surname
+    expression:
+      sql: '"surname"'
+    datatype: String
+  - name: dob
+    expression:
+      sql: '"dob"'
+    datatype: Date
+  - name: nationality
+    expression:
+      sql: '"nationality"'
+    datatype: String
+  - name: url
+    expression:
+      sql: '"url"'
+    datatype: String
+  primary_key:
+  - driverId
+- name: finishes_by_driver
+  source: main.finishes_by_driver
+  description: This model provides a comprehensive summary of Formula 1 drivers' finishes, including the number
+    of podiums, pole positions, fastest laps, and detailed breakdowns of each finish position and race status across
+    all races. A view, 860 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__qualifying, main.stg_f1_dataset__results.
+    driver_id is unique and never null, so it is taken as the key. A dbt model in models/stats, reading stg_f1_dataset__drivers,
+    stg_f1_dataset__results. In dbt SQL write {{ ref('finishes_by_driver') }}.
+  fields:
+  - name: driver_id
+    expression:
+      sql: '"driver_id"'
+    datatype: Integer
+    description: The unique identifier for each driver.
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+    description: The full name of the Formula 1 driver.
+  - name: races
+    expression:
+      sql: '"races"'
+    datatype: Integer
+    description: The total number of races the driver participated in.
+  - name: podiums
+    expression:
+      sql: '"podiums"'
+    datatype: Integer
+    description: The number of podium finishes (top 3 positions) achieved by the driver.
+  - name: pole_positions
+    expression:
+      sql: '"pole_positions"'
+    datatype: Integer
+    description: The number of pole positions (starting from the first position on the grid) achieved by the driver.
+  - name: fastest_laps
+    expression:
+      sql: '"fastest_laps"'
+    datatype: Integer
+    description: The number of fastest laps recorded by the driver.
+  - name: p1
+    expression:
+      sql: '"p1"'
+    datatype: Integer
+    description: The number of times the driver finished in 1st place.
+  - name: p2
+    expression:
+      sql: '"p2"'
+    datatype: Integer
+    description: The number of times the driver finished in 2nd place.
+  - name: p3
+    expression:
+      sql: '"p3"'
+    datatype: Integer
+    description: The number of times the driver finished in 3rd place.
+  - name: p4
+    expression:
+      sql: '"p4"'
+    datatype: Integer
+    description: The number of times the driver finished in 4th place.
+  - name: p5
+    expression:
+      sql: '"p5"'
+    datatype: Integer
+    description: The number of times the driver finished in 5th place.
+  - name: p6
+    expression:
+      sql: '"p6"'
+    datatype: Integer
+    description: The number of times the driver finished in 6th place.
+  - name: p7
+    expression:
+      sql: '"p7"'
+    datatype: Integer
+    description: The number of times the driver finished in 7th place.
+  - name: p8
+    expression:
+      sql: '"p8"'
+    datatype: Integer
+    description: The number of times the driver finished in 8th place.
+  - name: p9
+    expression:
+      sql: '"p9"'
+    datatype: Integer
+    description: The number of times the driver finished in 9th place.
+  - name: p10
+    expression:
+      sql: '"p10"'
+    datatype: Integer
+    description: The number of times the driver finished in 10th place.
+  - name: p11
+    expression:
+      sql: '"p11"'
+    datatype: Integer
+    description: The number of times the driver finished in 11th place.
+  - name: p12
+    expression:
+      sql: '"p12"'
+    datatype: Integer
+    description: The number of times the driver finished in 12th place.
+  - name: p13
+    expression:
+      sql: '"p13"'
+    datatype: Integer
+    description: The number of times the driver finished in 13th place.
+  - name: p14
+    expression:
+      sql: '"p14"'
+    datatype: Integer
+    description: The number of times the driver finished in 14th place.
+  - name: p15
+    expression:
+      sql: '"p15"'
+    datatype: Integer
+    description: The number of times the driver finished in 15th place.
+  - name: p16
+    expression:
+      sql: '"p16"'
+    datatype: Integer
+    description: The number of times the driver finished in 16th place.
+  - name: p17
+    expression:
+      sql: '"p17"'
+    datatype: Integer
+    description: The number of times the driver finished in 17th place.
+  - name: p18
+    expression:
+      sql: '"p18"'
+    datatype: Integer
+    description: The number of times the driver finished in 18th place.
+  - name: p19
+    expression:
+      sql: '"p19"'
+    datatype: Integer
+    description: The number of times the driver finished in 19th place.
+  - name: p20
+    expression:
+      sql: '"p20"'
+    datatype: Integer
+    description: The number of times the driver finished in 20th place.
+  - name: p21plus
+    expression:
+      sql: '"p21plus"'
+    datatype: Integer
+    description: The number of times the driver finished in a position greater than 20th.
+  - name: disqualified
+    expression:
+      sql: '"disqualified"'
+    datatype: Integer
+    description: The number of times the driver was disqualified from a race.
+  - name: excluded
+    expression:
+      sql: '"excluded"'
+    datatype: Integer
+    description: The number of times the driver was excluded from the race results.
+  - name: failed_to_qualify
+    expression:
+      sql: '"failed_to_qualify"'
+    datatype: Integer
+    description: The number of times the driver failed to qualify for the race.
+  - name: not_classified
+    expression:
+      sql: '"not_classified"'
+    datatype: Integer
+    description: The number of times the driver was not classified in the race results.
+  - name: retired
+    expression:
+      sql: '"retired"'
+    datatype: Integer
+    description: The number of times the driver retired from a race.
+  - name: withdrew
+    expression:
+      sql: '"withdrew"'
+    datatype: Integer
+    description: The number of times the driver withdrew from a race.
+  primary_key:
+  - driver_id
+- name: lap_times
+  source: main.lap_times
+  description: One row per driver per lap in a race (raceId × driverId × lap). milliseconds is the elapsed duration
+    for that lap (additive across laps when calculating total recorded lap time); position is the driver's position
+    on that lap, not an additive measure. A table, 580,619 rows. A dbt source. In dbt SQL write {{ source('f1_dataset',
+    'lap_times') }}, not the table's name.
+  fields:
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: driverId
+    expression:
+      sql: '"driverId"'
+    datatype: Integer
+  - name: lap
+    expression:
+      sql: '"lap"'
+    datatype: Integer
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: time
+    expression:
+      sql: '"time"'
+    datatype: String
+  - name: milliseconds
+    expression:
+      sql: '"milliseconds"'
+    datatype: Integer
+  primary_key:
+  - raceId
+  - driverId
+  - lap
+- name: most_laps
+  source: main.most_laps
+  description: One row per driver full name among the top 20 by lap-time row count; laps is count(*) in lap_times
+    after joining driver IDs. Rank uses SQL rank by descending count (ties can share rank); this is a truncated
+    career total, not a daily measure. A view, 20 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__lap_times.
+    A dbt model in models/stats, reading stg_f1_dataset__drivers, stg_f1_dataset__lap_times. In dbt SQL write {{
+    ref('most_laps') }}.
+  fields:
+  - name: rank
+    expression:
+      sql: '"rank"'
+    datatype: Integer
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: laps
+    expression:
+      sql: '"laps"'
+    datatype: Integer
+  primary_key:
+  - driver_full_name
+- name: most_races
+  source: main.most_races
+  description: One row per driver full name among the top 120 by count of result records, ranked by that count descending.
+    finishes counts records with null position_desc; the other columns count exact coded non-null statuses. The
+    limit truncates the list, and rank can tie. A view, 120 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__results.
+    A dbt model in models/stats, reading stg_f1_dataset__drivers, stg_f1_dataset__results. In dbt SQL write {{ ref('most_races')
+    }}.
+  fields:
+  - name: rank
+    expression:
+      sql: '"rank"'
+    datatype: Integer
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: finishes
+    expression:
+      sql: '"finishes"'
+    datatype: Integer
+  - name: excluded
+    expression:
+      sql: '"excluded"'
+    datatype: Integer
+  - name: withdrew
+    expression:
+      sql: '"withdrew"'
+    datatype: Integer
+  - name: failed_to_qualify
+    expression:
+      sql: '"failed_to_qualify"'
+    datatype: Integer
+  - name: disqualified
+    expression:
+      sql: '"disqualified"'
+    datatype: Integer
+  - name: not_classified
+    expression:
+      sql: '"not_classified"'
+    datatype: Integer
+  - name: retired
+    expression:
+      sql: '"retired"'
+    datatype: Integer
+  primary_key:
+  - driver_full_name
+- name: oldest_race_winners_in_modern_era
+  source: main.oldest_race_winners_in_modern_era
+  description: Up to 20 rows of modern-era winning driver/race instances, sorted by descending calculated age. One
+    row represents a winning result for a driver at a race; age is race-date year minus birth-date year (year difference,
+    not exact age on race day). This is a top-20 selection, not an additive or complete population table. A view,
+    20 rows. Built from main.stg_f1_dataset__drivers, main.stg_f1_dataset__races, main.stg_f1_dataset__results.
+    A dbt model in models/stats, reading stg_f1_dataset__drivers, stg_f1_dataset__races, stg_f1_dataset__results.
+    In dbt SQL write {{ ref('oldest_race_winners_in_modern_era') }}.
+  fields:
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: race_name
+    expression:
+      sql: '"race_name"'
+    datatype: String
+  - name: race_date
+    expression:
+      sql: '"race_date"'
+    datatype: Date
+  - name: age
+    expression:
+      sql: '"age"'
+    datatype: Integer
+  primary_key:
+  - driver_full_name
+  - race_name
+  - race_date
+- name: pit_stops
+  source: main.pit_stops
+  description: One row per pit-stop event (raceId × driverId × stop sequence). milliseconds is the duration of that
+    stop and can be summed across stops for total recorded stop time; lap identifies when it occurred, not a measure.
+    A table, 11,120 rows. A dbt source. In dbt SQL write {{ source('f1_dataset', 'pit_stops') }}, not the table's
+    name.
+  fields:
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: driverId
+    expression:
+      sql: '"driverId"'
+    datatype: Integer
+  - name: stop
+    expression:
+      sql: '"stop"'
+    datatype: Integer
+  - name: lap
+    expression:
+      sql: '"lap"'
+    datatype: Integer
+  - name: time
+    expression:
+      sql: '"time"'
+    datatype: String
+  - name: duration
+    expression:
+      sql: '"duration"'
+    datatype: String
+  - name: milliseconds
+    expression:
+      sql: '"milliseconds"'
+    datatype: Integer
+  primary_key:
+  - raceId
+  - driverId
+  - stop
+- name: position_descriptions
+  source: main.position_descriptions
+  description: One row per position_text code, mapping a result position/status code to its description. This is
+    a small lookup, not an event fact table. A table, 6 rows. A dbt source. In dbt SQL write {{ source('f1_dataset',
+    'position_descriptions') }}, not the table's name.
+  fields:
+  - name: position_text
+    expression:
+      sql: '"position_text"'
+    datatype: String
+  - name: position_desc
+    expression:
+      sql: '"position_desc"'
+    datatype: String
+  primary_key:
+  - position_text
+- name: qualifying
+  source: main.qualifying
+  description: One row per driver's qualifying record in a race (raceId × driverId, with constructorId), including
+    finishing position and Q1/Q2/Q3 qualifying-time strings. Qualifying times are durations and should not be summed
+    across entrants. A table, 10,334 rows. qualifyId is unique and never null, so it is taken as the key. A dbt
+    source. In dbt SQL write {{ source('f1_dataset', 'qualifying') }}, not the table's name.
+  fields:
+  - name: qualifyId
+    expression:
+      sql: '"qualifyId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: driverId
+    expression:
+      sql: '"driverId"'
+    datatype: Integer
+  - name: constructorId
+    expression:
+      sql: '"constructorId"'
+    datatype: Integer
+  - name: number
+    expression:
+      sql: '"number"'
+    datatype: Integer
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: q1
+    expression:
+      sql: '"q1"'
+    datatype: String
+  - name: q2
+    expression:
+      sql: '"q2"'
+    datatype: String
+  - name: q3
+    expression:
+      sql: '"q3"'
+    datatype: String
+  primary_key:
+  - qualifyId
+- name: races
+  source: main.races
+  description: One row per scheduled Grand Prix race event (raceId), with season, round, circuit, race date/time
+    and session schedule. Race dates represent event dates, not a complete daily calendar. A table, 1,125 rows.
+    raceId is unique and never null, so it is taken as the key. A dbt source. In dbt SQL write {{ source('f1_dataset',
+    'races') }}, not the table's name.
+  fields:
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: year
+    expression:
+      sql: '"year"'
+    datatype: Integer
+  - name: round
+    expression:
+      sql: '"round"'
+    datatype: Integer
+  - name: circuitId
+    expression:
+      sql: '"circuitId"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: date
+    expression:
+      sql: '"date"'
+    datatype: Date
+  - name: time
+    expression:
+      sql: '"time"'
+    datatype: String
+  - name: url
+    expression:
+      sql: '"url"'
+    datatype: String
+  - name: fp1_date
+    expression:
+      sql: '"fp1_date"'
+    datatype: Date
+  - name: fp1_time
+    expression:
+      sql: '"fp1_time"'
+    datatype: String
+  - name: fp2_date
+    expression:
+      sql: '"fp2_date"'
+    datatype: Date
+  - name: fp2_time
+    expression:
+      sql: '"fp2_time"'
+    datatype: String
+  - name: fp3_date
+    expression:
+      sql: '"fp3_date"'
+    datatype: Date
+  - name: fp3_time
+    expression:
+      sql: '"fp3_time"'
+    datatype: String
+  - name: quali_date
+    expression:
+      sql: '"quali_date"'
+    datatype: Date
+  - name: quali_time
+    expression:
+      sql: '"quali_time"'
+    datatype: String
+  - name: sprint_date
+    expression:
+      sql: '"sprint_date"'
+    datatype: Date
+  - name: sprint_time
+    expression:
+      sql: '"sprint_time"'
+    datatype: String
+  primary_key:
+  - raceId
+- name: results
+  source: main.results
+  description: 'One row per driver/constructor race result (resultId; normally one entrant''s result in a race).
+    points and laps are event-level totals additive across result rows; finishing position, grid, rank, and speed
+    are non-additive. resultId is scoped to this race-results table: sprint_results reuses overlapping values for
+    a different event type. A table, 26,599 rows. resultId is unique and never null, so it is taken as the key.
+    A dbt source. In dbt SQL write {{ source(''f1_dataset'', ''results'') }}, not the table''s name.'
+  fields:
+  - name: resultId
+    expression:
+      sql: '"resultId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: driverId
+    expression:
+      sql: '"driverId"'
+    datatype: Integer
+  - name: constructorId
+    expression:
+      sql: '"constructorId"'
+    datatype: Integer
+  - name: number
+    expression:
+      sql: '"number"'
+    datatype: Integer
+  - name: grid
+    expression:
+      sql: '"grid"'
+    datatype: Integer
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: positionText
+    expression:
+      sql: '"positionText"'
+    datatype: String
+  - name: positionOrder
+    expression:
+      sql: '"positionOrder"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Float
+  - name: laps
+    expression:
+      sql: '"laps"'
+    datatype: Integer
+  - name: time
+    expression:
+      sql: '"time"'
+    datatype: String
+  - name: milliseconds
+    expression:
+      sql: '"milliseconds"'
+    datatype: Integer
+  - name: fastestLap
+    expression:
+      sql: '"fastestLap"'
+    datatype: Integer
+  - name: rank
+    expression:
+      sql: '"rank"'
+    datatype: Integer
+  - name: fastestLapTime
+    expression:
+      sql: '"fastestLapTime"'
+    datatype: String
+  - name: fastestLapSpeed
+    expression:
+      sql: '"fastestLapSpeed"'
+    datatype: Float
+  - name: statusId
+    expression:
+      sql: '"statusId"'
+    datatype: Integer
+  primary_key:
+  - resultId
+- name: seasons
+  source: main.seasons
+  description: One row per championship season/year, keyed by year, with a season reference URL; coverage is 1950–2024.
+    This is a year dimension, not a daily date spine. A table, 75 rows. A dbt source. In dbt SQL write {{ source('f1_dataset',
+    'seasons') }}, not the table's name.
+  fields:
+  - name: year
+    expression:
+      sql: '"year"'
+    datatype: Integer
+  - name: url
+    expression:
+      sql: '"url"'
+    datatype: String
+  primary_key:
+  - year
+- name: sprint_results
+  source: main.sprint_results
+  description: One row per driver/constructor sprint-race result (resultId; separate from the Grand Prix result
+    fact). points and laps are event-level totals additive across sprint-result rows; finishing position and grid
+    are non-additive. resultId values overlap results.resultId and must not be treated as globally unique or used
+    to union/link the two tables. A table, 300 rows. resultId is unique and never null, so it is taken as the key.
+  fields:
+  - name: resultId
+    expression:
+      sql: '"resultId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: driverId
+    expression:
+      sql: '"driverId"'
+    datatype: Integer
+  - name: constructorId
+    expression:
+      sql: '"constructorId"'
+    datatype: Integer
+  - name: number
+    expression:
+      sql: '"number"'
+    datatype: Integer
+  - name: grid
+    expression:
+      sql: '"grid"'
+    datatype: Integer
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: positionText
+    expression:
+      sql: '"positionText"'
+    datatype: String
+  - name: positionOrder
+    expression:
+      sql: '"positionOrder"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Integer
+  - name: laps
+    expression:
+      sql: '"laps"'
+    datatype: Integer
+  - name: time
+    expression:
+      sql: '"time"'
+    datatype: String
+  - name: milliseconds
+    expression:
+      sql: '"milliseconds"'
+    datatype: Integer
+  - name: fastestLap
+    expression:
+      sql: '"fastestLap"'
+    datatype: Integer
+  - name: fastestLapTime
+    expression:
+      sql: '"fastestLapTime"'
+    datatype: String
+  - name: statusId
+    expression:
+      sql: '"statusId"'
+    datatype: Integer
+  primary_key:
+  - resultId
+- name: status
+  source: main.status
+  description: One row per statusId code used to classify a race result, with a textual status label; lookup dimension,
+    not an event fact table. A table, 139 rows. statusId is unique and never null, so it is taken as the key. A
+    dbt source. In dbt SQL write {{ source('f1_dataset', 'status') }}, not the table's name.
+  fields:
+  - name: statusId
+    expression:
+      sql: '"statusId"'
+    datatype: Integer
+  - name: status
+    expression:
+      sql: '"status"'
+    datatype: String
+  primary_key:
+  - statusId
+- name: stg_f1_dataset__circuits
+  source: main.stg_f1_dataset__circuits
+  description: One row per Formula 1 circuit, identified by circuit_id. Circuit location and coordinates are descriptive
+    attributes; this is not a race-level table. A view, 77 rows. Built from main.circuits. circuit_id is unique
+    and never null, so it is taken as the key. A dbt model in models/staging/f1_dataset, reading src_circuits. In
+    dbt SQL write {{ ref('stg_f1_dataset__circuits') }}.
+  fields:
+  - name: circuit_name
+    expression:
+      sql: '"circuit_name"'
+    datatype: String
+  - name: latitude
+    expression:
+      sql: '"latitude"'
+    datatype: Float
+  - name: longitude
+    expression:
+      sql: '"longitude"'
+    datatype: Float
+  - name: alitude
+    expression:
+      sql: '"alitude"'
+    datatype: Integer
+  - name: circuit_id
+    expression:
+      sql: '"circuit_id"'
+    datatype: Integer
+  - name: country
+    expression:
+      sql: '"country"'
+    datatype: String
+  - name: circuit_url
+    expression:
+      sql: '"circuit_url"'
+    datatype: String
+  - name: circuit_ref
+    expression:
+      sql: '"circuit_ref"'
+    datatype: String
+  - name: circuit_location
+    expression:
+      sql: '"circuit_location"'
+    datatype: String
+  primary_key:
+  - circuit_id
+- name: stg_f1_dataset__constructor_results
+  source: main.stg_f1_dataset__constructor_results
+  description: One row per constructor's result in a race (constructor_id, raceId); constructorResultsId is the
+    row identifier. points is points awarded for that constructor in that event, not a running championship total.
+    A view, 12,545 rows. Built from main.constructor_results. constructorResultsId is unique and never null, so
+    it is taken as the key. A dbt model in models/staging/f1_dataset, reading src_constructor_results. In dbt SQL
+    write {{ ref('stg_f1_dataset__constructor_results') }}.
+  fields:
+  - name: constructorResultsId
+    expression:
+      sql: '"constructorResultsId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: constructorId
+    expression:
+      sql: '"constructorId"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Float
+    ai_context:
+      instructions: points is awarded to a constructor for an individual race result and is additive across constructor-race
+        rows. It is not a running championship total; use constructor standings for points-to-date snapshots.
+  - name: status
+    expression:
+      sql: '"status"'
+    datatype: String
+  primary_key:
+  - constructorResultsId
+- name: stg_f1_dataset__constructor_standings
+  source: main.stg_f1_dataset__constructor_standings
+  description: One row per constructor's championship standing after a race (constructorId, raceId). points, position,
+    and wins describe the standings snapshot at that point in the season, rather than event-only results. A view,
+    13,311 rows. Built from main.constructor_standings. constructorStandingsId is unique and never null, so it is
+    taken as the key. A dbt model in models/staging/f1_dataset, reading src_constructor_standings. In dbt SQL write
+    {{ ref('stg_f1_dataset__constructor_standings') }}.
+  fields:
+  - name: constructorStandingsId
+    expression:
+      sql: '"constructorStandingsId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: constructorId
+    expression:
+      sql: '"constructorId"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Float
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: positionText
+    expression:
+      sql: '"positionText"'
+    datatype: String
+  - name: wins
+    expression:
+      sql: '"wins"'
+    datatype: Integer
+  primary_key:
+  - constructorStandingsId
+  ai_context:
+    instructions: Each row records a constructor's championship state after a race; points and wins are season-to-date
+      standings snapshots, not race-level increments. Do not sum these values across races. The project's constructor_points
+      SQL defines seasonal total_points as MAX(points), grouped by constructor_name and race_year.
+  metrics:
+  - name: max_standings_points
+    expression:
+      sql: max(points)
+    description: 'Maximum constructor standings points recorded within the season grouping. This matches the constructor_points
+      model''s total_points definition: MAX(points) grouped by constructor_name and race_year.'
+- name: stg_f1_dataset__constructors
+  source: main.stg_f1_dataset__constructors
+  description: One row per constructor/team, identified by constructor_id. Constructor name, nationality, reference,
+    and URL are descriptive attributes. A view, 212 rows. Built from main.constructors. constructor_id is unique
+    and never null, so it is taken as the key. A dbt model in models/staging/f1_dataset, reading src_constructors.
+    In dbt SQL write {{ ref('stg_f1_dataset__constructors') }}.
+  fields:
+  - name: constructor_id
+    expression:
+      sql: '"constructor_id"'
+    datatype: Integer
+  - name: constructor_ref
+    expression:
+      sql: '"constructor_ref"'
+    datatype: String
+  - name: constructor_name
+    expression:
+      sql: '"constructor_name"'
+    datatype: String
+  - name: constructor_nationality
+    expression:
+      sql: '"constructor_nationality"'
+    datatype: String
+  - name: constructor_url
+    expression:
+      sql: '"constructor_url"'
+    datatype: String
+  primary_key:
+  - constructor_id
+- name: stg_f1_dataset__driver_standings
+  source: main.stg_f1_dataset__driver_standings
+  description: One row per driver's championship standing after a race (driverId, raceId). points, position, and
+    wins are standings-to-date snapshots for that season, not points or wins earned only in that event. A view,
+    34,680 rows. Built from main.driver_standings. driverStandingsId is unique and never null, so it is taken as
+    the key. A dbt model in models/staging/f1_dataset, reading src_driver_standings. In dbt SQL write {{ ref('stg_f1_dataset__driver_standings')
+    }}.
+  fields:
+  - name: driverStandingsId
+    expression:
+      sql: '"driverStandingsId"'
+    datatype: Integer
+  - name: raceId
+    expression:
+      sql: '"raceId"'
+    datatype: Integer
+  - name: driverId
+    expression:
+      sql: '"driverId"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Float
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: positionText
+    expression:
+      sql: '"positionText"'
+    datatype: String
+  - name: wins
+    expression:
+      sql: '"wins"'
+    datatype: Integer
+  primary_key:
+  - driverStandingsId
+  metrics:
+  - name: max_standings_points
+    expression:
+      sql: max(points)
+    description: 'Maximum driver standings points recorded within the season grouping. This matches the driver_points
+      model''s total_points definition: MAX(points) grouped by driver_full_name and race_year, before its current-season
+      exclusion for championship ranking.'
+  ai_context:
+    instructions: Each row records a driver's championship state after a race; points and wins are season-to-date
+      standings snapshots, not race-level increments. Do not sum these values across races. When representing a
+      season total, the project's driver_points SQL uses MAX(points) grouped by driver_full_name and race_year (season);
+      this is the SQL definition, not a sum of rows.
+- name: stg_f1_dataset__drivers
+  source: main.stg_f1_dataset__drivers
+  description: One row per driver, identified by driver_id. Names, nationality, date of birth, and driver reference
+    are descriptive attributes. driver_current_age is calculated as the current calendar year minus birth year (without
+    birthday adjustment), not age at a historical race. One row per driver, identified by driver_id. Names, nationality,
+    date of birth, and driver reference are descriptive attributes; driver_current_age is age relative to the source/model's
+    current-age calculation, not age at a particular race. A view, 860 rows. Built from main.drivers. driver_id
+    is unique and never null, so it is taken as the key. A dbt model in models/staging/f1_dataset, reading src_drivers.
+    In dbt SQL write {{ ref('stg_f1_dataset__drivers') }}.
+  fields:
+  - name: driver_id
+    expression:
+      sql: '"driver_id"'
+    datatype: Integer
+  - name: driver_ref
+    expression:
+      sql: '"driver_ref"'
+    datatype: String
+  - name: driver_number
+    expression:
+      sql: '"driver_number"'
+    datatype: Integer
+  - name: driver_code
+    expression:
+      sql: '"driver_code"'
+    datatype: String
+  - name: driver_first_name
+    expression:
+      sql: '"driver_first_name"'
+    datatype: String
+  - name: driver_last_name
+    expression:
+      sql: '"driver_last_name"'
+    datatype: String
+  - name: driver_date_of_birth
+    expression:
+      sql: '"driver_date_of_birth"'
+    datatype: Date
+  - name: driver_nationality
+    expression:
+      sql: '"driver_nationality"'
+    datatype: String
+  - name: driver_url
+    expression:
+      sql: '"driver_url"'
+    datatype: String
+  - name: driver_full_name
+    expression:
+      sql: '"driver_full_name"'
+    datatype: String
+  - name: driver_current_age
+    expression:
+      sql: '"driver_current_age"'
+    datatype: Integer
+  primary_key:
+  - driver_id
+- name: stg_f1_dataset__lap_times
+  source: main.stg_f1_dataset__lap_times
+  description: One row per driver's lap in a race, uniquely identified by (race_id, driver_id, lap). milliseconds
+    and time are the lap time for that single lap; this is event/lap-grain data, not a daily series. A view, 580,619
+    rows. Built from main.lap_times. A dbt model in models/staging/f1_dataset, reading src_lap_times. In dbt SQL
+    write {{ ref('stg_f1_dataset__lap_times') }}.
+  fields:
+  - name: race_id
+    expression:
+      sql: '"race_id"'
+    datatype: Integer
+  - name: driver_id
+    expression:
+      sql: '"driver_id"'
+    datatype: Integer
+  - name: lap
+    expression:
+      sql: '"lap"'
+    datatype: Integer
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: time
+    expression:
+      sql: '"time"'
+    datatype: String
+  - name: milliseconds
+    expression:
+      sql: '"milliseconds"'
+    datatype: Integer
+  primary_key:
+  - race_id
+  - driver_id
+  - lap
+- name: stg_f1_dataset__pit_stops
+  source: main.stg_f1_dataset__pit_stops
+  description: One row per driver's pit stop in a race, uniquely identified by (race_id, driver_id, stop), where
+    stop is that driver's stop sequence number in the race. seconds is the stop duration converted from source milliseconds;
+    records exist only for recorded stops. A view, 11,120 rows. Built from main.pit_stops. A dbt model in models/staging/f1_dataset,
+    reading src_pit_stops. In dbt SQL write {{ ref('stg_f1_dataset__pit_stops') }}.
+  fields:
+  - name: race_id
+    expression:
+      sql: '"race_id"'
+    datatype: Integer
+  - name: driver_id
+    expression:
+      sql: '"driver_id"'
+    datatype: Integer
+  - name: stop
+    expression:
+      sql: '"stop"'
+    datatype: Integer
+  - name: lap
+    expression:
+      sql: '"lap"'
+    datatype: Integer
+  - name: time
+    expression:
+      sql: '"time"'
+    datatype: String
+  - name: duration
+    expression:
+      sql: '"duration"'
+    datatype: String
+  - name: seconds
+    expression:
+      sql: '"seconds"'
+    datatype: Float
+    ai_context:
+      instructions: seconds is the pit-stop duration in seconds, calculated in the staging SQL as source milliseconds
+        * 1.0 / 1000. It is a per-stop duration and can be summed across stops to measure total recorded stationary
+        time for a chosen scope; do not confuse it with time of day in the time column.
+  primary_key:
+  - race_id
+  - driver_id
+  - stop
+  ai_context:
+    instructions: 'Joining pit stops directly to lap_times on only race_id and driver_id is one-to-many on both
+      sides: each race-driver can have multiple laps and multiple stops, so the join multiplies rows and double-counts
+      either measure. Aggregate each fact to race-driver (or join on a more specific aligned grain) before combining.'
+- name: stg_f1_dataset__qualifying
+  source: main.stg_f1_dataset__qualifying
+  description: One row per driver's qualifying entry in a race, identified by qualify_id. position is the qualifying
+    classification and q1, q2, and q3 are the recorded session times; drivers may have null times for sessions they
+    did not reach. A view, 10,334 rows. Built from main.qualifying. qualify_id is unique and never null, so it is
+    taken as the key. A dbt model in models/staging/f1_dataset, reading src_qualifying. In dbt SQL write {{ ref('stg_f1_dataset__qualifying')
+    }}.
+  fields:
+  - name: qualify_id
+    expression:
+      sql: '"qualify_id"'
+    datatype: Integer
+  - name: race_id
+    expression:
+      sql: '"race_id"'
+    datatype: Integer
+  - name: driver_id
+    expression:
+      sql: '"driver_id"'
+    datatype: Integer
+  - name: constructor_id
+    expression:
+      sql: '"constructor_id"'
+    datatype: Integer
+  - name: number
+    expression:
+      sql: '"number"'
+    datatype: Integer
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: q1
+    expression:
+      sql: '"q1"'
+    datatype: String
+  - name: q2
+    expression:
+      sql: '"q2"'
+    datatype: String
+  - name: q3
+    expression:
+      sql: '"q3"'
+    datatype: String
+  primary_key:
+  - qualify_id
+- name: stg_f1_dataset__races
+  source: main.stg_f1_dataset__races
+  description: One row per race, identified by race_id, with event date, round, season year, and circuit attributes.
+    Dates are event dates (1,125 races from 1950-05-13 through 2024-12-08), not a daily calendar; a daily report
+    must supply a date spine and treat non-race days as having no race event. A view, 1,125 rows. Built from main.races,
+    main.stg_f1_dataset__circuits. race_id is unique and never null, so it is taken as the key. A dbt model in models/staging/f1_dataset,
+    reading src_races, stg_f1_dataset__circuits. In dbt SQL write {{ ref('stg_f1_dataset__races') }}.
+  fields:
+  - name: race_date
+    expression:
+      sql: '"race_date"'
+    datatype: Date
+    ai_context:
+      instructions: race_date is an event date, not a continuous daily calendar. Races occur on irregular dates
+        and reports needing every calendar day must join these event records to a date spine; missing dates mean
+        no race row, not missing race data.
+  - name: round_number
+    expression:
+      sql: '"round_number"'
+    datatype: Integer
+  - name: race_id
+    expression:
+      sql: '"race_id"'
+    datatype: Integer
+  - name: race_year
+    expression:
+      sql: '"race_year"'
+    datatype: Integer
+  - name: race_time
+    expression:
+      sql: '"race_time"'
+    datatype: String
+  - name: race_url
+    expression:
+      sql: '"race_url"'
+    datatype: String
+  - name: race_name
+    expression:
+      sql: '"race_name"'
+    datatype: String
+  - name: circuit_id
+    expression:
+      sql: '"circuit_id"'
+    datatype: Integer
+  - name: circuit_name
+    expression:
+      sql: '"circuit_name"'
+    datatype: String
+  - name: latitude
+    expression:
+      sql: '"latitude"'
+    datatype: Float
+  - name: longitude
+    expression:
+      sql: '"longitude"'
+    datatype: Float
+  - name: alitude
+    expression:
+      sql: '"alitude"'
+    datatype: Integer
+  - name: country
+    expression:
+      sql: '"country"'
+    datatype: String
+  - name: circuit_url
+    expression:
+      sql: '"circuit_url"'
+    datatype: String
+  - name: circuit_ref
+    expression:
+      sql: '"circuit_ref"'
+    datatype: String
+  - name: circuit_location
+    expression:
+      sql: '"circuit_location"'
+    datatype: String
+  - name: is_modern_era
+    expression:
+      sql: '"is_modern_era"'
+    datatype: Boolean
+  primary_key:
+  - race_id
+- name: stg_f1_dataset__results
+  source: main.stg_f1_dataset__results
+  description: One row per driver/constructor result in a race, identified by result_id. points, laps, and classification/status
+    describe that entry's event result; points are event-earned, not season-to-date standings. A view, 26,599 rows.
+    Built from main.position_descriptions, main.results, main.status. result_id is unique and never null, so it
+    is taken as the key. A dbt model in models/staging/f1_dataset, reading src_position_descriptions, src_results,
+    src_status. In dbt SQL write {{ ref('stg_f1_dataset__results') }}.
+  fields:
+  - name: status_id
+    expression:
+      sql: '"status_id"'
+    datatype: Integer
+  - name: race_id
+    expression:
+      sql: '"race_id"'
+    datatype: Integer
+  - name: driver_id
+    expression:
+      sql: '"driver_id"'
+    datatype: Integer
+  - name: constructor_id
+    expression:
+      sql: '"constructor_id"'
+    datatype: Integer
+  - name: result_id
+    expression:
+      sql: '"result_id"'
+    datatype: Integer
+  - name: grid
+    expression:
+      sql: '"grid"'
+    datatype: Integer
+  - name: position_order
+    expression:
+      sql: '"position_order"'
+    datatype: Integer
+  - name: points
+    expression:
+      sql: '"points"'
+    datatype: Float
+    ai_context:
+      instructions: points is the points awarded to that driver/constructor entry for this race. It is an event-level
+        additive measure across result rows; use this field for points earned in events. For season-to-date or season
+        totals, use standings snapshots rather than summing standings rows.
+  - name: laps
+    expression:
+      sql: '"laps"'
+    datatype: Integer
+  - name: fastest_lap_time
+    expression:
+      sql: '"fastest_lap_time"'
+    datatype: String
+  - name: fastest_lap_speed
+    expression:
+      sql: '"fastest_lap_speed"'
+    datatype: Float
+  - name: lap_time
+    expression:
+      sql: '"lap_time"'
+    datatype: String
+  - name: lap_milliseconds
+    expression:
+      sql: '"lap_milliseconds"'
+    datatype: Integer
+  - name: lap_number
+    expression:
+      sql: '"lap_number"'
+    datatype: Integer
+  - name: fastest_lap
+    expression:
+      sql: '"fastest_lap"'
+    datatype: Integer
+  - name: position
+    expression:
+      sql: '"position"'
+    datatype: Integer
+  - name: rank
+    expression:
+      sql: '"rank"'
+    datatype: Integer
+  - name: status_desc
+    expression:
+      sql: '"status_desc"'
+    datatype: String
+  - name: position_desc
+    expression:
+      sql: '"position_desc"'
+    datatype: String
+  primary_key:
+  - result_id
+- name: stg_f1_dataset__seasons
+  source: main.stg_f1_dataset__seasons
+  description: One row per championship season year, with the official season URL; year is unique. The table covers
+    every year 1950–2024 in the available race/season data. A view, 75 rows. Built from main.seasons. A dbt model
+    in models/staging/f1_dataset, reading src_seasons. In dbt SQL write {{ ref('stg_f1_dataset__seasons') }}.
+  fields:
+  - name: year
+    expression:
+      sql: '"year"'
+    datatype: Integer
+  - name: url
+    expression:
+      sql: '"url"'
+    datatype: String
+  primary_key:
+  - year
+  ai_context:
+    instructions: The season lookup covers each year from 1950 through 2024 without gaps in the available dataset;
+      it does not imply that every year has a race in every calendar day or that the source is current beyond 2024.
+- name: stg_f1_dataset__status
+  source: main.stg_f1_dataset__status
+  description: One row per result status code (statusId), with its human-readable status description. This is a
+    lookup dimension used to interpret result rows. A view, 139 rows. Built from main.status. statusId is unique
+    and never null, so it is taken as the key. A dbt model in models/staging/f1_dataset, reading src_status. In
+    dbt SQL write {{ ref('stg_f1_dataset__status') }}.
+  fields:
+  - name: statusId
+    expression:
+      sql: '"statusId"'
+    datatype: Integer
+  - name: status
+    expression:
+      sql: '"status"'
+    datatype: String
+  primary_key:
+  - statusId
+relationships:
+- name: constructor_results__raceid
+  from: constructor_results
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: constructor_results__constructorid
+  from: constructor_results
+  to: constructors
+  from_columns:
+  - constructorId
+  to_columns:
+  - constructorId
+  cardinality: ManyToOne
+- name: constructor_standings__raceid
+  from: constructor_standings
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: constructor_standings__constructorid
+  from: constructor_standings
+  to: constructors
+  from_columns:
+  - constructorId
+  to_columns:
+  - constructorId
+  cardinality: ManyToOne
+- name: driver_standings__raceid
+  from: driver_standings
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: driver_standings__driverid
+  from: driver_standings
+  to: drivers
+  from_columns:
+  - driverId
+  to_columns:
+  - driverId
+  cardinality: ManyToOne
+- name: lap_times__raceid
+  from: lap_times
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: lap_times__driverid
+  from: lap_times
+  to: drivers
+  from_columns:
+  - driverId
+  to_columns:
+  - driverId
+  cardinality: ManyToOne
+- name: pit_stops__raceid
+  from: pit_stops
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: pit_stops__driverid
+  from: pit_stops
+  to: drivers
+  from_columns:
+  - driverId
+  to_columns:
+  - driverId
+  cardinality: ManyToOne
+- name: qualifying__raceid
+  from: qualifying
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: qualifying__driverid
+  from: qualifying
+  to: drivers
+  from_columns:
+  - driverId
+  to_columns:
+  - driverId
+  cardinality: ManyToOne
+- name: qualifying__constructorid
+  from: qualifying
+  to: constructors
+  from_columns:
+  - constructorId
+  to_columns:
+  - constructorId
+  cardinality: ManyToOne
+- name: races__circuitid
+  from: races
+  to: circuits
+  from_columns:
+  - circuitId
+  to_columns:
+  - circuitId
+  cardinality: ManyToOne
+- name: results__raceid
+  from: results
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: results__driverid
+  from: results
+  to: drivers
+  from_columns:
+  - driverId
+  to_columns:
+  - driverId
+  cardinality: ManyToOne
+- name: results__constructorid
+  from: results
+  to: constructors
+  from_columns:
+  - constructorId
+  to_columns:
+  - constructorId
+  cardinality: ManyToOne
+- name: sprint_results__raceid
+  from: sprint_results
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: sprint_results__driverid
+  from: sprint_results
+  to: drivers
+  from_columns:
+  - driverId
+  to_columns:
+  - driverId
+  cardinality: ManyToOne
+- name: sprint_results__constructorid
+  from: sprint_results
+  to: constructors
+  from_columns:
+  - constructorId
+  to_columns:
+  - constructorId
+  cardinality: ManyToOne
+- name: finishes_by_driver__driver_id
+  from: finishes_by_driver
+  to: stg_f1_dataset__drivers
+  from_columns:
+  - driver_id
+  to_columns:
+  - driver_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__constructor_results__raceid
+  from: stg_f1_dataset__constructor_results
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: stg_f1_dataset__constructor_results__constructorid
+  from: stg_f1_dataset__constructor_results
+  to: constructors
+  from_columns:
+  - constructorId
+  to_columns:
+  - constructorId
+  cardinality: ManyToOne
+- name: stg_f1_dataset__constructor_standings__raceid
+  from: stg_f1_dataset__constructor_standings
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: stg_f1_dataset__constructor_standings__constructorid
+  from: stg_f1_dataset__constructor_standings
+  to: constructors
+  from_columns:
+  - constructorId
+  to_columns:
+  - constructorId
+  cardinality: ManyToOne
+- name: stg_f1_dataset__driver_standings__raceid
+  from: stg_f1_dataset__driver_standings
+  to: races
+  from_columns:
+  - raceId
+  to_columns:
+  - raceId
+  cardinality: ManyToOne
+- name: stg_f1_dataset__driver_standings__driverid
+  from: stg_f1_dataset__driver_standings
+  to: drivers
+  from_columns:
+  - driverId
+  to_columns:
+  - driverId
+  cardinality: ManyToOne
+- name: stg_f1_dataset__lap_times__race_id
+  from: stg_f1_dataset__lap_times
+  to: stg_f1_dataset__races
+  from_columns:
+  - race_id
+  to_columns:
+  - race_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__lap_times__driver_id
+  from: stg_f1_dataset__lap_times
+  to: stg_f1_dataset__drivers
+  from_columns:
+  - driver_id
+  to_columns:
+  - driver_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__pit_stops__race_id
+  from: stg_f1_dataset__pit_stops
+  to: stg_f1_dataset__races
+  from_columns:
+  - race_id
+  to_columns:
+  - race_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__pit_stops__driver_id
+  from: stg_f1_dataset__pit_stops
+  to: stg_f1_dataset__drivers
+  from_columns:
+  - driver_id
+  to_columns:
+  - driver_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__qualifying__race_id
+  from: stg_f1_dataset__qualifying
+  to: stg_f1_dataset__races
+  from_columns:
+  - race_id
+  to_columns:
+  - race_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__qualifying__driver_id
+  from: stg_f1_dataset__qualifying
+  to: stg_f1_dataset__drivers
+  from_columns:
+  - driver_id
+  to_columns:
+  - driver_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__qualifying__constructor_id
+  from: stg_f1_dataset__qualifying
+  to: stg_f1_dataset__constructors
+  from_columns:
+  - constructor_id
+  to_columns:
+  - constructor_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__races__circuit_id
+  from: stg_f1_dataset__races
+  to: stg_f1_dataset__circuits
+  from_columns:
+  - circuit_id
+  to_columns:
+  - circuit_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__results__race_id
+  from: stg_f1_dataset__results
+  to: stg_f1_dataset__races
+  from_columns:
+  - race_id
+  to_columns:
+  - race_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__results__driver_id
+  from: stg_f1_dataset__results
+  to: stg_f1_dataset__drivers
+  from_columns:
+  - driver_id
+  to_columns:
+  - driver_id
+  cardinality: ManyToOne
+- name: stg_f1_dataset__results__constructor_id
+  from: stg_f1_dataset__results
+  to: stg_f1_dataset__constructors
+  from_columns:
+  - constructor_id
+  to_columns:
+  - constructor_id
+  cardinality: ManyToOne

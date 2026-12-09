@@ -1,0 +1,181 @@
+{
+  "project": "analytics_engineering",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/analytics_engineering/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/analytics_engineering/programmatic.yaml",
+  "datasets": 20,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "inventory_transaction_types",
+      "text": "One row per inventory transaction type code; id identifies the type.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "order_details",
+      "text": "One row per order line/detail record, identified by detail id. A single order can have multiple products/lines; order-level attributes join from orders.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "describe",
+      "target": "invoices",
+      "text": "One row per invoice, identified by invoice id. invoice_date is the invoice event timestamp; the source does not provide populated due dates in this extract.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "inventory_transactions",
+      "text": "One row per inventory transaction event, identified by transaction id. Quantity is recorded per event; interpret with transaction_type before treating quantities as net movement.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "customer",
+      "text": "One row per customer record (30 rows currently); customer id is duplicated in an exact duplicate row, so no unique key is supported by the source data. Do not treat row count as distinct customers without deduplicating.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "employees",
+      "text": "One row per employee, identified by employee id.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "describe",
+      "target": "order_details_status",
+      "text": "One row per order-line status code.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "orders",
+      "text": "One row per sales order, identified by order id. Order dates, shipping/payment fields and fees are at order grain; order lines live in order_details.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "sales_reports",
+      "text": "group_by",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "describe",
+      "target": "employee_privileges",
+      "text": "One row per employee\u2013privilege assignment; the natural key is the pair (employee_id, privilege_id). privilege_id alone is unique only in this one-row sample and is not the relationship grain.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "join",
+      "target": "inventory_transactions__transaction_type__inventory_transaction_types",
+      "text": "inventory_transactions|transaction_type|inventory_transaction_types|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "join",
+      "target": "order_details__order_id__orders",
+      "text": "order_details|order_id|orders|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "join",
+      "target": "purchase_order_details__purchase_order_id__purchase_orders",
+      "text": "purchase_order_details|purchase_order_id|purchase_orders|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "join",
+      "target": "purchase_orders__supplier_id__suppliers",
+      "text": "purchase_orders|supplier_id|suppliers|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "join",
+      "target": "order_details__product_id__products",
+      "text": "order_details|product_id|products|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "join",
+      "target": "orders__employee_id__employees",
+      "text": "orders|employee_id|employees|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 17,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 20,
+      "parts": 17,
+      "usd": 0.0161,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.007,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0231,
+  "model_calls": 19,
+  "programs": true
+}

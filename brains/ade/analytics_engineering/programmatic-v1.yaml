@@ -1,0 +1,965 @@
+# Built by agents for analytics_engineering: 29 parts kept of 30 proposed; 1 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: analytics_engineering
+description: 'Discovered from the database and the project''s own files, with no model: 20 tables and views, 18
+  keys and 0 joins found by profiling.'
+datasets:
+- name: customer
+  source: main.customer
+  description: A table, 30 rows. A dbt source. In dbt SQL write {{ source('northwind', 'customer') }}, not the table's
+    name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: company
+    expression:
+      sql: '"company"'
+    datatype: String
+  - name: last_name
+    expression:
+      sql: '"last_name"'
+    datatype: String
+  - name: first_name
+    expression:
+      sql: '"first_name"'
+    datatype: String
+  - name: email_address
+    expression:
+      sql: '"email_address"'
+    datatype: Integer
+  - name: job_title
+    expression:
+      sql: '"job_title"'
+    datatype: String
+  - name: business_phone
+    expression:
+      sql: '"business_phone"'
+    datatype: String
+  - name: home_phone
+    expression:
+      sql: '"home_phone"'
+    datatype: Integer
+  - name: mobile_phone
+    expression:
+      sql: '"mobile_phone"'
+    datatype: Integer
+  - name: fax_number
+    expression:
+      sql: '"fax_number"'
+    datatype: String
+  - name: address
+    expression:
+      sql: '"address"'
+    datatype: String
+  - name: city
+    expression:
+      sql: '"city"'
+    datatype: String
+  - name: state_province
+    expression:
+      sql: '"state_province"'
+    datatype: String
+  - name: zip_postal_code
+    expression:
+      sql: '"zip_postal_code"'
+    datatype: Integer
+  - name: country_region
+    expression:
+      sql: '"country_region"'
+    datatype: String
+  - name: web_page
+    expression:
+      sql: '"web_page"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: attachments
+    expression:
+      sql: '"attachments"'
+    datatype: Integer
+- name: employee_privileges
+  source: main.employee_privileges
+  description: A table, 1 rows. privilege_id is unique and never null, so it is taken as the key. A dbt source.
+    In dbt SQL write {{ source('northwind', 'employee_privileges') }}, not the table's name.
+  fields:
+  - name: employee_id
+    expression:
+      sql: '"employee_id"'
+    datatype: Integer
+  - name: privilege_id
+    expression:
+      sql: '"privilege_id"'
+    datatype: Integer
+  primary_key:
+  - employee_id
+  - privilege_id
+- name: employees
+  source: main.employees
+  description: A table, 9 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'employees') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: company
+    expression:
+      sql: '"company"'
+    datatype: String
+  - name: last_name
+    expression:
+      sql: '"last_name"'
+    datatype: String
+  - name: first_name
+    expression:
+      sql: '"first_name"'
+    datatype: String
+  - name: email_address
+    expression:
+      sql: '"email_address"'
+    datatype: String
+  - name: job_title
+    expression:
+      sql: '"job_title"'
+    datatype: String
+  - name: business_phone
+    expression:
+      sql: '"business_phone"'
+    datatype: String
+  - name: home_phone
+    expression:
+      sql: '"home_phone"'
+    datatype: String
+  - name: mobile_phone
+    expression:
+      sql: '"mobile_phone"'
+    datatype: Integer
+  - name: fax_number
+    expression:
+      sql: '"fax_number"'
+    datatype: String
+  - name: address
+    expression:
+      sql: '"address"'
+    datatype: String
+  - name: city
+    expression:
+      sql: '"city"'
+    datatype: String
+  - name: state_province
+    expression:
+      sql: '"state_province"'
+    datatype: String
+  - name: zip_postal_code
+    expression:
+      sql: '"zip_postal_code"'
+    datatype: Integer
+  - name: country_region
+    expression:
+      sql: '"country_region"'
+    datatype: String
+  - name: web_page
+    expression:
+      sql: '"web_page"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: attachments
+    expression:
+      sql: '"attachments"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: inventory_transaction_types
+  source: main.inventory_transaction_types
+  description: A table, 4 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'inventory_transaction_types') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: type_name
+    expression:
+      sql: '"type_name"'
+    datatype: String
+  primary_key:
+  - id
+- name: inventory_transactions
+  source: main.inventory_transactions
+  description: A table, 102 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'inventory_transactions') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: transaction_type
+    expression:
+      sql: '"transaction_type"'
+    datatype: Integer
+  - name: transaction_created_date
+    expression:
+      sql: '"transaction_created_date"'
+    datatype: String
+  - name: transaction_modified_date
+    expression:
+      sql: '"transaction_modified_date"'
+    datatype: String
+  - name: product_id
+    expression:
+      sql: '"product_id"'
+    datatype: Integer
+  - name: quantity
+    expression:
+      sql: '"quantity"'
+    datatype: Integer
+  - name: purchase_order_id
+    expression:
+      sql: '"purchase_order_id"'
+    datatype: Integer
+  - name: customer_order_id
+    expression:
+      sql: '"customer_order_id"'
+    datatype: Integer
+  - name: comments
+    expression:
+      sql: '"comments"'
+    datatype: String
+  primary_key:
+  - id
+- name: invoices
+  source: main.invoices
+  description: A table, 35 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'invoices') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: order_id
+    expression:
+      sql: '"order_id"'
+    datatype: Integer
+  - name: invoice_date
+    expression:
+      sql: '"invoice_date"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: Integer
+  - name: tax
+    expression:
+      sql: '"tax"'
+    datatype: Integer
+  - name: shipping
+    expression:
+      sql: '"shipping"'
+    datatype: Integer
+  - name: amount_due
+    expression:
+      sql: '"amount_due"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: order_details
+  source: main.order_details
+  description: A table, 58 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'order_details') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: order_id
+    expression:
+      sql: '"order_id"'
+    datatype: Integer
+  - name: product_id
+    expression:
+      sql: '"product_id"'
+    datatype: Integer
+  - name: quantity
+    expression:
+      sql: '"quantity"'
+    datatype: Integer
+  - name: unit_price
+    expression:
+      sql: '"unit_price"'
+    datatype: Float
+  - name: discount
+    expression:
+      sql: '"discount"'
+    datatype: Integer
+  - name: status_id
+    expression:
+      sql: '"status_id"'
+    datatype: Integer
+  - name: date_allocated
+    expression:
+      sql: '"date_allocated"'
+    datatype: Integer
+  - name: purchase_order_id
+    expression:
+      sql: '"purchase_order_id"'
+    datatype: Integer
+  - name: inventory_id
+    expression:
+      sql: '"inventory_id"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: order_details_status
+  source: main.order_details_status
+  description: A table, 6 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'order_details_status') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: status
+    expression:
+      sql: '"status"'
+    datatype: String
+  primary_key:
+  - id
+- name: orders
+  source: main.orders
+  description: A table, 48 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'orders') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: employee_id
+    expression:
+      sql: '"employee_id"'
+    datatype: Integer
+  - name: customer_id
+    expression:
+      sql: '"customer_id"'
+    datatype: Integer
+  - name: order_date
+    expression:
+      sql: '"order_date"'
+    datatype: String
+  - name: shipped_date
+    expression:
+      sql: '"shipped_date"'
+    datatype: String
+  - name: shipper_id
+    expression:
+      sql: '"shipper_id"'
+    datatype: Integer
+  - name: ship_name
+    expression:
+      sql: '"ship_name"'
+    datatype: String
+  - name: ship_address
+    expression:
+      sql: '"ship_address"'
+    datatype: String
+  - name: ship_city
+    expression:
+      sql: '"ship_city"'
+    datatype: String
+  - name: ship_state_province
+    expression:
+      sql: '"ship_state_province"'
+    datatype: String
+  - name: ship_zip_postal_code
+    expression:
+      sql: '"ship_zip_postal_code"'
+    datatype: Integer
+  - name: ship_country_region
+    expression:
+      sql: '"ship_country_region"'
+    datatype: String
+  - name: shipping_fee
+    expression:
+      sql: '"shipping_fee"'
+    datatype: Integer
+  - name: taxes
+    expression:
+      sql: '"taxes"'
+    datatype: Integer
+  - name: payment_type
+    expression:
+      sql: '"payment_type"'
+    datatype: String
+  - name: paid_date
+    expression:
+      sql: '"paid_date"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: tax_rate
+    expression:
+      sql: '"tax_rate"'
+    datatype: Integer
+  - name: tax_status_id
+    expression:
+      sql: '"tax_status_id"'
+    datatype: Integer
+  - name: status_id
+    expression:
+      sql: '"status_id"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: orders_status
+  source: main.orders_status
+  description: A table, 4 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'orders_status') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: status_name
+    expression:
+      sql: '"status_name"'
+    datatype: String
+  primary_key:
+  - id
+- name: orders_tax_status
+  source: main.orders_tax_status
+  description: A table, 2 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'orders_tax_status') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: tax_status_name
+    expression:
+      sql: '"tax_status_name"'
+    datatype: String
+  primary_key:
+  - id
+- name: privileges
+  source: main.privileges
+  description: A table, 1 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'privileges') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: privilege_name
+    expression:
+      sql: '"privilege_name"'
+    datatype: String
+  primary_key:
+  - id
+- name: products
+  source: main.products
+  description: A table, 45 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'products') }}, not the table's name.
+  fields:
+  - name: supplier_ids
+    expression:
+      sql: '"supplier_ids"'
+    datatype: String
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: product_code
+    expression:
+      sql: '"product_code"'
+    datatype: String
+  - name: product_name
+    expression:
+      sql: '"product_name"'
+    datatype: String
+  - name: description
+    expression:
+      sql: '"description"'
+    datatype: Integer
+  - name: standard_cost
+    expression:
+      sql: '"standard_cost"'
+    datatype: Float
+  - name: list_price
+    expression:
+      sql: '"list_price"'
+    datatype: Float
+  - name: reorder_level
+    expression:
+      sql: '"reorder_level"'
+    datatype: Integer
+  - name: target_level
+    expression:
+      sql: '"target_level"'
+    datatype: Integer
+  - name: quantity_per_unit
+    expression:
+      sql: '"quantity_per_unit"'
+    datatype: String
+  - name: discontinued
+    expression:
+      sql: '"discontinued"'
+    datatype: Integer
+  - name: minimum_reorder_quantity
+    expression:
+      sql: '"minimum_reorder_quantity"'
+    datatype: Integer
+  - name: category
+    expression:
+      sql: '"category"'
+    datatype: String
+  - name: attachments
+    expression:
+      sql: '"attachments"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: purchase_order_details
+  source: main.purchase_order_details
+  description: A table, 55 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'purchase_order_details') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: purchase_order_id
+    expression:
+      sql: '"purchase_order_id"'
+    datatype: Integer
+  - name: product_id
+    expression:
+      sql: '"product_id"'
+    datatype: Integer
+  - name: quantity
+    expression:
+      sql: '"quantity"'
+    datatype: Integer
+  - name: unit_cost
+    expression:
+      sql: '"unit_cost"'
+    datatype: Float
+  - name: date_received
+    expression:
+      sql: '"date_received"'
+    datatype: String
+  - name: posted_to_inventory
+    expression:
+      sql: '"posted_to_inventory"'
+    datatype: Integer
+  - name: inventory_id
+    expression:
+      sql: '"inventory_id"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: purchase_order_status
+  source: main.purchase_order_status
+  description: A table, 4 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'purchase_order_status') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: status
+    expression:
+      sql: '"status"'
+    datatype: String
+  primary_key:
+  - id
+- name: purchase_orders
+  source: main.purchase_orders
+  description: A table, 28 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'purchase_orders') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: supplier_id
+    expression:
+      sql: '"supplier_id"'
+    datatype: Integer
+  - name: created_by
+    expression:
+      sql: '"created_by"'
+    datatype: Integer
+  - name: submitted_date
+    expression:
+      sql: '"submitted_date"'
+    datatype: String
+  - name: creation_date
+    expression:
+      sql: '"creation_date"'
+    datatype: String
+  - name: status_id
+    expression:
+      sql: '"status_id"'
+    datatype: Integer
+  - name: expected_date
+    expression:
+      sql: '"expected_date"'
+    datatype: Integer
+  - name: shipping_fee
+    expression:
+      sql: '"shipping_fee"'
+    datatype: Integer
+  - name: taxes
+    expression:
+      sql: '"taxes"'
+    datatype: Integer
+  - name: payment_date
+    expression:
+      sql: '"payment_date"'
+    datatype: Integer
+  - name: payment_amount
+    expression:
+      sql: '"payment_amount"'
+    datatype: Integer
+  - name: payment_method
+    expression:
+      sql: '"payment_method"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: approved_by
+    expression:
+      sql: '"approved_by"'
+    datatype: Integer
+  - name: approved_date
+    expression:
+      sql: '"approved_date"'
+    datatype: String
+  - name: submitted_by
+    expression:
+      sql: '"submitted_by"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: sales_reports
+  source: main.sales_reports
+  description: A table, 5 rows.
+  fields:
+  - name: group_by
+    expression:
+      sql: '"group_by"'
+    datatype: String
+  - name: display
+    expression:
+      sql: '"display"'
+    datatype: String
+  - name: title
+    expression:
+      sql: '"title"'
+    datatype: String
+  - name: filter_row_source
+    expression:
+      sql: '"filter_row_source"'
+    datatype: String
+  - name: default
+    expression:
+      sql: '"default"'
+    datatype: Integer
+  primary_key:
+  - group_by
+- name: shippers
+  source: main.shippers
+  description: A table, 3 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'shippers') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: company
+    expression:
+      sql: '"company"'
+    datatype: String
+  - name: last_name
+    expression:
+      sql: '"last_name"'
+    datatype: Integer
+  - name: first_name
+    expression:
+      sql: '"first_name"'
+    datatype: Integer
+  - name: email_address
+    expression:
+      sql: '"email_address"'
+    datatype: Integer
+  - name: job_title
+    expression:
+      sql: '"job_title"'
+    datatype: Integer
+  - name: business_phone
+    expression:
+      sql: '"business_phone"'
+    datatype: Integer
+  - name: home_phone
+    expression:
+      sql: '"home_phone"'
+    datatype: Integer
+  - name: mobile_phone
+    expression:
+      sql: '"mobile_phone"'
+    datatype: Integer
+  - name: fax_number
+    expression:
+      sql: '"fax_number"'
+    datatype: Integer
+  - name: address
+    expression:
+      sql: '"address"'
+    datatype: String
+  - name: city
+    expression:
+      sql: '"city"'
+    datatype: String
+  - name: state_province
+    expression:
+      sql: '"state_province"'
+    datatype: String
+  - name: zip_postal_code
+    expression:
+      sql: '"zip_postal_code"'
+    datatype: Integer
+  - name: country_region
+    expression:
+      sql: '"country_region"'
+    datatype: String
+  - name: web_page
+    expression:
+      sql: '"web_page"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: attachments
+    expression:
+      sql: '"attachments"'
+    datatype: Integer
+  primary_key:
+  - id
+- name: strings
+  source: main.strings
+  description: A table, 62 rows. string_id is unique and never null, so it is taken as the key. A dbt source. In
+    dbt SQL write {{ source('northwind', 'strings') }}, not the table's name.
+  fields:
+  - name: string_id
+    expression:
+      sql: '"string_id"'
+    datatype: Integer
+  - name: string_data
+    expression:
+      sql: '"string_data"'
+    datatype: String
+  primary_key:
+  - string_id
+- name: suppliers
+  source: main.suppliers
+  description: A table, 10 rows. id is unique and never null, so it is taken as the key. A dbt source. In dbt SQL
+    write {{ source('northwind', 'suppliers') }}, not the table's name.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: company
+    expression:
+      sql: '"company"'
+    datatype: String
+  - name: last_name
+    expression:
+      sql: '"last_name"'
+    datatype: String
+  - name: first_name
+    expression:
+      sql: '"first_name"'
+    datatype: String
+  - name: email_address
+    expression:
+      sql: '"email_address"'
+    datatype: Integer
+  - name: job_title
+    expression:
+      sql: '"job_title"'
+    datatype: String
+  - name: business_phone
+    expression:
+      sql: '"business_phone"'
+    datatype: Integer
+  - name: home_phone
+    expression:
+      sql: '"home_phone"'
+    datatype: Integer
+  - name: mobile_phone
+    expression:
+      sql: '"mobile_phone"'
+    datatype: Integer
+  - name: fax_number
+    expression:
+      sql: '"fax_number"'
+    datatype: Integer
+  - name: address
+    expression:
+      sql: '"address"'
+    datatype: Integer
+  - name: city
+    expression:
+      sql: '"city"'
+    datatype: Integer
+  - name: state_province
+    expression:
+      sql: '"state_province"'
+    datatype: Integer
+  - name: zip_postal_code
+    expression:
+      sql: '"zip_postal_code"'
+    datatype: Integer
+  - name: country_region
+    expression:
+      sql: '"country_region"'
+    datatype: Integer
+  - name: web_page
+    expression:
+      sql: '"web_page"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: attachments
+    expression:
+      sql: '"attachments"'
+    datatype: Integer
+  primary_key:
+  - id
+relationships:
+- name: orders__status_id__orders_status
+  from: orders
+  to: orders_status
+  from_columns:
+  - status_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: purchase_order_details__product_id__products
+  from: purchase_order_details
+  to: products
+  from_columns:
+  - product_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: invoices__order_id__orders
+  from: invoices
+  to: orders
+  from_columns:
+  - order_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: employee_privileges__privilege_id__privileges
+  from: employee_privileges
+  to: privileges
+  from_columns:
+  - privilege_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: order_details__product_id__products
+  from: order_details
+  to: products
+  from_columns:
+  - product_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: inventory_transactions__product_id__products
+  from: inventory_transactions
+  to: products
+  from_columns:
+  - product_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: order_details__status_id__order_details_status
+  from: order_details
+  to: order_details_status
+  from_columns:
+  - status_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: inventory_transactions__transaction_type__inventory_transaction_types
+  from: inventory_transactions
+  to: inventory_transaction_types
+  from_columns:
+  - transaction_type
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: employee_privileges__employee_id__employees
+  from: employee_privileges
+  to: employees
+  from_columns:
+  - employee_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: order_details__order_id__orders
+  from: order_details
+  to: orders
+  from_columns:
+  - order_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: purchase_orders__supplier_id__suppliers
+  from: purchase_orders
+  to: suppliers
+  from_columns:
+  - supplier_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: purchase_orders__status_id__purchase_order_status
+  from: purchase_orders
+  to: purchase_order_status
+  from_columns:
+  - status_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: orders__employee_id__employees
+  from: orders
+  to: employees
+  from_columns:
+  - employee_id
+  to_columns:
+  - id
+  cardinality: ManyToOne
+- name: purchase_order_details__purchase_order_id__purchase_orders
+  from: purchase_order_details
+  to: purchase_orders
+  from_columns:
+  - purchase_order_id
+  to_columns:
+  - id
+  cardinality: ManyToOne

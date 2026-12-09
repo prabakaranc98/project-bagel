@@ -1,0 +1,298 @@
+{
+  "project": "asana",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/asana/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/asana/programmatic.yaml",
+  "datasets": 11,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "key",
+      "target": "section_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "key",
+      "target": "tag_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "key",
+      "target": "task_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "project_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "key",
+      "target": "story_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "key",
+      "target": "user_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "key",
+      "target": "task_follower_data",
+      "text": "task_id, user_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "key",
+      "target": "project_task_data",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "key",
+      "target": "team_data",
+      "text": "id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "key",
+      "target": "task_tag_data",
+      "text": "tag_id, task_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "key",
+      "target": "task_section_data",
+      "text": "section_id, task_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "task_data",
+      "text": "One row per Asana task, keyed by id, containing the task\u2019s current state and attributes. completed and assignment fields are point-in-time state; created_at, completed_at, modified_at, due_on and due_at describe task dates, not a daily snapshot history.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "describe",
+      "target": "task_section_data",
+      "text": "One row per task\u2013section membership (composite key section_id, task_id). This bridge records task placement in project sections; section_id alone is not a reliable key.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "tag_data",
+      "text": "One row per Asana tag, keyed by id, with its name, workspace and creation time. Tag attributes are descriptive; task usage is represented separately in task_tag_data.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "story_data",
+      "text": "One row per Asana story/event, keyed by id. created_at timestamps the event, target_id identifies its target, and created_by_id identifies the actor; this is an event record rather than a current task snapshot.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "section_data",
+      "text": "One row per Asana project section, keyed by id, with its owning project_id and section creation time. Sections are nested in projects; section rows are not task memberships.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "task_follower_data",
+      "text": "One row per task\u2013user follower association (composite key task_id, user_id). It is a bridge and must be counted at the association grain or deduplicated to task/user as appropriate.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "task_tag_data",
+      "text": "One row per task\u2013tag association (composite key tag_id, task_id). This bridge records tag usage; tag_id alone is not a reliable key.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "project_task_data",
+      "text": "One row per project\u2013task membership (composite key project_id, task_id); a task can be associated with multiple projects. This is a bridge, not a project-level task count table.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "team_data",
+      "text": "One row per Asana team, keyed by id, with its name and organization_id. This is a team entity dimension.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "user_data",
+      "text": "One row per Asana user, keyed by id, with current name and email attributes. This is a user entity dimension.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "project_data",
+      "text": "One row per Asana project, keyed by id. Includes the project\u2019s current attributes and its team/workspace identifiers; created_at, modified_at and due_date are project dates, not a daily history.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 22,
+      "kind": "join",
+      "target": "project_data__team_id__team_data",
+      "text": "project_data|team_id|team_data|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 23,
+      "kind": "join",
+      "target": "task_tag_data__tag_id__tag_data",
+      "text": "task_tag_data|tag_id|tag_data|id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 24,
+      "kind": "note",
+      "target": "model",
+      "text": "The `id` columns are table-local entity keys, not a shared generic entity or copied dimension: project_data, section_data, story_data, tag_data, task_data, team_data and user_data each describe a different Asana entity/event. Use the table-specific ID namespace when interpreting or joining an `id`.",
+      "sql": "SELECT 'project_data' AS dataset, count(*) AS rows, count(DISTINCT id) AS distinct_ids FROM project_data UNION ALL SELECT 'section_data', count(*), count(DISTINCT id) FROM section_data UNION ALL SELECT 'story_data', count(*), count(DISTINCT id) FROM story_data UNION ALL SELECT 'tag_data', count(*), count(DISTINCT id) FROM tag_data UNION ALL SELECT 'task_data', count(*), count(DISTINCT id) FROM task_data UNION ALL SELECT 'team_data', count(*), count(DISTINCT id) FROM team_data UNION ALL SELECT 'user_data', count(*), count(DISTINCT id) FROM user_data",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 25,
+      "kind": "note",
+      "target": "model",
+      "text": "Column names that look like foreign keys do not guarantee a usable relationship in this extract. Many references in project/section/task/story/follower bridge tables currently have no matching dimension row; preserve these as unresolved references rather than silently inner-joining away rows or declaring complete many-to-one joins. project_data.team_id and task_tag_data.tag_id are the confirmed complete relationships in this slice.",
+      "sql": "SELECT 'section_data.project_id -> project_data.id' AS relationship, count(*) AS source_rows, count_if(y.id IS NOT NULL) AS matching_rows FROM section_data x LEFT JOIN project_data y ON x.project_id=y.id UNION ALL SELECT 'project_task_data.project_id -> project_data.id', count(*), count_if(y.id IS NOT NULL) FROM project_task_data x LEFT JOIN project_data y ON x.project_id=y.id UNION ALL SELECT 'project_task_data.task_id -> task_data.id', count(*), count_if(y.id IS NOT NULL) FROM project_task_data x LEFT JOIN task_data y ON x.task_id=y.id UNION ALL SELECT 'task_section_data.section_id -> section_data.id', count(*), count_if(y.id IS NOT NULL) FROM task_section_data x LEFT JOIN section_data y ON x.section_id=y.id UNION ALL SELECT 'task_follower_data.user_id -> user_data.id', count(*), count_if(y.id IS NOT NULL) FROM task_follower_data x LEFT JOIN user_data y ON x.user_id=y.id UNION ALL SELECT 'story_data.target_id -> task_data.id', count(*), count_if(y.id IS NOT NULL) FROM story_data x LEFT JOIN task_data y ON x.target_id=y.id UNION ALL SELECT 'story_data.created_by_id -> user_data.id', count(*), count_if(y.id IS NOT NULL) FROM story_data x LEFT JOIN user_data y ON x.created_by_id=y.id UNION ALL SELECT 'project_data.team_id -> team_data.id', count(*), count_if(y.id IS NOT NULL) FROM project_data x LEFT JOIN team_data y ON x.team_id=y.id UNION ALL SELECT 'task_tag_data.tag_id -> tag_data.id', count(*), count_if(y.id IS NOT NULL) FROM task_tag_data x LEFT JOIN tag_data y ON x.tag_id=y.id",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 26,
+      "kind": "note",
+      "target": "task_data",
+      "text": "Do not assume every task-related ID column can be joined directly: id/assignee_id/workspace_id are VARCHAR, but completed_by_id and parent_id are INTEGER while the corresponding entity IDs are VARCHAR. The integer fields are null in this extract; validate source semantics and normalize types before using them as user/task foreign keys.",
+      "sql": "SELECT column_name, data_type FROM information_schema.columns WHERE table_name='task_data' AND column_name IN ('id','assignee_id','completed_by_id','parent_id','workspace_id') UNION ALL SELECT 'user_data.id', data_type FROM information_schema.columns WHERE table_name='user_data' AND column_name='id'",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 27,
+      "kind": "note",
+      "target": "model",
+      "text": "These are entity, bridge and event extracts, not complete daily time series. created_at date coverage is sparse (absent dates are not evidence of zero activity); reports requiring a continuous daily axis must use a calendar/date spine and explicitly fill missing days. Coverage bounds differ by table and do not imply a common extraction window.",
+      "sql": "WITH dates AS (SELECT 'project_data' AS dataset, CAST(created_at AS DATE) AS d FROM project_data WHERE created_at IS NOT NULL UNION ALL SELECT 'section_data', CAST(created_at AS DATE) FROM section_data WHERE created_at IS NOT NULL UNION ALL SELECT 'story_data', CAST(created_at AS DATE) FROM story_data WHERE created_at IS NOT NULL UNION ALL SELECT 'tag_data', CAST(created_at AS DATE) FROM tag_data WHERE created_at IS NOT NULL UNION ALL SELECT 'task_data', CAST(created_at AS DATE) FROM task_data WHERE created_at IS NOT NULL) SELECT dataset, min(d) AS first_created_date, max(d) AS last_created_date, count(DISTINCT d) AS observed_dates, date_diff('day', min(d), max(d))+1 AS days_in_span FROM dates GROUP BY dataset ORDER BY dataset",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 28,
+      "kind": "note",
+      "target": "project_task_data",
+      "text": "Joining project_task_data directly to task_follower_data on task_id combines two independent task-level bridges; a task with multiple project memberships and multiple followers produces the product of those counts. Aggregate each bridge at task/project first or count distinct entities to avoid inflated counts. The task_id-only relationship is not intrinsically many-to-one.",
+      "sql": "WITH p AS (SELECT task_id, count(*) AS project_memberships FROM project_task_data GROUP BY task_id), f AS (SELECT task_id, count(*) AS followers FROM task_follower_data GROUP BY task_id) SELECT p.task_id, p.project_memberships, f.followers, p.project_memberships*f.followers AS joined_rows FROM p JOIN f USING(task_id)",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 29,
+      "kind": "key",
+      "target": "project_task_data",
+      "text": "project_id, task_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 30,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 11,
+      "parts": 30,
+      "usd": 0.0423,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0112,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0535,
+  "model_calls": 34,
+  "programs": true
+}

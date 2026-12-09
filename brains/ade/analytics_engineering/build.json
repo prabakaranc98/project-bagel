@@ -1,0 +1,225 @@
+{
+  "project": "analytics_engineering",
+  "documented": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/analytics_engineering/documented.yaml",
+  "built": "/Users/pchandran/Desktop/Products&Solutions/nyc-opendata-semantic-agents/brains/ade/analytics_engineering/semantic_model.yaml",
+  "datasets": 20,
+  "parts": [
+    {
+      "id": 0,
+      "kind": "describe",
+      "target": "invoices",
+      "text": "One row per invoice record (id), associated to an order by order_id and containing invoice date, tax, shipping, and amount due.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 1,
+      "kind": "describe",
+      "target": "privileges",
+      "text": "One row per privilege code (id), with its privilege label.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 2,
+      "kind": "describe",
+      "target": "employee_privileges",
+      "text": "One row per employee-to-privilege assignment (the employee_id, privilege_id pair); the current extract contains only one assignment.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 3,
+      "kind": "key",
+      "target": "sales_reports",
+      "text": "group_by",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 4,
+      "kind": "describe",
+      "target": "order_details_status",
+      "text": "One row per order-detail status code (id), with its status label.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 5,
+      "kind": "describe",
+      "target": "purchase_order_details",
+      "text": "One row per purchase-order line record (id), with purchase order, product, quantity, unit cost, and receipt/inventory fields.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 6,
+      "kind": "describe",
+      "target": "orders_tax_status",
+      "text": "One row per order tax-status code (id), with its status label.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 7,
+      "kind": "describe",
+      "target": "inventory_transaction_types",
+      "text": "One row per inventory transaction type code (id), with its type label.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 8,
+      "kind": "describe",
+      "target": "order_details",
+      "text": "One row per order-line record (id), with order, product, quantity, unit price, discount, line status, and optional purchase-order and inventory references.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 9,
+      "kind": "describe",
+      "target": "inventory_transactions",
+      "text": "One row per inventory transaction record (id), including transaction type, product, quantity, date, and optional order or purchase-order references. Quantity is transaction-level movement, not a stock-on-hand snapshot.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 10,
+      "kind": "describe",
+      "target": "customer",
+      "text": "Customer contact/profile records. The intended grain is one row per customer id, but this extract has 30 rows for 29 ids, including an exact duplicate row for id 1; therefore id is not a unique key in this data, and joins from orders to customer can fan out. Deduplicate exact repeated records or establish the intended source identity before treating this as one row per customer.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 11,
+      "kind": "describe",
+      "target": "products",
+      "text": "One row per product (id), with product attributes and pricing/stock-control fields. Price and reorder/target levels describe products; they are not transaction totals.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 12,
+      "kind": "key",
+      "target": "employee_privileges",
+      "text": "employee_id, privilege_id",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 13,
+      "kind": "describe",
+      "target": "employees",
+      "text": "One row per employee, identified by the table-local employee id.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 14,
+      "kind": "describe",
+      "target": "orders",
+      "text": "One row per order (id), with customer, employee, shipping, status, date, and payment/tax fields; order-level monetary fields should not be summed after joining to order lines without accounting for the fan-out.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 15,
+      "kind": "describe",
+      "target": "orders_status",
+      "text": "One row per order status code (id), with its status label.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 16,
+      "kind": "describe",
+      "target": "purchase_orders",
+      "text": "One row per purchase order (id), with supplier, status, employee references, dates, fees, taxes, and payment fields. Monetary values are order-level, so summing after joining to purchase-order lines repeats them.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 17,
+      "kind": "describe",
+      "target": "shippers",
+      "text": "One row per shipper (id), with carrier/contact details.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 18,
+      "kind": "describe",
+      "target": "suppliers",
+      "text": "One row per supplier (id), with supplier contact details.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 19,
+      "kind": "describe",
+      "target": "purchase_order_status",
+      "text": "One row per purchase-order status code (id), with its status label.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 20,
+      "kind": "describe",
+      "target": "sales_reports",
+      "text": "One row per report grouping configuration (group_by); this is a five-row lookup of available report dimensions, not sales observations.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    },
+    {
+      "id": 21,
+      "kind": "describe",
+      "target": "strings",
+      "text": "One row per string resource key (string_id), with its string value.",
+      "sql": "",
+      "by": "proposer-0",
+      "refuted": ""
+    }
+  ],
+  "kept": 22,
+  "refuted": 0,
+  "agents": [
+    {
+      "who": "proposer-0",
+      "datasets": 20,
+      "parts": 22,
+      "usd": 0.0213,
+      "stopped": "tool call limit (50)"
+    },
+    {
+      "who": "critic",
+      "refuted": 0,
+      "usd": 0.0055,
+      "stopped": null
+    }
+  ],
+  "usd": 0.0268,
+  "model_calls": 23
+}

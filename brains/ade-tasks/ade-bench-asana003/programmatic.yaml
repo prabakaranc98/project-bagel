@@ -1,0 +1,2229 @@
+# Built by agents for asana: 104 parts kept of 114 proposed; 6 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: asana
+description: 'Discovered from the database and the project''s own files, with no model: 49 tables and views, 42
+  keys and 14 joins found by profiling.'
+datasets:
+- name: asana__daily_metrics
+  source: main.asana__daily_metrics
+  description: Table of task metrics per each day A table, 2,662 rows. A dbt model in models, reading asana__task.
+    In dbt SQL write {{ ref('asana__daily_metrics') }}.
+  fields:
+  - name: date_day
+    expression:
+      sql: '"date_day"'
+    datatype: DateTime
+    description: Unique day for which metrics are calculated.
+  - name: number_of_tasks_open
+    expression:
+      sql: '"number_of_tasks_open"'
+    datatype: Integer
+    description: The number of tasks open at that point in time
+  - name: number_of_tasks_open_assigned
+    expression:
+      sql: '"number_of_tasks_open_assigned"'
+    datatype: Integer
+    description: The number of tasks that are open on that day and have been assigned
+  - name: number_of_tasks_created
+    expression:
+      sql: '"number_of_tasks_created"'
+    datatype: Integer
+    description: The number of tasks created on that day
+  - name: number_of_tasks_completed
+    expression:
+      sql: '"number_of_tasks_completed"'
+    datatype: Integer
+    description: The number of tasks completed on that day
+  - name: avg_days_open
+    expression:
+      sql: '"avg_days_open"'
+    datatype: Float
+    description: The average time that all tasks open on this day have spent open.
+  - name: avg_days_open_assigned
+    expression:
+      sql: '"avg_days_open_assigned"'
+    datatype: Float
+    description: The average time that all tasks open on this day have spent open and assigned.
+  primary_key:
+  - date_day
+  metrics:
+  - name: tasks_created_in_coverage
+    expression:
+      sql: sum(number_of_tasks_created)
+    description: Total task creation events counted by the daily model across its generated date spine. Each task
+      contributes on its creation day; the total covers only dates in the spine.
+  ai_context:
+    instructions: 'The open-task series uses day-truncated boundaries: tasks are included on/after their creation
+      date but a completed task is excluded starting on its completion date (the predicate is date_day < completion
+      day). Interpret it as the model''s date-level open convention, not a precise end-of-day status snapshot.'
+- name: asana__project
+  source: main.asana__project
+  description: One row per project (project_id), with project attributes and task metrics aggregated for its associated
+    tasks. Projects can share tasks, so project-level task measures may overlap across projects. Table of projects'
+    basic info enriched with metrics regarding tasks and completions A table, 16 rows. project_id is unique and
+    never null, so it is taken as the key. A dbt model in models, reading int_asana__project_task_metrics, int_asana__project_user.
+    In dbt SQL write {{ ref('asana__project') }}.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+    description: System-generated unique ID of the project.
+  - name: project_name
+    expression:
+      sql: '"project_name"'
+    datatype: String
+    description: UI-facing name of the project
+  - name: number_of_open_tasks
+    expression:
+      sql: '"number_of_open_tasks"'
+    datatype: Integer
+    description: Count of the currently open tasks in this project
+  - name: number_of_assigned_open_tasks
+    expression:
+      sql: '"number_of_assigned_open_tasks"'
+    datatype: Integer
+    description: Count of the open and assigned tasks in this project.
+  - name: number_of_tasks_completed
+    expression:
+      sql: '"number_of_tasks_completed"'
+    datatype: Integer
+    description: Count of tasks that have been completed in this project
+  - name: avg_close_time_days
+    expression:
+      sql: '"avg_close_time_days"'
+    datatype: Float
+    description: Rounded (nearest whole day) mean of task.days_open among currently completed tasks associated with
+      the project, as computed by int_asana__project_task_metrics. The task model's days_open currently runs through
+      extraction time even for completed tasks, so this is not reliably elapsed creation-to-completion time. The
+      avg number of days it has taken to close tasks in this project
+  - name: avg_close_time_assigned_days
+    expression:
+      sql: '"avg_close_time_assigned_days"'
+    datatype: Float
+    description: 'Rounded project-level calculation: sum of days_since_last_assignment for completed associated
+      tasks divided by the count of completed associated tasks whose current assignee_user_id is non-null. This
+      is not an average over all completed tasks with any historical assignment. The avg number of days it has taken
+      to close tasks, since their *last* assignment, in this project'
+  - name: project_link
+    expression:
+      sql: '"project_link"'
+    datatype: String
+    description: URL formatted to bring you directly to the project in asana.
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+    description: Foreign key referencing the ASANA_TEAM that the project is associated with
+  - name: team_name
+    expression:
+      sql: '"team_name"'
+    datatype: String
+    description: User-facing name of the project's team
+  - name: is_archived
+    expression:
+      sql: '"is_archived"'
+    datatype: Boolean
+    description: Boolean representing if the project has been archived in the UI
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+    description: Timestamp of when the project was created
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+    description: The most recent progress status update for the project (free-form string)
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+    description: The date the project is due on, if given
+  - name: last_modified_at
+    expression:
+      sql: '"last_modified_at"'
+    datatype: DateTime
+    description: Timestamp of when the project was last modified (doesn't include comments or tasks)
+  - name: owner_user_id
+    expression:
+      sql: '"owner_user_id"'
+    datatype: String
+    description: Foreign key referencing the USER who owns the project.
+  - name: users_involved
+    expression:
+      sql: '"users_involved"'
+    datatype: String
+    description: Aggregated list of the names + roles of the users involved (working on or owning) a project
+  - name: number_of_users_involved
+    expression:
+      sql: '"number_of_users_involved"'
+    datatype: Integer
+    description: Count of the unique users associated with the project
+  - name: sections
+    expression:
+      sql: '"sections"'
+    datatype: String
+    description: Aggregated list of the sections that exist in the project.
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+    description: Free-form textual description associated with project
+  - name: is_public
+    expression:
+      sql: '"is_public"'
+    datatype: Integer
+    description: Boolean that's true if public to the whole workspace, false if private.
+  primary_key:
+  - project_id
+  ai_context:
+    instructions: 'Project task counts and durations are scoped to each project''s task associations; a task can
+      belong to multiple projects, so summing project-level counts can count a task more than once. Join/explode
+      the task-to-project relationship with this fanout in mind. Project task counts are current-state summaries:
+      open counts use current completion and assignee status, and completed counts include tasks currently marked
+      complete. They are not a historical cumulative series; the average-duration fields are rounded project-level
+      averages and should not be summed across projects.'
+- name: asana__tag
+  source: main.asana__tag
+  description: One row per tag (tag_id), with tag attributes and task measures aggregated over tasks associated
+    with that tag. A task can have multiple tags, so counts and averages can overlap across tags. Table of tag basic
+    info enriched with some task metrics. A table, 17 rows. tag_id is unique and never null, so it is taken as the
+    key. A dbt model in models, reading asana__task. In dbt SQL write {{ ref('asana__tag') }}.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+    description: System-generated unique ID for the tag
+  - name: tag_name
+    expression:
+      sql: '"tag_name"'
+    datatype: String
+    description: UI-facing name of the tag
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+    description: Timestamp of when the tag was created
+  - name: number_of_open_tasks
+    expression:
+      sql: '"number_of_open_tasks"'
+    datatype: Integer
+    description: Count of the currently open tasks with this tag.
+  - name: number_of_assigned_open_tasks
+    expression:
+      sql: '"number_of_assigned_open_tasks"'
+    datatype: Integer
+    description: Count of the open and assigned tasks with this tag.
+  - name: number_of_tasks_completed
+    expression:
+      sql: '"number_of_tasks_completed"'
+    datatype: Integer
+    description: Count of tasks with this tag that have been completed.
+  - name: avg_days_open
+    expression:
+      sql: '"avg_days_open"'
+    datatype: Float
+    description: Rounded mean of days_open for completed tasks associated with the tag. The task model's days_open
+      currently runs through extraction time even for completed tasks, so do not interpret this field as reliably
+      measuring time from creation to completion. The avg number of days that completed tasks with this tag were
+      open.
+  - name: avg_days_assigned
+    expression:
+      sql: '"avg_days_assigned"'
+    datatype: Float
+    description: Rounded mean of days_since_last_assignment for completed tasks associated with the tag; AVG ignores
+      null durations, so completed tasks with no recorded assignment start are excluded. The avg number of days
+      that completed tasks with this tag were open and assigned.
+  primary_key:
+  - tag_id
+  ai_context:
+    instructions: Tag-level task measures overlap across tags because a task may carry multiple tags; summing tag
+      counts can count the same task repeatedly. Also, the model filters its task input to completed tasks before
+      calculating number_of_open_tasks and number_of_assigned_open_tasks, so those fields are zero in this materialization
+      and are not live open-task totals. Tag completion counts and duration averages summarize the task state present
+      in this model run, rather than a time series. Averages are non-additive across tags; task overlap across multiple
+      tags also means summed counts are not unique-workspace task totals.
+- name: asana__task
+  source: main.asana__task
+  description: One row per task (task_id), with current task attributes and derived assignment-duration measures
+    plus task comments, followers, tags, projects and parent-task details. Multi-valued associations are aggregated
+    into delimited strings to retain task grain; a task may belong to multiple projects or tags. An enriched task
+    table consisting of base task info + aggregated metrics and lists A table, 1 rows. task_id is unique and never
+    null, so it is taken as the key. A dbt model in models, reading int_asana__subtask_parent, int_asana__task_assignee,
+    int_asana__task_comments, int_asana__task_first_modifier, int_asana__task_followers, int_asana__task_open_length,
+    int_asana__task_projects, int_asana__task_tags. In dbt SQL write {{ ref('asana__task') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+    description: System generated unique ID of the task.
+  - name: assignee_user_id
+    expression:
+      sql: '"assignee_user_id"'
+    datatype: String
+    description: Foreign key referencing the ASANA_USER that is currently assigned the task.
+  - name: is_completed
+    expression:
+      sql: '"is_completed"'
+    datatype: Boolean
+    description: Boolean that is true if the task is currently marked complete.
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+    description: Timestamp of when the task was marked complete.
+  - name: completed_by_user_id
+    expression:
+      sql: '"completed_by_user_id"'
+    datatype: Integer
+    description: Foreign key referencing the USER who completed the task. Note that this may be different than the
+      assignee
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+    description: Timestamp of when the task was created
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+    description: Date the task is due, if provided.
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+    description: Timestamp of when the task was last modified
+  - name: task_name
+    expression:
+      sql: '"task_name"'
+    datatype: String
+    description: User-facing name of the task
+  - name: parent_task_id
+    expression:
+      sql: '"parent_task_id"'
+    datatype: Integer
+    description: Self-referential id of the parent TASK that this is a subtask of.
+  - name: start_date
+    expression:
+      sql: '"start_date"'
+    datatype: DateTime
+    description: The start date of the task, if a date range is given.
+  - name: task_description
+    expression:
+      sql: '"task_description"'
+    datatype: String
+    description: Free-form text describing the task, as seen in the UI.
+  - name: is_liked
+    expression:
+      sql: '"is_liked"'
+    datatype: Boolean
+    description: Boolean that is true if the task is liked by the authorized user.
+  - name: number_of_likes
+    expression:
+      sql: '"number_of_likes"'
+    datatype: Integer
+    description: Number of users who have liked this task.
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+    description: Foreign key reference to the workspace
+  - name: task_link
+    expression:
+      sql: '"task_link"'
+    datatype: String
+    description: URL formatted to bring you directly to the task in asana.
+  - name: assignee_name
+    expression:
+      sql: '"assignee_name"'
+    datatype: String
+    description: Name of the user that the task is currently assigned to.
+  - name: assignee_email
+    expression:
+      sql: '"assignee_email"'
+    datatype: String
+    description: Email of the user that the task is currently assigned to.
+  - name: days_open
+    expression:
+      sql: '"days_open"'
+    datatype: Integer
+    description: The number of days the task has been/was open (creation -> completion)
+  - name: is_currently_assigned
+    expression:
+      sql: '"is_currently_assigned"'
+    datatype: Boolean
+    description: Boolean, true if the task is *currently* assigned
+  - name: has_been_assigned
+    expression:
+      sql: '"has_been_assigned"'
+    datatype: Boolean
+    description: Boolean, true if the task has at one point been assigned, even if currently not.
+  - name: days_since_last_assignment
+    expression:
+      sql: '"days_since_last_assignment"'
+    datatype: Integer
+    description: The number of days the task has been/was open and assigned to to the most recent user (last assignment
+      -> completion)
+  - name: days_since_first_assignment
+    expression:
+      sql: '"days_since_first_assignment"'
+    datatype: Integer
+    description: The number of days the task has been/was open and assigned at all (first time assigned -> completion)
+  - name: last_assigned_at
+    expression:
+      sql: '"last_assigned_at"'
+    datatype: DateTime
+    description: Timestamp of when the task was last assigned (to the current user if still assigned)
+  - name: first_assigned_at
+    expression:
+      sql: '"first_assigned_at"'
+    datatype: DateTime
+    description: Timestamp of when the task was first assigned to someone
+  - name: first_modifier_user_id
+    expression:
+      sql: '"first_modifier_user_id"'
+    datatype: String
+    description: Foreign key referencing the ASANA_USER who made the first modification to the task (ie added a
+      description). A proxy for task creator.
+  - name: first_modifier_name
+    expression:
+      sql: '"first_modifier_name"'
+    datatype: String
+    description: Name of the user who made the first modification to the task
+  - name: conversation
+    expression:
+      sql: '"conversation"'
+    datatype: String
+    description: The task's comments and authors aggregated into an ordered conversation, with authors + time sent
+  - name: number_of_comments
+    expression:
+      sql: '"number_of_comments"'
+    datatype: Integer
+    description: Count of comments made on the task
+  - name: followers
+    expression:
+      sql: '"followers"'
+    datatype: String
+    description: A list of the names of the users who follow the task.
+  - name: number_of_followers
+    expression:
+      sql: '"number_of_followers"'
+    datatype: Integer
+    description: Count of the users following the task
+  - name: tags
+    expression:
+      sql: '"tags"'
+    datatype: String
+    description: A list of the tags associated with the task.
+  - name: number_of_tags
+    expression:
+      sql: '"number_of_tags"'
+    datatype: Integer
+    description: Count of the tags associated with the task.
+  - name: project_ids
+    expression:
+      sql: '"project_ids"'
+    datatype: String
+    description: List of all `project_ids` associated with the task.  You can parse or explode the items in the
+      list using a comma + space (`", "`) as a delimiter. To keep the table grain at the task_id level, this list
+      is not parsed by default.
+  - name: project_names
+    expression:
+      sql: '"project_names"'
+    datatype: String
+    description: List of all `project_names` associated with the task.  You can parse or explode the items in the
+      list using a comma + space (`", "`) as a delimiter. To keep the table grain at the task_id level, this list
+      is not parsed by default.
+  - name: projects_sections
+    expression:
+      sql: '"projects_sections"'
+    datatype: String
+    description: A list of the projects + sections that this task is listed under. You can parse or explode the
+      items in the list using a comma + space (`", "`) as a delimiter. To keep the table grain at the task_id level,
+      this list is not parsed by default.
+  - name: number_of_projects
+    expression:
+      sql: '"number_of_projects"'
+    datatype: Integer
+    description: The number of projects associated with the task.
+  - name: is_subtask
+    expression:
+      sql: '"is_subtask"'
+    datatype: Boolean
+    description: Boolean that's true if the task is a subtask of another.
+  - name: parent_task_name
+    expression:
+      sql: '"parent_task_name"'
+    datatype: String
+    description: User-facing name of the task's parent task.
+  - name: parent_assignee_user_id
+    expression:
+      sql: '"parent_assignee_user_id"'
+    datatype: String
+    description: Foreign key referencing the ASANA_USER who is assigned the parent task
+  - name: parent_assignee_name
+    expression:
+      sql: '"parent_assignee_name"'
+    datatype: String
+    description: Name of the user assigned this task's parent task
+  - name: parent_due_date
+    expression:
+      sql: '"parent_due_date"'
+    datatype: DateTime
+    description: Date on which the parent task is due, if given
+  - name: parent_created_at
+    expression:
+      sql: '"parent_created_at"'
+    datatype: DateTime
+    description: Timestamp of when the parent task was created
+  primary_key:
+  - task_id
+  ai_context:
+    instructions: Task IDs are VARCHAR, but parent_task_id and completed_by_user_id are INTEGER. Cast IDs explicitly
+      and consistently before self-joins or user/task identifier comparisons; do not assume these ID columns have
+      matching storage types. days_open is computed using the run-time current timestamp for every task, including
+      completed tasks; it does not stop at completed_at. Therefore it represents age through extraction time in
+      this model, not elapsed time until completion for completed tasks. Assignment-duration fields are also elapsed
+      durations anchored to the run timestamp unless their SQL explicitly uses completion.
+- name: int_asana__project_task_metrics
+  source: main.int_asana__project_task_metrics
+  description: One row per project, aggregating linked task counts and completed-task duration totals. The two close-time
+    averages are rounded project-level averages. Counts and totals are additive across disjoint project groups,
+    but tasks linked to multiple projects can be counted more than once across projects. This is a current-status
+    summary, not a dated history. Draws from (non-intermediate) ASANA_TASK to compute metrics about tasks in each
+    project. A table, 16 rows. project_id is unique and never null, so it is taken as the key. A dbt model in models/intermediate,
+    reading asana__task. In dbt SQL write {{ ref('int_asana__project_task_metrics') }}.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: number_of_open_tasks
+    expression:
+      sql: '"number_of_open_tasks"'
+    datatype: Integer
+  - name: number_of_assigned_open_tasks
+    expression:
+      sql: '"number_of_assigned_open_tasks"'
+    datatype: Integer
+  - name: number_of_tasks_completed
+    expression:
+      sql: '"number_of_tasks_completed"'
+    datatype: Integer
+  - name: number_of_assigned_tasks_completed
+    expression:
+      sql: '"number_of_assigned_tasks_completed"'
+    datatype: Integer
+  - name: total_days_open
+    expression:
+      sql: '"total_days_open"'
+    datatype: Integer
+  - name: total_days_assigned_last_user
+    expression:
+      sql: '"total_days_assigned_last_user"'
+    datatype: Integer
+  - name: avg_close_time_days
+    expression:
+      sql: '"avg_close_time_days"'
+    datatype: Float
+  - name: avg_close_time_assigned_days
+    expression:
+      sql: '"avg_close_time_assigned_days"'
+    datatype: Float
+  primary_key:
+  - project_id
+  ai_context:
+    instructions: project_id is the project entity identifier repeated on a derived project-level metrics table;
+      this is not the canonical project entity. The measures count linked tasks and sum completed-task durations;
+      sums across projects can double-count tasks belonging to multiple projects. avg_close_time_days is round(total_days_open
+      / number_of_tasks_completed, 0); avg_close_time_assigned_days is round(total_days_assigned_last_user / number_of_assigned_tasks_completed,
+      0). Both return NULL when the numerator total or denominator is zero.
+  metrics:
+  - name: open_tasks_across_projects
+    expression:
+      sql: sum(number_of_open_tasks)
+    description: Sum of each project's count of linked tasks that are incomplete. A task linked to multiple projects
+      is counted once in each project, so this is not a distinct task count across the organization.
+- name: int_asana__project_user
+  source: main.int_asana__project_user
+  description: 'One row per project, user, role, and currently_working_on combination: a project owner or a task
+    assignee on a non-archived project. Owner rows have currently_working_on = NULL; assignee rows indicate whether
+    the user''s task is incomplete. project_id alone is not the logical grain, even though the current sample has
+    one row per project. This is a project-user bridge, not a project entity table. Table of who is *working* on
+    the project -- its owner + users assigned to it tasks A table, 13 rows. project_id is unique and never null,
+    so it is taken as the key. A dbt model in models/intermediate, reading int_asana__task_assignee. In dbt SQL
+    write {{ ref(''int_asana__project_user'') }}.'
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: project_name
+    expression:
+      sql: '"project_name"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: role
+    expression:
+      sql: '"role"'
+    datatype: String
+  - name: currently_working_on
+    expression:
+      sql: '"currently_working_on"'
+    datatype: Boolean
+  primary_key:
+  - project_id
+  ai_context:
+    instructions: 'Treat this as a project-user bridge, not as one row per project: model SQL unions owner rows
+      with assigned-user rows and groups by role and currently_working_on. project_id happens to be unique in the
+      present extract, which has only owner rows; it is not the logical key and the SQL can produce multiple rows
+      for a project when assignees are present. Owner rows have NULL currently_working_on.'
+- name: int_asana__subtask_parent
+  source: main.int_asana__subtask_parent
+  description: One row per subtask whose parent task is found in int_asana__task_assignee, with selected parent
+    task attributes. The current output is empty because the only available task has no parent_task_id; the self-join
+    therefore finds no child-parent pair. Combines subtasks + information regarding parent tasks A table, 0 rows.
+    A dbt model in models/intermediate, reading int_asana__task_assignee. In dbt SQL write {{ ref('int_asana__subtask_parent')
+    }}.
+  fields:
+  - name: subtask_id
+    expression:
+      sql: '"subtask_id"'
+    datatype: String
+  - name: parent_task_id
+    expression:
+      sql: '"parent_task_id"'
+    datatype: String
+  - name: parent_task_name
+    expression:
+      sql: '"parent_task_name"'
+    datatype: String
+  - name: parent_due_date
+    expression:
+      sql: '"parent_due_date"'
+    datatype: DateTime
+  - name: parent_created_at
+    expression:
+      sql: '"parent_created_at"'
+    datatype: DateTime
+  - name: parent_assignee_user_id
+    expression:
+      sql: '"parent_assignee_user_id"'
+    datatype: String
+  - name: parent_assignee_name
+    expression:
+      sql: '"parent_assignee_name"'
+    datatype: String
+  primary_key:
+  - subtask_id
+  ai_context:
+    instructions: This is a project-built child-to-parent enrichment, not a missing or undiscovered table. It is
+      empty because the available task has no parent_task_id, so the model's self-join finds no parent-child pair.
+      The model casts the parent ID and task ID to strings for matching; in this build parent_task_id is INTEGER
+      while task_id is VARCHAR, so cast IDs before any direct comparison.
+- name: int_asana__task_assignee
+  source: main.int_asana__task_assignee
+  description: One row per task from the task source, enriched with a has_assignee flag and the matched assignee's
+    name and email. The task remains when its assignee does not match a user because the user lookup is a left join.
+    This is a task-grain copy/enrichment, not the canonical task entity. Combines tasks + information regarding
+    their assigned user A table, 1 rows. task_id is unique and never null, so it is taken as the key. A dbt model
+    in models/intermediate. In dbt SQL write {{ ref('int_asana__task_assignee') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: assignee_user_id
+    expression:
+      sql: '"assignee_user_id"'
+    datatype: String
+  - name: is_completed
+    expression:
+      sql: '"is_completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+  - name: completed_by_user_id
+    expression:
+      sql: '"completed_by_user_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: task_name
+    expression:
+      sql: '"task_name"'
+    datatype: String
+  - name: parent_task_id
+    expression:
+      sql: '"parent_task_id"'
+    datatype: Integer
+  - name: start_date
+    expression:
+      sql: '"start_date"'
+    datatype: DateTime
+  - name: task_description
+    expression:
+      sql: '"task_description"'
+    datatype: String
+  - name: is_liked
+    expression:
+      sql: '"is_liked"'
+    datatype: Boolean
+  - name: number_of_likes
+    expression:
+      sql: '"number_of_likes"'
+    datatype: Integer
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  - name: has_assignee
+    expression:
+      sql: '"has_assignee"'
+    datatype: Boolean
+  - name: assignee_name
+    expression:
+      sql: '"assignee_name"'
+    datatype: String
+  - name: assignee_email
+    expression:
+      sql: '"assignee_email"'
+    datatype: String
+  primary_key:
+  - task_id
+  ai_context:
+    instructions: task_id identifies the underlying task entity; this is a task-grain enrichment/copy, not a separate
+      task entity. The table's one-row uniqueness is only the current extract's size. Assignee lookup is a left
+      join, so unmatched or absent users do not remove a task.
+- name: int_asana__task_comments
+  source: main.int_asana__task_comments
+  description: One row per task with at least one qualifying comment, containing the chronologically aggregated
+    comment conversation and its comment count. It is empty because int_asana__task_story is empty, so there are
+    no qualifying comment rows to aggregate. Aggregates all comments on a task into a conversation + the number
+    of comments A table, 0 rows. A dbt model in models/intermediate, reading int_asana__task_story. In dbt SQL write
+    {{ ref('int_asana__task_comments') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: conversation
+    expression:
+      sql: '"conversation"'
+    datatype: String
+  - name: number_of_comments
+    expression:
+      sql: '"number_of_comments"'
+    datatype: Integer
+  primary_key:
+  - task_id
+  ai_context:
+    instructions: This is a project-built task-level aggregation, empty because its source int_asana__task_story
+      currently has no retained rows. It will contain only tasks with qualifying non-null comment content; tasks
+      with no comments are not materialized here (the enriched task model coalesces missing counts to zero).
+- name: int_asana__task_first_modifier
+  source: main.int_asana__task_first_modifier
+  description: One row per task with at least one story whose creator user ID is non-null, selecting the earliest
+    such story's creator as a proxy for the task creator. It is empty because int_asana__task_story is empty. Extracts
+    the first person to make a story (modify) the task. A proxy for the task creator, since that's not provided.
+    A table, 0 rows. A dbt model in models/intermediate, reading int_asana__task_story. In dbt SQL write {{ ref('int_asana__task_first_modifier')
+    }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: first_modifier_user_id
+    expression:
+      sql: '"first_modifier_user_id"'
+    datatype: String
+  - name: first_modifier_name
+    expression:
+      sql: '"first_modifier_name"'
+    datatype: String
+  primary_key:
+  - task_id
+  ai_context:
+    instructions: This is a project-built task-level proxy derived from stories, not a missing table. Its source
+      int_asana__task_story is empty in this extract; additionally, the model requires a non-null creator user ID
+      and selects the earliest matching story for each task, so it is sparse even when stories exist.
+- name: int_asana__task_followers
+  source: main.int_asana__task_followers
+  description: One row per task having followers whose user IDs match a user record; followers' names are aggregated
+    into a list and counted. The source follower row does not match a user in this data, so the inner join leaves
+    this model empty. Aggregates a count of and a list of the names of the users who follow each task A table, 0
+    rows. A dbt model in models/intermediate. In dbt SQL write {{ ref('int_asana__task_followers') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: followers
+    expression:
+      sql: '"followers"'
+    datatype: String
+  - name: number_of_followers
+    expression:
+      sql: '"number_of_followers"'
+    datatype: Integer
+  primary_key:
+  - task_id
+  ai_context:
+    instructions: This project-built aggregation includes only follower rows whose user IDs match a user record
+      because it uses an inner join. The current source has one follower association but no matching user, so the
+      output is empty; it is not evidence that the task has no source follower association.
+- name: int_asana__task_open_length
+  source: main.int_asana__task_open_length
+  description: Computes the days that each task has spent open and assigned. A table, 1 rows. task_id is unique
+    and never null, so it is taken as the key. A dbt model in models/intermediate, reading int_asana__task_story.
+    In dbt SQL write {{ ref('int_asana__task_open_length') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: is_completed
+    expression:
+      sql: '"is_completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+  - name: is_currently_assigned
+    expression:
+      sql: '"is_currently_assigned"'
+    datatype: Boolean
+  - name: has_been_assigned
+    expression:
+      sql: '"has_been_assigned"'
+    datatype: Boolean
+  - name: last_assigned_at
+    expression:
+      sql: '"last_assigned_at"'
+    datatype: DateTime
+  - name: first_assigned_at
+    expression:
+      sql: '"first_assigned_at"'
+    datatype: DateTime
+  - name: days_open
+    expression:
+      sql: '"days_open"'
+    datatype: Integer
+  - name: days_since_last_assignment
+    expression:
+      sql: '"days_since_last_assignment"'
+    datatype: Integer
+  - name: days_since_first_assignment
+    expression:
+      sql: '"days_since_first_assignment"'
+    datatype: Integer
+  primary_key:
+  - task_id
+- name: int_asana__task_projects
+  source: main.int_asana__task_projects
+  description: One row per task with project-task membership that also resolves through a section to a project,
+    aggregating project names, IDs, sections, and a project count. The current output is empty because the inner
+    joins find no matching project-task and task-section-to-section/project rows. Aggregates a count of and a list
+    of the names of the projects and sections that each task belongs to. A table, 0 rows. A dbt model in models/intermediate.
+    In dbt SQL write {{ ref('int_asana__task_projects') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: projects_sections
+    expression:
+      sql: '"projects_sections"'
+    datatype: String
+  - name: project_ids
+    expression:
+      sql: '"project_ids"'
+    datatype: String
+  - name: project_names
+    expression:
+      sql: '"project_names"'
+    datatype: String
+  - name: number_of_projects
+    expression:
+      sql: '"number_of_projects"'
+    datatype: Integer
+  primary_key:
+  - task_id
+  ai_context:
+    instructions: This project-built task aggregation requires a project-task link, task-section link, section,
+      and matching project (all inner joins). Its output is empty because the available project-task IDs match neither
+      staged projects nor tasks, and task-section IDs do not match staged sections; unmatched associations are dropped
+      by the joins.
+- name: int_asana__task_story
+  source: main.int_asana__task_story
+  description: One row per retained story event, keyed by story_id, with its target task, actor, timestamp, parsed
+    action category, and optional comment text. The model inner-joins stories to users and removes events mapped
+    to a null action; the source has three stories but none match a user, leaving this output empty. Parses and
+    categorizes asana stories into action types. Useful for looking at individual-task histories A table, 0 rows.
+    A dbt model in models/intermediate. In dbt SQL write {{ ref('int_asana__task_story') }}.
+  fields:
+  - name: story_id
+    expression:
+      sql: '"story_id"'
+    datatype: String
+  - name: target_task_id
+    expression:
+      sql: '"target_task_id"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_user_id
+    expression:
+      sql: '"created_by_user_id"'
+    datatype: String
+  - name: created_by_name
+    expression:
+      sql: '"created_by_name"'
+    datatype: String
+  - name: comment_content
+    expression:
+      sql: '"comment_content"'
+    datatype: String
+    description: If the action taken is a comment, this is the comment's text. Otherwise null.
+  - name: action_taken
+    expression:
+      sql: '"action_taken"'
+    datatype: String
+    description: The bucket that the story event falls into.
+  - name: action_description
+    expression:
+      sql: '"action_description"'
+    datatype: String
+    description: The original pre-categorized content of the story
+  primary_key:
+  - story_id
+  ai_context:
+    instructions: This model is built from the project's story source, but its inner join to the user table removes
+      stories whose creator has no matching user, before parsing. The source currently contains three stories and
+      zero creator-user matches, so the intermediate story output is empty; dependent comments and first-modifier
+      models consequently have no input rows.
+- name: int_asana__task_tags
+  source: main.int_asana__task_tags
+  description: One row per task having at least one task-tag association whose tag ID resolves to a tag, aggregating
+    tag names and count. It is a task-grain aggregation/copy, not the canonical task entity. Aggregates a count
+    of and a list of the names of the tags attached to each task. A table, 1 rows. task_id is unique and never null,
+    so it is taken as the key. A dbt model in models/intermediate. In dbt SQL write {{ ref('int_asana__task_tags')
+    }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: tags
+    expression:
+      sql: '"tags"'
+    datatype: String
+  - name: number_of_tags
+    expression:
+      sql: '"number_of_tags"'
+    datatype: Integer
+  primary_key:
+  - task_id
+  ai_context:
+    instructions: task_id identifies the task associated with the tag group; this aggregate is a task-grain copy,
+      not the canonical task entity. number_of_tags counts task-tag rows with a matched tag name, and tags is a
+      delimited string rather than a normalized tag relation. Exploding the list changes the grain to task-tag.
+- name: int_asana__user_task_metrics
+  source: main.int_asana__user_task_metrics
+  description: One row per currently assigned user, aggregating that user's open and completed task counts and the
+    mean assignment duration for completed tasks. Counts are additive across disjoint users; avg_close_time_days
+    is a per-user average and is not additive. These metrics reflect current task status, not a dated history. Draws
+    from (non-intermediate) ASANA_TASK to compute metrics about tasks for each user. A table, 1 rows. user_id is
+    unique and never null, so it is taken as the key. A dbt model in models/intermediate, reading asana__task. In
+    dbt SQL write {{ ref('int_asana__user_task_metrics') }}.
+  fields:
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: number_of_open_tasks
+    expression:
+      sql: '"number_of_open_tasks"'
+    datatype: Integer
+  - name: number_of_tasks_completed
+    expression:
+      sql: '"number_of_tasks_completed"'
+    datatype: Integer
+  - name: avg_close_time_days
+    expression:
+      sql: '"avg_close_time_days"'
+    datatype: Float
+  primary_key:
+  - user_id
+  ai_context:
+    instructions: user_id identifies the user dimension, while this table is a derived aggregation rather than a
+      canonical user entity. Counts are per current assignee and are additive across disjoint users. avg_close_time_days
+      is the mean days_since_last_assignment for completed tasks assigned to that user (the SQL returns NULL when
+      its duration sum or denominator is zero); it is not additive or a date-series measure.
+- name: project_data
+  source: main.project_data
+  description: One source row per Asana project, identified by id; raw connector fields for project attributes and
+    current metadata. A table, 16 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: archived
+    expression:
+      sql: '"archived"'
+    datatype: Boolean
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: owner_id
+    expression:
+      sql: '"owner_id"'
+    datatype: String
+  - name: public
+    expression:
+      sql: '"public"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: project_task_data
+  source: main.project_task_data
+  description: One row per project–task association (composite key project_id, task_id); bridge table, not one row
+    per project. A table, 2 rows. project_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - project_id
+  - task_id
+- name: section_data
+  source: main.section_data
+  description: One source row per Asana project section, identified by id, with its owning project_id. A table,
+    13 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: story_data
+  source: main.story_data
+  description: One source row per Asana story/event, identified by id; target_id identifies the object the event
+    concerns. A table, 3 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_id
+    expression:
+      sql: '"created_by_id"'
+    datatype: String
+  - name: hearted
+    expression:
+      sql: '"hearted"'
+    datatype: Integer
+  - name: num_hearts
+    expression:
+      sql: '"num_hearts"'
+    datatype: Integer
+  - name: source
+    expression:
+      sql: '"source"'
+    datatype: String
+  - name: target_id
+    expression:
+      sql: '"target_id"'
+    datatype: String
+  - name: text
+    expression:
+      sql: '"text"'
+    datatype: String
+  - name: type
+    expression:
+      sql: '"type"'
+    datatype: String
+  primary_key:
+  - id
+- name: tag_data
+  source: main.tag_data
+  description: One source row per Asana tag, identified by id, with tag metadata. A table, 17 rows. id is unique
+    and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: message
+    expression:
+      sql: '"message"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: task_data
+  source: main.task_data
+  description: One source row per Asana task, identified by id; current task properties and lifecycle timestamps.
+    A table, 1 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: String
+  - name: completed
+    expression:
+      sql: '"completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+  - name: completed_by_id
+    expression:
+      sql: '"completed_by_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: due_on
+    expression:
+      sql: '"due_on"'
+    datatype: DateTime
+  - name: due_at
+    expression:
+      sql: '"due_at"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_id
+    expression:
+      sql: '"parent_id"'
+    datatype: Integer
+  - name: start_on
+    expression:
+      sql: '"start_on"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: task_follower_data
+  source: main.task_follower_data
+  description: One row per task–follower user association (composite key task_id, user_id); bridge table, not one
+    row per task. A table, 1 rows. task_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+  - user_id
+- name: task_section_data
+  source: main.task_section_data
+  description: One row per task–section association (composite key section_id, task_id); tasks may appear in multiple
+    sections. A table, 2 rows. section_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - section_id
+  - task_id
+- name: task_tag_data
+  source: main.task_tag_data
+  description: One row per task–tag association (composite key tag_id, task_id); bridge table, not one row per tag.
+    A table, 4 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - tag_id
+  - task_id
+- name: team_data
+  source: main.team_data
+  description: One source row per Asana team, identified by id. A table, 25 rows. id is unique and never null, so
+    it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: organization_id
+    expression:
+      sql: '"organization_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: user_data
+  source: main.user_data
+  description: One source row per Asana user, identified by id. A table, 20 rows. id is unique and never null, so
+    it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__project
+  source: main_stg_asana.stg_asana__project
+  description: One normalized staging row per project_id. Canonical project entity at staging grain; derived from
+    the raw project source, not a project-task bridge. A table, 16 rows. project_id is unique and never null, so
+    it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: is_archived
+    expression:
+      sql: '"is_archived"'
+    datatype: Boolean
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: project_name
+    expression:
+      sql: '"project_name"'
+    datatype: String
+  - name: owner_user_id
+    expression:
+      sql: '"owner_user_id"'
+    datatype: String
+  - name: is_public
+    expression:
+      sql: '"is_public"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  primary_key:
+  - project_id
+- name: stg_asana__project_task
+  source: main_stg_asana.stg_asana__project_task
+  description: One normalized staging row per project_id–task_id association (composite key); project-task bridge,
+    not a project entity. A table, 2 rows. project_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  primary_key:
+  - project_id
+  - task_id
+- name: stg_asana__project_task_tmp
+  source: main_stg_asana.stg_asana__project_task_tmp
+  description: One raw staging row per project_id–task_id association (composite key), retaining connector sync
+    metadata; temporary raw copy of the project-task bridge. A table, 2 rows. project_id is unique and never null,
+    so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - project_id
+  - task_id
+- name: stg_asana__project_tmp
+  source: main_stg_asana.stg_asana__project_tmp
+  description: One raw staging row per project id; temporary source-shaped copy of the project entity, retaining
+    connector fields. A table, 16 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: archived
+    expression:
+      sql: '"archived"'
+    datatype: Boolean
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: owner_id
+    expression:
+      sql: '"owner_id"'
+    datatype: String
+  - name: public
+    expression:
+      sql: '"public"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__section
+  source: main_stg_asana.stg_asana__section
+  description: One normalized staging row per section_id; section entity with its owning project_id. A table, 13
+    rows. section_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: section_name
+    expression:
+      sql: '"section_name"'
+    datatype: String
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  primary_key:
+  - section_id
+- name: stg_asana__section_tmp
+  source: main_stg_asana.stg_asana__section_tmp
+  description: One raw staging row per section id; temporary source-shaped copy of the section entity, retaining
+    connector sync metadata. A table, 13 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__story
+  source: main_stg_asana.stg_asana__story
+  description: One normalized staging row per story_id, representing a story/event and its target task. A table,
+    3 rows. story_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: story_id
+    expression:
+      sql: '"story_id"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_user_id
+    expression:
+      sql: '"created_by_user_id"'
+    datatype: String
+  - name: target_task_id
+    expression:
+      sql: '"target_task_id"'
+    datatype: String
+  - name: story_content
+    expression:
+      sql: '"story_content"'
+    datatype: String
+  - name: event_type
+    expression:
+      sql: '"event_type"'
+    datatype: String
+  primary_key:
+  - story_id
+- name: stg_asana__story_tmp
+  source: main_stg_asana.stg_asana__story_tmp
+  description: One raw staging row per story id; temporary source-shaped copy of the story entity, retaining connector
+    fields. A table, 3 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_id
+    expression:
+      sql: '"created_by_id"'
+    datatype: String
+  - name: hearted
+    expression:
+      sql: '"hearted"'
+    datatype: Integer
+  - name: num_hearts
+    expression:
+      sql: '"num_hearts"'
+    datatype: Integer
+  - name: source
+    expression:
+      sql: '"source"'
+    datatype: String
+  - name: target_id
+    expression:
+      sql: '"target_id"'
+    datatype: String
+  - name: text
+    expression:
+      sql: '"text"'
+    datatype: String
+  - name: type
+    expression:
+      sql: '"type"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__tag
+  source: main_stg_asana.stg_asana__tag
+  description: One normalized staging row per tag_id; canonical tag entity at staging grain. A table, 17 rows. tag_id
+    is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: tag_name
+    expression:
+      sql: '"tag_name"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  primary_key:
+  - tag_id
+- name: stg_asana__tag_tmp
+  source: main_stg_asana.stg_asana__tag_tmp
+  description: One raw staging row per tag id; temporary source-shaped copy of the tag entity, retaining connector
+    fields. A table, 17 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: message
+    expression:
+      sql: '"message"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__task
+  source: main_stg_asana.stg_asana__task
+  description: One normalized staging row per task_id; canonical task entity at staging grain, with source task
+    attributes. A table, 1 rows. task_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: assignee_user_id
+    expression:
+      sql: '"assignee_user_id"'
+    datatype: String
+  - name: is_completed
+    expression:
+      sql: '"is_completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+  - name: completed_by_user_id
+    expression:
+      sql: '"completed_by_user_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: task_name
+    expression:
+      sql: '"task_name"'
+    datatype: String
+  - name: parent_task_id
+    expression:
+      sql: '"parent_task_id"'
+    datatype: Integer
+  - name: start_date
+    expression:
+      sql: '"start_date"'
+    datatype: DateTime
+  - name: task_description
+    expression:
+      sql: '"task_description"'
+    datatype: String
+  - name: is_liked
+    expression:
+      sql: '"is_liked"'
+    datatype: Boolean
+  - name: number_of_likes
+    expression:
+      sql: '"number_of_likes"'
+    datatype: Integer
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - task_id
+- name: stg_asana__task_follower
+  source: main_stg_asana.stg_asana__task_follower
+  description: One normalized staging row per task_id–user_id follower association (composite key); bridge table.
+    A table, 1 rows. task_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  primary_key:
+  - task_id
+  - user_id
+- name: stg_asana__task_follower_tmp
+  source: main_stg_asana.stg_asana__task_follower_tmp
+  description: One raw staging row per task_id–user_id follower association (composite key), retaining connector
+    sync metadata; temporary raw bridge copy. A table, 1 rows. task_id is unique and never null, so it is taken
+    as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+  - user_id
+- name: stg_asana__task_section
+  source: main_stg_asana.stg_asana__task_section
+  description: One normalized staging row per section_id–task_id association (composite key); task-section bridge.
+    A table, 2 rows. section_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  primary_key:
+  - section_id
+  - task_id
+- name: stg_asana__task_section_tmp
+  source: main_stg_asana.stg_asana__task_section_tmp
+  description: 'Raw Fivetran task-to-section association rows, one per task_id–section_id pair. This is a bridge
+    table, not one row per section: section_id repeats conceptually across tasks. The _tmp suffix denotes the replicated
+    raw table and _fivetran_synced is sync metadata, not an event date or history. A table, 2 rows. section_id is
+    unique and never null, so it is taken as the key.'
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+  - section_id
+  ai_context:
+    instructions: This task–section bridge can contain several rows per task. Joining directly to task-grain data
+      expands task rows; aggregate or select a section deliberately before reporting at task grain. Use the task_id–section_id
+      pair for link identity.
+- name: stg_asana__task_tag
+  source: main_stg_asana.stg_asana__task_tag
+  description: One row per task_id–tag_id association (task/tag bridge), not one row per tag. Use both columns as
+    the association key; tag_id alone is not an entity key here. This staging relation contains association fields
+    only and no historical versions. A table, 4 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  primary_key:
+  - task_id
+  - tag_id
+  ai_context:
+    instructions: 'This is a task–tag bridge: a task can have several rows, so joining it to task-grain data expands
+      task rows. Aggregate or deduplicate to task grain before combining with other one-to-many task relations;
+      tag_id alone is not a valid bridge key even if unique in a small extract.'
+- name: stg_asana__task_tag_tmp
+  source: main_stg_asana.stg_asana__task_tag_tmp
+  description: 'Raw Fivetran copy of the task-to-tag bridge: one row per task_id–tag_id association, with _fivetran_synced
+    as replication metadata. It is not the tag entity table; tag_id alone does not identify an association across
+    tasks. The non-_tmp stg_asana__task_tag is its normalized staging counterpart. A table, 4 rows. tag_id is unique
+    and never null, so it is taken as the key.'
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+  - tag_id
+  ai_context:
+    instructions: This raw task–tag bridge can contain several rows per task. Joins to task-grain data expand rows;
+      aggregate to the required grain before combining with other one-to-many task relations. Use (task_id, tag_id)
+      as the link key, not tag_id alone.
+- name: stg_asana__task_tmp
+  source: main_stg_asana.stg_asana__task_tmp
+  description: Raw Fivetran task-source copy, one row per source task id (id). Its columns do not include Fivetran
+    sync or deletion metadata, and it is not a change-history table. stg_asana__task is the normalized staging counterpart.
+    Raw Fivetran task-source copy, one row per task id (id). The _tmp suffix indicates the replicated source table;
+    fields such as _fivetran_synced/_fivetran_deleted, where present, describe replication state rather than task
+    events or historical snapshots. The normalized stg_asana__task is the staging counterpart. A table, 1 rows.
+    id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: String
+  - name: completed
+    expression:
+      sql: '"completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+  - name: completed_by_id
+    expression:
+      sql: '"completed_by_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: due_on
+    expression:
+      sql: '"due_on"'
+    datatype: DateTime
+  - name: due_at
+    expression:
+      sql: '"due_at"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_id
+    expression:
+      sql: '"parent_id"'
+    datatype: Integer
+  - name: start_on
+    expression:
+      sql: '"start_on"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+  ai_context:
+    instructions: 'Identifier columns are not all stored with the same type: id and assignee_id are VARCHAR, while
+      parent_id and completed_by_id are INTEGER. Cast explicitly and validate identifier formatting when joining
+      these fields; do not rely on implicit type coercion.'
+- name: stg_asana__team
+  source: main_stg_asana.stg_asana__team
+  description: Normalized staging team entity, one row per team_id with the team's name. This is the entity-facing
+    relation; stg_asana__team_tmp is its raw Fivetran replica, keyed by id. It represents current replicated attributes,
+    not a dated history. A table, 25 rows. team_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: team_name
+    expression:
+      sql: '"team_name"'
+    datatype: String
+  primary_key:
+  - team_id
+- name: stg_asana__team_tmp
+  source: main_stg_asana.stg_asana__team_tmp
+  description: Raw Fivetran team entity replica, one row per team id (id), with raw name, organization_id, deletion
+    flag, and sync timestamp. _fivetran_synced is ingestion metadata rather than a team event date; this is a current
+    replicated row, not a history table. stg_asana__team is the normalized counterpart. A table, 25 rows. id is
+    unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: organization_id
+    expression:
+      sql: '"organization_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__user
+  source: main_stg_asana.stg_asana__user
+  description: Normalized staging user entity, one row per user_id with the user's email and name. This is the entity-facing
+    relation; stg_asana__user_tmp is its raw Fivetran replica, keyed by id. It represents current replicated attributes,
+    not a dated history. A table, 20 rows. user_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: user_name
+    expression:
+      sql: '"user_name"'
+    datatype: String
+  primary_key:
+  - user_id
+- name: stg_asana__user_tmp
+  source: main_stg_asana.stg_asana__user_tmp
+  description: Raw Fivetran user entity replica, one row per user id (id), with email, name, deletion flag, and
+    sync timestamp. _fivetran_synced is ingestion metadata rather than a user event date; this is a current replicated
+    row, not a history table. stg_asana__user is the normalized counterpart. A table, 20 rows. id is unique and
+    never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+relationships:
+- name: asana__project__project_id
+  from: asana__project
+  to: stg_asana__project
+  from_columns:
+  - project_id
+  to_columns:
+  - project_id
+  cardinality: ManyToOne
+- name: asana__project__team_id
+  from: asana__project
+  to: stg_asana__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: asana__tag__tag_id
+  from: asana__tag
+  to: stg_asana__tag
+  from_columns:
+  - tag_id
+  to_columns:
+  - tag_id
+  cardinality: ManyToOne
+- name: asana__task__task_id
+  from: asana__task
+  to: stg_asana__task
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: int_asana__project_task_metrics__project_id
+  from: int_asana__project_task_metrics
+  to: stg_asana__project
+  from_columns:
+  - project_id
+  to_columns:
+  - project_id
+  cardinality: ManyToOne
+- name: int_asana__project_user__project_id
+  from: int_asana__project_user
+  to: stg_asana__project
+  from_columns:
+  - project_id
+  to_columns:
+  - project_id
+  cardinality: ManyToOne
+- name: int_asana__task_assignee__task_id
+  from: int_asana__task_assignee
+  to: stg_asana__task
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: int_asana__task_open_length__task_id
+  from: int_asana__task_open_length
+  to: stg_asana__task
+  from_columns:
+  - task_id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: project_data__team_id
+  from: project_data
+  to: stg_asana__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: task_tag_data__tag_id
+  from: task_tag_data
+  to: stg_asana__tag
+  from_columns:
+  - tag_id
+  to_columns:
+  - tag_id
+  cardinality: ManyToOne
+- name: stg_asana__project__team_id
+  from: stg_asana__project
+  to: stg_asana__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: stg_asana__project_tmp__team_id
+  from: stg_asana__project_tmp
+  to: stg_asana__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: stg_asana__task_tag__tag_id
+  from: stg_asana__task_tag
+  to: stg_asana__tag
+  from_columns:
+  - tag_id
+  to_columns:
+  - tag_id
+  cardinality: ManyToOne
+- name: stg_asana__task_tag_tmp__tag_id
+  from: stg_asana__task_tag_tmp
+  to: stg_asana__tag
+  from_columns:
+  - tag_id
+  to_columns:
+  - tag_id
+  cardinality: ManyToOne
+- name: stg_asana__task_tag_tmp__task_id_tag_id__stg_asana__task_tag
+  from: stg_asana__task_tag_tmp
+  to: stg_asana__task_tag
+  from_columns:
+  - task_id
+  - tag_id
+  to_columns:
+  - task_id
+  - tag_id
+  cardinality: ManyToOne
+- name: stg_asana__user_tmp__id__stg_asana__user
+  from: stg_asana__user_tmp
+  to: stg_asana__user
+  from_columns:
+  - id
+  to_columns:
+  - user_id
+  cardinality: ManyToOne
+- name: stg_asana__task_section_tmp__task_id_section_id__stg_asana__task_section
+  from: stg_asana__task_section_tmp
+  to: stg_asana__task_section
+  from_columns:
+  - task_id
+  - section_id
+  to_columns:
+  - task_id
+  - section_id
+  cardinality: ManyToOne
+- name: stg_asana__task_tmp__id__stg_asana__task
+  from: stg_asana__task_tmp
+  to: stg_asana__task
+  from_columns:
+  - id
+  to_columns:
+  - task_id
+  cardinality: ManyToOne
+- name: stg_asana__team_tmp__id__stg_asana__team
+  from: stg_asana__team_tmp
+  to: stg_asana__team
+  from_columns:
+  - id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne

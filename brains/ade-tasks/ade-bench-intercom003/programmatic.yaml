@@ -1,0 +1,2146 @@
+# Built by agents for intercom: 59 parts kept of 63 proposed; 4 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: intercom
+description: 'Discovered from the database and the project''s own files, with no model: 39 tables and views, 33
+  keys and 6 joins found by profiling.'
+datasets:
+- name: admin_data
+  source: main.admin_data
+  description: Seed/source snapshot of Intercom admins, one row per admin entity (key `id`). These are source-shaped
+    values, including deletion metadata; this is not an event or daily fact table. A table, 4 rows. id is unique
+    and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: job_title
+    expression:
+      sql: '"job_title"'
+    datatype: Integer
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+- name: company_history_data
+  source: main.company_history_data
+  description: A table, 9 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: industry
+    expression:
+      sql: '"industry"'
+    datatype: Integer
+  - name: last_request_at
+    expression:
+      sql: '"last_request_at"'
+    datatype: DateTime
+  - name: monthly_spend
+    expression:
+      sql: '"monthly_spend"'
+    datatype: Integer
+  - name: plan_id
+    expression:
+      sql: '"plan_id"'
+    datatype: Integer
+  - name: plan_name
+    expression:
+      sql: '"plan_name"'
+    datatype: Integer
+  - name: remote_created_at
+    expression:
+      sql: '"remote_created_at"'
+    datatype: Integer
+  - name: session_count
+    expression:
+      sql: '"session_count"'
+    datatype: Integer
+  - name: size
+    expression:
+      sql: '"size"'
+    datatype: Integer
+  - name: user_count
+    expression:
+      sql: '"user_count"'
+    datatype: Integer
+  - name: website
+    expression:
+      sql: '"website"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: company_tag_history_data
+  source: main.company_tag_history_data
+  description: Versioned company-to-tag association observations, at the company/tag and company-update timestamp
+    grain. The company and tag identifiers identify the linked entities; Fivetran active/start/end fields describe
+    history state, not a daily series. A table, 9 rows. company_id is unique and never null, so it is taken as the
+    key.
+  fields:
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: company_updated_at
+    expression:
+      sql: '"company_updated_at"'
+    datatype: DateTime
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - company_id
+  - tag_id
+  - company_updated_at
+- name: contact_company_history_data
+  source: main.contact_company_history_data
+  description: Versioned contact-to-company association observations, at the company/contact and contact-update
+    timestamp grain. This is a bridge/history table, not one row per company; Fivetran fields track the captured
+    association state. A table, 9 rows. company_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: contact_updated_at
+    expression:
+      sql: '"contact_updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - company_id
+  - contact_id
+  - contact_updated_at
+- name: contact_history_data
+  source: main.contact_history_data
+  description: A table, 9 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: admin_id
+    expression:
+      sql: '"admin_id"'
+    datatype: Integer
+  - name: android_app_name
+    expression:
+      sql: '"android_app_name"'
+    datatype: Integer
+  - name: android_app_version
+    expression:
+      sql: '"android_app_version"'
+    datatype: Integer
+  - name: android_device
+    expression:
+      sql: '"android_device"'
+    datatype: Integer
+  - name: android_last_seen_at
+    expression:
+      sql: '"android_last_seen_at"'
+    datatype: Integer
+  - name: android_os_version
+    expression:
+      sql: '"android_os_version"'
+    datatype: Integer
+  - name: android_sdk_version
+    expression:
+      sql: '"android_sdk_version"'
+    datatype: Integer
+  - name: browser
+    expression:
+      sql: '"browser"'
+    datatype: Integer
+  - name: browser_language
+    expression:
+      sql: '"browser_language"'
+    datatype: Integer
+  - name: browser_version
+    expression:
+      sql: '"browser_version"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: custom_onboarding_step
+    expression:
+      sql: '"custom_onboarding_step"'
+    datatype: Integer
+  - name: custom_organisation_id
+    expression:
+      sql: '"custom_organisation_id"'
+    datatype: Integer
+  - name: custom_organisation_name
+    expression:
+      sql: '"custom_organisation_name"'
+    datatype: Integer
+  - name: external_id
+    expression:
+      sql: '"external_id"'
+    datatype: String
+  - name: has_hard_bounced
+    expression:
+      sql: '"has_hard_bounced"'
+    datatype: Boolean
+  - name: ios_app_name
+    expression:
+      sql: '"ios_app_name"'
+    datatype: Integer
+  - name: ios_app_version
+    expression:
+      sql: '"ios_app_version"'
+    datatype: Integer
+  - name: ios_device
+    expression:
+      sql: '"ios_device"'
+    datatype: Integer
+  - name: ios_last_seen_at
+    expression:
+      sql: '"ios_last_seen_at"'
+    datatype: Integer
+  - name: ios_os_version
+    expression:
+      sql: '"ios_os_version"'
+    datatype: Integer
+  - name: ios_sdk_version
+    expression:
+      sql: '"ios_sdk_version"'
+    datatype: Integer
+  - name: language_override
+    expression:
+      sql: '"language_override"'
+    datatype: Integer
+  - name: last_contacted_at
+    expression:
+      sql: '"last_contacted_at"'
+    datatype: DateTime
+  - name: last_email_clicked_at
+    expression:
+      sql: '"last_email_clicked_at"'
+    datatype: DateTime
+  - name: last_email_opened_at
+    expression:
+      sql: '"last_email_opened_at"'
+    datatype: DateTime
+  - name: last_replied_at
+    expression:
+      sql: '"last_replied_at"'
+    datatype: Integer
+  - name: last_seen_at
+    expression:
+      sql: '"last_seen_at"'
+    datatype: Integer
+  - name: location_city
+    expression:
+      sql: '"location_city"'
+    datatype: Integer
+  - name: location_country
+    expression:
+      sql: '"location_country"'
+    datatype: Integer
+  - name: location_region
+    expression:
+      sql: '"location_region"'
+    datatype: Integer
+  - name: marked_email_as_spam
+    expression:
+      sql: '"marked_email_as_spam"'
+    datatype: Boolean
+  - name: os
+    expression:
+      sql: '"os"'
+    datatype: Integer
+  - name: phone
+    expression:
+      sql: '"phone"'
+    datatype: Integer
+  - name: role
+    expression:
+      sql: '"role"'
+    datatype: String
+  - name: signed_up_at
+    expression:
+      sql: '"signed_up_at"'
+    datatype: Integer
+  - name: unsubscribed_from_emails
+    expression:
+      sql: '"unsubscribed_from_emails"'
+    datatype: Boolean
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  - name: avatar
+    expression:
+      sql: '"avatar"'
+    datatype: Integer
+  - name: custom_job_title
+    expression:
+      sql: '"custom_job_title"'
+    datatype: String
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: contact_tag_history_data
+  source: main.contact_tag_history_data
+  description: Versioned contact-to-tag association observations at the contact/tag and contact-update timestamp
+    grain. Use both association identifiers when counting memberships; Fivetran active/start/end values track history
+    state. A table, 10 rows.
+  fields:
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: contact_updated_at
+    expression:
+      sql: '"contact_updated_at"'
+    datatype: DateTime
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - contact_id
+  - tag_id
+- name: conversation_contact_history_data
+  source: main.conversation_contact_history_data
+  description: Versioned bridge observations linking conversations and contacts, at conversation/contact/update-time
+    grain. A contact may participate in multiple conversations; do not treat `contact_id` alone as the relationship
+    grain. A table, 9 rows. contact_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: conversation_updated_at
+    expression:
+      sql: '"conversation_updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - conversation_id
+  - contact_id
+  - conversation_updated_at
+- name: conversation_history_data
+  source: main.conversation_history_data
+  description: Conversation record history, one row per captured conversation version (conversation ID plus source
+    update time). Conversation status, assignee, read flag, rating, and waiting/snooze timestamps describe that
+    version; repeated versions are not separate conversations. A table, 9 rows.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: Integer
+  - name: assignee_type
+    expression:
+      sql: '"assignee_type"'
+    datatype: String
+  - name: conversation_rating_created_at
+    expression:
+      sql: '"conversation_rating_created_at"'
+    datatype: Integer
+  - name: conversation_rating_remark
+    expression:
+      sql: '"conversation_rating_remark"'
+    datatype: Integer
+  - name: conversation_rating_value
+    expression:
+      sql: '"conversation_rating_value"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: first_contact_reply_created_at
+    expression:
+      sql: '"first_contact_reply_created_at"'
+    datatype: DateTime
+  - name: first_contact_reply_type
+    expression:
+      sql: '"first_contact_reply_type"'
+    datatype: String
+  - name: priority
+    expression:
+      sql: '"priority"'
+    datatype: String
+  - name: read
+    expression:
+      sql: '"read"'
+    datatype: Boolean
+  - name: sla_name
+    expression:
+      sql: '"sla_name"'
+    datatype: Integer
+  - name: sla_status
+    expression:
+      sql: '"sla_status"'
+    datatype: Integer
+  - name: snoozed_until
+    expression:
+      sql: '"snoozed_until"'
+    datatype: Integer
+  - name: source_author_id
+    expression:
+      sql: '"source_author_id"'
+    datatype: String
+  - name: source_author_type
+    expression:
+      sql: '"source_author_type"'
+    datatype: String
+  - name: source_delivered_as
+    expression:
+      sql: '"source_delivered_as"'
+    datatype: String
+  - name: source_id
+    expression:
+      sql: '"source_id"'
+    datatype: Integer
+  - name: source_type
+    expression:
+      sql: '"source_type"'
+    datatype: String
+  - name: state
+    expression:
+      sql: '"state"'
+    datatype: String
+  - name: waiting_since
+    expression:
+      sql: '"waiting_since"'
+    datatype: DateTime
+  - name: first_contact_reply_url
+    expression:
+      sql: '"first_contact_reply_url"'
+    datatype: String
+  - name: source_body
+    expression:
+      sql: '"source_body"'
+    datatype: String
+  - name: source_subject
+    expression:
+      sql: '"source_subject"'
+    datatype: String
+  - name: source_url
+    expression:
+      sql: '"source_url"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - id
+  - updated_at
+- name: conversation_part_history_data
+  source: main.conversation_part_history_data
+  description: Conversation-part history at one row per conversation-part ID/version. `conversation_id` groups parts
+    under a conversation; body, author, and timestamps describe the part and should not be aggregated as conversation-level
+    measures. A table, 9 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: assigned_to_id
+    expression:
+      sql: '"assigned_to_id"'
+    datatype: Integer
+  - name: assigned_to_type
+    expression:
+      sql: '"assigned_to_type"'
+    datatype: Integer
+  - name: author_id
+    expression:
+      sql: '"author_id"'
+    datatype: Integer
+  - name: author_type
+    expression:
+      sql: '"author_type"'
+    datatype: String
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: conversation_updated_at
+    expression:
+      sql: '"conversation_updated_at"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: notified_at
+    expression:
+      sql: '"notified_at"'
+    datatype: DateTime
+  - name: part_type
+    expression:
+      sql: '"part_type"'
+    datatype: String
+  - name: body
+    expression:
+      sql: '"body"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: String
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - id
+- name: conversation_tag_history_data
+  source: main.conversation_tag_history_data
+  description: Versioned conversation-to-tag bridge observations at conversation/tag/update-time grain. Use the
+    conversation and tag identifiers together for membership counts; history fields indicate the captured association
+    state. A table, 9 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: conversation_updated_at
+    expression:
+      sql: '"conversation_updated_at"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: String
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: String
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - conversation_id
+  - tag_id
+  - conversation_updated_at
+- name: tag_data
+  source: main.tag_data
+  description: Source tag dimension, one row per tag ID. Names are descriptive labels; exclude deleted tags when
+    appropriate using `_fivetran_deleted`. A table, 25 rows. id is unique and never null, so it is taken as the
+    key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+- name: team_admin_data
+  source: main.team_admin_data
+  description: Source bridge assigning admins to teams, one row per admin assignment in this extract. The logical
+    relationship is admin/team membership; `admin_id` is unique in the current data, but that observed uniqueness
+    should not be assumed for future multi-team assignments. A table, 4 rows. admin_id is unique and never null,
+    so it is taken as the key.
+  fields:
+  - name: admin_id
+    expression:
+      sql: '"admin_id"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - admin_id
+- name: team_data
+  source: main.team_data
+  description: Source team dimension, one row per team ID, with name and Fivetran deletion/sync metadata. A table,
+    3 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: stg_intercom__admin
+  source: main_stg_intercom.stg_intercom__admin
+  description: Curated staging projection of the admin source, one row per admin; `admin_id` is the source admin
+    ID cast/renamed from `admin_data.id`. Use this model's string ID consistently when joining to staging models;
+    it is not a second admin population. A table, 4 rows. admin_id is unique and never null, so it is taken as the
+    key.
+  fields:
+  - name: admin_id
+    expression:
+      sql: '"admin_id"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: job_title
+    expression:
+      sql: '"job_title"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  primary_key:
+  - admin_id
+- name: stg_intercom__admin_tmp
+  source: main_stg_intercom.stg_intercom__admin_tmp
+  description: Intermediate staging copy of admin source-shaped rows, one row per source admin (`id` key), retaining
+    fields such as email and Fivetran sync metadata before the curated admin model selects/renames fields. Not a
+    separate entity table. A table, 4 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: job_title
+    expression:
+      sql: '"job_title"'
+    datatype: Integer
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_intercom__company_history
+  source: main_stg_intercom.stg_intercom__company_history
+  description: Curated staging projection of company history, one row per company record captured in the source
+    (company ID grain in this extract), with normalized company fields and Fivetran history timestamps. `user_count`,
+    `session_count`, and `monthly_spend` are snapshot measures; do not sum versions. A table, 9 rows. company_id
+    is unique and never null, so it is taken as the key.
+  fields:
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: company_name
+    expression:
+      sql: '"company_name"'
+    datatype: String
+  - name: website
+    expression:
+      sql: '"website"'
+    datatype: Integer
+  - name: industry
+    expression:
+      sql: '"industry"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: user_count
+    expression:
+      sql: '"user_count"'
+    datatype: Integer
+  - name: session_count
+    expression:
+      sql: '"session_count"'
+    datatype: Integer
+  - name: monthly_spend
+    expression:
+      sql: '"monthly_spend"'
+    datatype: Integer
+  - name: plan_id
+    expression:
+      sql: '"plan_id"'
+    datatype: Integer
+  - name: plan_name
+    expression:
+      sql: '"plan_name"'
+    datatype: Integer
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - company_id
+- name: stg_intercom__company_history_tmp
+  source: main_stg_intercom.stg_intercom__company_history_tmp
+  description: A table, 9 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: industry
+    expression:
+      sql: '"industry"'
+    datatype: Integer
+  - name: last_request_at
+    expression:
+      sql: '"last_request_at"'
+    datatype: DateTime
+  - name: monthly_spend
+    expression:
+      sql: '"monthly_spend"'
+    datatype: Integer
+  - name: plan_id
+    expression:
+      sql: '"plan_id"'
+    datatype: Integer
+  - name: plan_name
+    expression:
+      sql: '"plan_name"'
+    datatype: Integer
+  - name: remote_created_at
+    expression:
+      sql: '"remote_created_at"'
+    datatype: Integer
+  - name: session_count
+    expression:
+      sql: '"session_count"'
+    datatype: Integer
+  - name: size
+    expression:
+      sql: '"size"'
+    datatype: Integer
+  - name: user_count
+    expression:
+      sql: '"user_count"'
+    datatype: Integer
+  - name: website
+    expression:
+      sql: '"website"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: stg_intercom__company_tag_history
+  source: main_stg_intercom.stg_intercom__company_tag_history
+  description: Curated staging projection of versioned company/tag association observations, at company/tag/update-time
+    grain. This is a bridge, not a company entity table; Fivetran history fields track captured membership state.
+    A table, 9 rows. company_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: company_updated_at
+    expression:
+      sql: '"company_updated_at"'
+    datatype: DateTime
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - company_id
+- name: stg_intercom__company_tag_history_tmp
+  source: main_stg_intercom.stg_intercom__company_tag_history_tmp
+  description: Intermediate staging copy of company/tag association source rows before normalization, at association/update-time
+    grain. Do not combine counts with the curated staging model. A table, 9 rows. company_id is unique and never
+    null, so it is taken as the key.
+  fields:
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: company_updated_at
+    expression:
+      sql: '"company_updated_at"'
+    datatype: DateTime
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - company_id
+- name: stg_intercom__contact_company_history
+  source: main_stg_intercom.stg_intercom__contact_company_history
+  description: Curated staging projection of versioned contact/company association observations at company/contact/update-time
+    grain. It is a relationship bridge, not a company-grain entity table. A table, 9 rows. company_id is unique
+    and never null, so it is taken as the key.
+  fields:
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: contact_updated_at
+    expression:
+      sql: '"contact_updated_at"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - company_id
+- name: stg_intercom__contact_company_history_tmp
+  source: main_stg_intercom.stg_intercom__contact_company_history_tmp
+  description: Intermediate staging copy of source contact/company association history rows before normalization;
+    one row per captured association/update-time observation. Not an additional source of relationships to union
+    with the curated model. A table, 9 rows. company_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: company_id
+    expression:
+      sql: '"company_id"'
+    datatype: String
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: contact_updated_at
+    expression:
+      sql: '"contact_updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - company_id
+- name: stg_intercom__contact_history
+  source: main_stg_intercom.stg_intercom__contact_history
+  description: Curated staging projection of contact history, one row per contact entity in this output, identified
+    by `contact_id`; it renames selected contact attributes and normalizes timestamps from the source-shaped history
+    input. This is a staging copy, not a second contact population. A table, 9 rows. contact_id is unique and never
+    null, so it is taken as the key.
+  fields:
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: admin_id
+    expression:
+      sql: '"admin_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: signed_up_at
+    expression:
+      sql: '"signed_up_at"'
+    datatype: DateTime
+  - name: contact_name
+    expression:
+      sql: '"contact_name"'
+    datatype: String
+  - name: contact_role
+    expression:
+      sql: '"contact_role"'
+    datatype: String
+  - name: contact_email
+    expression:
+      sql: '"contact_email"'
+    datatype: String
+  - name: last_replied_at
+    expression:
+      sql: '"last_replied_at"'
+    datatype: DateTime
+  - name: last_email_clicked_at
+    expression:
+      sql: '"last_email_clicked_at"'
+    datatype: DateTime
+  - name: last_email_opened_at
+    expression:
+      sql: '"last_email_opened_at"'
+    datatype: DateTime
+  - name: last_contacted_at
+    expression:
+      sql: '"last_contacted_at"'
+    datatype: DateTime
+  - name: is_unsubscribed_from_emails
+    expression:
+      sql: '"is_unsubscribed_from_emails"'
+    datatype: Boolean
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - contact_id
+- name: stg_intercom__contact_history_tmp
+  source: main_stg_intercom.stg_intercom__contact_history_tmp
+  description: A table, 9 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: admin_id
+    expression:
+      sql: '"admin_id"'
+    datatype: Integer
+  - name: android_app_name
+    expression:
+      sql: '"android_app_name"'
+    datatype: Integer
+  - name: android_app_version
+    expression:
+      sql: '"android_app_version"'
+    datatype: Integer
+  - name: android_device
+    expression:
+      sql: '"android_device"'
+    datatype: Integer
+  - name: android_last_seen_at
+    expression:
+      sql: '"android_last_seen_at"'
+    datatype: Integer
+  - name: android_os_version
+    expression:
+      sql: '"android_os_version"'
+    datatype: Integer
+  - name: android_sdk_version
+    expression:
+      sql: '"android_sdk_version"'
+    datatype: Integer
+  - name: browser
+    expression:
+      sql: '"browser"'
+    datatype: Integer
+  - name: browser_language
+    expression:
+      sql: '"browser_language"'
+    datatype: Integer
+  - name: browser_version
+    expression:
+      sql: '"browser_version"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: custom_onboarding_step
+    expression:
+      sql: '"custom_onboarding_step"'
+    datatype: Integer
+  - name: custom_organisation_id
+    expression:
+      sql: '"custom_organisation_id"'
+    datatype: Integer
+  - name: custom_organisation_name
+    expression:
+      sql: '"custom_organisation_name"'
+    datatype: Integer
+  - name: external_id
+    expression:
+      sql: '"external_id"'
+    datatype: String
+  - name: has_hard_bounced
+    expression:
+      sql: '"has_hard_bounced"'
+    datatype: Boolean
+  - name: ios_app_name
+    expression:
+      sql: '"ios_app_name"'
+    datatype: Integer
+  - name: ios_app_version
+    expression:
+      sql: '"ios_app_version"'
+    datatype: Integer
+  - name: ios_device
+    expression:
+      sql: '"ios_device"'
+    datatype: Integer
+  - name: ios_last_seen_at
+    expression:
+      sql: '"ios_last_seen_at"'
+    datatype: Integer
+  - name: ios_os_version
+    expression:
+      sql: '"ios_os_version"'
+    datatype: Integer
+  - name: ios_sdk_version
+    expression:
+      sql: '"ios_sdk_version"'
+    datatype: Integer
+  - name: language_override
+    expression:
+      sql: '"language_override"'
+    datatype: Integer
+  - name: last_contacted_at
+    expression:
+      sql: '"last_contacted_at"'
+    datatype: DateTime
+  - name: last_email_clicked_at
+    expression:
+      sql: '"last_email_clicked_at"'
+    datatype: DateTime
+  - name: last_email_opened_at
+    expression:
+      sql: '"last_email_opened_at"'
+    datatype: DateTime
+  - name: last_replied_at
+    expression:
+      sql: '"last_replied_at"'
+    datatype: Integer
+  - name: last_seen_at
+    expression:
+      sql: '"last_seen_at"'
+    datatype: Integer
+  - name: location_city
+    expression:
+      sql: '"location_city"'
+    datatype: Integer
+  - name: location_country
+    expression:
+      sql: '"location_country"'
+    datatype: Integer
+  - name: location_region
+    expression:
+      sql: '"location_region"'
+    datatype: Integer
+  - name: marked_email_as_spam
+    expression:
+      sql: '"marked_email_as_spam"'
+    datatype: Boolean
+  - name: os
+    expression:
+      sql: '"os"'
+    datatype: Integer
+  - name: phone
+    expression:
+      sql: '"phone"'
+    datatype: Integer
+  - name: role
+    expression:
+      sql: '"role"'
+    datatype: String
+  - name: signed_up_at
+    expression:
+      sql: '"signed_up_at"'
+    datatype: Integer
+  - name: unsubscribed_from_emails
+    expression:
+      sql: '"unsubscribed_from_emails"'
+    datatype: Boolean
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  - name: avatar
+    expression:
+      sql: '"avatar"'
+    datatype: Integer
+  - name: custom_job_title
+    expression:
+      sql: '"custom_job_title"'
+    datatype: String
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - id
+- name: stg_intercom__contact_tag_history
+  source: main_stg_intercom.stg_intercom__contact_tag_history
+  description: Curated staging projection of versioned contact/tag association observations at contact/tag/update-time
+    grain. This is a relationship bridge; use the composite association identifiers rather than counting either
+    ID alone. A table, 10 rows.
+  fields:
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: contact_updated_at
+    expression:
+      sql: '"contact_updated_at"'
+    datatype: DateTime
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - contact_id
+  - tag_id
+- name: stg_intercom__contact_tag_history_tmp
+  source: main_stg_intercom.stg_intercom__contact_tag_history_tmp
+  description: Intermediate staging copy of source contact/tag association rows before normalization, at association/update-time
+    grain. It duplicates the curated staging relation's input population and should not be unioned with it. A table,
+    10 rows.
+  fields:
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: contact_updated_at
+    expression:
+      sql: '"contact_updated_at"'
+    datatype: DateTime
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - contact_id
+  - tag_id
+- name: stg_intercom__conversation_contact_history
+  source: main_stg_intercom.stg_intercom__conversation_contact_history
+  description: 'Conversation/contact association history, one row per contact–conversation pair at a conversation
+    update time (key: contact_id, conversation_id, conversation_updated_at). The contact_id alone happened to be
+    unique in the small extract but is not the relationship grain. A table, 9 rows. contact_id is unique and never
+    null, so it is taken as the key.'
+  fields:
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: conversation_updated_at
+    expression:
+      sql: '"conversation_updated_at"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - contact_id
+  - conversation_id
+  - conversation_updated_at
+- name: stg_intercom__conversation_contact_history_tmp
+  source: main_stg_intercom.stg_intercom__conversation_contact_history_tmp
+  description: 'Raw/intermediate copy of conversation-contact association history, one row per contact–conversation
+    pair and conversation update time (key: contact_id, conversation_id, conversation_updated_at). This _tmp relation
+    is a copy of the curated staging model, not an additional set of associations; contact_id alone is not the grain.
+    A table, 9 rows. contact_id is unique and never null, so it is taken as the key.'
+  fields:
+  - name: contact_id
+    expression:
+      sql: '"contact_id"'
+    datatype: String
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: conversation_updated_at
+    expression:
+      sql: '"conversation_updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - contact_id
+  - conversation_id
+  - conversation_updated_at
+- name: stg_intercom__conversation_history
+  source: main_stg_intercom.stg_intercom__conversation_history
+  description: Conversation version history, one row per conversation_id and updated_at version. Multiple rows per
+    conversation_id represent successive states; use _fivetran_active to select the current version rather than
+    counting all versions as separate conversations. A table, 9 rows.
+  fields:
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: Integer
+  - name: assignee_type
+    expression:
+      sql: '"assignee_type"'
+    datatype: String
+  - name: conversation_rating_value
+    expression:
+      sql: '"conversation_rating_value"'
+    datatype: Integer
+  - name: conversation_rating_remark
+    expression:
+      sql: '"conversation_rating_remark"'
+    datatype: Integer
+  - name: first_contact_reply_created_at
+    expression:
+      sql: '"first_contact_reply_created_at"'
+    datatype: DateTime
+  - name: first_contact_reply_type
+    expression:
+      sql: '"first_contact_reply_type"'
+    datatype: String
+  - name: is_read
+    expression:
+      sql: '"is_read"'
+    datatype: Boolean
+  - name: source_author_id
+    expression:
+      sql: '"source_author_id"'
+    datatype: String
+  - name: source_author_type
+    expression:
+      sql: '"source_author_type"'
+    datatype: String
+  - name: source_delivered_as
+    expression:
+      sql: '"source_delivered_as"'
+    datatype: String
+  - name: source_type
+    expression:
+      sql: '"source_type"'
+    datatype: String
+  - name: source_subject
+    expression:
+      sql: '"source_subject"'
+    datatype: String
+  - name: state
+    expression:
+      sql: '"state"'
+    datatype: String
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: waiting_since
+    expression:
+      sql: '"waiting_since"'
+    datatype: DateTime
+  - name: snoozed_until
+    expression:
+      sql: '"snoozed_until"'
+    datatype: DateTime
+  - name: sla_name
+    expression:
+      sql: '"sla_name"'
+    datatype: Integer
+  - name: sla_status
+    expression:
+      sql: '"sla_status"'
+    datatype: Integer
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - conversation_id
+  - updated_at
+- name: stg_intercom__conversation_history_tmp
+  source: main_stg_intercom.stg_intercom__conversation_history_tmp
+  description: Raw/intermediate copy of conversation version history, one row per source id and updated_at version.
+    id is the source conversation identifier corresponding to conversation_id in the curated staging model; multiple
+    versions for one conversation are expected. Do not combine its rows with the curated copy. A table, 9 rows.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: Integer
+  - name: assignee_type
+    expression:
+      sql: '"assignee_type"'
+    datatype: String
+  - name: conversation_rating_created_at
+    expression:
+      sql: '"conversation_rating_created_at"'
+    datatype: Integer
+  - name: conversation_rating_remark
+    expression:
+      sql: '"conversation_rating_remark"'
+    datatype: Integer
+  - name: conversation_rating_value
+    expression:
+      sql: '"conversation_rating_value"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: first_contact_reply_created_at
+    expression:
+      sql: '"first_contact_reply_created_at"'
+    datatype: DateTime
+  - name: first_contact_reply_type
+    expression:
+      sql: '"first_contact_reply_type"'
+    datatype: String
+  - name: priority
+    expression:
+      sql: '"priority"'
+    datatype: String
+  - name: read
+    expression:
+      sql: '"read"'
+    datatype: Boolean
+  - name: sla_name
+    expression:
+      sql: '"sla_name"'
+    datatype: Integer
+  - name: sla_status
+    expression:
+      sql: '"sla_status"'
+    datatype: Integer
+  - name: snoozed_until
+    expression:
+      sql: '"snoozed_until"'
+    datatype: Integer
+  - name: source_author_id
+    expression:
+      sql: '"source_author_id"'
+    datatype: String
+  - name: source_author_type
+    expression:
+      sql: '"source_author_type"'
+    datatype: String
+  - name: source_delivered_as
+    expression:
+      sql: '"source_delivered_as"'
+    datatype: String
+  - name: source_id
+    expression:
+      sql: '"source_id"'
+    datatype: Integer
+  - name: source_type
+    expression:
+      sql: '"source_type"'
+    datatype: String
+  - name: state
+    expression:
+      sql: '"state"'
+    datatype: String
+  - name: waiting_since
+    expression:
+      sql: '"waiting_since"'
+    datatype: DateTime
+  - name: first_contact_reply_url
+    expression:
+      sql: '"first_contact_reply_url"'
+    datatype: String
+  - name: source_body
+    expression:
+      sql: '"source_body"'
+    datatype: String
+  - name: source_subject
+    expression:
+      sql: '"source_subject"'
+    datatype: String
+  - name: source_url
+    expression:
+      sql: '"source_url"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - id
+  - updated_at
+- name: stg_intercom__conversation_part_history
+  source: main_stg_intercom.stg_intercom__conversation_part_history
+  description: Conversation-part history, one row per conversation part identified by conversation_part_id. Parts
+    are events/records within conversations; conversation_id is not unique. Treat repeated conversation_id values
+    as multiple parts, not duplicate conversations. A table, 9 rows. conversation_part_id is unique and never null,
+    so it is taken as the key.
+  fields:
+  - name: conversation_part_id
+    expression:
+      sql: '"conversation_part_id"'
+    datatype: Integer
+  - name: part_type
+    expression:
+      sql: '"part_type"'
+    datatype: String
+  - name: body
+    expression:
+      sql: '"body"'
+    datatype: String
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: author_id
+    expression:
+      sql: '"author_id"'
+    datatype: Integer
+  - name: author_type
+    expression:
+      sql: '"author_type"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: assigned_to_id
+    expression:
+      sql: '"assigned_to_id"'
+    datatype: Integer
+  - name: assigned_to_type
+    expression:
+      sql: '"assigned_to_type"'
+    datatype: Integer
+  - name: conversation_updated_at
+    expression:
+      sql: '"conversation_updated_at"'
+    datatype: DateTime
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - conversation_part_id
+- name: stg_intercom__conversation_part_history_tmp
+  source: main_stg_intercom.stg_intercom__conversation_part_history_tmp
+  description: Raw/intermediate copy of conversation-part history, one row per source part id (id; renamed to conversation_part_id
+    in the curated staging model). Do not combine with the curated copy when counting parts. A table, 9 rows. id
+    is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: updated_at
+    expression:
+      sql: '"updated_at"'
+    datatype: DateTime
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: assigned_to_id
+    expression:
+      sql: '"assigned_to_id"'
+    datatype: Integer
+  - name: assigned_to_type
+    expression:
+      sql: '"assigned_to_type"'
+    datatype: Integer
+  - name: author_id
+    expression:
+      sql: '"author_id"'
+    datatype: Integer
+  - name: author_type
+    expression:
+      sql: '"author_type"'
+    datatype: String
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: conversation_updated_at
+    expression:
+      sql: '"conversation_updated_at"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: notified_at
+    expression:
+      sql: '"notified_at"'
+    datatype: DateTime
+  - name: part_type
+    expression:
+      sql: '"part_type"'
+    datatype: String
+  - name: body
+    expression:
+      sql: '"body"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: String
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - id
+- name: stg_intercom__conversation_tag_history
+  source: main_stg_intercom.stg_intercom__conversation_tag_history
+  description: Conversation-tag association history, one row per conversation_id–tag_id pair. This is a bridge,
+    not a tag or conversation entity table; aggregate before joining to another one-to-many relation. A table, 9
+    rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: DateTime
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: DateTime
+  primary_key:
+  - conversation_id
+  - tag_id
+- name: stg_intercom__conversation_tag_history_tmp
+  source: main_stg_intercom.stg_intercom__conversation_tag_history_tmp
+  description: Raw/intermediate copy of conversation-tag associations, one row per conversation_id–tag_id pair (with
+    source update metadata). tag_id alone is not the relationship grain; do not combine counts with the curated
+    staging copy. A table, 9 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: conversation_id
+    expression:
+      sql: '"conversation_id"'
+    datatype: Integer
+  - name: conversation_updated_at
+    expression:
+      sql: '"conversation_updated_at"'
+    datatype: String
+  - name: _fivetran_start
+    expression:
+      sql: '"_fivetran_start"'
+    datatype: String
+  - name: _fivetran_end
+    expression:
+      sql: '"_fivetran_end"'
+    datatype: String
+  - name: _fivetran_active
+    expression:
+      sql: '"_fivetran_active"'
+    datatype: Boolean
+  primary_key:
+  - conversation_id
+  - tag_id
+- name: stg_intercom__tag
+  source: main_stg_intercom.stg_intercom__tag
+  description: Tag dimension, one row per tag_id with its name and deletion flag. This curated staging relation
+    is the tag entity; the _tmp table is a raw/intermediate copy with source id named id. A table, 22 rows. tag_id
+    is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  primary_key:
+  - tag_id
+- name: stg_intercom__tag_tmp
+  source: main_stg_intercom.stg_intercom__tag_tmp
+  description: Raw/intermediate copy of the tag entity, one row per source id (renamed tag_id in the curated staging
+    model), with name, deletion flag, and sync metadata. Do not count it alongside stg_intercom__tag. A table, 25
+    rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_intercom__team
+  source: main_stg_intercom.stg_intercom__team
+  description: Team dimension, one row per team_id with name and deletion flag. This curated staging relation is
+    the team entity; team_tmp is its raw/intermediate copy. A table, 3 rows. team_id is unique and never null, so
+    it is taken as the key.
+  fields:
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  primary_key:
+  - team_id
+- name: stg_intercom__team_admin
+  source: main_stg_intercom.stg_intercom__team_admin
+  description: 'Team membership bridge, one row per admin_id–team_id assignment. admin_id is stored as VARCHAR here,
+    while stg_intercom__team_admin_tmp stores it as INTEGER; cast consistently before comparing/joining. This is
+    not the admin entity: admin_id identifies an admin in the admin dimension, and one admin can be assigned to
+    multiple teams. A table, 4 rows. admin_id is unique and never null, so it is taken as the key.'
+  fields:
+  - name: admin_id
+    expression:
+      sql: '"admin_id"'
+    datatype: String
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  primary_key:
+  - admin_id
+  - team_id
+- name: stg_intercom__team_admin_tmp
+  source: main_stg_intercom.stg_intercom__team_admin_tmp
+  description: Raw/intermediate copy of team membership assignments, one row per admin_id–team_id pair. admin_id
+    is INTEGER here but VARCHAR in stg_intercom__team_admin; cast consistently for comparison/joining. This is an
+    assignment bridge, not the admin entity, and must not be counted with the curated copy. A table, 4 rows. admin_id
+    is unique and never null, so it is taken as the key.
+  fields:
+  - name: admin_id
+    expression:
+      sql: '"admin_id"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: Integer
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - admin_id
+  - team_id
+- name: stg_intercom__team_tmp
+  source: main_stg_intercom.stg_intercom__team_tmp
+  description: Raw/intermediate copy of the team entity, one row per source id (renamed team_id in the curated staging
+    model), with name, deletion flag, and sync metadata. Do not count it alongside stg_intercom__team. A table,
+    3 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - id
+relationships:
+- name: team_admin_data__admin_id
+  from: team_admin_data
+  to: stg_intercom__admin
+  from_columns:
+  - admin_id
+  to_columns:
+  - admin_id
+  cardinality: ManyToOne
+- name: team_admin_data__team_id
+  from: team_admin_data
+  to: stg_intercom__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: stg_intercom__team_admin__admin_id
+  from: stg_intercom__team_admin
+  to: stg_intercom__admin
+  from_columns:
+  - admin_id
+  to_columns:
+  - admin_id
+  cardinality: ManyToOne
+- name: stg_intercom__team_admin__team_id
+  from: stg_intercom__team_admin
+  to: stg_intercom__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: stg_intercom__team_admin_tmp__admin_id
+  from: stg_intercom__team_admin_tmp
+  to: stg_intercom__admin
+  from_columns:
+  - admin_id
+  to_columns:
+  - admin_id
+  cardinality: ManyToOne
+- name: stg_intercom__team_admin_tmp__team_id
+  from: stg_intercom__team_admin_tmp
+  to: stg_intercom__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne

@@ -1,0 +1,1147 @@
+version: 0.3.0.dev0
+name: asana
+description: 'Discovered from the database and the project''s own files, with no model: 38 tables and views, 33
+  keys and 6 joins found by profiling.'
+datasets:
+- name: int_asana__task_comments
+  source: main.int_asana__task_comments
+  description: Aggregates all comments on a task into a conversation + the number of comments A table, 0 rows. A
+    dbt model in models/intermediate, reading int_asana__task_story. In dbt SQL write {{ ref('int_asana__task_comments')
+    }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: conversation
+    expression:
+      sql: '"conversation"'
+    datatype: String
+  - name: number_of_comments
+    expression:
+      sql: '"number_of_comments"'
+    datatype: Integer
+  primary_key:
+  - task_id
+- name: int_asana__task_first_modifier
+  source: main.int_asana__task_first_modifier
+  description: Extracts the first person to make a story (modify) the task. A proxy for the task creator, since
+    that's not provided. A table, 0 rows. A dbt model in models/intermediate, reading int_asana__task_story. In
+    dbt SQL write {{ ref('int_asana__task_first_modifier') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: first_modifier_user_id
+    expression:
+      sql: '"first_modifier_user_id"'
+    datatype: String
+  - name: first_modifier_name
+    expression:
+      sql: '"first_modifier_name"'
+    datatype: String
+  primary_key:
+  - task_id
+- name: int_asana__task_followers
+  source: main.int_asana__task_followers
+  description: Aggregates a count of and a list of the names of the users who follow each task A table, 0 rows.
+    A dbt model in models/intermediate. In dbt SQL write {{ ref('int_asana__task_followers') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: followers
+    expression:
+      sql: '"followers"'
+    datatype: String
+  - name: number_of_followers
+    expression:
+      sql: '"number_of_followers"'
+    datatype: Integer
+  primary_key:
+  - task_id
+- name: int_asana__task_projects
+  source: main.int_asana__task_projects
+  description: Aggregates a count of and a list of the names of the projects and sections that each task belongs
+    to. A table, 0 rows. A dbt model in models/intermediate. In dbt SQL write {{ ref('int_asana__task_projects')
+    }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: projects_sections
+    expression:
+      sql: '"projects_sections"'
+    datatype: String
+  - name: project_ids
+    expression:
+      sql: '"project_ids"'
+    datatype: String
+  - name: project_names
+    expression:
+      sql: '"project_names"'
+    datatype: String
+  - name: number_of_projects
+    expression:
+      sql: '"number_of_projects"'
+    datatype: Integer
+  primary_key:
+  - task_id
+- name: int_asana__task_story
+  source: main.int_asana__task_story
+  description: Parses and categorizes asana stories into action types. Useful for looking at individual-task histories
+    A table, 0 rows. A dbt model in models/intermediate. In dbt SQL write {{ ref('int_asana__task_story') }}.
+  fields:
+  - name: story_id
+    expression:
+      sql: '"story_id"'
+    datatype: String
+  - name: target_task_id
+    expression:
+      sql: '"target_task_id"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_user_id
+    expression:
+      sql: '"created_by_user_id"'
+    datatype: String
+  - name: created_by_name
+    expression:
+      sql: '"created_by_name"'
+    datatype: String
+  - name: comment_content
+    expression:
+      sql: '"comment_content"'
+    datatype: String
+    description: If the action taken is a comment, this is the comment's text. Otherwise null.
+  - name: action_taken
+    expression:
+      sql: '"action_taken"'
+    datatype: String
+    description: The bucket that the story event falls into.
+  - name: action_description
+    expression:
+      sql: '"action_description"'
+    datatype: String
+    description: The original pre-categorized content of the story
+  primary_key:
+  - story_id
+- name: int_asana__task_tags
+  source: main.int_asana__task_tags
+  description: Aggregates a count of and a list of the names of the tags attached to each task. A table, 1 rows.
+    task_id is unique and never null, so it is taken as the key. A dbt model in models/intermediate. In dbt SQL
+    write {{ ref('int_asana__task_tags') }}.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: tags
+    expression:
+      sql: '"tags"'
+    datatype: String
+  - name: number_of_tags
+    expression:
+      sql: '"number_of_tags"'
+    datatype: Integer
+  primary_key:
+  - task_id
+- name: project_data
+  source: main.project_data
+  description: A table, 16 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: archived
+    expression:
+      sql: '"archived"'
+    datatype: Boolean
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: owner_id
+    expression:
+      sql: '"owner_id"'
+    datatype: String
+  - name: public
+    expression:
+      sql: '"public"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: project_task_data
+  source: main.project_task_data
+  description: A table, 2 rows. project_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - project_id
+- name: section_data
+  source: main.section_data
+  description: A table, 13 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: story_data
+  source: main.story_data
+  description: A table, 3 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_id
+    expression:
+      sql: '"created_by_id"'
+    datatype: String
+  - name: hearted
+    expression:
+      sql: '"hearted"'
+    datatype: Integer
+  - name: num_hearts
+    expression:
+      sql: '"num_hearts"'
+    datatype: Integer
+  - name: source
+    expression:
+      sql: '"source"'
+    datatype: String
+  - name: target_id
+    expression:
+      sql: '"target_id"'
+    datatype: String
+  - name: text
+    expression:
+      sql: '"text"'
+    datatype: String
+  - name: type
+    expression:
+      sql: '"type"'
+    datatype: String
+  primary_key:
+  - id
+- name: tag_data
+  source: main.tag_data
+  description: A table, 17 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: message
+    expression:
+      sql: '"message"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: task_data
+  source: main.task_data
+  description: A table, 1 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: String
+  - name: completed
+    expression:
+      sql: '"completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+  - name: completed_by_id
+    expression:
+      sql: '"completed_by_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: due_on
+    expression:
+      sql: '"due_on"'
+    datatype: DateTime
+  - name: due_at
+    expression:
+      sql: '"due_at"'
+    datatype: Integer
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_id
+    expression:
+      sql: '"parent_id"'
+    datatype: Integer
+  - name: start_on
+    expression:
+      sql: '"start_on"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: task_follower_data
+  source: main.task_follower_data
+  description: A table, 1 rows. task_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+- name: task_section_data
+  source: main.task_section_data
+  description: A table, 2 rows. section_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - section_id
+- name: task_tag_data
+  source: main.task_tag_data
+  description: A table, 4 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - tag_id
+- name: team_data
+  source: main.team_data
+  description: A table, 25 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: organization_id
+    expression:
+      sql: '"organization_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: user_data
+  source: main.user_data
+  description: A table, 20 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__project
+  source: main_stg_asana.stg_asana__project
+  description: A table, 16 rows. project_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: is_archived
+    expression:
+      sql: '"is_archived"'
+    datatype: Boolean
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: project_name
+    expression:
+      sql: '"project_name"'
+    datatype: String
+  - name: owner_user_id
+    expression:
+      sql: '"owner_user_id"'
+    datatype: String
+  - name: is_public
+    expression:
+      sql: '"is_public"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  primary_key:
+  - project_id
+- name: stg_asana__project_task
+  source: main_stg_asana.stg_asana__project_task
+  description: A table, 2 rows. project_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  primary_key:
+  - project_id
+- name: stg_asana__project_task_tmp
+  source: main_stg_asana.stg_asana__project_task_tmp
+  description: A table, 2 rows. project_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - project_id
+- name: stg_asana__project_tmp
+  source: main_stg_asana.stg_asana__project_tmp
+  description: A table, 16 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: archived
+    expression:
+      sql: '"archived"'
+    datatype: Boolean
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: current_status
+    expression:
+      sql: '"current_status"'
+    datatype: String
+  - name: due_date
+    expression:
+      sql: '"due_date"'
+    datatype: DateTime
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: owner_id
+    expression:
+      sql: '"owner_id"'
+    datatype: String
+  - name: public
+    expression:
+      sql: '"public"'
+    datatype: Integer
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__section
+  source: main_stg_asana.stg_asana__section
+  description: A table, 13 rows. section_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: section_name
+    expression:
+      sql: '"section_name"'
+    datatype: String
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  primary_key:
+  - section_id
+- name: stg_asana__section_tmp
+  source: main_stg_asana.stg_asana__section_tmp
+  description: A table, 13 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: project_id
+    expression:
+      sql: '"project_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__story
+  source: main_stg_asana.stg_asana__story
+  description: A table, 3 rows. story_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: story_id
+    expression:
+      sql: '"story_id"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_user_id
+    expression:
+      sql: '"created_by_user_id"'
+    datatype: String
+  - name: target_task_id
+    expression:
+      sql: '"target_task_id"'
+    datatype: String
+  - name: story_content
+    expression:
+      sql: '"story_content"'
+    datatype: String
+  - name: event_type
+    expression:
+      sql: '"event_type"'
+    datatype: String
+  primary_key:
+  - story_id
+- name: stg_asana__story_tmp
+  source: main_stg_asana.stg_asana__story_tmp
+  description: A table, 3 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: created_by_id
+    expression:
+      sql: '"created_by_id"'
+    datatype: String
+  - name: hearted
+    expression:
+      sql: '"hearted"'
+    datatype: Integer
+  - name: num_hearts
+    expression:
+      sql: '"num_hearts"'
+    datatype: Integer
+  - name: source
+    expression:
+      sql: '"source"'
+    datatype: String
+  - name: target_id
+    expression:
+      sql: '"target_id"'
+    datatype: String
+  - name: text
+    expression:
+      sql: '"text"'
+    datatype: String
+  - name: type
+    expression:
+      sql: '"type"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__tag
+  source: main_stg_asana.stg_asana__tag
+  description: A table, 17 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: tag_name
+    expression:
+      sql: '"tag_name"'
+    datatype: String
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  primary_key:
+  - tag_id
+- name: stg_asana__tag_tmp
+  source: main_stg_asana.stg_asana__tag_tmp
+  description: A table, 17 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: color
+    expression:
+      sql: '"color"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: message
+    expression:
+      sql: '"message"'
+    datatype: Integer
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: Integer
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__task_follower
+  source: main_stg_asana.stg_asana__task_follower
+  description: A table, 1 rows. task_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  primary_key:
+  - task_id
+- name: stg_asana__task_follower_tmp
+  source: main_stg_asana.stg_asana__task_follower_tmp
+  description: A table, 1 rows. task_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - task_id
+- name: stg_asana__task_section
+  source: main_stg_asana.stg_asana__task_section
+  description: A table, 2 rows. section_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  primary_key:
+  - section_id
+- name: stg_asana__task_section_tmp
+  source: main_stg_asana.stg_asana__task_section_tmp
+  description: A table, 2 rows. section_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: section_id
+    expression:
+      sql: '"section_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - section_id
+- name: stg_asana__task_tag
+  source: main_stg_asana.stg_asana__task_tag
+  description: A table, 4 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  primary_key:
+  - tag_id
+- name: stg_asana__task_tag_tmp
+  source: main_stg_asana.stg_asana__task_tag_tmp
+  description: A table, 4 rows. tag_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: tag_id
+    expression:
+      sql: '"tag_id"'
+    datatype: String
+  - name: task_id
+    expression:
+      sql: '"task_id"'
+    datatype: String
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  primary_key:
+  - tag_id
+- name: stg_asana__task_tmp
+  source: main_stg_asana.stg_asana__task_tmp
+  description: A table, 1 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: assignee_id
+    expression:
+      sql: '"assignee_id"'
+    datatype: String
+  - name: completed
+    expression:
+      sql: '"completed"'
+    datatype: Boolean
+  - name: completed_at
+    expression:
+      sql: '"completed_at"'
+    datatype: DateTime
+  - name: completed_by_id
+    expression:
+      sql: '"completed_by_id"'
+    datatype: Integer
+  - name: created_at
+    expression:
+      sql: '"created_at"'
+    datatype: DateTime
+  - name: due_on
+    expression:
+      sql: '"due_on"'
+    datatype: DateTime
+  - name: due_at
+    expression:
+      sql: '"due_at"'
+    datatype: Integer
+  - name: modified_at
+    expression:
+      sql: '"modified_at"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: parent_id
+    expression:
+      sql: '"parent_id"'
+    datatype: Integer
+  - name: start_on
+    expression:
+      sql: '"start_on"'
+    datatype: Integer
+  - name: notes
+    expression:
+      sql: '"notes"'
+    datatype: String
+  - name: workspace_id
+    expression:
+      sql: '"workspace_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__team
+  source: main_stg_asana.stg_asana__team
+  description: A table, 25 rows. team_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: team_id
+    expression:
+      sql: '"team_id"'
+    datatype: String
+  - name: team_name
+    expression:
+      sql: '"team_name"'
+    datatype: String
+  primary_key:
+  - team_id
+- name: stg_asana__team_tmp
+  source: main_stg_asana.stg_asana__team_tmp
+  description: A table, 25 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  - name: organization_id
+    expression:
+      sql: '"organization_id"'
+    datatype: String
+  primary_key:
+  - id
+- name: stg_asana__user
+  source: main_stg_asana.stg_asana__user
+  description: A table, 20 rows. user_id is unique and never null, so it is taken as the key.
+  fields:
+  - name: user_id
+    expression:
+      sql: '"user_id"'
+    datatype: String
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: user_name
+    expression:
+      sql: '"user_name"'
+    datatype: String
+  primary_key:
+  - user_id
+- name: stg_asana__user_tmp
+  source: main_stg_asana.stg_asana__user_tmp
+  description: A table, 20 rows. id is unique and never null, so it is taken as the key.
+  fields:
+  - name: id
+    expression:
+      sql: '"id"'
+    datatype: String
+  - name: _fivetran_deleted
+    expression:
+      sql: '"_fivetran_deleted"'
+    datatype: Boolean
+  - name: _fivetran_synced
+    expression:
+      sql: '"_fivetran_synced"'
+    datatype: DateTime
+  - name: email
+    expression:
+      sql: '"email"'
+    datatype: String
+  - name: name
+    expression:
+      sql: '"name"'
+    datatype: String
+  primary_key:
+  - id
+relationships:
+- name: project_data__team_id
+  from: project_data
+  to: stg_asana__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: task_tag_data__tag_id
+  from: task_tag_data
+  to: stg_asana__tag
+  from_columns:
+  - tag_id
+  to_columns:
+  - tag_id
+  cardinality: ManyToOne
+- name: stg_asana__project__team_id
+  from: stg_asana__project
+  to: stg_asana__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: stg_asana__project_tmp__team_id
+  from: stg_asana__project_tmp
+  to: stg_asana__team
+  from_columns:
+  - team_id
+  to_columns:
+  - team_id
+  cardinality: ManyToOne
+- name: stg_asana__task_tag__tag_id
+  from: stg_asana__task_tag
+  to: stg_asana__tag
+  from_columns:
+  - tag_id
+  to_columns:
+  - tag_id
+  cardinality: ManyToOne
+- name: stg_asana__task_tag_tmp__tag_id
+  from: stg_asana__task_tag_tmp
+  to: stg_asana__tag
+  from_columns:
+  - tag_id
+  to_columns:
+  - tag_id
+  cardinality: ManyToOne

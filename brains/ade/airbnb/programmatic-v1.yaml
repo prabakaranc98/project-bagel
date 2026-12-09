@@ -1,0 +1,146 @@
+# Built by agents for airbnb: 9 parts kept of 9 proposed; 0 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: airbnb
+description: 'Discovered from the database and the project''s own files, with no model: 3 tables and views, 2 keys
+  and 0 joins found by profiling.'
+datasets:
+- name: raw_hosts
+  source: main.RAW_HOSTS
+  description: One row per host entity in the source extract (14,111 hosts); ID is the host identifier, not a copy
+    of raw_listings.ID, which belongs to a separate listing-ID namespace. Host name and superhost status are attributes;
+    CREATED_AT and UPDATED_AT span 2009-06-05 through 2021-11-19. This is an entity snapshot, not a host-event history.
+    A table, 14,111 rows. ID is unique and never null, so it is taken as the key. A dbt source. In dbt SQL write
+    {{ source('airbnb', 'hosts') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_listings
+  source: main.RAW_LISTINGS
+  description: One row per listing entity in the source extract (17,499 listings); ID is the listing identifier,
+    separate from raw_hosts.ID, and HOST_ID identifies the listing's host. Listing attributes include room type,
+    minimum nights, and PRICE stored as a currency-formatted string. CREATED_AT and UPDATED_AT span 2009-06-05 through
+    2021-11-19. This is a listing snapshot, not a listing-change history. A table, 17,499 rows. ID is unique and
+    never null, so it is taken as the key. A dbt source. In dbt SQL write {{ source('airbnb', 'listings') }}, not
+    the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: String
+    ai_context:
+      instructions: PRICE is a currency-formatted text attribute on each listing, not an additive transaction or
+        revenue amount. Do not sum it across listings as revenue; parse to a numeric value and use a suitable listing-level
+        statistic (such as an average) when that is the intended analysis.
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+- name: raw_reviews
+  source: main.RAW_REVIEWS
+  description: 'One row per source review record for a listing (410,284 rows), with DATE from 2009-06-20 through
+    2021-10-22. Review counts are additive over disjoint groups. No unique row key exists: at least one pair is
+    identical across all five fields. A table, 410,284 rows. A dbt source. In dbt SQL write {{ source(''airbnb'',
+    ''reviews'') }}, not the table''s name.'
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: DATE
+    expression:
+      sql: '"DATE"'
+    datatype: DateTime
+    ai_context:
+      instructions: 'Review dates are sparse: the observed range is 2009-06-20 to 2021-10-22, with missing calendar
+        days between observed dates. Daily reporting that requires continuous dates must use a calendar spine and
+        preserve zero-review dates rather than infer them from this table.'
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: COMMENTS
+    expression:
+      sql: '"COMMENTS"'
+    datatype: String
+  - name: SENTIMENT
+    expression:
+      sql: '"SENTIMENT"'
+    datatype: String
+  ai_context:
+    instructions: 'The five available columns do not form a unique key: at least one pair of rows is identical in
+      every field. Treat this as review-record grain, and do not deduplicate or count distinct field combinations
+      unless that is an explicit business rule.'
+  metrics:
+  - name: review_totals
+    expression:
+      sql: count(*) FILTER (WHERE comments IS NOT NULL)
+    description: Count of review rows with non-null comments. The project fct_reviews model excludes null comments,
+      and daily/monthly REVIEW_TOTALS count those remaining rows by review date and sentiment; this is a row count,
+      not a distinct-review count.
+relationships:
+- name: raw_listings__host_id__raw_hosts
+  from: raw_listings
+  to: raw_hosts
+  from_columns:
+  - HOST_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne
+- name: raw_reviews__listing_id__raw_listings
+  from: raw_reviews
+  to: raw_listings
+  from_columns:
+  - LISTING_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne

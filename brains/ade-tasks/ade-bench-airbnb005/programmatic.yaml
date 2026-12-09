@@ -1,0 +1,862 @@
+# Built by agents for airbnb: 63 parts kept of 64 proposed; 1 refuted by the critic. Alpha A17.
+version: 0.3.0.dev0
+name: airbnb
+description: 'Discovered from the database and the project''s own files, with no model: 15 tables and views, 12
+  keys and 0 joins found by profiling.'
+datasets:
+- name: daily_agg_reviews
+  source: main.daily_agg_reviews
+  description: |-
+    Grain: one row per REVIEW_DATE × REVIEW_SENTIMENT; REVIEW_TOTALS counts source reviews for that day and sentiment. Coverage is sparse (2009-06-20–2021-10-22), not a complete calendar. DATE_SENTIMENT_ID is table-local and should not be joined to the other aggregates. This model aggregates the total number of reviews and their sentiment for each day. It is an incremental model that processes new data daily.
+    A surrogate key is generated based on the review sentiment and review date to ensure uniqueness. The model only processes reviews from the current date when running incrementally. A table, 10,005 rows. DATE_SENTIMENT_ID is unique and never null, so it is taken as the key. A dbt model in models/agg, reading fct_reviews. In dbt SQL write {{ ref('daily_agg_reviews') }}.
+  fields:
+  - name: REVIEW_TOTALS
+    expression:
+      sql: '"REVIEW_TOTALS"'
+    datatype: Integer
+    description: The total count of reviews for a specific sentiment on a given date.
+    ai_context:
+      instructions: This is a disjoint daily count, additive across dates and sentiments when summarizing review
+        volume. Rows count source reviews once per date/sentiment; do not sum a daily aggregate together with another
+        aggregate of the same source reviews.
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+    description: The sentiment of the review (e.g., positive, neutral, or negative).
+  - name: REVIEW_DATE
+    expression:
+      sql: '"REVIEW_DATE"'
+    datatype: Date
+    description: The date on which the review was submitted.
+    ai_context:
+      instructions: 'The date series is sparse: absence of a row means there was no represented date/sentiment group,
+        not a guaranteed zero-filled day. Reports that require every day should join to a calendar and explicitly
+        handle missing dates.'
+  - name: DATE_SENTIMENT_ID
+    expression:
+      sql: '"DATE_SENTIMENT_ID"'
+    datatype: String
+    description: A surrogate key generated from the review sentiment and the review date, ensuring uniqueness for
+      each date-sentiment combination.
+  primary_key:
+  - DATE_SENTIMENT_ID
+  metrics:
+  - name: reviews_count
+    expression:
+      sql: sum(REVIEW_TOTALS)
+    description: Total source review count across the selected daily rows, which are disjoint by date and sentiment.
+- name: dim_dates
+  source: main.dim_dates
+  description: Calendar dimension at one row per calendar date. DATE_ID is an integer YYYYMMDD key; DATE_ACTUAL
+    and some boundary fields are TIMESTAMPs at midnight, while other boundaries are DATEs. Provides day, week, month,
+    quarter, year, and weekend attributes. Generated calendar coverage is 1970-01-01 through 2049-12-31, with every
+    day present; this is a calendar spine, not observed-event coverage. A table, 29,220 rows. DATE_ID is unique
+    and never null, so it is taken as the key. A dbt model in models/dim. In dbt SQL write {{ ref('dim_dates') }}.
+  fields:
+  - name: DATE_ID
+    expression:
+      sql: '"DATE_ID"'
+    datatype: Integer
+  - name: DATE_ACTUAL
+    expression:
+      sql: '"DATE_ACTUAL"'
+    datatype: DateTime
+  - name: EPOCH
+    expression:
+      sql: '"EPOCH"'
+    datatype: Float
+  - name: DAY_SUFFIX
+    expression:
+      sql: '"DAY_SUFFIX"'
+    datatype: String
+  - name: DAY_NAME
+    expression:
+      sql: '"DAY_NAME"'
+    datatype: String
+  - name: DAY_OF_WEEK
+    expression:
+      sql: '"DAY_OF_WEEK"'
+    datatype: Integer
+  - name: DAY_OF_MONTH
+    expression:
+      sql: '"DAY_OF_MONTH"'
+    datatype: Integer
+  - name: DAY_OF_QUARTER
+    expression:
+      sql: '"DAY_OF_QUARTER"'
+    datatype: Integer
+  - name: DAY_OF_YEAR
+    expression:
+      sql: '"DAY_OF_YEAR"'
+    datatype: Integer
+  - name: WEEK_OF_MONTH
+    expression:
+      sql: '"WEEK_OF_MONTH"'
+    datatype: Integer
+  - name: WEEK_OF_YEAR
+    expression:
+      sql: '"WEEK_OF_YEAR"'
+    datatype: Integer
+  - name: WEEK_OF_YEAR_ISO
+    expression:
+      sql: '"WEEK_OF_YEAR_ISO"'
+    datatype: String
+  - name: MONTH_ACTUAL
+    expression:
+      sql: '"MONTH_ACTUAL"'
+    datatype: Integer
+  - name: MONTH_NAME
+    expression:
+      sql: '"MONTH_NAME"'
+    datatype: String
+  - name: MONTH_NAME_ABBREVIATED
+    expression:
+      sql: '"MONTH_NAME_ABBREVIATED"'
+    datatype: String
+  - name: QUARTER_ACTUAL
+    expression:
+      sql: '"QUARTER_ACTUAL"'
+    datatype: Integer
+  - name: QUARTER_NAME
+    expression:
+      sql: '"QUARTER_NAME"'
+    datatype: String
+  - name: year_actual
+    expression:
+      sql: '"year_actual"'
+    datatype: Integer
+  - name: FIRST_DAY_OF_WEEK
+    expression:
+      sql: '"FIRST_DAY_OF_WEEK"'
+    datatype: DateTime
+  - name: LAST_DAY_OF_WEEK
+    expression:
+      sql: '"LAST_DAY_OF_WEEK"'
+    datatype: DateTime
+  - name: FIRST_DAY_OF_MONTH
+    expression:
+      sql: '"FIRST_DAY_OF_MONTH"'
+    datatype: DateTime
+  - name: LAST_DAY_OF_MONTH
+    expression:
+      sql: '"LAST_DAY_OF_MONTH"'
+    datatype: Date
+  - name: FIRST_DAY_OF_YEAR
+    expression:
+      sql: '"FIRST_DAY_OF_YEAR"'
+    datatype: Date
+  - name: LAST_DAY_OF_YEAR
+    expression:
+      sql: '"LAST_DAY_OF_YEAR"'
+    datatype: Date
+  - name: MMYYYY
+    expression:
+      sql: '"MMYYYY"'
+    datatype: String
+  - name: MMDDYYYY
+    expression:
+      sql: '"MMDDYYYY"'
+    datatype: String
+  - name: WEEKEND_INDR
+    expression:
+      sql: '"WEEKEND_INDR"'
+    datatype: Boolean
+  primary_key:
+  - DATE_ID
+  ai_context:
+    instructions: The calendar is a complete daily spine only within its generated bounds (1970-01-01 through 2049-12-31);
+      it has no missing dates inside that range. DATE_ACTUAL is stored as TIMESTAMP at midnight, so normalize/cast
+      to DATE when joining to date-only fields and do not assume coverage outside the bounds.
+- name: dim_hosts
+  source: main.dim_hosts
+  description: One current dimension row per host (HOST_ID). HOST_NAME is defaulted to 'anonymous' when the source
+    name is null; IS_SUPERHOST and created/updated timestamps are host attributes. This is a current-state dimension,
+    not a host-history table. A table, 14,111 rows. HOST_ID is unique and never null, so it is taken as the key.
+    A dbt model in models/dim, reading src_hosts. In dbt SQL write {{ ref('dim_hosts') }}.
+  fields:
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: HOST_NAME
+    expression:
+      sql: '"HOST_NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - HOST_ID
+- name: dim_listings
+  source: main.dim_listings
+  description: One entity row per listing (LISTING_ID); this is the canonical listing dimension. HOST_ID references
+    the listing's host. MINIMUM_NIGHTS values of zero are converted to one. PRICE is parsed from the source price
+    string into a numeric per-night listing price. Attributes reflect the current extract/record, not a historical
+    price or attribute series. A table, 17,499 rows. LISTING_ID is unique and never null, so it is taken as the
+    key. A dbt model in models/dim, reading src_listings. In dbt SQL write {{ ref('dim_listings') }}.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: LISTING_NAME
+    expression:
+      sql: '"LISTING_NAME"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: Decimal
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - LISTING_ID
+  ai_context:
+    instructions: PRICE is a current per-night asking-price attribute at listing grain, not a transaction amount
+      or an additive measure. Do not sum listing prices to report revenue; use a clearly defined price statistic
+      over the desired listing population. The model parses the source price string to numeric and retains one current
+      record per listing, without price-history rows.
+- name: dim_listings_hosts
+  source: main.dim_listings_hosts
+  description: |-
+    One enriched row per listing, combining listing attributes with its host's name and superhost flag. LISTING_ID and listing attributes copy the canonical entity in dim_listings; LISTING_HOST_ID is this table's row key. UPDATED_AT is the later of listing and host update timestamps. Current data has one row per listing. This model combines listing information with host details by joining the `dim_listings` and `dim_hosts` tables.
+    It merges the data based on `HOST_ID`, ensuring the most recent `UPDATED_AT` timestamp between the two tables is captured.
+    A surrogate key is generated for each unique combination of `LISTING_ID` and `HOST_ID`. A table, 17,499 rows. LISTING_ID is unique and never null, so it is taken as the key. A dbt model in models/dim, reading dim_hosts, dim_listings. In dbt SQL write {{ ref('dim_listings_hosts') }}.
+  fields:
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+    description: The date and time when the listing was created.
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+    description: |-
+      The most recent update time between the listing and the host.
+      It takes the greater value of `listings_cte.UPDATED_AT` and `hosts_cte.UPDATED_AT`.
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+    description: The unique identifier for the listing.
+  - name: LISTING_NAME
+    expression:
+      sql: '"LISTING_NAME"'
+    datatype: String
+    description: The name of the listing, typically used to describe the property.
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+    description: The type of room being offered (e.g., entire home, private room, etc.).
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+    description: The minimum number of nights required to book the listing.
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: Decimal
+    description: The price per night for the listing.
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+    description: The unique identifier for the host of the listing.
+  - name: HOST_NAME
+    expression:
+      sql: '"HOST_NAME"'
+    datatype: String
+    description: The name of the host managing the listing.
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+    description: Indicates whether the host is a 'Superhost', a status awarded for high ratings and performance.
+  - name: LISTING_HOST_ID
+    expression:
+      sql: '"LISTING_HOST_ID"'
+    datatype: String
+    description: |-
+      A surrogate key generated for each unique combination of `LISTING_ID` and `HOST_ID`.
+      This key is used to uniquely identify the relationship between a listing and its host.
+  primary_key:
+  - LISTING_HOST_ID
+  ai_context:
+    instructions: LISTING_ID identifies the canonical listing entity in dim_listings; here it is a copied foreign
+      identifier, not this table's row key. Use LISTING_HOST_ID as the row key for this enriched table and dim_listings.LISTING_ID
+      for the canonical listing. Current data has one enriched row per listing, and every copied LISTING_ID matches
+      its entity. This table is at listing grain, so host attributes are repeated once for every listing associated
+      with that host. When rolling up host-level counts or measures from this table, group by HOST_ID and account
+      for the listing grain; do not interpret each row as a distinct host.
+- name: fct_reviews
+  source: main.fct_reviews
+  description: One row per review with non-null REVIEW_TEXT. The observed row identity is the combination (LISTING_ID,
+    REVIEW_DATE, REVIEW_TEXT); REVIEW_DATE is a timestamp and multiple reviews can occur for a listing on the same
+    date. The model carries listing ID, review date, reviewer name, text, and sentiment. REVIEW_DATE observations
+    are sparse, not a complete daily series. A table, 409,697 rows. A dbt model in models/fact, reading src_reviews.
+    In dbt SQL write {{ ref('fct_reviews') }}.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: REVIEW_DATE
+    expression:
+      sql: '"REVIEW_DATE"'
+    datatype: DateTime
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: REVIEW_TEXT
+    expression:
+      sql: '"REVIEW_TEXT"'
+    datatype: String
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+  primary_key:
+  - LISTING_ID
+  - REVIEW_DATE
+  - REVIEW_TEXT
+  ai_context:
+    instructions: REVIEW_DATE covers 2009-06-20 through 2021-10-22 but observed review dates are sparse. For reports
+      that must include every calendar day, build a calendar spine and represent days without reviews explicitly;
+      do not interpret absent dates as a continuous series.
+  metrics:
+  - name: review_count
+    expression:
+      sql: count(*)
+    description: 'Count of non-null-text review rows in the selected slice. This is an additive event count: sum
+      counts across disjoint groups/time periods, but avoid double-counting overlapping groupings.'
+- name: mom_agg_reviews
+  source: main.mom_agg_reviews
+  description: |-
+    Grain: one row per AGGREGATION_DATE × REVIEW_SENTIMENT; REVIEW_TOTALS counts reviews in the trailing 30 calendar days. Coverage is sparse (2009-06-20–2021-10-22). MOM uses the 29th prior observed row per sentiment, not necessarily the date 30 days earlier. Its IDs match wow_agg_reviews for shared rows, but not daily_agg_reviews. This model calculates the total number of reviews and their sentiment over a rolling 30-day window, providing month-over-month (MoM) comparison metrics.
+    The model aggregates review data over the past 30 days and calculates the percentage change in review totals compared to the previous month.
+    It uses a surrogate key generated from the aggregation date and review sentiment to ensure uniqueness. A table, 11,135 rows. DATE_SENTIMENT_ID is unique and never null, so it is taken as the key. A dbt model in models/agg, reading dim_dates, fct_reviews. In dbt SQL write {{ ref('mom_agg_reviews') }}.
+  fields:
+  - name: REVIEW_TOTALS
+    expression:
+      sql: '"REVIEW_TOTALS"'
+    datatype: Integer
+    description: The total count of reviews for a specific sentiment during the 30-day aggregation window.
+    ai_context:
+      instructions: This is a trailing 30-calendar-day count snapshot for each aggregation date and sentiment, not
+        an additive daily flow. Neighboring dates overlap; sum across dates double-counts reviews. The model's MOM
+        compares each value with the 29th preceding observed row for that sentiment, which may not be exactly 30
+        calendar days earlier when dates are missing.
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+    description: The sentiment of the review (e.g., positive, neutral, or negative).
+  - name: AGGREGATION_DATE
+    expression:
+      sql: '"AGGREGATION_DATE"'
+    datatype: DateTime
+    description: The aggregation date representing the date on which the 30-day rolling aggregation was calculated.
+    ai_context:
+      instructions: The rolling date series is sparse, like the underlying observed review dates; adjacent rows
+        are not guaranteed to be adjacent calendar days. A complete daily report needs a calendar spine and explicit
+        treatment of missing dates. The WOW/MOM lag comparisons are row offsets and therefore should not be interpreted
+        as exact elapsed-week/month comparisons in sparse portions.
+  - name: MOM
+    expression:
+      sql: '"MOM"'
+    datatype: Float
+    description: The month-over-month (MoM) percentage change in review totals compared to the previous 30 days.
+    ai_context:
+      instructions: MOM is a non-additive percentage-change value (stored in percentage points), computed per sentiment
+        as ROUND((current REVIEW_TOTALS * 100 / REVIEW_TOTALS from the 29th preceding observed row) - 100, 2). LAG
+        is ordered by AGGREGATION_DATE, so sparse dates make this an observed-row offset, not a guaranteed 30-day
+        offset. The first 29 observed rows per sentiment have no comparison and remain NULL.
+  - name: DATE_SENTIMENT_ID
+    expression:
+      sql: '"DATE_SENTIMENT_ID"'
+    datatype: String
+    description: A surrogate key generated from the aggregation date and review sentiment, ensuring uniqueness for
+      each date-sentiment combination.
+  primary_key:
+  - DATE_SENTIMENT_ID
+  metrics:
+  - name: mean_mom_change_pct
+    expression:
+      sql: avg(MOM)
+    description: Arithmetic mean of non-NULL stored per-row MOM percentage changes across selected date-sentiment
+      rows; not a recomputed aggregate-level change.
+- name: monthly_agg_reviews
+  source: main.monthly_agg_reviews
+  description: 'Grain: one row per YEAR × MONTH × REVIEW_SENTIMENT; REVIEW_TOTALS counts reviews in that calendar
+    month. MONTH_YEAR is MM-YYYY. Only months with source reviews are present, not a complete calendar. DATE_SENTIMENT_ID
+    is month-level and table-local. Grain: one row per YEAR × MONTH × REVIEW_SENTIMENT, with REVIEW_TOTALS counting
+    reviews in that calendar month. The period field MONTH_YEAR is formatted MM-YYYY; coverage includes only months
+    with source reviews, not a complete monthly calendar. DATE_SENTIMENT_ID is generated from month, year, and sentiment
+    and is table-local; it is not a date-level identifier. A table, 398 rows. DATE_SENTIMENT_ID is unique and never
+    null, so it is taken as the key. A dbt model in models/agg, reading fct_reviews. In dbt SQL write {{ ref(''monthly_agg_reviews'')
+    }}.'
+  fields:
+  - name: REVIEW_TOTALS
+    expression:
+      sql: '"REVIEW_TOTALS"'
+    datatype: Integer
+    ai_context:
+      instructions: This is a calendar-month count, additive across distinct months and sentiments for review volume.
+        It is an alternative rollup of the same source reviews as the daily table, so do not combine both tables'
+        totals in one sum.
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+  - name: MONTH_YEAR
+    expression:
+      sql: '"MONTH_YEAR"'
+    datatype: String
+    ai_context:
+      instructions: Only months represented by source reviews appear; the month sequence has gaps. For a complete
+        month-by-month report, generate/join a calendar month series and distinguish missing months from zero-review
+        months.
+  - name: MONTH
+    expression:
+      sql: '"MONTH"'
+    datatype: Integer
+  - name: YEAR
+    expression:
+      sql: '"YEAR"'
+    datatype: Integer
+  - name: DATE_SENTIMENT_ID
+    expression:
+      sql: '"DATE_SENTIMENT_ID"'
+    datatype: String
+  primary_key:
+  - DATE_SENTIMENT_ID
+  metrics:
+  - name: reviews_count
+    expression:
+      sql: sum(REVIEW_TOTALS)
+    description: Total source review count across the selected calendar-month and sentiment rows.
+  ai_context:
+    instructions: 'MONTH is not a standalone period key: the same calendar month recurs in multiple years. Joining
+      or grouping by MONTH alone can combine/fan out across years; preserve YEAR together with MONTH (and REVIEW_SENTIMENT
+      when matching the row grain).'
+- name: raw_hosts
+  source: main.RAW_HOSTS
+  description: One source row per host entity in the raw host extract. ID identifies the host (not a listing); host
+    name, superhost status, and created/updated timestamps are source attributes. These attributes describe the
+    source record/extract rather than a history of host changes. A table, 14,111 rows. ID is unique and never null,
+    so it is taken as the key. A dbt source. In dbt SQL write {{ source('airbnb', 'hosts') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+  ai_context:
+    instructions: 'Joining hosts to listings on raw_hosts.ID = raw_listings.HOST_ID fans out: a host can have multiple
+      listings. Aggregate or deduplicate at the intended grain after this join; use the declared listing-to-host
+      many-to-one relationship when a non-fanout join is needed.'
+- name: raw_listings
+  source: main.RAW_LISTINGS
+  description: One source row per listing entity in the raw listing extract. ID identifies the listing; HOST_ID
+    is the associated host identifier. Listing name, URL, room type, minimum nights, raw PRICE string, and timestamps
+    are source attributes; PRICE is not yet parsed to a numeric amount and the row is not a historical listing-price
+    snapshot series. A table, 17,499 rows. ID is unique and never null, so it is taken as the key. A dbt source.
+    In dbt SQL write {{ source('airbnb', 'listings') }}, not the table's name.
+  fields:
+  - name: ID
+    expression:
+      sql: '"ID"'
+    datatype: Integer
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: NAME
+    expression:
+      sql: '"NAME"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+    ai_context:
+      instructions: HOST_ID is the listing's host reference, matching raw_hosts.ID; it is not the listing key. raw_listings.ID
+        identifies the listing entity, while raw_hosts.ID identifies the host entity despite both source columns
+        being named ID.
+  - name: PRICE
+    expression:
+      sql: '"PRICE"'
+    datatype: String
+    ai_context:
+      instructions: PRICE is a source VARCHAR listing attribute, not an additive measure. Treat it as a per-listing
+        snapshot value; parse it to a numeric value before numeric comparisons or calculations, and do not sum listing
+        prices as a meaningful total.
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - ID
+  ai_context:
+    instructions: Joining listings to reviews on raw_listings.ID = raw_reviews.LISTING_ID fans out because listings
+      can have multiple review rows. Listing attributes will be repeated per review; aggregate reviews to listing
+      grain before combining if listing-level totals are intended.
+- name: raw_reviews
+  source: main.RAW_REVIEWS
+  description: One raw source row per review record as provided, with listing ID, timestamp, reviewer name, comment
+    text, and sentiment. Records can have null comments/sentiment and exact duplicate rows occur, so the source
+    does not expose a unique key for every row. DATE is a timestamp; the review records are sparse events, not a
+    complete daily series. A table, 410,284 rows. A dbt source. In dbt SQL write {{ source('airbnb', 'reviews')
+    }}, not the table's name.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: DATE
+    expression:
+      sql: '"DATE"'
+    datatype: DateTime
+    ai_context:
+      instructions: Review dates are sparse event timestamps, not a continuous daily series. Coverage is 2009-06-20
+        through 2021-10-22 with missing calendar days; reports requiring all days must use a calendar spine and
+        cast timestamps to dates for day-level alignment.
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: COMMENTS
+    expression:
+      sql: '"COMMENTS"'
+    datatype: String
+  - name: SENTIMENT
+    expression:
+      sql: '"SENTIMENT"'
+    datatype: String
+  ai_context:
+    instructions: 'There is no stable unique key for every raw row: identical records are duplicated, including
+      rows with null comments/sentiment. Do not claim a composite of the available fields uniquely identifies source
+      rows; preserve multiplicity or deduplicate only with an explicit rule. The downstream fct_reviews model filters
+      null review text, which does not make this raw source keyed.'
+- name: src_hosts
+  source: main.src_hosts
+  description: One row per host in the source host extract, keyed by HOST_ID. HOST_NAME, IS_SUPERHOST, CREATED_AT,
+    and UPDATED_AT are the source values for that host in this extract; this is not a history of host attribute
+    changes. HOST_ID is also the host identifier used by src_listings.HOST_ID. A table, 14,111 rows. HOST_ID is
+    unique and never null, so it is taken as the key. A dbt model in models/source, reading hosts. In dbt SQL write
+    {{ ref('src_hosts') }}.
+  fields:
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: HOST_NAME
+    expression:
+      sql: '"HOST_NAME"'
+    datatype: String
+  - name: IS_SUPERHOST
+    expression:
+      sql: '"IS_SUPERHOST"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - HOST_ID
+  ai_context:
+    instructions: 'HOST_ID is one-to-many to src_listings.HOST_ID: a host can have multiple listings. Joining host
+      rows to listings duplicates host attributes; aggregate listings at host grain before combining measures or
+      count hosts distinctly after the join.'
+- name: src_listings
+  source: main.src_listings
+  description: One row per listing in the source listing extract, keyed by LISTING_ID. HOST_ID identifies the listing's
+    host; multiple listings can share a HOST_ID. PRICE_STR is the source price text, not a numeric measure, and
+    MINIMUM_NIGHTS is the source value before the dimension model's zero-to-one adjustment. CREATED_AT and UPDATED_AT
+    describe source record timestamps; this is not a listing history. A table, 17,499 rows. LISTING_ID is unique
+    and never null, so it is taken as the key. A dbt model in models/source, reading listings. In dbt SQL write
+    {{ ref('src_listings') }}.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: LISTING_NAME
+    expression:
+      sql: '"LISTING_NAME"'
+    datatype: String
+  - name: LISTING_URL
+    expression:
+      sql: '"LISTING_URL"'
+    datatype: String
+  - name: ROOM_TYPE
+    expression:
+      sql: '"ROOM_TYPE"'
+    datatype: String
+  - name: MINIMUM_NIGHTS
+    expression:
+      sql: '"MINIMUM_NIGHTS"'
+    datatype: Integer
+  - name: HOST_ID
+    expression:
+      sql: '"HOST_ID"'
+    datatype: Integer
+  - name: PRICE_STR
+    expression:
+      sql: '"PRICE_STR"'
+    datatype: String
+  - name: CREATED_AT
+    expression:
+      sql: '"CREATED_AT"'
+    datatype: DateTime
+  - name: UPDATED_AT
+    expression:
+      sql: '"UPDATED_AT"'
+    datatype: DateTime
+  primary_key:
+  - LISTING_ID
+  ai_context:
+    instructions: 'LISTING_ID is one-to-many to src_reviews.LISTING_ID: a listing can have many review records.
+      Joining listing-level rows to reviews repeats listing attributes and listing-level measures; aggregate at
+      listing grain first or count listings distinctly after the join.'
+- name: src_reviews
+  source: main.src_reviews
+  description: One row per source review record, associated with a LISTING_ID and REVIEW_DATE. REVIEW_TEXT and REVIEW_SENTIMENT
+    can be null. REVIEW_DATE spans 2009-06-20 through 2021-10-22; observations are sparse, not a complete daily
+    series. A table, 410,284 rows. A dbt model in models/source, reading reviews. In dbt SQL write {{ ref('src_reviews')
+    }}.
+  fields:
+  - name: LISTING_ID
+    expression:
+      sql: '"LISTING_ID"'
+    datatype: Integer
+  - name: REVIEW_DATE
+    expression:
+      sql: '"REVIEW_DATE"'
+    datatype: DateTime
+    ai_context:
+      instructions: Review timestamps range from 2009-06-20 through 2021-10-22, with reviews on only 3,786 of the
+        4,508 calendar days in that range (722 days have no review). For daily reporting, join to a calendar spine
+        and represent zero-review days explicitly; missing dates are not evidence of zero activity without that
+        spine.
+  - name: REVIEWER_NAME
+    expression:
+      sql: '"REVIEWER_NAME"'
+    datatype: String
+  - name: REVIEW_TEXT
+    expression:
+      sql: '"REVIEW_TEXT"'
+    datatype: String
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+  ai_context:
+    instructions: 'The source has no unique, non-null row key: two rows are identical across all available columns
+      (including null REVIEW_TEXT and REVIEW_SENTIMENT). A composite key cannot distinguish these rows. Do not use
+      a source-column combination as a guaranteed key; downstream models that exclude null text may have a different
+      grain and key.'
+- name: wow_agg_reviews
+  source: main.wow_agg_reviews
+  description: 'Grain: one row per AGGREGATION_DATE × REVIEW_SENTIMENT; REVIEW_TOTALS counts reviews in the trailing
+    7 calendar days. Coverage is sparse (2009-06-20–2021-10-22). WOW uses the sixth prior observed row per sentiment,
+    not necessarily the date 7 days earlier. IDs match mom_agg_reviews for shared rows; do not join to daily_agg_reviews.
+    A table, 10,851 rows. DATE_SENTIMENT_ID is unique and never null, so it is taken as the key. A dbt model in
+    models/agg, reading dim_dates, fct_reviews. In dbt SQL write {{ ref(''wow_agg_reviews'') }}.'
+  fields:
+  - name: REVIEW_TOTALS
+    expression:
+      sql: '"REVIEW_TOTALS"'
+    datatype: Integer
+    ai_context:
+      instructions: This is a trailing 7-calendar-day count snapshot for each aggregation date and sentiment, not
+        an additive daily flow. Neighboring dates overlap; sum across dates double-counts reviews. The model's WOW
+        compares each value with the sixth preceding observed row for that sentiment, which may not be exactly 7
+        calendar days earlier when dates are missing.
+  - name: REVIEW_SENTIMENT
+    expression:
+      sql: '"REVIEW_SENTIMENT"'
+    datatype: String
+  - name: AGGREGATION_DATE
+    expression:
+      sql: '"AGGREGATION_DATE"'
+    datatype: DateTime
+  - name: WOW
+    expression:
+      sql: '"WOW"'
+    datatype: Float
+    ai_context:
+      instructions: WOW is a non-additive percentage-change value (stored in percentage points), computed per sentiment
+        as ROUND((current REVIEW_TOTALS * 100 / REVIEW_TOTALS from the sixth preceding observed row) - 100, 2).
+        LAG is ordered by AGGREGATION_DATE, so sparse dates make this an observed-row offset, not a guaranteed 7-day
+        offset. The first six observed rows per sentiment have no comparison and remain NULL.
+  - name: DATE_SENTIMENT_ID
+    expression:
+      sql: '"DATE_SENTIMENT_ID"'
+    datatype: String
+  primary_key:
+  - DATE_SENTIMENT_ID
+  metrics:
+  - name: mean_wow_change_pct
+    expression:
+      sql: avg(WOW)
+    description: Arithmetic mean of non-NULL stored per-row WOW percentage changes across selected date-sentiment
+      rows; not a recomputed aggregate-level change.
+ai_context:
+  instructions: DATE_SENTIMENT_ID is not one shared key across all four models. Treat mom_agg_reviews as the entity
+    for the day-and-sentiment IDs shared with wow_agg_reviews; wow_agg_reviews contains copied IDs for matching
+    rows and can be joined to MoM. daily_agg_reviews hashes sentiment then date, while MoM/WoW hash date then sentiment,
+    so its similarly named values are not copies. monthly_agg_reviews hashes month/year/sentiment and represents
+    a different monthly-grain entity. Do not join aggregates on this column unless the intended pair/grain is explicit.
+    The daily date column is DATE, while the rolling aggregation date columns are TIMESTAMP (currently midnight
+    values). Cast/normalize to a common date type when joining by calendar date. DATE_SENTIMENT_ID itself is VARCHAR
+    in each aggregate, but the independently generated IDs are not interchangeable across all four grains. DATE_SENTIMENT_ID
+    is stored as VARCHAR in all four tables; daily REVIEW_DATE is DATE, rolling AGGREGATION_DATE is TIMESTAMP, and
+    the monthly period is represented by YEAR/MONTH plus a formatted string. Normalize date types and use the correct
+    full period grain when joining; same storage type does not make independently generated keys equivalent.
+relationships:
+- name: wow_agg_reviews__date_sentiment_id__mom_agg_reviews
+  from: wow_agg_reviews
+  to: mom_agg_reviews
+  from_columns:
+  - DATE_SENTIMENT_ID
+  to_columns:
+  - DATE_SENTIMENT_ID
+  cardinality: ManyToOne
+- name: dim_listings_hosts__listing_id__dim_listings
+  from: dim_listings_hosts
+  to: dim_listings
+  from_columns:
+  - LISTING_ID
+  to_columns:
+  - LISTING_ID
+  cardinality: ManyToOne
+- name: dim_listings__host_id__dim_hosts
+  from: dim_listings
+  to: dim_hosts
+  from_columns:
+  - HOST_ID
+  to_columns:
+  - HOST_ID
+  cardinality: ManyToOne
+- name: dim_listings_hosts__host_id__dim_hosts
+  from: dim_listings_hosts
+  to: dim_hosts
+  from_columns:
+  - HOST_ID
+  to_columns:
+  - HOST_ID
+  cardinality: ManyToOne
+- name: fct_reviews__listing_id__dim_listings
+  from: fct_reviews
+  to: dim_listings
+  from_columns:
+  - LISTING_ID
+  to_columns:
+  - LISTING_ID
+  cardinality: ManyToOne
+- name: fct_reviews__review_date__dim_dates
+  from: fct_reviews
+  to: dim_dates
+  from_columns:
+  - REVIEW_DATE
+  to_columns:
+  - DATE_ACTUAL
+  cardinality: ManyToOne
+- name: src_listings__host_id__src_hosts
+  from: src_listings
+  to: src_hosts
+  from_columns:
+  - HOST_ID
+  to_columns:
+  - HOST_ID
+  cardinality: ManyToOne
+- name: src_reviews__listing_id__src_listings
+  from: src_reviews
+  to: src_listings
+  from_columns:
+  - LISTING_ID
+  to_columns:
+  - LISTING_ID
+  cardinality: ManyToOne
+- name: raw_listings__host_id__raw_hosts
+  from: raw_listings
+  to: raw_hosts
+  from_columns:
+  - HOST_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne
+- name: raw_reviews__listing_id__raw_listings
+  from: raw_reviews
+  to: raw_listings
+  from_columns:
+  - LISTING_ID
+  to_columns:
+  - ID
+  cardinality: ManyToOne
