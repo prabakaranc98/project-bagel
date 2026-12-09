@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2026-12-09 — The talk presents DABstep as results, and larger estates as work in progress
+- Decided (by us): the talk's results are the DABstep experiments, which are complete.
+  - ADE-bench, KramaBench, TACO and the candidates (BEAVER, LiveSQLBench, data-eng-bench) are shown as "scaling up, work in progress": what each tests, what we built for it, and its first signal, with no claim.
+  - The ADE chart moved to the appendix, intact.
+- Decided: ADE-bench and KramaBench stay in the programme as future experiments to probe further (PLAN E5, E9), with more rounds for the auto-generated layers.
+
 ## 2026-12-09 — Results for the session: ADE clean protocol final; KramaBench fair run preliminary
 - Measured, ADE-bench clean protocol, four attempts (`runs/ade-v2`, frozen copy 9, 48 entries, 396 trials scored; 34 failed to start on Docker and are being rerun):
   - no layer 59.7%, documented 63.9%, Sol's one-time layer 66.4%;

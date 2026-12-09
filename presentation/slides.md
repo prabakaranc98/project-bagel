@@ -28,7 +28,7 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 
 <!-- header: Agenda -->
 
-# Four parts: why, what, our system, results
+# Six parts, from why to what comes next
 
 ## About twenty minutes, one slide a minute
 
@@ -37,7 +37,9 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 <div class="n">Why</div><div>Why do agents get numbers wrong?</div><div class="t">3–4</div>
 <div class="n">What</div><div>What is a semantic layer, who uses one, and what research says</div><div class="t">5–11</div>
 <div class="n">Our system</div><div>How do we discover, check and serve a layer?</div><div class="t">12–15</div>
-<div class="n">Results and learnings</div><div>What helped, what did not, and what we learned</div><div class="t">16–24</div>
+<div class="n">Results</div><div>What a checked layer did on DABstep</div><div class="t">16–19</div>
+<div class="n">Scaling up</div><div>Larger estates: work in progress</div><div class="t">20–21</div>
+<div class="n">Learnings</div><div>What we learned, what comes next</div><div class="t">22–24</div>
 </div>
 
 ---
@@ -283,11 +285,11 @@ A 4 KB document of measures adds 17 to 23 points.
 
 ---
 
-<!-- header: Results and learnings -->
+<!-- header: Results -->
 
-# The layer helped on DABstep; dbt and lakes are open
+# On DABstep, a checked layer helped three ways
 
-## Five experiments and their verdicts
+## Three experiments on one benchmark, and their verdicts
 
 <div class="grid text" style="grid-template-columns:1fr">
 <div class="cell">
@@ -297,14 +299,12 @@ A 4 KB document of measures adds 17 to 23 points.
 <tr><td>DABstep</td><td>445 questions</td><td>43% → 64–80%</td><td><span class="verdict-help">helped</span></td></tr>
 <tr><td>Small models</td><td>120 test questions</td><td>within 7 points of gpt-6-luna</td><td><span class="verdict-help">helped</span></td></tr>
 <tr><td>Learning loop</td><td>323 unseen questions</td><td>+7.9 points</td><td><span class="verdict-help">helped</span></td></tr>
-<tr><td>ADE-bench, dbt</td><td>39 tasks, 4 attempts</td><td>+4 to +5, inside the noise</td><td><span class="verdict-open">not proven</span></td></tr>
-<tr><td>KramaBench</td><td>131 files, no shortlist</td><td>same accuracy; files opened 5 → 2</td><td><span class="verdict-open">navigation</span></td></tr>
 </table>
 
 </div>
 </div>
 
-<p class="src">Our runs under Harbor, gpt-6-luna unless stated</p>
+<p class="src">Our runs, gpt-6-luna unless stated · larger estates are work in progress (slide 20)</p>
 
 <!-- Intervals: DABstep v2 minus none on 413 questions never tuned on +21.5 [16.9, 25.9] by known verdicts; small models Inkling Mini +33 [24, 43], Qwen +31 [21, 41]; learning round 2 +7.9 [5.6, 10.4], round 3 three runs +6.5 [4.1, 9.0]; ADE clean, four attempts, 48 entries: documented +3.8 [-5.2, 13.9], Sol +4.9 [-5.6, 14.6]. KramaBench legal, no shortlist, realistic harness, preliminary (about 30 trials an arm): no layer 80%, code layer 82%, MADS layer 79%; files opened 5 against 2. The full table with build tasks and the first ADE run is in the appendix. -->
 
@@ -369,32 +369,37 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 
 ---
 
-# On dbt tasks, +5 points, still inside the noise
+<!-- header: Scaling up, work in progress -->
 
-## ADE-bench: arms side by side from one frozen copy
+# Scaling up: from 5 tables to thousands, in progress
 
-<div class="grid chart">
-<div class="cell fig"><img src="figures/svg-src/ade-clean.svg"></div>
+## What each tests, what we built, and the first signal
+
+<div class="grid text" style="grid-template-columns:1fr">
 <div class="cell">
 
-<p class="big">+5</p>
-
-points with Sol’s layer, +4 with the documented one; inside the noise.
-
-
+<table class="exp">
+<tr><th>Benchmark</th><th>Estate and work</th><th>What we built for it</th><th>First signal</th></tr>
+<tr><td>ADE-bench</td><td>7 dbt projects; build models</td><td>one-time layers; dbt bridge</td><td>+4 to +5, inside the noise</td></tr>
+<tr><td>KramaBench</td><td>131 files; answer</td><td>lake discovery; a fair test</td><td>same accuracy; files 5 → 2</td></tr>
+<tr><td>TACO</td><td>163–2,516 tables</td><td>discovery at scale</td><td>4,368 columns in 15 s</td></tr>
+<tr><td>Next</td><td>BEAVER, LiveSQLBench</td><td>a larger fair estate</td><td><span class="verdict-open">to choose</span></td></tr>
+</table>
 
 </div>
 </div>
 
-<p class="src">ADE-bench under Harbor; four attempts, arms side by side from one frozen copy</p>
+<p class="take">DABstep shows a checked layer works; at scale we first had to make the test fair.</p>
 
-<!-- Footnote detail: Four attempts, 48 entries (39 base tasks), 396 trials scored; 34 failed to start on Docker and are being rerun · pass rates: no layer 59.7%, documented 63.9%, Sol 66.4% · documented +3.8 [−5.2, +13.9], Sol +4.9 [−5.6, +14.6] · pass@2 with a layer 79% against pass@1 69–72%: choosing among attempts has room · dbt’s own skills on ADE-bench: 56% → 58.5% (read in part) · the old protocol, arms at different times, gave +12.1 for the same agent against itself. -->
+<p class="src">Our runs; ADE-bench and KramaBench through Harbor · TACO's questions failed our quality check, so only its data was used</p>
+
+<!-- Detail: ADE-bench clean protocol, four attempts, 48 entries: documented +3.8 [-5.2, 13.9], Sol +4.9 [-5.6, 14.6]; the smallest gain 33 tasks can detect here is about 17 points; dbt's own skills on ADE-bench went 56% to 58.5% (read in part). KramaBench legal, our no-shortlist variant, preliminary (about 30 trials an arm): no layer 80%, code layer 82%, MADS layer 79%; median files opened 5, 2, 2. TACO: 8 of 40 sampled Seattle questions name Chinese places; the Seattle database was used to time discovery. data-eng-bench (579 tables) is in the backlog. -->
 
 ---
 
-# KramaBench: what a fair test of a layer needs
+# Scaling up: what a fair test of a layer needs
 
-## A layer on 131 tables, and three faults in our own test
+## KramaBench, 131 files: three faults in our own test, then the result
 
 <div class="grid" style="grid-template-columns:1fr">
 <div class="cell fig"><img src="figures/svg-src/krama-check.svg"></div>
@@ -407,6 +412,8 @@ points with Sol’s layer, +4 with the documented one; inside the noise.
 <!-- Footnote detail: KramaBench legal; our variant without the shortlist is labelled ours, never KramaBench's score · pilot, before the fixes: no layer 76.7%, code draft 73.3%, −3.3 [−20.0, +13.3], kept and not interpreted · the fair run, preliminary (about 30 scored trials an arm, attempt 2 still running after a network outage): no layer 80% (exact 73%), code layer 82% (80%), MADS layer 79% (76%); paired differences 0 to +5, inside the noise; median files opened 5, 2, 2; tokens 47k, 87k, 102k · Anthropic 2026 makes the layer "the mandatory default path" (read in part) · both layers are drafts by rule 23 -->
 
 ---
+
+<!-- header: Learnings -->
 
 # Five things we learned from these experiments
 
@@ -490,6 +497,29 @@ points with Sol’s layer, +4 with the documented one; inside the noise.
 # Appendix
 
 ## The field in detail, first principles, and more results
+
+---
+
+# On dbt tasks, +5 points, still inside the noise
+
+## ADE-bench: arms side by side from one frozen copy
+
+<div class="grid chart">
+<div class="cell fig"><img src="figures/svg-src/ade-clean.svg"></div>
+<div class="cell">
+
+<p class="big">+5</p>
+
+points with Sol’s layer, +4 with the documented one; inside the noise.
+
+
+
+</div>
+</div>
+
+<p class="src">ADE-bench under Harbor; four attempts, arms side by side from one frozen copy</p>
+
+<!-- Footnote detail: Four attempts, 48 entries (39 base tasks), 396 trials scored; 34 failed to start on Docker and are being rerun · pass rates: no layer 59.7%, documented 63.9%, Sol 66.4% · documented +3.8 [−5.2, +13.9], Sol +4.9 [−5.6, +14.6] · pass@2 with a layer 79% against pass@1 69–72%: choosing among attempts has room · dbt’s own skills on ADE-bench: 56% → 58.5% (read in part) · the old protocol, arms at different times, gave +12.1 for the same agent against itself. -->
 
 ---
 
