@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-09 — The KramaBench legal lake, rebuilt with the fixed reader (MADS stages 0 to 5)
+- Measured (`brains/kramabench/legal/build-built.json`, gpt-6-luna, $0.081):
+  - stage 0: 131 files;
+  - stage 1: the header row found and thousands separators parsed, so 138 integer fields instead of 0;
+  - stages 2–3: agents proposed 80 parts, the critic refuted 6, and 74 were kept (descriptions, plus 6 field notes with aggregation and synonyms);
+  - stage 4: one Ossie file;
+  - stage 5: a draft by rule 23, with no time column for MetricFlow.
+- Examples of what code could not find: two files both named Massachusetts.csv are the fraud and the identity-theft extracts; "source-note rows are not observations".
+- Code discovery took from under a second to about 16 seconds, depending on the machine's load. We say "seconds".
+
 ## 2026-12-09 — Runs interrupted by restarts; Docker's networks ran out; the code put in place
 - Found: three restarts of our working session stopped the runs it had launched, twice. The partial attempts were set aside (`runs/ade-v2/partial*`, `runs/krama-v4/partial*`) so the arms stay balanced, and the runs were started again detached from the session. Their cost stays in the ledger.
 - Found: Docker ran out of network address space ("all predefined address pools have been fully subnetted"). 12 networks left by the stopped runs held it. Trials failed at container start, before any model call.

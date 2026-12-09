@@ -1561,9 +1561,151 @@ def industry():
     s.save()
 
 
+def agentic_loop():
+    """Agentic data analytics as six steps: the model chooses, code computes and checks; where each step fails."""
+    W, H = 1150, 404
+    s = Svg("agentic-loop", W, H, "From a question to an answer in agentic data analytics: who does each step, and how it "
+                                  "fails there.")
+    Y = 142
+    lab(s, 0, Y + 7, "A question", CHARCOAL, size=22, weight=800)
+    steps = [(268, "model", "Find context", ["catalog, docs,", "past queries"], ("retrieval", "it is there, unfound")),
+             (470, "mixed", "Define", ["metric, grain, joins", "from the layer"], ("ambiguity", "which metric?")),
+             (672, "code", "Compute", ["the compiler writes", "the SQL; it runs"], ("staleness", "a definition drifted")),
+             (874, "code", "Check", ["tests, a reviewer,", "verified queries"], ("silent", "wrong, yet it passes")),
+             (1066, "model", "Answer", ["with provenance:", "what it used"], None)]
+    s.line(136, Y, steps[0][0] - 16, Y, CHARCOAL, 1.4, marker="cs")
+    for a, b in zip(steps, steps[1:]):
+        s.line(a[0] + 15, Y, b[0] - 17, Y, CHARCOAL, 1.4, marker="cs")
+    for x, kind, title, lines, flag in steps:
+        if kind == "code":
+            s.circle(x, Y, 12, FERN)
+        elif kind == "mixed":
+            s.circle(x, Y, 12, WHITE, CHARCOAL, 1.8)
+            s.circle(x, Y, 5, FERN)
+        else:
+            s.circle(x, Y, 12, WHITE, CHARCOAL, 1.8)
+        lab(s, x, Y - 34, title, FERN if kind == "code" else CHARCOAL, "middle", 22, 800)
+        for k, line in enumerate(lines):
+            lab(s, x, Y + 46 + k * 24, line, CHARCOAL, "middle", 19)
+        if flag:
+            fy = Y + 118
+            s.line(x - 52, fy - 14, x - 52, fy + 6, BARK, 1.8)
+            s.parts.append(f'<path d="M {x - 52} {fy - 14} L {x - 38} {fy - 9} L {x - 52} {fy - 4} Z" fill="{BARK}"/>')
+            lab(s, x - 30, fy, flag[0], BARK, size=20, weight=800)
+            lab(s, x, fy + 26, flag[1], BARK, "middle", 19, 600)
+    # legend
+    y = 372
+    s.circle(10, y - 6, 9, WHITE, CHARCOAL, 1.8)
+    lab(s, 28, y, "the model: judgement", CHARCOAL, size=19)
+    s.circle(266, y - 6, 9, FERN)
+    lab(s, 284, y, "code: computation", CHARCOAL, size=19)
+    s.circle(486, y - 6, 9, WHITE, CHARCOAL, 1.8)
+    s.circle(486, y - 6, 4, FERN)
+    lab(s, 504, y, "both", CHARCOAL, size=19)
+    s.line(600, y - 16, 600, y + 2, BARK, 1.8)
+    s.parts.append(f'<path d="M 600 {y - 16} L 613 {y - 11} L 600 {y - 6} Z" fill="{BARK}"/>')
+    lab(s, 622, y, "how the step fails", CHARCOAL, size=19)
+    s.save()
+
+
+def case_studies():
+    """Four teams, four designs: what each layer holds, how it is kept fresh, and one figure or phrase."""
+    W, H = 1150, 404
+    s = Svg("case-studies", W, H, "Four first-hand accounts of company data agents: OpenAI, Anthropic, Meta and Hex.")
+    cards = [("OpenAI", ["six layers of context,", "schema to memory"], ["a daily offline pipeline;", "memory from corrections"], "6 layers", "rebuilt every day"),
+             ("Anthropic", ["a semantic layer, the", "“mandatory default path”"], ["Claude drafts, people", "own; a CI hook on change"], "95 → 65%", "a month without upkeep"),
+             ("Meta", ["query history, Cookbooks,", "memories"], ["offline models read", "every query"], "every query", "an employee has run"),
+             ("Hex", ["semantic models, a", "workspace rules file"], ["context synced from", "a repository"], "models first", "“heavily prioritizes”")]
+    cw, gap = 272, 20
+    for k, (name, holds, kept, big, cap) in enumerate(cards):
+        x = k * (cw + gap)
+        s.box(x, 0, cw, H - 2, G3, WHITE, 14, 1.4)
+        lab(s, x + 22, 42, name, CHARCOAL, size=25, weight=800)
+        s.line(x + 22, 60, x + cw - 22, 60, G4, 1.2)
+        lab(s, x + 22, 94, "Holds", FERN, size=19, weight=800)
+        for j, line in enumerate(holds):
+            lab(s, x + 22, 120 + j * 24, line, CHARCOAL, size=19)
+        lab(s, x + 22, 192, "Kept fresh by", FERN, size=19, weight=800)
+        for j, line in enumerate(kept):
+            lab(s, x + 22, 218 + j * 24, line, CHARCOAL, size=19)
+        s.line(x + 22, 284, x + cw - 22, 284, G4, 1.2)
+        s.text(x + 22, 336, big, 34 if len(big) < 10 else 29, FERN if k == 1 else CHARCOAL, 800, display=True)
+        lab(s, x + 22, 370, cap, CHARCOAL, size=19)
+    s.save()
+
+
+def after_agi():
+    """Shankar 2026, redrawn: who does each level of analytics, before agents and across three shifts."""
+    W, H = 680, 404
+    s = Svg("after-agi", W, H, "Who sets objectives, directs the questions, decides and executes: people or agents, before "
+                               "agents and across three shifts (after Shankar 2026).")
+    cols = [(352, ["Before", "agents"]), (444, ["Agents", "execute"]), (536, ["Agents", "decide"]), (628, ["Agents", "direct"])]
+    s.parts.append(f'<rect x="{cols[1][0] - 44}" y="8" width="88" height="352" rx="12" fill="#EEF4EA"/>')
+    for x, words in cols:
+        for k, w in enumerate(words):
+            lab(s, x, 38 + k * 23, w, CHARCOAL, "middle", 19, 800 if k == 1 else 600)
+    rows = [("Set objectives", "what the business wants"), ("Direct questions", "which are worth asking"),
+            ("Decide", "hypotheses, choices"), ("Execute", "analysis, pipelines")]
+    agents = {(1, 3), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)}      # (column, row) cells run by agents
+    for r, (name, sub) in enumerate(rows):
+        y = 120 + r * 66
+        lab(s, 0, y, name, CHARCOAL, size=21, weight=800)
+        lab(s, 0, y + 24, sub, CHARCOAL, size=18)
+        s.line(0, y + 38, W, y + 38, G4, 1) if r < 3 else None
+        for c, (x, _) in enumerate(cols):
+            if (c, r) in agents:
+                s.circle(x, y + 2, 14, FERN)
+            else:
+                s.circle(x, y + 2, 14, WHITE, CHARCOAL, 1.8)
+    s.circle(10, 388, 9, WHITE, CHARCOAL, 1.8)
+    lab(s, 28, 394, "people", CHARCOAL, size=19)
+    s.circle(120, 388, 9, FERN)
+    lab(s, 138, 394, "agents", CHARCOAL, size=19)
+    lab(s, 400, 394, "leading teams are here", FERN, "start", 19, 800)
+    s.save()
+
+
+def mads_krama():
+    """MADS on KramaBench legal: each stage with what it found on one real lake of 131 files."""
+    W, H = 1150, 404
+    s = Svg("mads-krama", W, H, "MADS on the KramaBench legal lake: 131 files; header and number fixes; 74 notes; 6 of 80 "
+                                "parts refuted; one Ossie file; the gate says draft; $0.08.")
+    Y, xs = 70, [84, 276, 468, 660, 852, 1044]
+    stations = [("code", "Provenance", ["131 files"]),
+                ("code", "Explore", ["header found,", "“1,299” parsed:", "0 → 138 integers"]),
+                ("agent", "Context", ["agents wrote", "74 notes"]),
+                ("agent", "Test", ["the critic refuted", "6 of 80 parts"]),
+                ("code", "Promote", ["one Ossie file"]),
+                ("gate", "Gate", ["draft: no time", "column for", "MetricFlow"])]
+    for a, b in zip(xs, xs[1:]):
+        s.line(a + 15, Y, b - 17, Y, CHARCOAL, 1.4, marker="cs")
+    for x, (kind, title, lines) in zip(xs, stations):
+        if kind == "agent":
+            s.circle(x, Y, 12, FERN)
+        elif kind == "gate":
+            s.parts.append(f'<rect x="{x - 12}" y="{Y - 12}" width="24" height="24" rx="4" fill="{CHARCOAL}"/>')
+        else:
+            s.circle(x, Y, 12, WHITE, CHARCOAL, 1.8)
+        lab(s, x, Y - 30, title, FERN if kind == "agent" else CHARCOAL, "middle", 21, 800)
+        for k, line in enumerate(lines):
+            lab(s, x, Y + 42 + k * 24, line, CHARCOAL, "middle", 19, 700 if k == len(lines) - 1 else 600)
+    s.line(0, 216, W, 216, G4, 1.2)
+    lab(s, 0, 254, "What the agents wrote, for example", CHARCOAL, size=21, weight=800)
+    for k, (a, b) in enumerate((("Two files named Massachusetts.csv: one", "is fraud, the other identity theft"),
+                                ("“Source-note rows are", "not observations”"))):
+        x = k * 456
+        s.box(x, 272, 436 if k == 0 else 300, 96, G3, WHITE, 12, 1.4)
+        s.line(x + 14, 288, x + 14, 352, FERN, 3)
+        lab(s, x + 30, 312, a, CHARCOAL, size=20, weight=600)
+        lab(s, x + 30, 340, b, CHARCOAL, size=20, weight=600)
+    s.text(W, 336, "$0.08", 52, FERN, 800, "end", display=True)
+    lab(s, W, 368, "for the whole build", CHARCOAL, "end", 19, 700)
+    s.save()
+
+
 if __name__ == "__main__":
     for make in (stack, decodes, lifecycle, propose_check, neuro_symbolic, dabstep_result, dabstep_delta,
                  bridge_in_harbor, layer_map, small_models, trace_work, small_models_test, learning_delta,
-                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry):
+                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama):
         make()
     print("wrote", len(list(OUT.glob("*.svg"))), "figures in", OUT)

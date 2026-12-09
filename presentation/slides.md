@@ -35,9 +35,9 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 <div class="rows">
 <div class="hd">Part</div><div class="hd">Question it answers</div><div class="hd t">Slides</div>
 <div class="n">Why</div><div>Why do agents get numbers wrong?</div><div class="t">3–4</div>
-<div class="n">What</div><div>What is a semantic layer, and what does the industry ship?</div><div class="t">5–7</div>
-<div class="n">Our system</div><div>How do we discover, check and serve a layer?</div><div class="t">8–10</div>
-<div class="n">Results and learnings</div><div>What helped, what did not, and what we learned</div><div class="t">11–19</div>
+<div class="n">What</div><div>What is a semantic layer, who uses one, and what research says</div><div class="t">5–11</div>
+<div class="n">Our system</div><div>How do we discover, check and serve a layer?</div><div class="t">12–15</div>
+<div class="n">Results and learnings</div><div>What helped, what did not, and what we learned</div><div class="t">16–24</div>
 </div>
 
 ---
@@ -103,6 +103,22 @@ once skills send the agent to a semantic layer first.
 
 ---
 
+# Anatomy of agentic data analytics
+
+## Five steps from question to answer, and where each fails
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/agentic-loop.svg"></div>
+</div>
+
+<p class="take">The model chooses; code computes and checks.</p>
+
+<p class="src">Our synthesis of Anthropic 2026 and OpenAI 2026 (each read), and of our own harness</p>
+
+<!-- The four failure kinds follow Anthropic's account (ambiguity, staleness, retrieval) plus the silent wrong number we saw on dbt tasks: the agent says it is done and the check still fails. -->
+
+---
+
 # Three words, three questions: number, meaning, action
 
 ## One shop's fees through three lenses; <mark>vendors blur the words</mark>
@@ -130,6 +146,74 @@ once skills send the agent to a semantic layer first.
 <p class="src">Vendors' documentation and company posts, read in part, 2026-12-09</p>
 
 <!-- Platforms: references 26 to 43, checked 2026-12-09. Companies: all rows read in part through a fetch tool's extraction, quotes not checked by eye; Meta from Analytics at Meta's Medium post, 2026-03-30. Omni also routes through its semantic layer. Replit: no published layer found; its agent explores the schema. The full tables are in the appendix. -->
+
+---
+
+# Case studies: four teams, four designs
+
+## What each layer holds, how it stays fresh, and one telling figure
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/case-studies.svg"></div>
+</div>
+
+<p class="take">In-house teams refresh the layer with a model; Anthropic shows why: it decays.</p>
+
+<p class="src">OpenAI 2026 (read in full); Anthropic 2026 (read in part); Meta and Hex, read in part through a fetch tool</p>
+
+<!-- Meta: Analytics at Meta, Medium, 2026-03-30. Hex: its docs; "heavily prioritizes semantic models". Anthropic: the router narrows to "a few dozen curated files"; about 95% fell to about 65% in a month without upkeep. Quotes come from a fetch tool's extraction and were not checked by eye. -->
+
+---
+
+# Five nuances decide whether a layer helps
+
+## Each seen in our own runs or in a source we read
+
+<div class="grid text" style="grid-template-columns:1fr">
+<div class="cell">
+
+<table class="nu">
+<tr><th>Nuance</th><th>What it looks like</th><th>Seen in</th></tr>
+<tr><td>Described is not modelled</td><td>agents invent the thresholds and joins</td><td>OKF's Ossie use case</td></tr>
+<tr><td>Optional means ignored</td><td>docs read 0.09 times a run; ours about once a trial</td><td>Fivetran; our records</td></tr>
+<tr><td>Layers decay</td><td>about 95% fell to about 65% in a month without upkeep</td><td>Anthropic</td></tr>
+<tr><td>A number is not a meaning</td><td>the manual alone gave 43% on DABstep</td><td>our runs</td></tr>
+<tr><td>Test before trust</td><td>verified queries; our rule-23 gate</td><td>Snowflake, Databricks; ours</td></tr>
+</table>
+
+</div>
+</div>
+
+<p class="src">OKF, Fivetran 2026, Anthropic 2026, Snowflake and Databricks docs: each read in part; the rest from our records</p>
+
+<!-- OKF's use case names the failure on described metrics: agents "invent the missing thresholds and joins". Fivetran: with the docs required, zero wrong answers. Verified queries: Snowflake's Verified Query Repository and Databricks Genie's trusted assets. -->
+
+---
+
+# Analytics after AGI: agents take over, step by step
+
+## Shankar 2026: execution first, then decisions, then the choice of questions
+
+<div class="grid gW">
+<div class="cell fig"><img src="figures/svg-src/after-agi.svg"></div>
+<div class="cell">
+
+### For layers
+
+The job moves from computing the answer to judging which question matters.
+
+### Two results we read
+
+Semantic content beats the same knowledge pasted into the prompt.
+
+A 4 KB document of measures adds 17 to 23 points.
+
+</div>
+</div>
+
+<p class="src">Shankar 2026, Full Stack Data Lab (read in full), figure redrawn · arXiv 2609.22259 and 2604.25149 (abstracts only)</p>
+
+<!-- arXiv 2609.22259 (Ye 2026): a four-arm ablation on DABstep with four models; the semantic content raises hard-task accuracy most and beats the same knowledge pasted into the prompt. arXiv 2604.25149 (Rumiantsau and Fokeev 2026): on 100 questions, a 4 KB hand-written document of measures and conventions adds 17 to 23 points for three frontier models. Both abstracts only. Shankar: leading teams are finishing the first shift; testing the jobs that build the context layer is an open problem. -->
 
 ---
 
@@ -164,6 +248,22 @@ once skills send the agent to a semantic layer first.
 <p class="src">Proposed design, DESIGN.md section 23</p>
 
 <!-- Footnote detail: Proposed design, DESIGN.md section 23 · built: estate and lake readers, the sandbox, the builder, LayerEditor, bh layer-check · to build: OKF writers, a context skill, surfaces, freshness · per task the agent reads OKF's index and asks Ossie for metrics -->
+
+---
+
+# MADS at work on one real lake: KramaBench legal
+
+## 131 files, one build, the real numbers at each stage
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/mads-krama.svg"></div>
+</div>
+
+<p class="take">Code found the structure; agents found what code cannot; the gate kept us honest.</p>
+
+<p class="src">Our build, brains/kramabench/legal/build-built.json; DECISIONS.md 2026-12-09</p>
+
+<!-- Before the reader fix all 323 fields were typed as text; the FTC files open with a title line and write numbers as "1,299". After it, 138 fields are integers. 80 parts proposed, 74 kept, 6 refuted; $0.0809. The two Massachusetts.csv files sit in the "State MSA Fraud and Other data" and "State MSA Identity Theft data" folders. The gate: valid Ossie, but MetricFlow needs a time column and names such as "# of Reports" break its naming, so the layer stays a draft under rule 23. -->
 
 ---
 
@@ -320,7 +420,7 @@ points with either layer: steady, not yet proven.
 <div><span>5</span>Run arms side by side: time alone made a 12-point swing</div>
 </div>
 
-<p class="src">From slides 12 to 16 and the records in DECISIONS.md</p>
+<p class="src">From slides 17 to 21 and the records in DECISIONS.md</p>
 
 ---
 

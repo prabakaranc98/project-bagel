@@ -373,3 +373,8 @@ section table.exp { font-size: 22px; }
 .learn > div span { flex: 0 0 48px; height: 48px; border-radius: 50%; background: var(--fern); color: #fff; font-size: 23px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
 section p.open { font-size: 22px; font-weight: 600; color: #1f2420; margin: 6px 0 0 0; }
 .grid.chart > .cell > p.big.mid { font-size: 74px !important; }
+/* round 9: the nuances table */
+.grid.text table.nu { font-size: 22px; }
+.grid.text table.nu td { padding: 13px 16px 13px 0; }
+.grid.text table.nu td:nth-child(3) { color: var(--fern); font-weight: 700; white-space: nowrap; }
+.rows { grid-template-columns: 300px 1fr 90px; margin-top: auto; margin-bottom: auto; }

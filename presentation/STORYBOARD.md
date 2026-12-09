@@ -27,6 +27,26 @@ What the package has to cover, as we listed it:
 5. Environments for analytics and for reinforcement learning, neuro-symbolic systems, evaluation and benchmarks.
 6. The components: a minimal analytics stack for agents, and a scalable one.
 
+## Version 4.1: more grounding before our system, 24 slides (2026-12-09, *proposed*; continue from here after a restart)
+
+Five new slides (marked NEW); the rest are Version 4's, renumbered. Agenda: Why 3–4 · What 5–11 · Our system 12–15 ·
+Results and learnings 16–24.
+
+| # | Part | Title | Message | Figure | State |
+|---|---|---|---|---|---|
+| 5 | What | A semantic layer is what the agent computes through | anatomy | anatomy | kept |
+| 6 | What | NEW Anatomy of agentic data analytics | the model chooses; code computes and checks | `agentic_loop` | added |
+| 7 | What | Three words, three questions | | three-words | kept |
+| 8 | What | Every platform ships a layer; agents pick a first path | | industry | kept |
+| 9 | What | NEW Case studies: four teams, four designs | OpenAI, Anthropic, Meta, Hex | `case_studies` | added |
+| 10 | What | NEW Nuances that decide whether a layer helps | five rows, each with its source | table | added |
+| 11 | What | NEW Research: analytics after AGI | Shankar 2026; two abstracts | `after_agi` (redrawn) | added |
+| 13 | Our system | MADS | | mads | kept |
+| 14 | Our system | NEW MADS at work on one real lake: KramaBench legal | real numbers per stage | `mads_krama` | added |
+
+Numbers for slide 14, from brains/kramabench/legal/build-built.json: 131 datasets, 80 parts, 74 kept, 6 refuted,
+$0.0809; 138 integer fields after the reader fix (DECISIONS.md 2026-12-09).
+
 ## Version 4, simplified: 19 slides in four parts (2026-12-09, *proposed*; the plan a restart continues from)
 
 One message per slide; at most one headline number; a one-line footnote; detail moves to speaker notes or the
