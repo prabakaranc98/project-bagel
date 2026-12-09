@@ -27,6 +27,37 @@ What the package has to cover, as we listed it:
 5. Environments for analytics and for reinforcement learning, neuro-symbolic systems, evaluation and benchmarks.
 6. The components: a minimal analytics stack for agents, and a scalable one.
 
+## Version 4, simplified: 19 slides in four parts (2026-12-09, *proposed*; the plan a restart continues from)
+
+One message per slide; at most one headline number; a one-line footnote; detail moves to speaker notes or the
+appendix, never deleted. Agenda: Why · What · Our system · Results and learnings.
+
+| # | Part | Title | Message | Reuses |
+|---|---|---|---|---|
+| 1 | — | Semantic Layers and the Agentic Data Stack | — | title |
+| 2 | Agenda | Four parts: why, what, our system, results | — | agenda rows |
+| 3 | Why | Clean SQL, no error, and still the wrong number | the rule lives in prose, not in a table | hook-compare |
+| 4 | Why | Agents fail on meaning, not on SQL | one team: 21% → 95% with a semantic layer first | accuracy chart (old 4) |
+| 5 | What | A semantic layer is what the agent computes through | the model chooses; the layer computes | anatomy figure (old 5 + 6) |
+| 6 | What | Three words, three questions: number, meaning, action | semantic, context, ontology differ | three-words (old 11) |
+| 7 | What | Every platform ships a layer; agents pick a first path | semantic-first or retrieval-first | new figure `industry` (old 8 + 9) |
+| 8 | Our system | Discover once, check, then compute on every task | the architecture in one picture | new figure `architecture` (replaces old 12, 13, 16) |
+| 9 | Our system | MADS: agents discover the layer, code admits it | eight stages; only checked parts graduate | mads (old 14) |
+| 10 | Our system | At hundreds of tables, structure prunes the search | the agent holds an outline, never all columns | scale-answer (old 15) |
+| 11 | Results | Results at a glance | five rows with verdicts | table (old 17, five rows) |
+| 12 | Results | Context alone: 43%; with the semantic layer: 64–80% | the manual as prose is not enough | dabstep-result (old 18) |
+| 13 | Results | With the layer, small models come within 7 points | the layer does the fee logic | small-models-test (old 19) |
+| 14 | Results | The layer learned from its own traces: +7.9 points | learning matched our hand-made layer | learning-delta (old 20) |
+| 15 | Results | On dbt tasks, a steady +6 that is not yet proven | side by side, one frozen copy | ade-clean (old 21) |
+| 16 | Results | KramaBench: what a fair test of a layer needs | check the harness; result pending | krama-check (old 22) |
+| 17 | Results | Five things we learned | five one-line findings | new text slide |
+| 18 | Results | Next: both layers, for answering and for building | three scales; three open problems | next-experiment (old 23 + 24) |
+| 19 | Results | Three ideas to keep | — | closing (old 25) |
+
+Moved to the appendix, intact: old 5 (model chooses), 7 (authored, discovered, used), 8 (platforms table),
+9 (company table), 10 (stack), 12 (Ossie layer map), 13 (bridge), 16 (modules and rule 23), 17 (the full
+experiments table), 24 (limits and open).
+
 ## Version 7: arranged around today's work (2026-12-09, *proposed*)
 
 Our system: Ossie layer (12), bridge (13), MADS (14, DESIGN.md section 23), hundreds of tables (15), modules with the

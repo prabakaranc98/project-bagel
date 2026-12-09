@@ -1319,8 +1319,8 @@ def scale_answer():
     s.text(0, 110, "14.7 s", 46, CHARCOAL, 800, display=True)
     lab(s, 164, 90, "to discover with code, no model:", CHARCOAL, size=19)
     lab(s, 164, 114, "163 datasets, 5 joins; opened in 0.1 s", CHARCOAL, size=19)
-    lab(s, 0, 152, "KramaBench legal: 131 files, read by code in under", CHARCOAL, size=19)
-    lab(s, 0, 176, "5 s; header and number fixes found by our harness check", CHARCOAL, size=19)
+    lab(s, 0, 152, "KramaBench legal: 131 files, read by code in seconds;", CHARCOAL, size=19)
+    lab(s, 0, 176, "header and number fixes found by our harness check", CHARCOAL, size=19)
     s.line(0, 198, 560, 198, G4, 1.1)
     lab(s, 0, 232, "data-eng-bench", CHARCOAL, size=22, weight=700)
     lab(s, 0, 258, "579 source tables, 8,347 columns", G1, size=19)
@@ -1482,9 +1482,9 @@ def architecture():
     W, H = 1150, 400
     s = Svg("architecture", W, H, "Our system left to right: data; MADS discovers a layer; the rule-23 gate checks it; the "
                                   "bridge serves it; the agent works in Harbor's sandbox; the benchmark judges.")
-    cols = [(64, "Data", ["tables and files"]), (262, "MADS", ["discovers: OKF", "draft to Ossie"]),
+    cols = [(82, "Data", ["tables and files"]), (262, "MADS", ["discovers: OKF", "draft to Ossie"]),
             (462, "The gate", ["rule 23: validator", "and MetricFlow"]), (652, "The bridge", ["describe a part,", "compute a metric"]),
-            (856, "The agent", ["in Harbor's", "sandbox"]), (1062, "The benchmark", ["judges the", "work"])]
+            (856, "The agent", ["in Harbor's", "sandbox"]), (1052, "The benchmark", ["judges the", "work"])]
     for x, name, lines in cols:
         lab(s, x, 30, name, CHARCOAL, "middle", 22, 800)
         for k, line in enumerate(lines):
@@ -1510,7 +1510,7 @@ def architecture():
                    f'stroke-width="1.6" stroke-dasharray="5 4"/>')
     s.agent(856, C, 16)
     # the judge
-    s.node(1002, 130, 120, 40, "filled", "tests", 19)
+    s.node(992, 130, 120, 40, "filled", "tests", 19)
     # flow
     s.bez(104, C, 194, 114, CHARCOAL)
     s.bez(330, 183, 436, C, FERN, w=1.8)
@@ -1518,7 +1518,7 @@ def architecture():
     s.bez(488, C, 588, 176, FERN, w=1.8)
     s.bez(714, 122, 788, C, CHARCOAL)
     s.bez(714, 176, 788, C, CHARCOAL)
-    s.bez(922, C, 998, C, CHARCOAL)
+    s.bez(922, C, 988, C, CHARCOAL)
     # once per estate, then every task
     for x1, x2, label in ((10, 520, "once per estate"), (570, 1140, "every task")):
         s.line(x1, 322, x1, 330, CHARCOAL, 1.4)

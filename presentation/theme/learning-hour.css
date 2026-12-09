@@ -366,3 +366,10 @@ section table.who td.grp span { font-weight: 800; }
 section table.exp td { padding: 11px 16px 11px 0; }
 section table.exp { font-size: 22px; }
 .grid.text table.exp td { padding: 8px 14px 8px 0; }
+
+/* ---------- round 8 (2026-12-09): the simplified deck ---------- */
+.learn { display: grid; gap: 6px; margin-top: auto; margin-bottom: auto; }
+.learn > div { display: flex; align-items: center; gap: 24px; font-size: 29px; font-weight: 700; color: #1f2420; padding: 12px 0; border-bottom: 1px solid #e4e6e0; }
+.learn > div span { flex: 0 0 48px; height: 48px; border-radius: 50%; background: var(--fern); color: #fff; font-size: 23px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+section p.open { font-size: 22px; font-weight: 600; color: #1f2420; margin: 6px 0 0 0; }
+.grid.chart > .cell > p.big.mid { font-size: 74px !important; }

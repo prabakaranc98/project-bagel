@@ -28,22 +28,21 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 
 <!-- header: Agenda -->
 
-# From the problem to what is still open, in five parts
+# Four parts: why, what, our system, results
 
 ## About twenty minutes, one slide a minute
 
 <div class="rows">
 <div class="hd">Part</div><div class="hd">Question it answers</div><div class="hd t">Slides</div>
-<div class="n">Fundamentals</div><div>Why do agents get numbers wrong, and what is a semantic layer?</div><div class="t">3–7</div>
-<div class="n">Industry</div><div>What do platforms and data teams put between agents and data?</div><div class="t">8–11</div>
-<div class="n">Our system</div><div>One open layer, a bridge, a discovery system, at scale</div><div class="t">12–16</div>
-<div class="n">Experiments</div><div>DABstep, ADE-bench, KramaBench, and what we plan next</div><div class="t">17–23</div>
-<div class="n">Open</div><div>What we have not shown, and what is left to solve</div><div class="t">24–25</div>
+<div class="n">Why</div><div>Why do agents get numbers wrong?</div><div class="t">3–4</div>
+<div class="n">What</div><div>What is a semantic layer, and what does the industry ship?</div><div class="t">5–7</div>
+<div class="n">Our system</div><div>How do we discover, check and serve a layer?</div><div class="t">8–10</div>
+<div class="n">Results and learnings</div><div>What helped, what did not, and what we learned</div><div class="t">11–19</div>
 </div>
 
 ---
 
-<!-- header: Fundamentals -->
+<!-- header: Why -->
 
 # Clean SQL, no error, and still the wrong number
 
@@ -55,15 +54,17 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 
 <p class="take">The rule that a payment pays every matching fee rule lives in the manual, in no table.</p>
 
-<p class="src">Our build task in Harbor's container, gpt-6-luna · €424.95 in two runs without the layer · €666.71 over 522 payments, recomputed</p>
+<p class="src">Our build task in Harbor's container, gpt-6-luna</p>
 
 <!-- Speaker: same agent, same data, no error, wrong number. Write the rule down once, check it, and the agent gets it right. -->
 
+<!-- Footnote detail: Our build task in Harbor's container, gpt-6-luna · €424.95 in two runs without the layer · €666.71 over 522 payments, recomputed -->
+
 ---
 
-# One team's agent rose from at most 21% to above 95%
+# Agents fail on meaning, not on SQL
 
-## Ambiguity, staleness and retrieval caused most wrong answers, it reports
+## One team: 21% to above 95% with a semantic layer first
 
 <div class="grid chart">
 <div class="cell fig"><img src="figures/svg-src/accuracy.svg"></div>
@@ -73,12 +74,322 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 
 once skills send the agent to a semantic layer first.
 
-<p class="ab">Fails on: ambiguity, staleness, retrieval</p>
+<p class="ab">It failed on ambiguity, staleness and retrieval</p>
 
 </div>
 </div>
 
-<p class="src">Anthropic 2026, "How Anthropic enables self-service data analytics with Claude" · one team, its own questions and product; not an independent result · raw access to earlier queries moved it under one point</p>
+<p class="src">Anthropic 2026, "How Anthropic enables self-service data analytics with Claude", read in part</p>
+
+<!-- One team, its own questions and product; not an independent result. Raw access to earlier queries moved accuracy under one point. -->
+
+---
+
+<!-- header: What -->
+
+# A semantic layer is what the agent computes through
+
+## The model chooses; the layer computes: seven parts from our own file
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/anatomy.svg"></div>
+</div>
+
+<p class="take">The key fixes the grain; every metric is computed from it, the same way each time.</p>
+
+<p class="src">brains/dabstep/semantic_model.yaml, the payments dataset, in the Apache Ossie format</p>
+
+<!-- fraud_rate is a ratio of sums, a share of euros as the manual defines it. Our file has no cumulative metric and no access policy. The model-chooses / layer-computes split is in the appendix; Ye 2026 (abstract read): compiled definitions reached the gold answer on every task they covered. -->
+
+---
+
+# Three words, three questions: number, meaning, action
+
+## One shop's fees through three lenses; <mark>vendors blur the words</mark>
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/three-words.svg"></div>
+</div>
+
+<p class="src">Shankar 2026 (read in full); Databricks and Microsoft documentation; DABstep's manual, section 5</p>
+
+<!-- Footnote detail: On DABstep, the manual as context alone gave 43%; with the semantic layer that computes its rule, 64–80% (slide 18) · context passages paraphrase the manual, section 5 · Shankar 2026 (read in full) · references 31, 41 · "run only by finance" is illustrative -->
+
+---
+
+# Every platform ships a layer; agents pick a first path
+
+## Semantic layer first, or retrieval over metadata and docs
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/industry.svg"></div>
+</div>
+
+<p class="take">In-house teams let a model refresh the layer; vendors have people write it.</p>
+
+<p class="src">Vendors' documentation and company posts, read in part, 2026-12-09</p>
+
+<!-- Platforms: references 26 to 43, checked 2026-12-09. Companies: all rows read in part through a fetch tool's extraction, quotes not checked by eye; Meta from Analytics at Meta's Medium post, 2026-03-30. Omni also routes through its semantic layer. Replit: no published layer found; its agent explores the schema. The full tables are in the appendix. -->
+
+---
+
+<!-- header: Our system -->
+
+# Discover once, check, then compute on every task
+
+## Our system: data, discovery, a gate, a bridge, the agent, the judge
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/architecture.svg"></div>
+</div>
+
+<p class="take">Discovery is the one-time cost; every task then reads, names and computes.</p>
+
+<p class="src">Modules: bh ade-build · bh layer-check · bh inquire · bh results; Harbor 0.28</p>
+
+<!-- Rule 23: a semantic layer is an Ossie file that loads, passes Apache's validator and converts to MetricFlow; anything else is a draft. Sol's ADE layer passes all three steps; DABstep has no conversion target yet; the KramaBench lake layers are drafts (no time column). The bridge, the Ossie layer map and the modules table are in the appendix. -->
+
+---
+
+# MADS: agents discover the layer, code admits it
+
+## Eight stages, once per estate; <mark>OKF</mark> is the scratchpad, Ossie what graduates
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/mads.svg"></div>
+</div>
+
+<p class="take">Code decides what code can; agents debate the rest; only checked parts become the layer.</p>
+
+<p class="src">Proposed design, DESIGN.md section 23</p>
+
+<!-- Footnote detail: Proposed design, DESIGN.md section 23 · built: estate and lake readers, the sandbox, the builder, LayerEditor, bh layer-check · to build: OKF writers, a context skill, surfaces, freshness · per task the agent reads OKF's index and asks Ossie for metrics -->
+
+---
+
+# At hundreds of tables, structure prunes the search
+
+## An interviewer's question, answered with our own measurements
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/scale-answer.svg"></div>
+</div>
+
+<p class="take">The agent never sees all 8,347 columns: it holds an outline and asks for what the question names.</p>
+
+<p class="src">Our measurements, no model: DECISIONS.md and DESIGN.md section 21.2</p>
+
+<!-- Footnote detail: Our measurements, no model: DECISIONS.md 2026-12-09 and DESIGN.md 21.2 · TACO's questions were too noisy to score (8 of 40 sampled Seattle questions name Chinese places); we used its database only · KramaBench legal timed at 3.1 to 4.5 s KramaBench legal code discovery timed at 1.4 to 15.8 s on a heavily loaded machine (load average above 100), 2026-12-09. -->
+
+---
+
+<!-- header: Results and learnings -->
+
+# The layer helped on DABstep; dbt and lakes are open
+
+## Five experiments and their verdicts
+
+<div class="grid text" style="grid-template-columns:1fr">
+<div class="cell">
+
+<table class="exp">
+<tr><th>Experiment</th><th>Benchmark</th><th>Result</th><th>Verdict</th></tr>
+<tr><td>DABstep</td><td>445 questions</td><td>43% → 64–80%</td><td><span class="verdict-help">helped</span></td></tr>
+<tr><td>Small models</td><td>120 test questions</td><td>within 7 points of gpt-6-luna</td><td><span class="verdict-help">helped</span></td></tr>
+<tr><td>Learning loop</td><td>323 unseen questions</td><td>+7.9 points</td><td><span class="verdict-help">helped</span></td></tr>
+<tr><td>ADE-bench, dbt</td><td>39 tasks, side by side</td><td>+6, not yet proven</td><td><span class="verdict-none">pending</span></td></tr>
+<tr><td>KramaBench</td><td>131 tables</td><td><span class="ph">running</span></td><td><span class="verdict-none">pending</span></td></tr>
+</table>
+
+</div>
+</div>
+
+<p class="src">Our runs under Harbor, gpt-6-luna unless stated</p>
+
+<!-- Intervals: DABstep v2 minus none on 413 questions never tuned on +21.5 [16.9, 25.9] by known verdicts; small models Inkling Mini +33 [24, 43], Qwen +31 [21, 41]; learning round 2 +7.9 [5.6, 10.4], round 3 three runs +6.5 [4.1, 9.0]; ADE clean interim +6.2 [-4.2, 17.7], 2 of 4 attempts, 48 entries. The full table with build tasks and the first ADE run is in the appendix. -->
+
+---
+
+# Prose context is not enough; the layer computes the rule
+
+## The full manual as text: 43%. With the semantic layer: 64–80%.
+
+<div class="grid chart">
+<div class="cell fig"><img src="figures/svg-src/dabstep-result.svg"></div>
+<div class="cell">
+
+<p class="big mid">43 → 64</p>
+
+The agent reads the fee rule in the manual and still gets it wrong; the layer computes it.
+
+</div>
+</div>
+
+<p class="src">Our runs, gpt-6-luna; every arm has the manual and readme; not an official score</p>
+
+<!-- Footnote detail: Our runs, gpt-6-luna, one attempt; not an official score · every arm receives the manual and readme as documents · ranges run from known verdicts to our judge; interval +16.9 to +25.9 · outside agents: Adyen, DABstep public task scores v2 minus none on 413 questions never used for tuning: +21.5 [16.9, 25.9] by known verdicts, +36.8 with our judge; all on hard, fee questions. -->
+
+---
+
+# With the layer, small models come within 7 points
+
+## Because the layer does the fee logic they get wrong
+
+<div class="grid chart">
+<div class="cell fig"><img src="figures/svg-src/small-models-test.svg"></div>
+<div class="cell">
+
+Without the layer, small models misread the fee wildcard and run out of steps.
+
+</div>
+</div>
+
+<p class="src">Our runs through OpenRouter, DABstep's frozen test set of 120 questions</p>
+
+<!-- Footnote detail: Our runs through OpenRouter, one attempt each · intervals: Inkling Mini +24 to +43, Qwen +21 to +41 · small models ran layer v3, gpt-6-luna v2, which computes the same Inkling Mini +33 [24, 43], Qwen +31 [21, 41] by known verdicts; Inkling Mini stopped by a limit 37% to 3%, fee wildcard misread 46% to 7%. -->
+
+---
+
+# The layer learned from its own traces: +7.9 points
+
+## Two rounds on 90 questions, tested on 323 it never saw
+
+<div class="grid chart">
+<div class="cell fig"><img src="figures/svg-src/learning-delta.svg"></div>
+<div class="cell">
+
+As much as our hand-made layer gained, learned from wrong answers alone.
+
+</div>
+</div>
+
+<p class="src">Our runs, gpt-6-luna; protocol in EVAL.md section 5.1</p>
+
+<!-- Footnote detail: Our runs, gpt-6-luna, 2,907 answers · lines are 95% paired intervals, by known verdicts · round 3, three runs: +6.5 (+4.1 to +9.0) · EVAL.md section 5.1 Round 2 +7.9 [5.6, 10.4]; hand-made layer +5.5; round 3, three runs, +6.5 [4.1, 9.0]. -->
+
+---
+
+# On dbt tasks, a steady +6 that is not yet proven
+
+## ADE-bench: arms side by side from one frozen copy
+
+<div class="grid chart">
+<div class="cell fig"><img src="figures/svg-src/ade-clean.svg"></div>
+<div class="cell">
+
+<p class="big">+6</p>
+
+points with either layer: steady, not yet proven.
+
+
+
+</div>
+</div>
+
+<p class="src">ADE-bench under Harbor; interim, 2 of 4 attempts</p>
+
+<!-- Footnote detail: Interim: 2 of 4 attempts, 48 entries · lines are 95% paired intervals · pass@2 with a layer is 78–79% against pass@1 of 71–72%: choosing among attempts has room · the old protocol, arms run at different times, gave +12.1 for the same agent against itself Pass rates: no layer 59.4%, documented 66.3%, Sol's layer 65.6%. pass@2 with a layer 78-79% against pass@1 71-72%: choosing among attempts has room. The old protocol, arms at different times, gave +12.1 for the same agent against itself. -->
+
+---
+
+# KramaBench: what a fair test of a layer needs
+
+## A layer on 131 tables, and three faults in our own test
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/krama-check.svg"></div>
+</div>
+
+<p class="take">Check the harness before you trust a null.</p>
+
+<p class="src">KramaBench legal, our variant without the file shortlist</p>
+
+<!-- Footnote detail: KramaBench legal; our variant without the shortlist is labelled ours, never KramaBench's score · pilot: one attempt, 30 tasks, −3.3 [−20.0, +13.3] · Anthropic 2026 makes the layer "the mandatory default path" (read in part) · both layers are drafts by rule 23 -->
+
+---
+
+# Five things we learned from these experiments
+
+## Each from a result, or from a fault in our own test
+
+<div class="learn">
+<div><span>1</span>A layer helps when it computes what the agent cannot get otherwise</div>
+<div><span>2</span>Context as prose is not enough</div>
+<div><span>3</span>Agents ignore an optional layer, so make it the default path</div>
+<div><span>4</span>Check the harness before trusting a null</div>
+<div><span>5</span>Run arms side by side: time alone made a 12-point swing</div>
+</div>
+
+<p class="src">From slides 12 to 16 and the records in DECISIONS.md</p>
+
+---
+
+# Next: both layers, for answering and for building
+
+## They complement each other; four arms, measured at three scales
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/next-experiment.svg"></div>
+</div>
+
+<p class="take">Our bet: the semantic layer's check before “done” is what silent dbt failures lack.</p>
+
+<p class="open">Still open: find rules, not only structure · keep layers true as data changes · check statements about actions</p>
+
+<p class="src">Proposed, DESIGN.md section 22</p>
+
+<!-- Footnote detail: Proposed, DESIGN.md section 22 · dbt's ADE-bench write-up asks "which architectural configurations are best. So how do you build a benchmark to answer that?" (read in part) · dbt scopes its semantic layer to answering, not building (dbt-agent-skills, read) · the OKF link follows OKF's own Ossie use case -->
+
+---
+
+<!-- _class: closing -->
+# Three ideas to keep
+
+## Semantic Layers and the Agentic Data Stack
+
+<div class="grid g3 text">
+<div>A layer helps when it computes the rule<span>The manual alone gave 43%; computing its rule, 64–80%.</span></div>
+<div>Make the layer the default path, and gate it<span>Agents skip optional context; rule 23 decides what counts.</span></div>
+<div>Test fairly before you conclude<span>Arms side by side, one frozen copy, a checked harness.</span></div>
+</div>
+
+---
+
+<!-- header: References -->
+
+<!-- _class: refs -->
+# References
+
+## Sources cited so far, with how far each was read
+
+<ul>
+<li>Ai, Y. (2026). Bounded semantic planning and deterministic compilation for reliable enterprise text-to-SQL. arXiv:2608.16663. Abstract read.</li>
+<li>Apache Ossie (incubating). (2026). ossie.apache.org. Home page read.</li>
+<li>Adyen with Hugging Face. (2025). DABstep: Data Agent Benchmark for multi-step reasoning. Data, scorer and manual read.</li>
+<li>dbt Labs. ADE-bench. GitHub. README and design post read in part.</li>
+<li>Chang, C., Peng, C., Leder, J., Jiao, J., &amp; Cherry, J. (2026, June 3). How Anthropic enables self-service data analytics with Claude. <i>Anthropic</i>. Read in part.</li>
+<li>Davletiyarov, B., Khan, J. A., &amp; Bartolini, A. (2026). Symbolic separation: grounding deep agents in knowledge graphs for trustworthy operational data analytics. arXiv:2609.17107. Abstract read.</li>
+<li>Kim, H. J., Khoeurn, S., &amp; Yoon, Y. J. (2026). A semantic-layer-mediated agent for natural language to SQL over heterogeneous enterprise databases. arXiv:2606.31041. Abstract read.</li>
+<li>Harbor framework. harborframework.com. Docs and adapters read in part.</li>
+<li>Matson, J. (2026, June 8). The surprising truth about AI-native semantic layers. <i>MotherDuck</i>. Read in full; its own result.</li>
+<li>Prime Intellect. verifiers. GitHub. README and Harbor page read in part.</li>
+<li>Rumiantsau, M., &amp; Fokeev, I. (2026). Semantic layers for reliable LLM-powered data analytics. arXiv:2604.25149. Abstract read.</li>
+<li>Shankar, S. (2026, November 30). What happens to data analytics after AGI? <i>Full Stack Data Lab, Carnegie Mellon University</i>. Read in full.</li>
+<li>Snowflake Labs. data-eng-bench. GitHub README. Read in part.</li>
+<li>Vasirani, M., &amp; Joseph, C. (2026, June 19). How we built an internal data analytics agent. <i>GitHub Blog</i>. Read through a fetch summary.</li>
+<li>Xu, B., Suresh, A., &amp; Tang, E. (2026, January 29). Inside OpenAI's in-house data agent. <i>OpenAI</i>. Read in full.</li>
+<li>Ye, Q. (2026). Which part of the context layer does the work? arXiv:2609.22259. Abstract read.</li>
+<li>Zeng, Z., et al. (2026). Freehand: The bitter lesson comes to agent harnesses. arXiv:2612.02442. README read; paper not read.</li>
+</ul>
+
+---
+
+<!-- _class: divider -->
+<!-- header: Appendix -->
+
+# Appendix
+
+## The field in detail, first principles, and more results
 
 ---
 
@@ -96,20 +407,6 @@ once skills send the agent to a semantic layer first.
 
 ---
 
-# Anatomy of a semantic layer, from our own file
-
-## Seven parts, drawn on the payments dataset of our DABstep layer
-
-<div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/anatomy.svg"></div>
-</div>
-
-<p class="take">The key fixes the grain; every metric is computed from it, the same way each time.</p>
-
-<p class="src">brains/dabstep/semantic_model.yaml, version 3, in the Apache Ossie format · fraud_rate is a ratio of sums, a share of euros as the manual defines it · our file has no cumulative metric and no access policy</p>
-
----
-
 # A layer is authored or discovered, then used
 
 ## Written by people or found by agents; used the same way
@@ -123,8 +420,6 @@ once skills send the agent to a semantic layer first.
 <p class="src">Formats: dbt, Looker and Snowflake documentation, references 26, 33 and 36, and Apache Ossie · verified queries: Google's docs, reference 38, and Snowflake's, read in part · our builder and bridge: slides 13 and 14</p>
 
 ---
-
-<!-- header: Industry -->
 
 # Every large platform now ships a semantic layer
 
@@ -189,20 +484,6 @@ once skills send the agent to a semantic layer first.
 
 ---
 
-# Three words, three questions: number, meaning, action
-
-## One shop's fees through three lenses; <mark>vendors blur the words</mark>
-
-<div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/three-words.svg"></div>
-</div>
-
-<p class="src">On DABstep, the manual as context alone gave 43%; with the semantic layer that computes its rule, 64–80% (slide 18) · context passages paraphrase the manual, section 5 · Shankar 2026 (read in full) · references 31, 41 · "run only by finance" is illustrative</p>
-
----
-
-<!-- header: Our system -->
-
 # Our layer: one Apache Ossie file, tested on the data
 
 ## The DABstep layer: five tables, and three fee queries built on them
@@ -228,34 +509,6 @@ once skills send the agent to a semantic layer first.
 <p class="take">The agent sees an outline first, then asks for any part; it never sees a task's tests.</p>
 
 <p class="src">Our harness and its semantic bridge · Harbor 0.28, run on DABstep and ADE-bench</p>
-
----
-
-# MADS: agents discover the layer, code admits it
-
-## Eight stages, once per estate; <mark>OKF</mark> is the scratchpad, Ossie what graduates
-
-<div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/mads.svg"></div>
-</div>
-
-<p class="take">Code decides what code can; agents debate the rest; only checked parts become the layer.</p>
-
-<p class="src">Proposed design, DESIGN.md section 23 · built: estate and lake readers, the sandbox, the builder, LayerEditor, bh layer-check · to build: OKF writers, a context skill, surfaces, freshness · per task the agent reads OKF's index and asks Ossie for metrics</p>
-
----
-
-# At hundreds of tables, structure prunes the search
-
-## An interviewer's question, answered with our own measurements
-
-<div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/scale-answer.svg"></div>
-</div>
-
-<p class="take">The agent never sees all 8,347 columns: it holds an outline and asks for what the question names.</p>
-
-<p class="src">Our measurements, no model: DECISIONS.md 2026-12-09 and DESIGN.md 21.2 · TACO's questions were too noisy to score (8 of 40 sampled Seattle questions name Chinese places); we used its database only · KramaBench legal timed at 3.1 to 4.5 s</p>
 
 ---
 
@@ -285,8 +538,6 @@ once skills send the agent to a semantic layer first.
 
 ---
 
-<!-- header: Experiments -->
-
 # The layer helped on DABstep; dbt is still open
 
 ## Every experiment, its arms and its verdict; 95% paired intervals
@@ -311,120 +562,6 @@ once skills send the agent to a semantic layer first.
 <p class="src">luna is gpt-6-luna · DABstep: v2 minus none, 413 questions never tuned on · small models: Inkling Mini; Qwen +31 [21, 41] · ADE: first run confounded by run time; clean run interim, 2 of 4 attempts, 39 of 60 base tasks (48 with variants)</p>
 
 ---
-
-# With the layer, one agent goes from 43% to 64–80%
-
-## The full manual as context: 43%; plus the semantic layer: 64–80%
-
-<div class="grid chart">
-<div class="cell fig"><img src="figures/svg-src/dabstep-result.svg"></div>
-<div class="cell">
-
-<p class="big">+21</p>
-
-points at least, on 413 questions never used for tuning; +37 with our judge.
-
-<p class="ab">All on hard, fee questions</p>
-
-</div>
-</div>
-
-<p class="src">Our runs, gpt-6-luna, one attempt; not an official score · every arm receives the manual and readme as documents · ranges run from known verdicts to our judge; interval +16.9 to +25.9 · outside agents: Adyen, DABstep public task scores</p>
-
----
-
-# With the layer, small models come within 7 points
-
-## DABstep's frozen test set of 120 questions, beside gpt-6-luna
-
-<div class="grid chart">
-<div class="cell fig"><img src="figures/svg-src/small-models-test.svg"></div>
-<div class="cell">
-
-<p class="big">+33</p>
-
-points for Inkling Mini by the benchmark's own verdicts; Qwen +31.
-
-<p class="ab">Inkling Mini 45% → 82%; stopped by a limit 37% → 3%; fee wildcard misread 46% → 7%</p>
-
-</div>
-</div>
-
-<p class="src">Our runs through OpenRouter, one attempt each · intervals: Inkling Mini +24 to +43, Qwen +21 to +41 · small models ran layer v3, gpt-6-luna v2, which computes the same</p>
-
----
-
-# Learning from 90 questions matched our own layer
-
-## Paired against the starting layer, on 323 questions it never saw
-
-<div class="grid chart">
-<div class="cell fig"><img src="figures/svg-src/learning-delta.svg"></div>
-<div class="cell">
-
-<p class="big">+7.9</p>
-
-points after two rounds of learning from wrong answers alone.
-
-<p class="ab">Our hand-made layer: +5.5</p>
-
-</div>
-</div>
-
-<p class="src">Our runs, gpt-6-luna, 2,907 answers · lines are 95% paired intervals, by known verdicts · round 3, three runs: +6.5 (+4.1 to +9.0) · EVAL.md section 5.1</p>
-
----
-
-# On dbt tasks, a steady +6 that is not yet proven
-
-## ADE-bench, clean protocol: arms side by side from one frozen copy
-
-<div class="grid chart">
-<div class="cell fig"><img src="figures/svg-src/ade-clean.svg"></div>
-<div class="cell">
-
-<p class="big">+6</p>
-
-points with either layer: steady, not yet proven.
-
-<p class="ab">No layer 59.4%; documented 66.3%; Sol's layer 65.6%</p>
-
-</div>
-</div>
-
-<p class="src">Interim: 2 of 4 attempts, 48 entries · lines are 95% paired intervals · pass@2 with a layer is 78–79% against pass@1 of 71–72%: choosing among attempts has room · the old protocol, arms run at different times, gave +12.1 for the same agent against itself</p>
-
----
-
-# KramaBench: what a fair test of a layer needs
-
-## A layer on 131 tables, and three faults in our own test
-
-<div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/krama-check.svg"></div>
-</div>
-
-<p class="take">Check the harness before you trust a null.</p>
-
-<p class="src">KramaBench legal; our variant without the shortlist is labelled ours, never KramaBench's score · pilot: one attempt, 30 tasks, −3.3 [−20.0, +13.3] · Anthropic 2026 makes the layer "the mandatory default path" (read in part) · both layers are drafts by rule 23</p>
-
----
-
-# Next: both layers, for answering and for building
-
-## They complement each other; four arms, measured at three scales
-
-<div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/next-experiment.svg"></div>
-</div>
-
-<p class="take">Our bet: the semantic layer's check before “done” is what silent dbt failures lack.</p>
-
-<p class="src">Proposed, DESIGN.md section 22 · dbt's ADE-bench write-up asks "which architectural configurations are best. So how do you build a benchmark to answer that?" (read in part) · dbt scopes its semantic layer to answering, not building (dbt-agent-skills, read) · the OKF link follows OKF's own Ossie use case</p>
-
----
-
-<!-- header: Open -->
 
 # Our results have limits, and three problems stay open
 
@@ -455,57 +592,6 @@ points with either layer: steady, not yet proven.
 <p class="take">Next for dbt: through MetricFlow, a 30-day rolling total is 834; a naive SUM, 886,234.</p>
 
 <p class="src">Our results · Shankar 2026 (read in full) · MotherDuck 2026, its own result · dbt bridge prototype, runs/dbt-bridge-prototype/: dbt parse accepted 35 of 35 layers, MetricFlow validated 30; not yet measured on ADE</p>
-
----
-
-<!-- _class: closing -->
-# Three ideas to keep
-
-## Semantic Layers and the Agentic Data Stack
-
-<div class="grid g3 text">
-<div>A layer helps when it holds the rule agents get wrong<span>One fee rule: 43% to 64–80%, small models nearly as far.</span></div>
-<div>Run the arms side by side<span>Timing, not the layer, made the old 12-point swing on dbt.</span></div>
-<div>Build the layer with agents, and check every part<span>Learning from 90 questions matched our own layer.</span></div>
-</div>
-
----
-
-<!-- header: References -->
-
-<!-- _class: refs -->
-# References
-
-## Sources cited so far, with how far each was read
-
-<ul>
-<li>Ai, Y. (2026). Bounded semantic planning and deterministic compilation for reliable enterprise text-to-SQL. arXiv:2608.16663. Abstract read.</li>
-<li>Apache Ossie (incubating). (2026). ossie.apache.org. Home page read.</li>
-<li>Adyen with Hugging Face. (2025). DABstep: Data Agent Benchmark for multi-step reasoning. Data, scorer and manual read.</li>
-<li>dbt Labs. ADE-bench. GitHub. README and design post read in part.</li>
-<li>Chang, C., Peng, C., Leder, J., Jiao, J., &amp; Cherry, J. (2026, June 3). How Anthropic enables self-service data analytics with Claude. <i>Anthropic</i>. Read in part.</li>
-<li>Davletiyarov, B., Khan, J. A., &amp; Bartolini, A. (2026). Symbolic separation: grounding deep agents in knowledge graphs for trustworthy operational data analytics. arXiv:2609.17107. Abstract read.</li>
-<li>Kim, H. J., Khoeurn, S., &amp; Yoon, Y. J. (2026). A semantic-layer-mediated agent for natural language to SQL over heterogeneous enterprise databases. arXiv:2606.31041. Abstract read.</li>
-<li>Harbor framework. harborframework.com. Docs and adapters read in part.</li>
-<li>Matson, J. (2026, June 8). The surprising truth about AI-native semantic layers. <i>MotherDuck</i>. Read in full; its own result.</li>
-<li>Prime Intellect. verifiers. GitHub. README and Harbor page read in part.</li>
-<li>Rumiantsau, M., &amp; Fokeev, I. (2026). Semantic layers for reliable LLM-powered data analytics. arXiv:2604.25149. Abstract read.</li>
-<li>Shankar, S. (2026, November 30). What happens to data analytics after AGI? <i>Full Stack Data Lab, Carnegie Mellon University</i>. Read in full.</li>
-<li>Snowflake Labs. data-eng-bench. GitHub README. Read in part.</li>
-<li>Vasirani, M., &amp; Joseph, C. (2026, June 19). How we built an internal data analytics agent. <i>GitHub Blog</i>. Read through a fetch summary.</li>
-<li>Xu, B., Suresh, A., &amp; Tang, E. (2026, January 29). Inside OpenAI's in-house data agent. <i>OpenAI</i>. Read in full.</li>
-<li>Ye, Q. (2026). Which part of the context layer does the work? arXiv:2609.22259. Abstract read.</li>
-<li>Zeng, Z., et al. (2026). Freehand: The bitter lesson comes to agent harnesses. arXiv:2612.02442. README read; paper not read.</li>
-</ul>
-
----
-
-<!-- _class: divider -->
-<!-- header: Appendix -->
-
-# Appendix
-
-## The field in detail, first principles, and more results
 
 ---
 
