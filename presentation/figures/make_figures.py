@@ -1789,9 +1789,55 @@ def layer_tree():
     lab(s, X, H - 8, "each field: name, SQL, type, is_time; each dataset: source and key", CHARCOAL, size=15.5, weight=600)
     s.save()
 
+
+def formats_anatomy():
+    """One anatomy, many formats: the parts every semantic layer holds, and what six formats call them.
+    Terms from each vendor's own documentation (read or read in part, 2026-12-09); Ossie was formerly the Open
+    Semantic Interchange (OSI)."""
+    W, H = 1200, 410
+    s = Svg("formats-anatomy", W, H, "The parts every semantic layer holds (one table and its key, time, aggregations, "
+                                     "joins, notes for AI) and the name each of six formats gives them.")
+    gx, gy = 150, 8
+    s.rect(gx, gy, 130, 92, WHITE, rx=8)
+    s.line(gx, gy, gx + 130, gy, CHARCOAL, 1.6)
+    for k, (c, w) in enumerate([(CHARCOAL, 104), (G4, 84), (G4, 92), (FERN, 98), (FERN, 78)]):
+        s.line(gx + 12, gy + 16 + k * 16, gx + 12 + w, gy + 16 + k * 16, c, 7)
+    for y, t in [(gy + 20, "key: the grain"), (gy + 52, "dimensions, time"), (gy + 84, "aggregations, metrics")]:
+        s.bez(gx + 140, y - 4, gx + 186, y - 4, G4, 1.3)
+        lab(s, gx + 194, y + 2, t, CHARCOAL, size=19, weight=700)
+    s.bez(gx + 420, gy + 50, gx + 620, gy + 50, FERN, 1.8)
+    lab(s, gx + 452, gy + 38, "join, many to one", FERN, size=18.5, weight=700)
+    s.rect(gx + 630, gy + 18, 100, 64, WHITE, rx=8)
+    s.line(gx + 630, gy + 18, gx + 730, gy + 18, CHARCOAL, 1.6)
+    for k in range(3):
+        s.line(gx + 642, gy + 34 + k * 15, gx + 642 + (76 - k * 12), gy + 34 + k * 15, G4, 7)
+    lab(s, gx + 760, gy + 42, "notes for AI:", CHARCOAL, size=19, weight=800)
+    lab(s, gx + 760, gy + 68, "descriptions, synonyms", CHARCOAL, size=18.5, weight=600)
+    cols = ["", "Ossie (OSI)", "dbt MetricFlow", "Snowflake", "Databricks", "LookML", "Cube"]
+    xs = [0, 140, 318, 496, 664, 832, 1010]
+    rows = [("One table", ["dataset", "semantic model", "logical table", "metric view", "view", "cube"]),
+            ("Key", ["primary_key", "primary entity", "primary_key", "its source", "primary_key", "primary_key"]),
+            ("Time", ["is_time", "type: time", "time_dimensions", "column type", "dimension_group", "type: time"]),
+            ("Aggregate", ["metric", "measure, metric", "metric", "measure", "measure", "measure"]),
+            ("Join", ["relationship", "shared entity", "relationship", "join", "join in explore", "join"]),
+            ("For AI", ["ai_context", "description, meta", "synonyms", "synonyms", "description", "meta.ai_context"])]
+    top = 136
+    for j, c in enumerate(cols):
+        if c:
+            lab(s, xs[j], top, c, FERN if j == 1 else CHARCOAL, size=19, weight=800)
+    s.line(0, top + 12, W, top + 12, CHARCOAL, 1.4)
+    for i, (part, names) in enumerate(rows):
+        y = top + 42 + i * 44
+        lab(s, xs[0], y, part, CHARCOAL, size=19, weight=800)
+        for j, name in enumerate(names):
+            lab(s, xs[j + 1], y, name, FERN if j == 0 else CHARCOAL, size=19, weight=700 if j == 0 else 600)
+        if i < len(rows) - 1:
+            s.line(0, y + 16, W, y + 16, G4, 1.0)
+    s.save()
+
 if __name__ == "__main__":
     for make in (stack, decodes, lifecycle, propose_check, neuro_symbolic, dabstep_result, dabstep_delta,
                  bridge_in_harbor, layer_map, small_models, trace_work, small_models_test, learning_delta,
-                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama, intro_timeline, layer_tree):
+                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama, intro_timeline, layer_tree, formats_anatomy):
         make()
     print("wrote", len(list(OUT.glob("*.svg"))), "figures in", OUT)

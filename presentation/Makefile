@@ -1,6 +1,7 @@
 # make              build figures and build/<deck>.pdf   (DECK defaults to master.md)
 # make DECK=x.md    build another deck in this folder
 # make watch        live preview
+# make show         the slideshow in a browser (build/slides.html)
 export CHROME_PATH ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 DECK ?= slides.md
 MARP := npx marp --no-stdin --config marp.config.cjs
@@ -24,6 +25,15 @@ notes:
 
 html:
 	$(MARP) $(DECK) -o build/$(basename $(DECK)).html
+
+# make show         the slideshow: build/<deck>.html with a progress bar and on-screen controls.
+#                   Keys: arrows or space to move, F full screen, P presenter view with notes, O overview.
+show:
+	@mkdir -p build
+	@[ -e build/figures ] || ln -s ../figures build/figures
+	@[ -e build/theme ] || ln -s ../theme build/theme
+	$(MARP) $(DECK) --bespoke.progress true -o build/$(basename $(DECK)).html
+	@echo "open build/$(basename $(DECK)).html"
 
 watch:
 	$(MARP) -w -p $(DECK)

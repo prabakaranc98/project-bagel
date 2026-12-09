@@ -119,19 +119,19 @@ once skills send the agent to a semantic layer first.
 
 ---
 
-# What a semantic layer looks like: one file, a tree of meaning
+# Many formats, one anatomy
 
-## Our DABstep layer: its files, and what the file holds
+## What every semantic layer holds, and Ossie (formerly OSI) between formats
 
 <div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/layer-tree.svg"></div>
+<div class="cell fig"><img src="figures/svg-src/formats-anatomy.svg"></div>
 </div>
 
-<p class="take">The agent reads the tree, names a metric, and the compiler writes the SQL.</p>
+<p class="take">Every format holds the same parts; we write ours in Ossie and convert it to the others.</p>
 
-<p class="src">brains/dabstep/semantic_model.yaml, Apache Ossie format · the context folder follows OKF and is planned</p>
+<p class="src">Each format's own documentation, read or read in part 2026-12-09 · ossie.apache.org: "previously known as Open Semantic Interchange (OSI)"</p>
 
-<!-- Speaker notes: the five tables are the raw data; the three computed datasets are SQL views the layer defines, chained so that payment_fees applies every matching fee rule; total_fees is a metric on payment_fees. Relationships carry their cardinality. Each field has a name, an SQL expression, a type and, for time fields, is_time. The context folder would hold OKF concepts that point back into this file by metric and field name, at a pinned version. -->
+<!-- Speaker notes: Snowflake infers join cardinality; Databricks metric views take their grain from the source; dbt MetricFlow joins semantic models through shared entity names; LookML joins views inside an explore. Ossie entered the Apache Incubator in July 2026 under its new name. Our DABstep layer as files and as a tree is in the appendix. -->
 
 ---
 
@@ -511,6 +511,22 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 # Appendix
 
 ## The field in detail, first principles, and more results
+
+---
+
+# What a semantic layer looks like: one file, a tree of meaning
+
+## Our DABstep layer: its files, and what the file holds
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/layer-tree.svg"></div>
+</div>
+
+<p class="take">The agent reads the tree, names a metric, and the compiler writes the SQL.</p>
+
+<p class="src">brains/dabstep/semantic_model.yaml, Apache Ossie format · the context folder follows OKF and is planned</p>
+
+<!-- Speaker notes: the five tables are the raw data; the three computed datasets are SQL views the layer defines, chained so that payment_fees applies every matching fee rule; total_fees is a metric on payment_fees. Relationships carry their cardinality. Each field has a name, an SQL expression, a type and, for time fields, is_time. The context folder would hold OKF concepts that point back into this file by metric and field name, at a pinned version. -->
 
 ---
 
