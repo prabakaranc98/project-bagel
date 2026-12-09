@@ -1413,8 +1413,8 @@ def mads():
 def ade_clean():
     """ADE-bench, the clean protocol, interim: the agent against itself, and each layer minus none."""
     rows = [("The same agent, run again", -3.0, -12.1, 6.1, "noise"),
-            ("Documented minus none", 6.2, -4.2, 17.7, "layer"),
-            ("Sol's layer minus none", 6.2, -4.2, 16.7, "layer")]
+            ("Documented minus none", 3.8, -5.2, 13.9, "layer"),
+            ("Sol's layer minus none", 4.9, -5.6, 14.6, "layer")]
     W, H, left, right, top, row = 760, 350, 290, 640, 24, 84
     s = Svg("ade-clean", W, H, "ADE-bench, clean protocol, interim: paired differences in points with 95% intervals.")
     x = lambda v: left + (right - left) * (v + 15) / 35
@@ -1460,20 +1460,22 @@ def krama_check():
         if k < 2:
             s.line(0, y + 76, 720, y + 76, G4, 1.1)
     s.line(760, 6, 760, H - 6, G4, 1.2)
-    X = 800
-    lab(s, X, 26, "The pilot, as given", CHARCOAL, size=21, weight=700)
-    for k, (name, v) in enumerate((("no layer", 76.7), ("code draft", 73.3))):
-        y = 70 + k * 58
-        lab(s, X, y + 6, name, CHARCOAL, size=19)
-        s.line(X + 120, y, X + 120 + 130, y, G4, 6)
-        s.line(X + 120, y, X + 120 + 130 * v / 100, y, CHARCOAL, 6)
-        lab(s, X + 262, y + 7, f"{v:.1f}%", CHARCOAL, size=20, weight=800)
-    lab(s, X, 194, "kept, not interpreted", CHARCOAL, size=19)
-    s.line(X, 226, 1150, 226, G4, 1.1)
-    lab(s, X, 266, "The realistic run", CHARCOAL, size=21, weight=700)
-    lab(s, X, 294, "none, code draft, MADS draft;", CHARCOAL, size=19)
-    lab(s, X, 318, "side by side, two attempts", CHARCOAL, size=19)
-    s.node(X, 338, 160, 40, "accent", "pending", 19)
+    X = 790
+    lab(s, X, 26, "The fair run, 131 files", CHARCOAL, size=21, weight=700)
+    lab(s, X + 214, 62, "pass", CHARCOAL, size=17, weight=700)
+    lab(s, X + 290, 62, "files", CHARCOAL, size=17, weight=700)
+    arms = (("no layer", 80, 5, CHARCOAL), ("code layer", 82, 2, FERN), ("MADS layer", 79, 2, FERN))
+    for k, (name, v, files, color) in enumerate(arms):
+        y = 100 + k * 56
+        lab(s, X, y + 6, name, CHARCOAL, size=19, weight=700 if k else 600)
+        s.line(X + 122, y, X + 122 + 80, y, G4, 6)
+        s.line(X + 122, y, X + 122 + 80 * v / 100, y, color, 6)
+        lab(s, X + 214, y + 7, f"{v}%", color, size=20, weight=800)
+        lab(s, X + 300, y + 7, str(files), color, size=22, weight=800)
+    s.line(X, 268, 1150, 268, G4, 1.1)
+    lab(s, X, 304, "Same accuracy; the layer cut", FERN, size=19, weight=700)
+    lab(s, X, 330, "the files opened from 5 to 2", FERN, size=19, weight=700)
+    lab(s, X, 362, "preliminary: about 30 trials an arm", CHARCOAL, size=17)
     s.save()
 
 

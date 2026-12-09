@@ -2,6 +2,21 @@
 
 Newest first.
 
+## 2026-12-09 — Results for the session: ADE clean protocol final; KramaBench fair run preliminary
+- Measured, ADE-bench clean protocol, four attempts (`runs/ade-v2`, frozen copy 9, 48 entries, 396 trials scored; 34 failed to start on Docker and are being rerun):
+  - no layer 59.7%, documented 63.9%, Sol's one-time layer 66.4%;
+  - documented minus none +3.8 points (interval −5.2 to +13.9);
+  - Sol minus none +4.9 (−5.6 to +14.6);
+  - Sol minus documented +1.0 (−11.1 to +11.8).
+- Read: a small, steady gain inside the noise, as dbt's own skills found on ADE-bench (56% to 58.5%, read in part). Not a result we claim; the smallest gain 33 tasks can detect here is about 17 points.
+- Measured, KramaBench legal, our no-shortlist variant, realistic harness (`runs/krama-v4`, frozen copy 12). Preliminary: about 30 scored trials an arm, mostly attempt 1. A network outage between about 16:10 and 16:55 failed some trials of attempt 2, which are being rerun.
+  - no layer 80% (exact-answer tasks 73%);
+  - code layer 82% (80%);
+  - MADS-built layer 79% (76%);
+  - paired differences 0 to +5, inside the noise;
+  - median files opened 5, 2 and 2; median tokens 47k, 87k and 102k.
+- Read: with a fair harness, the layer did not change accuracy on 131 files, but it changed how the agent got there: two files opened instead of five, at about twice the tokens. Both lake layers are drafts by rule 23.
+
 ## 2026-12-09 — How context, ontology and semantic layer nest, checked against vendors; closest work to MADS
 - Checked a proposed framing: "the ontology is the structure of a unified context layer; the semantic layer is a computable subset inside it". All pages read in part through a fetch tool; arXiv abstracts only. Full tables in `presentation/scout/unified-context-research-2026-12-09.md`.
   - Supported: a semantic layer of computable definitions sits inside a wider context layer (Databricks: UC semantics are "the modeled knowledge in Genie Ontology"; Snowflake Horizon Context; Hex; Anthropic; Fivetran Agents Schema).

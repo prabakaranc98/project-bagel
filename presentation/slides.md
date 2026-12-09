@@ -297,8 +297,8 @@ A 4 KB document of measures adds 17 to 23 points.
 <tr><td>DABstep</td><td>445 questions</td><td>43% → 64–80%</td><td><span class="verdict-help">helped</span></td></tr>
 <tr><td>Small models</td><td>120 test questions</td><td>within 7 points of gpt-6-luna</td><td><span class="verdict-help">helped</span></td></tr>
 <tr><td>Learning loop</td><td>323 unseen questions</td><td>+7.9 points</td><td><span class="verdict-help">helped</span></td></tr>
-<tr><td>ADE-bench, dbt</td><td>39 tasks, side by side</td><td>+6, not yet proven</td><td><span class="verdict-none">pending</span></td></tr>
-<tr><td>KramaBench</td><td>131 tables</td><td><span class="ph">running</span></td><td><span class="verdict-none">pending</span></td></tr>
+<tr><td>ADE-bench, dbt</td><td>39 tasks, 4 attempts</td><td>+4 to +5, inside the noise</td><td><span class="verdict-open">not proven</span></td></tr>
+<tr><td>KramaBench</td><td>131 files, no shortlist</td><td>same accuracy; files opened 5 → 2</td><td><span class="verdict-open">navigation</span></td></tr>
 </table>
 
 </div>
@@ -306,7 +306,7 @@ A 4 KB document of measures adds 17 to 23 points.
 
 <p class="src">Our runs under Harbor, gpt-6-luna unless stated</p>
 
-<!-- Intervals: DABstep v2 minus none on 413 questions never tuned on +21.5 [16.9, 25.9] by known verdicts; small models Inkling Mini +33 [24, 43], Qwen +31 [21, 41]; learning round 2 +7.9 [5.6, 10.4], round 3 three runs +6.5 [4.1, 9.0]; ADE clean interim +6.2 [-4.2, 17.7], 2 of 4 attempts, 48 entries. The full table with build tasks and the first ADE run is in the appendix. -->
+<!-- Intervals: DABstep v2 minus none on 413 questions never tuned on +21.5 [16.9, 25.9] by known verdicts; small models Inkling Mini +33 [24, 43], Qwen +31 [21, 41]; learning round 2 +7.9 [5.6, 10.4], round 3 three runs +6.5 [4.1, 9.0]; ADE clean, four attempts, 48 entries: documented +3.8 [-5.2, 13.9], Sol +4.9 [-5.6, 14.6]. KramaBench legal, no shortlist, realistic harness, preliminary (about 30 trials an arm): no layer 80%, code layer 82%, MADS layer 79%; files opened 5 against 2. The full table with build tasks and the first ADE run is in the appendix. -->
 
 ---
 
@@ -369,7 +369,7 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 
 ---
 
-# On dbt tasks, a steady +6 that is not yet proven
+# On dbt tasks, +5 points, still inside the noise
 
 ## ADE-bench: arms side by side from one frozen copy
 
@@ -377,18 +377,18 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 <div class="cell fig"><img src="figures/svg-src/ade-clean.svg"></div>
 <div class="cell">
 
-<p class="big">+6</p>
+<p class="big">+5</p>
 
-points with either layer: steady, not yet proven.
+points with Sol’s layer, +4 with the documented one; inside the noise.
 
 
 
 </div>
 </div>
 
-<p class="src">ADE-bench under Harbor; interim, 2 of 4 attempts</p>
+<p class="src">ADE-bench under Harbor; four attempts, arms side by side from one frozen copy</p>
 
-<!-- Footnote detail: Interim: 2 of 4 attempts, 48 entries · lines are 95% paired intervals · pass@2 with a layer is 78–79% against pass@1 of 71–72%: choosing among attempts has room · the old protocol, arms run at different times, gave +12.1 for the same agent against itself Pass rates: no layer 59.4%, documented 66.3%, Sol's layer 65.6%. pass@2 with a layer 78-79% against pass@1 71-72%: choosing among attempts has room. The old protocol, arms at different times, gave +12.1 for the same agent against itself. -->
+<!-- Footnote detail: Four attempts, 48 entries (39 base tasks), 396 trials scored; 34 failed to start on Docker and are being rerun · pass rates: no layer 59.7%, documented 63.9%, Sol 66.4% · documented +3.8 [−5.2, +13.9], Sol +4.9 [−5.6, +14.6] · pass@2 with a layer 79% against pass@1 69–72%: choosing among attempts has room · dbt’s own skills on ADE-bench: 56% → 58.5% (read in part) · the old protocol, arms at different times, gave +12.1 for the same agent against itself. -->
 
 ---
 
@@ -400,11 +400,11 @@ points with either layer: steady, not yet proven.
 <div class="cell fig"><img src="figures/svg-src/krama-check.svg"></div>
 </div>
 
-<p class="take">Check the harness before you trust a null.</p>
+<p class="take">Check the harness first; then the layer gave the same answers from 2 files instead of 5.</p>
 
-<p class="src">KramaBench legal, our variant without the file shortlist</p>
+<p class="src">KramaBench legal, our variant without the file shortlist; preliminary</p>
 
-<!-- Footnote detail: KramaBench legal; our variant without the shortlist is labelled ours, never KramaBench's score · pilot: one attempt, 30 tasks, −3.3 [−20.0, +13.3] · Anthropic 2026 makes the layer "the mandatory default path" (read in part) · both layers are drafts by rule 23 -->
+<!-- Footnote detail: KramaBench legal; our variant without the shortlist is labelled ours, never KramaBench's score · pilot, before the fixes: no layer 76.7%, code draft 73.3%, −3.3 [−20.0, +13.3], kept and not interpreted · the fair run, preliminary (about 30 scored trials an arm, attempt 2 still running after a network outage): no layer 80% (exact 73%), code layer 82% (80%), MADS layer 79% (76%); paired differences 0 to +5, inside the noise; median files opened 5, 2, 2; tokens 47k, 87k, 102k · Anthropic 2026 makes the layer "the mandatory default path" (read in part) · both layers are drafts by rule 23 -->
 
 ---
 
@@ -652,14 +652,14 @@ points with either layer: steady, not yet proven.
 <tr><td>Learning loop</td><td>323</td><td>start, learned</td><td>luna, 3</td><td>+6.5 [4.1, 9.0]</td><td><span class="verdict-help">helped</span></td></tr>
 <tr><td>Build tasks</td><td>4 + 7</td><td>none, layer</td><td>luna, 1</td><td>1 → 4 of 4; 7 → 7</td><td><span class="verdict-help">hard only</span></td></tr>
 <tr><td>ADE, first run</td><td>33</td><td>none, 6 layers</td><td>luna, 1–2</td><td>+1.8 to +6.3, span 0</td><td><span class="verdict-open">inconclusive</span></td></tr>
-<tr><td>ADE, clean run</td><td>39 of 60</td><td>none, 2 layers</td><td>luna, 2 of 4</td><td>+6.2 [−4.2, 17.7]</td><td><span class="verdict-none">pending</span></td></tr>
-<tr><td>KramaBench</td><td>131 tables</td><td>none, code, MADS</td><td>luna, 2</td><td><span class="ph">running</span></td><td><span class="verdict-none">pending</span></td></tr>
+<tr><td>ADE, clean run</td><td>39 of 60</td><td>none, 2 layers</td><td>luna, 4</td><td>+4.9 [−5.6, 14.6]</td><td><span class="verdict-open">not proven</span></td></tr>
+<tr><td>KramaBench</td><td>131 files</td><td>none, code, MADS</td><td>luna, ~1</td><td>80 / 82 / 79%; files 5 → 2</td><td><span class="verdict-open">navigation</span></td></tr>
 </table>
 
 </div>
 </div>
 
-<p class="src">luna is gpt-6-luna · DABstep: v2 minus none, 413 questions never tuned on · small models: Inkling Mini; Qwen +31 [21, 41] · ADE: first run confounded by run time; clean run interim, 2 of 4 attempts, 39 of 60 base tasks (48 with variants)</p>
+<p class="src">luna is gpt-6-luna · DABstep: v2 minus none, 413 questions never tuned on · small models: Inkling Mini; Qwen +31 [21, 41] · ADE: first run confounded by run time; clean run, four attempts, 39 of 60 base tasks (48 with variants)</p>
 
 ---
 
@@ -674,7 +674,7 @@ points with either layer: steady, not yet proven.
 
 - Mostly one model
 - Fees are DABstep's one logic family
-- dbt: +6, not yet proven
+- dbt: +4 to +5, not yet proven
 - No official score
 
 </div>
@@ -746,7 +746,7 @@ points from rerunning the same agent an hour later, no code changed.
 
 <p class="ab">With a layer the first edit came after 4.2 commands, not 6.5. Every failure was silent.</p>
 
-<p class="note">Clean rerun, 39 tasks (48 with variants) × 4 × 3 arms: <span class="ph">[pending]</span></p>
+<p class="note">Clean rerun, 39 tasks (48 with variants) × 4 × 3 arms: documented +3.8, Sol +4.9, both inside the noise</p>
 
 </div>
 </div>
