@@ -1709,12 +1709,12 @@ def mads_krama():
 def intro_timeline():
     """The speaker's path, as the speaker gave it (2026-12-09)."""
     W, H = 1150, 380
-    s = Svg("intro-timeline", W, H, "From decision science to agentic BI: Mu Sigma, Captain Fresh, Informatica, a startup's AI "
-                                    "team, Columbia, Nile, and the road ahead.")
+    s = Svg("intro-timeline", W, H, "From decision science to agentic BI: Mu Sigma, Captain Fresh, Informatica, the founding team "
+                                    "of a stealth doc AI startup, Columbia, Nile, and the road ahead.")
     stops = [("Mu Sigma", "2019–2022", ["decision scientist;", "Fortune clients, DS/ML"], ""),
              ("Captain Fresh", "2022–2023", ["data scientist; seafood,", "remote sensing, products"], ""),
              ("Informatica", "2024–2025", ["senior ML engineer; causal,", "multi-agent, LLMs"], ""),
-             ("A startup's AI team", "2024–2025", ["founded it; post-trained", "medical foundation models"], ""),
+             ("Stealth doc AI", "founding team, 2024–2025", ["post-trained medical", "foundation models;", "watsonx.data collab"], ""),
              ("Columbia", "2025–now", ["scaling experiments", "across ML and DS"], "now"),
              ("Nile", "summer 2026", ["AI engineer; an", "agentic BI platform"], ""),
              ("Road ahead", "", ["discovery, post-training,", "causal and world models"], "next")]
