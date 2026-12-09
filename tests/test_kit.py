@@ -175,3 +175,58 @@ def test_the_floor_prompt_is_short_and_describes_both_tools():
     assert len(prompt.split()) <= 220
     assert "`sql`" in prompt and "`propose`" in prompt and "meter" in prompt
     assert mini_shop.ENVIRONMENT not in prompt  # nothing about one environment
+
+
+def test_a_dropped_connection_is_tried_again_and_any_other_error_is_not(tmp_path, adapter):
+    # found with a real provider: one call in three ended as "server disconnected", and the run was lost
+    from langchain_core.messages import AIMessage
+
+    from brainharness.harness.kit import KitMiddleware
+    from brainharness.harness.trace import TraceRecorder
+
+    class RemoteProtocolError(Exception):
+        pass
+
+    class Request:
+        model = "scripted"
+        messages = []
+
+    class Response:
+        result = [AIMessage(content="ok", usage_metadata={"input_tokens": 3, "output_tokens": 1, "total_tokens": 4})]
+
+    calls = {"n": 0}
+
+    def flaky(request):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            raise RemoteProtocolError("Server disconnected without sending a response.")
+        return Response()
+
+    with TraceRecorder(tmp_path / "trace.jsonl") as trace:
+        kit = KitMiddleware(Meter(Limits()), trace)
+        kit.retry_waits = (0.0, 0.0)
+        assert kit.wrap_model_call(Request(), flaky) is not None and calls["n"] == 3
+        assert kit.meter.model_calls == 1  # only the call that answered is counted
+
+        def broken(request):
+            raise ValueError("the model rejected the request")
+
+        with pytest.raises(ValueError):
+            kit.wrap_model_call(Request(), broken)
+    steps = read_trace(tmp_path / "trace.jsonl")
+    assert [(s["ok"], s.get("retried")) for s in steps] == [(False, True), (False, True), (True, None), (False, False)]
+
+
+def test_a_renamed_transport_error_is_retried():
+    """langchain_openai wraps openai's APIConnectionError as OpenAIConnectionError; the kit must
+    see through the new name. Found when dropped connections ended runs that were never retried."""
+    from brainharness.harness.kit.middleware import is_transport_error
+
+    class APIConnectionError(Exception):
+        pass
+
+    class OpenAIConnectionError(APIConnectionError):
+        pass
+
+    assert is_transport_error(OpenAIConnectionError("Connection error."))
+    assert not is_transport_error(ValueError("the model rejected the request"))

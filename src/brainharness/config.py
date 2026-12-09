@@ -16,7 +16,7 @@ KEY_NAMES = ("OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY", "GOOGL
 
 # The three model roles. A verifying model should come from a different family
 # than the model whose work it checks.
-ROLE_VARS = {"explore": "MODEL_EXPLORE", "reason": "MODEL_REASON", "verify": "MODEL_VERIFY"}
+ROLE_VARS = {"explore": "MODEL_EXPLORE", "reason": "MODEL_REASON", "verify": "MODEL_VERIFY", "build": "MODEL_BUILD"}
 
 
 class ConfigError(RuntimeError):

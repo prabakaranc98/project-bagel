@@ -32,11 +32,27 @@ def tool_version(tool: BaseTool) -> str:
     return version_of(json.dumps([tool.name, tool.description, schema], sort_keys=True))
 
 
-def surfaces(prompt: str, tools: Sequence[BaseTool], limits: Limits, context: str, sandbox: str) -> dict[str, str]:
-    """The version of every part of an agent that can be changed. Goes into the setting."""
+GRAPHS = ("floor", "deep")
+
+
+def graph_version(graph: str) -> str:
+    if graph == "deep":
+        from importlib.metadata import version
+
+        return f"create_deep_agent, deepagents {version('deepagents')}: planning, files, one subagent, summarization"
+    return f"create_agent tool loop, langchain {langchain.__version__}"
+
+
+def surfaces(prompt: str, tools: Sequence[BaseTool], limits: Limits, context: str, sandbox: str,
+             graph: str = "floor") -> dict[str, str]:
+    """The version of every part of an agent that can be changed. Goes into the setting.
+
+    ``tools`` are ours. What the Deep Agents graph adds of its own (a planning tool, file
+    tools, a subagent, summarization, its prompt text) is one part: the graph.
+    """
     parts = {
         "prompt": version_of(prompt),
-        "graph": f"create_agent tool loop, langchain {langchain.__version__}",
+        "graph": graph_version(graph),
         "tools": ",".join(sorted(t.name for t in tools)),
         "context": context,
         "meter": "after each tool result",
@@ -48,11 +64,37 @@ def surfaces(prompt: str, tools: Sequence[BaseTool], limits: Limits, context: st
 
 
 def build_agent(model, tools: Sequence[BaseTool], prompt: str, meter: Meter,
-                trace: TraceRecorder | None = None):
-    """The agent graph and its middleware. The middleware holds the meter and why a run stopped."""
+                trace: TraceRecorder | None = None, more_middleware: Sequence = (), graph: str = "floor"):
+    """The agent graph and its middleware. The middleware holds the meter and why a run stopped.
+
+    ``more_middleware`` is for what one agent needs beyond the floor. It runs inside the
+    kit's own, so the trace and the meter still see every call.
+
+    ``graph`` is ``floor`` (LangChain's ``create_agent`` and nothing else) or ``deep``
+    (Deep Agents, which adds a planning tool, file tools, a subagent and summarization).
+    On ``deep`` the subagent gets our tools and its own copy of the kit's middleware on the
+    same meter, so what it spends is counted and limited like everything else.
+    """
+    if graph not in GRAPHS:
+        raise ValueError(f"unknown graph {graph!r}; use one of {GRAPHS}")
     middleware = KitMiddleware(meter, trace)
-    graph = create_agent(model, list(tools), system_prompt=prompt, middleware=[middleware])
-    return graph, middleware
+    if graph == "floor":
+        built = create_agent(model, list(tools), system_prompt=prompt, middleware=[middleware, *more_middleware])
+        return built, middleware
+
+    from deepagents import create_deep_agent
+
+    helper = {
+        "name": "general-purpose",
+        "description": "A helper with the same tools, for one self-contained piece of the work. "
+                       "It starts with no memory of this conversation, so the task must say everything it needs.",
+        "system_prompt": prompt,
+        "tools": list(tools),
+        "middleware": [KitMiddleware(meter, trace, who="subagent"), *more_middleware],
+    }
+    built = create_deep_agent(model=model, tools=list(tools), system_prompt=prompt,
+                              middleware=[middleware, *more_middleware], subagents=[helper])
+    return built, middleware
 
 
 def run_agent(graph, first_message: str, limits: Limits) -> dict:

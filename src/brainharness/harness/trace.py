@@ -19,13 +19,18 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 KINDS = ("node", "model", "tool", "brain", "note")
-_MAX_TEXT = 2000
+_MAX_TEXT = 8000  # raised from 2,000: the scripts agents wrote were cut, and the analysis could not read them
 
 
 def _clip(value):
-    """Keep traces small: long strings are cut, with a marker."""
+    """Keep traces small: a long string is cut in the middle, with a marker.
+
+    The end is kept as well as the start. An exit code, an error and an answer all sit at
+    the end of a text, and a trace that drops them cannot be read for what went wrong.
+    """
     if isinstance(value, str) and len(value) > _MAX_TEXT:
-        return value[:_MAX_TEXT] + f"... [{len(value) - _MAX_TEXT} more characters]"
+        head, tail = _MAX_TEXT * 2 // 3, _MAX_TEXT // 3
+        return f"{value[:head]}... [{len(value) - head - tail} more characters] ...{value[-tail:]}"
     if isinstance(value, dict):
         return {k: _clip(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):

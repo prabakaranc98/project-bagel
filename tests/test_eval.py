@@ -60,8 +60,8 @@ def test_a_trace_refuses_an_unknown_kind_and_cuts_long_text(tmp_path):
     with TraceRecorder(tmp_path / "trace.jsonl") as trace:
         with pytest.raises(ValueError):
             trace.step("thought", "x")
-        entry = trace.step("tool", "sql", args={"sql": "x" * 5000}, ok=True)
-    assert len(entry["args"]["sql"]) < 2100
+        entry = trace.step("tool", "sql", args={"sql": "x" * 20000}, ok=True)
+    assert len(entry["args"]["sql"]) < 8100
     assert "more characters" in entry["args"]["sql"]
 
 
@@ -196,3 +196,17 @@ def test_a_run_leaves_a_brain_a_trace_and_a_record(tmp_path, adapter):
     assert len(brain.deliverable()) == counts["brain_actions"]["propose"]
     # Each relationship's check runs once to decide and once to admit. The detector sees it.
     assert [(f.detector, f.count) for f in diagnose(steps)] == [("repeated_calls", 3)]
+
+
+def test_only_the_latest_record_of_a_run_is_counted():
+    from brainharness.harness.eval import Record, Setting, Task, Verdict, latest, new_meta
+    from brainharness.harness.eval.primitives import Cost
+
+    def record(task, passed, error=None):
+        details = {"run_error": error} if error else {}
+        return Record(run_id=f"{task}-{passed}", task=Task(id=task, environment="e", operation="inquire"),
+                      setting=Setting(name="s", agent="a"), verdict=Verdict(passed=passed, details=details),
+                      cost=Cost(), meta=new_meta(0, "f"))
+
+    kept = latest([record("t1", False, "RemoteProtocolError"), record("t2", True), record("t1", True)])
+    assert sorted((r.task.id, r.verdict.passed) for r in kept) == [("t1", True), ("t2", True)]

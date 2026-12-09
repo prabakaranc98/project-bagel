@@ -24,15 +24,38 @@ def _ms(started: float) -> float:
     return round((time.perf_counter() - started) * 1000, 2)
 
 
+# Failures of the connection, by the name of the error. They say nothing about the model or
+# the task, so the call is made again. Found with a real provider that dropped one call in three.
+TRANSPORT_ERRORS = ("RemoteProtocolError", "ReadError", "ReadTimeout", "ConnectError", "ConnectTimeout",
+                    "APIConnectionError", "APITimeoutError", "InternalServerError", "ServiceUnavailableError",
+                    # a provider's rate limit: found on the whole-benchmark run, where two runs were lost to it
+                    "RateLimitError", "OpenAIRateLimitError")
+RETRY_WAITS = (2.0, 6.0, 15.0)  # seconds before the second, third and fourth try
+
+
+def is_transport_error(exc: BaseException) -> bool:
+    """True when the error, or any class it derives from, is a transport error.
+
+    Wrappers rename errors: langchain_openai raises ``OpenAIConnectionError``, a subclass of
+    openai's ``APIConnectionError``. Matching the name alone missed it, and dropped connections
+    ended runs on the learning evaluation and on data-eng-bench.
+    """
+    return any(cls.__name__ in TRANSPORT_ERRORS for cls in type(exc).__mro__)
+
+
 class KitMiddleware(AgentMiddleware):
-    def __init__(self, meter: Meter, trace: TraceRecorder | None = None):
+    def __init__(self, meter: Meter, trace: TraceRecorder | None = None, who: str | None = None):
         super().__init__()
         self.meter = meter
         self.trace = trace
+        self.who = who  # set for a subagent, so its steps can be told apart in the trace
+        self.retry_waits = RETRY_WAITS
         self.stopped: str | None = None  # the limit that ended the run, if one did
 
     def _step(self, kind: str, name: str, **fields) -> None:
         if self.trace:
+            if self.who:
+                fields["who"] = self.who
             self.trace.step(kind, name, **fields)
 
     @hook_config(can_jump_to=["end"])
@@ -46,13 +69,19 @@ class KitMiddleware(AgentMiddleware):
         return {"jump_to": "end", "messages": [AIMessage(content=f"Stopped by the harness: {reached} reached.")]}
 
     def wrap_model_call(self, request, handler):
-        started = time.perf_counter()
         name = _model_name(request.model)
-        try:
-            response = handler(request)
-        except Exception as exc:
-            self._step("model", name, ok=False, error=f"{type(exc).__name__}: {exc}", ms=_ms(started))
-            raise
+        for attempt, wait in enumerate((*self.retry_waits, None)):
+            started = time.perf_counter()
+            try:
+                response = handler(request)
+                break
+            except Exception as exc:
+                retry = is_transport_error(exc) and wait is not None
+                self._step("model", name, ok=False, error=f"{type(exc).__name__}: {exc}", ms=_ms(started),
+                           attempt=attempt + 1, retried=retry)
+                if not retry:
+                    raise
+                time.sleep(wait)
         message = next((m for m in reversed(response.result) if isinstance(m, AIMessage)), None)
         usage = (message.usage_metadata or {}) if message is not None else {}
         tokens_in, tokens_out = usage.get("input_tokens", 0), usage.get("output_tokens", 0)

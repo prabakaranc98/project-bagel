@@ -12,6 +12,8 @@
 
 from __future__ import annotations
 
+import functools
+import hashlib
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -100,16 +102,39 @@ def changed(a: Setting, b: Setting) -> list[str]:
     return parts
 
 
-def harness_version() -> str:
-    """Package version plus the git commit, when there is one."""
+def _git(*args: str) -> str:
     try:
-        commit = subprocess.run(
-            ["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"],
-            capture_output=True, text=True, timeout=5,
-        ).stdout.strip()
+        return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=10).stdout
     except (OSError, subprocess.SubprocessError):
-        commit = ""
-    return f"{__version__}+{commit}" if commit else __version__
+        return ""
+
+
+@functools.lru_cache(maxsize=1)
+def harness_version() -> str:
+    """Package version plus the git commit, plus a mark when the code differs from that commit.
+
+    Two runs made from one commit with different uncommitted code must not carry the same
+    version. The mark is a short hash of every uncommitted change under ``src/`` and
+    ``brains/``: edits to tracked files, and the contents of files not yet tracked.
+
+    It is worked out once for each process, when the code is loaded. A long run keeps the
+    code it started with, so its records must keep one version even if a file is edited
+    while it runs. Found on the test run: its records carried three marks for one code.
+    """
+    commit = _git("rev-parse", "--short", "HEAD").strip()
+    if not commit:
+        return __version__
+    edits = _git("diff", "HEAD", "--", "src", "brains")
+    new_files = sorted(_git("ls-files", "--others", "--exclude-standard", "--", "src", "brains").split())
+    if not edits and not new_files:
+        return f"{__version__}+{commit}"
+    digest = hashlib.sha256(edits.encode())
+    for name in new_files:
+        try:
+            digest.update(name.encode() + (ROOT / name).read_bytes())
+        except OSError:
+            continue
+    return f"{__version__}+{commit}.changed-{digest.hexdigest()[:8]}"
 
 
 def new_meta(seed: int, environment_fingerprint: str) -> RunMeta:
@@ -119,6 +144,18 @@ def new_meta(seed: int, environment_fingerprint: str) -> RunMeta:
         harness_version=harness_version(),
         started_at=datetime.now(timezone.utc).replace(microsecond=0),
     )
+
+
+def latest(records: list[Record]) -> list[Record]:
+    """One record for each setting, task and attempt: the last one written.
+
+    A run that failed for a reason outside the agent, such as a dropped connection, is run
+    again. Both records stay in the file, and only the later one is counted.
+    """
+    kept: dict[tuple[str, str, int], Record] = {}
+    for record in records:
+        kept[(record.setting.name, record.task.id, record.attempt)] = record
+    return list(kept.values())
 
 
 class RecordStore:

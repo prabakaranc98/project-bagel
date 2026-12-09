@@ -1,8 +1,8 @@
-"""One attempt at one Discover task, end to end.
+"""One attempt at one task, end to end.
 
-Every way of doing Discover goes through this one function: the mechanical baseline now,
-an agent later. That is what makes two of them comparable: the same probe, the same trace,
-the same judge and the same record.
+Every way of doing Discover goes through ``run_discover``: the mechanical baseline and the
+agent. Every way of answering a question goes through ``run_inquire``. That is what makes
+two attempts comparable: the same probe, the same trace, the same judge and the same record.
 """
 
 from __future__ import annotations
@@ -20,6 +20,7 @@ from .eval.primitives import Cost, Record, Setting, Task, new_meta
 from .trace import TraceRecorder, read_trace, summarize
 
 DiscoverFn = Callable[[Profile, QueryFn, Brain, TraceRecorder], Any]
+InquireFn = Callable[[Task, Profile, QueryFn, TraceRecorder], "str | None"]
 
 
 def new_run_id(label: str, seed: int) -> str:
@@ -75,6 +76,74 @@ def run_discover(
 
     # The judge runs after the builder has finished and is never handed to it.
     verdict = adapter.verify(task, brain)
+    if error:
+        verdict.details["run_error"] = error
+    counts = summarize(read_trace(trace_path))
+    record = Record(
+        run_id=run_dir.name,
+        task=task,
+        setting=setting,
+        verdict=verdict,
+        cost=Cost(
+            seconds=round(seconds, 3),
+            tool_calls=sum(counts["tool_calls"].values()),
+            model_calls=counts["model_calls"],
+            tokens_in=counts["tokens_in"],
+            tokens_out=counts["tokens_out"],
+            usd=counts["usd"],
+        ),
+        meta=meta,
+        trace_path=f"{run_dir.name}/trace.jsonl",
+    )
+    (run_dir / "record.json").write_text(record.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    return record
+
+
+def run_inquire(
+    adapter,
+    task: Task,
+    setting: Setting,
+    inquire: InquireFn,
+    run_dir: Path | str,
+    seed: int = 0,
+    profile: Profile | None = None,
+) -> Record:
+    """Probe, let the agent answer, let the environment judge the answer, write the record.
+
+    ``run_dir`` receives ``trace.jsonl`` and ``record.json``. If the agent raises, the
+    error is kept and the run is judged as having given no answer. ``profile`` saves the
+    probe when many tasks run on one environment.
+    """
+    run_dir = Path(run_dir)
+    profile = profile or adapter.probe()
+    if profile.blockers:
+        raise RuntimeError(f"{adapter.name} cannot be used: {'; '.join(profile.blockers)}")
+    meta = new_meta(seed, profile.fingerprint)
+    trace_path = run_dir / "trace.jsonl"
+
+    started = time.perf_counter()
+    answer: str | None = None
+    error: str | None = None
+    run_query = adapter.query()
+    try:
+        with TraceRecorder(trace_path) as trace:
+            trace.step(
+                "note", "run", task=task.id, setting=setting.name, seed=seed,
+                fingerprint=profile.fingerprint, harness_version=meta.harness_version,
+            )
+            try:
+                answer = inquire(task, profile, run_query, trace)
+            except Exception as exc:  # a failed run is still a run: keep its trace and its cost
+                error = f"{type(exc).__name__}: {exc}"
+                trace.step("note", "error", error=error)
+    finally:
+        close = getattr(run_query, "close", None)
+        if close:
+            close()
+    seconds = time.perf_counter() - started
+
+    # The judge runs after the agent has finished and is never handed to it.
+    verdict = adapter.judge(task, answer)
     if error:
         verdict.details["run_error"] = error
     counts = summarize(read_trace(trace_path))

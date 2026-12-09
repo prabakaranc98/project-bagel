@@ -1,6 +1,8 @@
-"""The one way to act that an agent has on a database: a read-only ``sql`` tool."""
+"""The one way to act that an agent has: a read-only ``sql`` tool on a database, or ``bash`` in a sandbox."""
 
 from __future__ import annotations
+
+from collections.abc import Callable
 
 from langchain_core.tools import BaseTool, StructuredTool, ToolException
 from pydantic import BaseModel, Field
@@ -56,4 +58,44 @@ def make_sql_tool(run_query: QueryFn, max_rows: int = 40) -> BaseTool:
     return StructuredTool.from_function(
         sql, name="sql", description=SQL_DESCRIPTION.format(max_rows=max_rows),
         args_schema=SqlArgs, handle_tool_error=True,
+    )
+
+
+# A shell in a sandbox: a command and a time limit in seconds go in; what it printed and its exit code come out.
+ShellFn = Callable[[str, int], tuple[str, int]]
+
+BASH_DESCRIPTION = (
+    "Run one shell command in the sandbox (bash, starting in {cwd}) and get what it printed, "
+    "output and errors together, then its exit code. Each call is a fresh shell: a `cd` or a "
+    "variable does not carry over, but files do. A long output is cut in the middle and says "
+    "so. A command still running after {timeout} seconds is stopped."
+)
+
+
+class BashArgs(BaseModel):
+    command: str = Field(description="One shell command. A here-document is fine for writing a file.")
+
+
+def clip_middle(text: str, max_chars: int) -> str:
+    """Keep the start and the end of a long output: the end is where an error usually is."""
+    if len(text) <= max_chars:
+        return text
+    head, tail = max_chars * 2 // 3, max_chars // 3
+    return f"{text[:head]}\n... [{len(text) - head - tail} characters cut] ...\n{text[-tail:]}"
+
+
+def make_bash_tool(shell: ShellFn, cwd: str = "/app", max_chars: int = 6000, timeout: int = 120) -> BaseTool:
+    """A ``bash`` tool over one sandbox. A failing command is a result, not a tool error:
+    the exit code is the last line, and the model reads it like any other output."""
+
+    def bash(command: str) -> str:
+        try:
+            output, code = shell(command, timeout)
+        except Exception as exc:  # the sandbox itself failed, which the model cannot fix by retrying blindly
+            raise ToolException(f"the sandbox did not run the command: {type(exc).__name__}: {exc}") from None
+        return f"{clip_middle(output.rstrip(), max_chars)}\n[exit code {code}]".lstrip()
+
+    return StructuredTool.from_function(
+        bash, name="bash", description=BASH_DESCRIPTION.format(cwd=cwd, timeout=timeout),
+        args_schema=BashArgs, handle_tool_error=True,
     )
