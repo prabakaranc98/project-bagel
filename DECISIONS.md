@@ -2,6 +2,26 @@
 
 Newest first.
 
+## 2026-12-09 — How context, ontology and semantic layer nest, checked against vendors; closest work to MADS
+- Checked a proposed framing: "the ontology is the structure of a unified context layer; the semantic layer is a computable subset inside it". All pages read in part through a fetch tool; arXiv abstracts only. Full tables in `presentation/scout/unified-context-research-2026-12-09.md`.
+  - Supported: a semantic layer of computable definitions sits inside a wider context layer (Databricks: UC semantics are "the modeled knowledge in Genie Ontology"; Snowflake Horizon Context; Hex; Anthropic; Fivetran Agents Schema).
+  - Not supported as stated: the ontology as the structure of that layer.
+    - Databricks names the whole context layer "Genie Ontology".
+    - Microsoft Fabric IQ keeps "the source semantic model" as "the owner of the DAX expression"; its ontology aligns terms.
+    - Palantir's Ontology also acts, through action types and functions.
+- Proposed, the framing we use: the context layer holds a semantic layer of computable definitions that people own. Where an ontology exists, it is the shared vocabulary that links context items and points to the semantic layer's computations, without owning them. `DESIGN.md` 24.1 is changed to match.
+- Found, closest work to MADS (abstracts only, to read before any claim of novelty):
+  - GATE, arXiv 2606.05634, "Bootstrapping Semantic Layer from Execution for Text-to-SQL": groundings kept only when execution supports them;
+  - OGDA, arXiv 2611.12114: a proposer agent induces the ontology and a verifier checks it against the data;
+  - Snowflake's Autopilot generates semantic views from query history, with each change an "inline diff that you can accept or reject".
+- Found, evidence against layers built without people:
+  - Anthropic: definitions generated from raw tables and query logs were "net-negative on our evals versus a smaller, human-curated layer";
+  - MotherDuck: a model-built layer scored 95% against 100% for Markdown plus SQL;
+  - dbt's own skills on ADE-bench: 56% to 58.5%.
+  - Every vendor puts a person's accept or reject on generated drafts.
+- Found: OKF has no published use at scale. Google's Knowledge Catalog ingests it, shown on a synthetic bundle of 17 entries.
+- Read: our results sit with these. A checked layer helps where it computes what the agent cannot (DABstep). Generated layers have not yet shown a gain on build tasks (ADE). A person's review is the step every shipping product keeps.
+
 ## 2026-12-09 — The KramaBench legal lake, rebuilt with the fixed reader (MADS stages 0 to 5)
 - Measured (`brains/kramabench/legal/build-built.json`, gpt-6-luna, $0.081):
   - stage 0: 131 files;

@@ -1127,3 +1127,37 @@ H3 (section 22.3) says the gain grows down this table. MADS is how the large row
 | 5 | Apache's validator, `bh dbt-emit` | `bh layer-check` (being built); OKF validator |
 | 6–7 | — | Surfaces; freshness re-runs |
 | Use | `bridge/` (describe, compile on DABstep), `filter_to`, `layer=lake` | The in-container toolkit: compile and query an Ossie metric on DuckDB anywhere |
+
+## 24. A starter stack for agentic self-serve analytics (*proposed*, 2026-12-09)
+
+What an analytics team needs to start answering with agents, from what we built and measured. The framing of how the pieces nest is being checked against Palantir, Hex, Databricks, Microsoft and Snowflake; see DECISIONS when it lands.
+
+### 24.1 How the pieces nest (checked against vendors, 2026-12-09)
+
+- **The context layer holds everything an agent may need:** tables, metrics, definitions, conventions, pitfalls, playbooks and decisions, each with provenance, trust and freshness.
+- **Inside it, the semantic layer:** the computable definitions (entities with keys, dimensions, measures, metrics) that people own. Databricks calls UC semantics "the modeled knowledge in Genie Ontology"; Snowflake's semantic views sit inside Horizon Context.
+- **Where an ontology exists, it is the shared vocabulary:** it links context items and points to the semantic layer's computations without owning them. In Fabric IQ, the semantic model stays "the owner of the DAX expression". Palantir's Ontology also carries actions.
+- An earlier draft said "the ontology is the structure of the context layer". The sources do not support that as stated (DECISIONS 2026-12-09).
+
+### 24.2 The stack, smallest first
+
+| Part | Minimal start | Our module | Standard |
+|---|---|---|---|
+| Data | One domain's tables, or a folder of files | DuckDB, `discover/lake.py` | — |
+| Semantic layer | 10–20 metrics a team argues about, with keys and grain | Ossie file, `bh dbt-emit` | Apache Ossie; dbt MetricFlow, Snowflake semantic views or Databricks metric views where a platform is used |
+| Context | Concepts for the tables and metrics, conventions, known pitfalls, with sources | OKF bundle (to build: the writer) | OKF v0.3 |
+| Discovery | Code first, then agents propose, a critic refutes, checks admit | MADS (`bh ade-build`, `bh lake-build`) | — |
+| Gate | Loads, validates, converts; anything else is a draft | `bh layer-check` (rule 23) | Apache's validator, MetricFlow |
+| Agent | The layer as the default path; describe, compute, retrieve; names what it used | Harbor agents, `layer_first`, `prompt` | — |
+| Evaluation | 30 verified questions; arms side by side from one frozen copy | `experiments/`, the analysis scripts | — |
+| People | Domain owners review what agents proposed and the critic did not refute; they own each metric's definition | to build: review queue over OKF's `verified: human:` tier | OKF trust tiers |
+| Freshness | Rerun discovery when the data or a definition changes; flag drift by version hash | to build | OKF `stale_after`, pinned `semantic_model_version` |
+
+### 24.3 Why people stay in the loop
+
+Agents propose and a critic refutes, but only a person can say what the business means by a term. Others' practice agrees:
+- Anthropic has "a human own the definition" (read in part);
+- vendors keep verified or trusted queries signed by people (Snowflake, Databricks, read in part);
+- OKF separates machine-confirmed from human-reviewed (read in part).
+
+In our loop, the critic and code make a part machine-confirmed. A domain owner's review makes it human-reviewed, and only human-reviewed metrics get stage-two surfaces.
