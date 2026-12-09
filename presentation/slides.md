@@ -28,38 +28,15 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 
 <!-- header: About me -->
 
-# From control systems to agents that use meaning
+# From decision science to agents that build BI
 
-## What I did: six stops, one thread, every problem is a system
+## What I did, 2019 to now, and the road ahead
 
 <div class="grid" style="grid-template-columns:1fr">
 <div class="cell fig"><img src="figures/svg-src/intro-timeline.svg"></div>
 </div>
 
-<p class="take">Every stop taught one lesson: the work lives in the gap between what a solution assumes and what the problem is.</p>
-
-<p class="src">In my own words, from pracha.me and PrachaLabs</p>
-
-<!-- Speaker notes: trained in instrumentation and control engineering; Mu Sigma from 2019 (pharmaceutical forecasting, churn; complexity science and agent-based modelling); Captain Fresh (satellite monitoring of aquaculture ponds, causal inference on water conditions, computer vision from scratch); a medical AI startup in South Tamil Nadu (an AI practice from nothing, annotation pipelines, teaching engineers ML); Informatica (LLMs, transformers, enterprise scale); now Columbia (multi-agent RL, TA for causal inference) and PrachaLabs, and a nonprofit teaching ML in rural Tamil Nadu. Years for Captain Fresh, the medical AI startup and Informatica: to confirm. -->
-
----
-
-<!-- _class: closing -->
-# My curiosity: how systems behave, how agents decide
-
-## And what intelligence looks like when it meets the real world
-
-<div class="grid g3 text">
-<div>Systems<span>Trained in control engineering: feedback, signals, state. An organisation's data is a system too.</span></div>
-<div>Agents<span>What happens when agents act inside systems they do not fully understand?</span></div>
-<div>Measurement<span>Instruments for knowing what agents actually do: traces, fair tests, honest nulls.</span></div>
-</div>
-
-<p class="take">This talk: an organisation's meaning, written once and checked, so agents compute instead of guess.</p>
-
-<p class="open">The loop I run: learn from first principles, build, talk to someone who sees it differently, repeat.</p>
-
-<p class="src">In my own words, from pracha.me and PrachaLabs</p>
+<p class="take">Each step moved closer to the question in this talk: how agents use what an organisation means.</p>
 
 ---
 
@@ -71,12 +48,12 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 
 <div class="rows">
 <div class="hd">Part</div><div class="hd">Question it answers</div><div class="hd t">Slides</div>
-<div class="n">Why</div><div>Why do agents get numbers wrong?</div><div class="t">5–6</div>
-<div class="n">What</div><div>What is a semantic layer, who uses one, and what research says</div><div class="t">7–13</div>
-<div class="n">Our system</div><div>How do we discover, check and serve a layer?</div><div class="t">14–17</div>
-<div class="n">Results</div><div>What a checked layer did on DABstep</div><div class="t">18–21</div>
-<div class="n">Scaling up</div><div>Larger estates: work in progress</div><div class="t">22</div>
-<div class="n">Learnings</div><div>What we learned, what comes next</div><div class="t">23–25</div>
+<div class="n">Why</div><div>Why do agents get numbers wrong?</div><div class="t">4–5</div>
+<div class="n">What</div><div>What is a semantic layer, who uses one, and what research says</div><div class="t">6–12</div>
+<div class="n">Our system</div><div>How do we discover, check and serve a layer?</div><div class="t">13–16</div>
+<div class="n">Results</div><div>What a checked layer did on DABstep</div><div class="t">17–20</div>
+<div class="n">Scaling up</div><div>Larger estates: work in progress</div><div class="t">21</div>
+<div class="n">Learnings</div><div>What we learned, what comes next</div><div class="t">22–24</div>
 </div>
 
 ---

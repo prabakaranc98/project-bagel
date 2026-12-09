@@ -1707,31 +1707,37 @@ def mads_krama():
 
 
 def intro_timeline():
-    """The speaker's path, from the author's own page (pracha.me / PrachaLabs): order is certain, only 2019 is dated."""
-    W, H = 1150, 360
-    s = Svg("intro-timeline", W, H, "From control engineering to agents that use meaning: six stops, from instrumentation and "
-                                    "control engineering to Columbia and PrachaLabs.")
-    stops = [("Control", "engineering", ["feedback, signals,", "state estimation"], ""),
-             ("Mu Sigma", "2019", ["forecasting, churn;", "complexity, agent models"], ""),
-             ("Captain Fresh", "", ["satellite ponds, causal", "inference, vision"], ""),
-             ("Medical AI", "South Tamil Nadu", ["an AI practice", "built from nothing"], ""),
-             ("Informatica", "", ["LLMs and transformers", "at enterprise scale"], ""),
-             ("Columbia", "PrachaLabs, now", ["agents, causality;", "teaching ML rurally"], "now")]
-    y0, x0, x1 = 180, 125, 1025
-    s.line(x0 - 30, y0, x1 + 30, y0, G4, 2.2)
+    """The speaker's path, as the speaker gave it (2026-12-09)."""
+    W, H = 1150, 380
+    s = Svg("intro-timeline", W, H, "From decision science to agentic BI: Mu Sigma, Captain Fresh, Informatica, a startup's AI "
+                                    "team, Columbia, Nile, and the road ahead.")
+    stops = [("Mu Sigma", "2019–2022", ["decision scientist;", "Fortune clients, DS/ML"], ""),
+             ("Captain Fresh", "2022–2023", ["data scientist; seafood,", "remote sensing, products"], ""),
+             ("Informatica", "2024–2025", ["senior ML engineer; causal,", "multi-agent, LLMs"], ""),
+             ("A startup's AI team", "2024–2025", ["founded it; post-trained", "medical foundation models"], ""),
+             ("Columbia", "2025–now", ["scaling experiments", "across ML and DS"], "now"),
+             ("Nile", "summer 2026", ["AI engineer; an", "agentic BI platform"], ""),
+             ("Road ahead", "", ["discovery, post-training,", "causal and world models"], "next")]
+    y0, x0, x1 = 186, 100, 1050
     step = (x1 - x0) / (len(stops) - 1)
+    s.line(x0 - 30, y0, x1 - step, y0, G4, 2.2)
+    s.line(x1 - step, y0, x1 + 30, y0, FERN, 2.0, dash="6 6")
     for k, (title, sub, lines, mark) in enumerate(stops):
         x = x0 + k * step
-        now = mark == "now"
-        s.circle(x, y0, 11 if now else 8, FERN if now else WHITE, FERN if now else CHARCOAL, 2.2)
+        now, nxt = mark == "now", mark == "next"
+        if nxt:
+            s.circle(x, y0, 9, WHITE, FERN, 2.2)
+        else:
+            s.circle(x, y0, 11 if now else 8, FERN if now else WHITE, FERN if now else CHARCOAL, 2.2)
         up = k % 2 == 0
-        ty = y0 - 92 if up else y0 + 44
-        lab(s, x, ty, title, FERN if now else CHARCOAL, anchor="middle", size=21, weight=800)
+        ty = y0 - 96 if up else y0 + 44
+        colour = FERN if (now or nxt) else CHARCOAL
+        lab(s, x, ty, title, colour, anchor="middle", size=20, weight=800)
         if sub:
-            lab(s, x, ty + 24, sub, CHARCOAL, anchor="middle", size=17, weight=700)
+            lab(s, x, ty + 23, sub, CHARCOAL, anchor="middle", size=17, weight=700)
         for j, line in enumerate(lines):
-            lab(s, x, ty + (48 if sub else 26) + j * 21, line, CHARCOAL, anchor="middle", size=17, weight=600)
-        s.line(x, y0 - (12 if up else -12), x, y0 - (26 if up else -26), G4, 1.4)
+            lab(s, x, ty + (46 if sub else 24) + j * 21, line, CHARCOAL, anchor="middle", size=16.5, weight=600)
+        s.line(x, y0 - (12 if up else -12), x, y0 - (24 if up else -24), G4, 1.4)
     s.save()
 
 if __name__ == "__main__":
