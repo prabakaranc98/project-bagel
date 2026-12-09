@@ -1717,8 +1717,8 @@ def intro_timeline():
              ("Stealth doc AI", "founding team, 2024–2025", ["post-trained medical", "foundation models;", "watsonx.data collab"], ""),
              ("Columbia", "2025–now", ["scaling experiments", "across ML and DS"], "now"),
              ("Nile", "summer 2026", ["AI engineer; an", "agentic BI platform"], ""),
-             ("Road ahead", "", ["discovery, post-training,", "causal and world models"], "next")]
-    y0, x0, x1 = 186, 100, 1050
+             ("Road ahead", "", ["LLMs, foundation models,", "discovery, post-training,", "causal, world models"], "next")]
+    y0, x0, x1 = 196, 95, 1010
     step = (x1 - x0) / (len(stops) - 1)
     s.line(x0 - 30, y0, x1 - step, y0, G4, 2.2)
     s.line(x1 - step, y0, x1 + 30, y0, FERN, 2.0, dash="6 6")
@@ -1730,7 +1730,9 @@ def intro_timeline():
         else:
             s.circle(x, y0, 11 if now else 8, FERN if now else WHITE, FERN if now else CHARCOAL, 2.2)
         up = k % 2 == 0
-        ty = y0 - 96 if up else y0 + 44
+        ty = (y0 - 118 if nxt else y0 - 96) if up else y0 + 44
+        if nxt:  # a pill above the road ahead
+            s.node(x - 72, ty - 58, 144, 32, "accent", "Open to work", 16.5)
         colour = FERN if (now or nxt) else CHARCOAL
         lab(s, x, ty, title, colour, anchor="middle", size=20, weight=800)
         if sub:
