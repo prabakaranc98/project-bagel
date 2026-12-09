@@ -410,7 +410,7 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 
 <table class="exp">
 <tr><th>Benchmark</th><th>Estate and work</th><th>What we built for it</th><th>First signal</th></tr>
-<tr><td>ADE-bench</td><td>7 dbt projects; build models</td><td>one-time layers; dbt bridge</td><td>+5, inside the noise</td></tr>
+<tr><td>ADE-bench</td><td>7 dbt projects; build models</td><td>one-time layers; dbt bridge</td><td>+3, inside the noise</td></tr>
 <tr><td>KramaBench</td><td>131 files; answer</td><td>lake discovery; a fair test</td><td>same accuracy; files 5 → 2</td></tr>
 <tr><td>TACO</td><td>163–2,516 tables</td><td>discovery at scale</td><td>4,368 columns in 15 s</td></tr>
 <tr><td>Next</td><td>BEAVER, LiveSQLBench</td><td>a larger fair estate</td><td><span class="verdict-open">to choose</span></td></tr>
@@ -423,7 +423,7 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 
 <p class="src">Our runs; ADE-bench and KramaBench through Harbor · TACO's questions failed our quality check, so only its data was used</p>
 
-<!-- Detail: ADE-bench clean protocol, three attempts, 48 entries, 144 trials an arm (a fourth attempt is running): documented +4.9 [-3.5, 14.6], Sol +4.9 [-5.6, 14.6]; the smallest gain 33 tasks can detect here is about 17 points; dbt's own skills on ADE-bench went 56% to 58.5% (read in part). KramaBench legal, our no-shortlist variant, complete (two attempts, 60 trials an arm): no layer 82% (exact 76%), code layer 82% (78%), MADS layer 80% (74%); median files opened 5, 2, 2. TACO: 8 of 40 sampled Seattle questions name Chinese places; the Seattle database was used to time discovery. data-eng-bench (579 tables) is in the backlog. -->
+<!-- Detail: ADE-bench clean protocol, four attempts, 48 entries, 192 trials an arm: documented +3.1 [-4.7, 11.5], Sol +2.6 [-7.3, 12.0]; the smallest gain 33 tasks can detect here is about 14 points; dbt's own skills on ADE-bench went 56% to 58.5% (read in part). KramaBench legal, our no-shortlist variant, complete (two attempts, 60 trials an arm): no layer 82% (exact 76%), code layer 82% (78%), MADS layer 80% (74%); median files opened 5, 2, 2. TACO: 8 of 40 sampled Seattle questions name Chinese places; the Seattle database was used to time discovery. data-eng-bench (579 tables) is in the backlog. -->
 
 ---
 
@@ -547,7 +547,7 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 
 ---
 
-# On dbt tasks, +5 points, still inside the noise
+# On dbt tasks, +3 points, still inside the noise
 
 ## ADE-bench: arms side by side from one frozen copy
 
@@ -555,18 +555,18 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 <div class="cell fig"><img src="figures/svg-src/ade-clean.svg"></div>
 <div class="cell">
 
-<p class="big">+5</p>
+<p class="big">+3</p>
 
-points with Sol’s layer, +4 with the documented one; inside the noise.
+points with either layer, over four attempts; inside the noise.
 
 
 
 </div>
 </div>
 
-<p class="src">ADE-bench under Harbor; three attempts, arms side by side from one frozen copy</p>
+<p class="src">ADE-bench under Harbor; four attempts, arms side by side from one frozen copy</p>
 
-<!-- Footnote detail: Three attempts, 48 entries (39 base tasks), 144 trials an arm after rerunning 36 that failed to start; a fourth attempt failed to start during a network outage and is running again · pass rates: no layer 59.7%, documented 64.6%, Sol 64.6% · documented +4.9 [−3.5, +14.6], Sol +4.9 [−5.6, +14.6] · pass@2 with a layer 79% against pass@1 69–72%: choosing among attempts has room · dbt’s own skills on ADE-bench: 56% → 58.5% (read in part) · the old protocol, arms at different times, gave +12.1 for the same agent against itself. -->
+<!-- Footnote detail: Four attempts, 48 entries (39 base tasks), 192 trials an arm after rerunning 36 that failed to start · pass rates: no layer 60.9%, documented 64.1%, Sol 63.5% · documented +3.1 [−4.7, +11.5], Sol +2.6 [−7.3, +12.0] · after three attempts both read +4.9; the fourth pulled them toward zero · pass@4 with a layer 79–82% against pass@1 69%, on 33 tasks: choosing among attempts has room · dbt’s own skills on ADE-bench: 56% → 58.5% (read in part) · the old protocol, arms at different times, gave +12.1 for the same agent against itself. -->
 
 ---
 
@@ -745,14 +745,14 @@ points with Sol’s layer, +4 with the documented one; inside the noise.
 <tr><td>Learning loop</td><td>323</td><td>start, learned</td><td>luna, 3</td><td>+6.5 [4.1, 9.0]</td><td><span class="verdict-help">helped</span></td></tr>
 <tr><td>Build tasks</td><td>4 + 7</td><td>none, layer</td><td>luna, 1</td><td>1 → 4 of 4; 7 → 7</td><td><span class="verdict-help">hard only</span></td></tr>
 <tr><td>ADE, first run</td><td>33</td><td>none, 6 layers</td><td>luna, 1–2</td><td>+1.8 to +6.3, span 0</td><td><span class="verdict-open">inconclusive</span></td></tr>
-<tr><td>ADE, clean run</td><td>39 of 60</td><td>none, 2 layers</td><td>luna, 4</td><td>+4.9 [−5.6, 14.6]</td><td><span class="verdict-open">not proven</span></td></tr>
+<tr><td>ADE, clean run</td><td>39 of 60</td><td>none, 2 layers</td><td>luna, 4</td><td>+2.6 [−7.3, 12.0]</td><td><span class="verdict-open">not proven</span></td></tr>
 <tr><td>KramaBench</td><td>131 files</td><td>none, code, MADS</td><td>luna, 2</td><td>82 / 82 / 80%; files 5 → 2</td><td><span class="verdict-open">navigation</span></td></tr>
 </table>
 
 </div>
 </div>
 
-<p class="src">luna is gpt-6-luna · DABstep: v2 minus none, 413 questions never tuned on · small models: Inkling Mini; Qwen +31 [21, 41] · ADE: first run confounded by run time; clean run, three attempts, 39 of 60 base tasks (48 with variants)</p>
+<p class="src">luna is gpt-6-luna · DABstep: v2 minus none, 413 questions never tuned on · small models: Inkling Mini; Qwen +31 [21, 41] · ADE: first run confounded by run time; clean run, Sol's layer, four attempts, 39 of 60 base tasks (48 with variants)</p>
 
 ---
 
@@ -839,7 +839,7 @@ points from rerunning the same agent an hour later, no code changed.
 
 <p class="ab">With a layer the first edit came after 4.2 commands, not 6.5. Every failure was silent.</p>
 
-<p class="note">Clean rerun, 39 tasks (48 with variants) × 3 attempts × 3 arms: documented +4.9, Sol +4.9, both inside the noise</p>
+<p class="note">Clean rerun, 39 tasks (48 with variants) × 4 attempts × 3 arms: documented +3.1, Sol +2.6, both inside the noise</p>
 
 </div>
 </div>

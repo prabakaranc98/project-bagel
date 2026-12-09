@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 2026-12-09 — ADE clean protocol: four attempts complete
+- Measured, `runs/ade-v2`, frozen copy 9, 48 entries, 192 trials an arm; attempt 4 had no failed starts:
+  - no layer 60.9%, documented 64.1%, Sol's one-time layer 63.5%;
+  - documented minus none +3.1 points (interval −4.7 to +11.5);
+  - Sol minus none +2.6 (−7.3 to +12.0);
+  - Sol minus documented −0.5 (−9.4 to +7.8);
+  - pass@1 against pass@4, on 33 tasks: 63% against 76% with no layer, 69% against 79% documented, 69% against 82% with Sol.
+- Read: the fourth attempt pulled both gains from +4.9 toward zero. Still a small gain inside the noise, and not a result we claim. The smallest gain 33 tasks can detect at this noise is about 14 points; 48 entries with four attempts would detect about 8.
+- With a layer, the agent ran fewer commands (11 against 14) and edited sooner (after 4 commands, not 6), at about 1.4 times the tokens.
+- The deck, README, PLAN and the experiments index now report four attempts.
+
 ## 2026-12-09 — Correction: ADE ran three attempts, not four; KramaBench complete
 - Found, our own error: ADE attempt 4 never ran. At 16:14, during a network outage, Harbor could not be installed and every arm failed within seconds, but the launcher only waited on its arms and logged "attempt 4 done". The ADE results reported above as "four attempts" rest on three.
   - Fixed: `experiments/freeze.sh` now has a `check` that reports any job with fewer trials than expected, and both launchers call it after every attempt.

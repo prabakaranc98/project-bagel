@@ -1411,12 +1411,12 @@ def mads():
 
 
 def ade_clean():
-    """ADE-bench, the clean protocol, interim: the agent against itself, and each layer minus none."""
+    """ADE-bench, the clean protocol, four attempts: the agent against itself, and each layer minus none."""
     rows = [("The same agent, run again", -3.0, -12.1, 6.1, "noise"),
-            ("Documented minus none", 4.9, -3.5, 14.6, "layer"),
-            ("Sol's layer minus none", 4.9, -5.6, 14.6, "layer")]
+            ("Documented minus none", 3.1, -4.7, 11.5, "layer"),
+            ("Sol's layer minus none", 2.6, -7.3, 12.0, "layer")]
     W, H, left, right, top, row = 760, 350, 290, 640, 24, 84
-    s = Svg("ade-clean", W, H, "ADE-bench, clean protocol, interim: paired differences in points with 95% intervals.")
+    s = Svg("ade-clean", W, H, "ADE-bench, clean protocol, four attempts: paired differences in points with 95% intervals.")
     x = lambda v: left + (right - left) * (v + 15) / 35
     base = top + row * len(rows)
     for v in (-15, -10, -5, 0, 5, 10, 15, 20):
