@@ -2,6 +2,9 @@
 
 Newest first.
 
+## 2026-12-09 — The talk's title says analytics, not stack
+- Decided (by us): the title is now "Semantic Layers and Agentic Data Analytics", replacing "Semantic Layers and the Agentic Data Stack". The subtitle is unchanged. Changed on the title slide, the footer, the closing slide, the storyboard and both worldview posters.
+
 ## 2026-12-09 — Our traces go public on Hugging Face
 - Decided (by us): every run's records and traces are published as a public Hugging Face dataset, `prabakaranchandran/brain-harness-traces`, under CC BY 4.0. This is the hosted service rule 11 asks us to log. The upload waits for one last look at the export.
 - Left out, by `experiments/export_traces.py`:

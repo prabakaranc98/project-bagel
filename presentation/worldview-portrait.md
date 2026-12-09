@@ -9,7 +9,7 @@ size: portrait
 
 <div class="credit">After The Death of Socrates, Jacques-Louis David, 1787<br>The Metropolitan Museum of Art, 31.45, CC0</div>
 
-<div class="kicker">Semantic Layers and the Agentic Data Stack</div>
+<div class="kicker">Semantic Layers and Agentic Data Analytics</div>
 
 # Write an organisation's meaning once, as a checked layer, so agents compute instead of guess
 

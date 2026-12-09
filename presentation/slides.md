@@ -4,7 +4,7 @@ theme: learning-hour
 paginate: true
 size: 16:9
 math: katex
-footer: "Semantic Layers and the Agentic Data Stack"
+footer: "Semantic Layers and Agentic Data Analytics"
 ---
 
 <!-- _class: title hero -->
@@ -12,7 +12,7 @@ footer: "Semantic Layers and the Agentic Data Stack"
 
 <div class="series">Talk</div>
 
-# Semantic Layers and the Agentic Data Stack
+# Semantic Layers and Agentic Data Analytics
 
 ## For data and analytics engineering at enterprise scale
 
@@ -466,7 +466,7 @@ As much as our hand-made layer gained, learned from wrong answers alone.
 <!-- _class: closing -->
 # Three ideas to keep
 
-## Semantic Layers and the Agentic Data Stack
+## Semantic Layers and Agentic Data Analytics
 
 <div class="grid g3 text">
 <div>A layer helps when it computes the rule<span>The manual alone gave 43%; computing its rule, 64–80%.</span></div>

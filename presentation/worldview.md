@@ -10,7 +10,7 @@ size: 16:9
 <div class="wgrid">
 <div>
 
-<div class="kicker">Semantic Layers and the Agentic Data Stack</div>
+<div class="kicker">Semantic Layers and Agentic Data Analytics</div>
 
 # Write an organisation's meaning once, as a checked layer, so agents compute instead of guess
 

@@ -54,7 +54,7 @@ appendix, never deleted. Agenda: Why · What · Our system · Results and learni
 
 | # | Part | Title | Message | Reuses |
 |---|---|---|---|---|
-| 1 | — | Semantic Layers and the Agentic Data Stack | — | title |
+| 1 | — | Semantic Layers and Agentic Data Analytics | — | title |
 | 2 | Agenda | Four parts: why, what, our system, results | — | agenda rows |
 | 3 | Why | Clean SQL, no error, and still the wrong number | the rule lives in prose, not in a table | hook-compare |
 | 4 | Why | Agents fail on meaning, not on SQL | one team: 21% → 95% with a semantic layer first | accuracy chart (old 4) |
@@ -120,7 +120,7 @@ the rest wait for approval of the templates.
 
 | # | Part (eyebrow) | Claim (headline) | Form | Source | State |
 |---|---|---|---|---|---|
-| 1 | — | Semantic Layers and the Agentic Data Stack | title, Socrates hero | painting credit | done |
+| 1 | — | Semantic Layers and Agentic Data Analytics | title, Socrates hero | painting credit | done |
 | 2 | Agenda | From the problem to what is still open, in five parts | rows | — | done |
 | 3 | Fundamentals | An agent writes clean SQL and still gets the number wrong | figure, hook-compare; takeaway | our build task | figure to redraw as two panels (ref 1) |
 | 4 | Fundamentals | Agents fail on ambiguity, staleness and retrieval | three panels with dividers | Anthropic 2026, read in part | done |
@@ -155,7 +155,7 @@ The speaker's rules: one slide a minute, at most 25. An agenda first. Static sli
 
 | # | Talking header | Part |
 |---|---|---|
-| 1 | Semantic Layers and the Agentic Data Stack | Title |
+| 1 | Semantic Layers and Agentic Data Analytics | Title |
 | 2 | Agenda: from the problem to what is still open, in five parts | Agenda |
 | 3 | An agent writes clean SQL and still gets the number wrong | The problem |
 | 4 | On large data estates, agents fail on ambiguity, staleness and retrieval | The problem |
