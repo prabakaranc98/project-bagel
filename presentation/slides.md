@@ -336,7 +336,7 @@ A 4 KB document of measures adds 17 to 23 points.
 
 <p class="src">Our runs, gpt-6-luna unless stated · larger estates are work in progress (slide 22)</p>
 
-<!-- Intervals: DABstep v2 minus none on 413 questions never tuned on +21.5 [16.9, 25.9] by known verdicts; small models Inkling Mini +33 [24, 43], Qwen +31 [21, 41]; learning round 2 +7.9 [5.6, 10.4], round 3 three runs +6.5 [4.1, 9.0]; ADE clean, three attempts, 48 entries: documented +4.9 [-3.5, 14.6], Sol +4.9 [-5.6, 14.6]. KramaBench legal, no shortlist, realistic harness, two attempts: no layer 82%, code layer 82%, MADS layer 80%; files opened 5 against 2. The full table with build tasks and the first ADE run is in the appendix. -->
+<!-- Intervals: DABstep v2 minus none on 413 questions never tuned on +21.5 [16.9, 25.9] by known verdicts; small models Inkling Mini +33 [24, 43], Qwen +31 [21, 41]; learning round 2 +7.9 [5.6, 10.4], round 3 three runs +6.5 [4.1, 9.0]; ADE clean, four attempts, 48 entries: documented +3.1 [-4.7, 11.5], Sol +2.6 [-7.3, 12.0]. KramaBench legal, no shortlist, realistic harness, two attempts: no layer 82%, code layer 82%, MADS layer 80%; files opened 5 against 2. The full table with build tasks and the first ADE run is in the appendix. -->
 
 ---
 
