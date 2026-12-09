@@ -49,11 +49,11 @@ Version 5, 2026-12-09: 25 slides in five parts, legible from the back of the roo
 <div class="rows">
 <div class="hd">Part</div><div class="hd">Question it answers</div><div class="hd t">Slides</div>
 <div class="n">Why</div><div>Why do agents get numbers wrong?</div><div class="t">4–5</div>
-<div class="n">What</div><div>What is a semantic layer, who uses one, and what research says</div><div class="t">6–12</div>
-<div class="n">Our system</div><div>How do we discover, check and serve a layer?</div><div class="t">13–16</div>
-<div class="n">Results</div><div>What a checked layer did on DABstep</div><div class="t">17–20</div>
-<div class="n">Scaling up</div><div>Larger estates: work in progress</div><div class="t">21</div>
-<div class="n">Learnings</div><div>What we learned, what comes next</div><div class="t">22–24</div>
+<div class="n">What</div><div>What is a semantic layer, who uses one, and what research says</div><div class="t">6–13</div>
+<div class="n">Our system</div><div>How do we discover, check and serve a layer?</div><div class="t">14–17</div>
+<div class="n">Results</div><div>What a checked layer did on DABstep</div><div class="t">18–21</div>
+<div class="n">Scaling up</div><div>Larger estates: work in progress</div><div class="t">22</div>
+<div class="n">Learnings</div><div>What we learned, what comes next</div><div class="t">23–25</div>
 </div>
 
 ---
@@ -116,6 +116,22 @@ once skills send the agent to a semantic layer first.
 <p class="src">brains/dabstep/semantic_model.yaml, the payments dataset, in the Apache Ossie format</p>
 
 <!-- fraud_rate is a ratio of sums, a share of euros as the manual defines it. Our file has no cumulative metric and no access policy. The model-chooses / layer-computes split is in the appendix; Ye 2026 (abstract read): compiled definitions reached the gold answer on every task they covered. -->
+
+---
+
+# What a semantic layer looks like: one file, a tree of meaning
+
+## Our DABstep layer: its files, and what the file holds
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/layer-tree.svg"></div>
+</div>
+
+<p class="take">The agent reads the tree, names a metric, and the compiler writes the SQL.</p>
+
+<p class="src">brains/dabstep/semantic_model.yaml, Apache Ossie format · the context folder follows OKF and is planned</p>
+
+<!-- Speaker notes: the five tables are the raw data; the three computed datasets are SQL views the layer defines, chained so that payment_fees applies every matching fee rule; total_fees is a metric on payment_fees. Relationships carry their cardinality. Each field has a name, an SQL expression, a type and, for time fields, is_time. The context folder would hold OKF concepts that point back into this file by metric and field name, at a pinned version. -->
 
 ---
 

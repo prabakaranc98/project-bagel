@@ -1740,9 +1740,58 @@ def intro_timeline():
         s.line(x, y0 - (12 if up else -12), x, y0 - (24 if up else -24), G4, 1.4)
     s.save()
 
+
+def layer_tree():
+    """What a semantic layer looks like: the files of one estate, and the tree inside the Ossie file (our DABstep layer)."""
+    W, H = 1150, 480
+    s = Svg("layer-tree", W, H, "A semantic layer as files and as a tree: brains/dabstep holds one Apache Ossie file with "
+                                "8 datasets, 5 relationships and its metrics, beside its versions; the context layer sits next to it.")
+    # left: the files
+    lab(s, 0, 24, "The files of one estate", CHARCOAL, size=20, weight=800)
+    rows = [(0, "brains/dabstep/", CHARCOAL, 800, ""),
+            (1, "semantic_model.yaml", FERN, 800, "the layer, Apache Ossie"),
+            (1, "versions/", CHARCOAL, 700, "every earlier version, kept"),
+            (1, "README.md", CHARCOAL, 700, "how it was built and checked"),
+            (1, "context/", CHARCOAL, 700, "the context layer, OKF (planned)"),
+            (2, "index.md", CHARCOAL, 600, "what is here"),
+            (2, "metrics/total_fees.md", CHARCOAL, 600, "links to #metric:total_fees"),
+            (2, "conventions/null-rule.md", CHARCOAL, 600, "the manual's rule")]
+    y = 64
+    for depth, name, colour, weight, note in rows:
+        x = 10 + depth * 26
+        if depth:
+            s.line(x - 16, y - 18, x - 16, y - 5, G4, 1.2)
+            s.line(x - 16, y - 5, x - 4, y - 5, G4, 1.2)
+        lab(s, x, y, name, colour, size=17.5, weight=weight)
+        if note:
+            lab(s, 318, y, note, CHARCOAL, size=16, weight=600)
+        y += 38 if depth < 2 else 34
+    s.line(560, 6, 560, H - 6, G4, 1.2)
+    # right: the tree inside the file
+    X = 600
+    lab(s, X, 24, "Inside semantic_model.yaml", CHARCOAL, size=20, weight=800)
+    s.node(X, 44, 230, 36, "accent", "dabstep_payments", 17)
+    lab(s, X + 244, 68, "description; instructions for agents", CHARCOAL, size=16, weight=600)
+    branches = [(108, "datasets, 8", [("5 tables", "payments · merchants · fees · categories · acquirers"),
+                                       ("3 computed", "payment_context → fee_candidates → payment_fees")]),
+                (236, "relationships, 5", [("many to one", "payments → merchants · payment_fees → fees · …")]),
+                (318, "metrics", [("on datasets", "payment_count · fraud_rate · total_fees · …"),
+                                  ("on the model", "volume_per_merchant_category")])]
+    s.line(X + 14, 80, X + 14, 330, G4, 1.4)
+    for y0, head, leaves in branches:
+        s.line(X + 14, y0 - 6, X + 34, y0 - 6, G4, 1.4)
+        s.circle(X + 40, y0 - 6, 5, FERN, FERN, 1.2)
+        lab(s, X + 52, y0, head, CHARCOAL, size=18, weight=800)
+        for k, (kind, items) in enumerate(leaves):
+            yy = y0 + 28 + k * 46
+            lab(s, X + 52, yy, kind, FERN, size=16.5, weight=800)
+            lab(s, X + 52, yy + 20, items, CHARCOAL, size=15.5, weight=600)
+    lab(s, X, H - 8, "each field: name, SQL, type, is_time; each dataset: source and key", CHARCOAL, size=15.5, weight=600)
+    s.save()
+
 if __name__ == "__main__":
     for make in (stack, decodes, lifecycle, propose_check, neuro_symbolic, dabstep_result, dabstep_delta,
                  bridge_in_harbor, layer_map, small_models, trace_work, small_models_test, learning_delta,
-                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama, intro_timeline):
+                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama, intro_timeline, layer_tree):
         make()
     print("wrote", len(list(OUT.glob("*.svg"))), "figures in", OUT)
