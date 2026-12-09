@@ -27,3 +27,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 workbench/out/
+
+# deck tooling and rendered output (regenerate with make in presentation/)
+presentation/node_modules/
+presentation/build/

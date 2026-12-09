@@ -19,7 +19,7 @@ We use an environment for a result only once it has climbed this ladder.
 | T3 Parity | Our run of a known agent matches a published number | Within run-to-run spread |
 | T4 Used | A result of ours rests on it | Logged in EVAL.md |
 
-Every environment below is at T0 or T1 today.
+Every environment below is at T0 or T1, except DABstep, which reached T2 on 2026-12-08: its questions run end to end in our harness and under Harbor. data-eng-bench's database file is downloaded and counted; none of its tasks has run.
 
 ## 2. Environment bank: what each one is
 
@@ -113,7 +113,10 @@ sandbox shell with the task format.
 | `deb-drift` | data-eng-bench, changed in known ways | Refresh loop | To be derived | Not split | Proposed |
 | `ade-all` | ADE-bench | Engineer | 65 | Not split | Not listed yet |
 | `ade-vague` | ADE-bench | Engineer | The tasks with a vaguer prompt | Not split | Count not checked |
-| `dabstep-hard` | DABstep | Inquire | A subset of 450 | Not chosen | Proposed |
+| `dabstep-dev` | DABstep | Inquire | 36: the benchmark's 10 with answers, and 26 template questions | Development | Runs: `uv run bh inquire` |
+| `dabstep-test` | DABstep | Inquire | 120, a seeded draw | Test, frozen in `tasks/dabstep-splits.json` | Run once, 2026-12-08 |
+| `dabstep-heldout` | DABstep | Inquire | 293 | Held-out | Run once, 2026-12-08, as totals |
+| `dabstep-build` | DABstep data, tasks ours | Engineer | 7: one script that builds a small data product, a chart or a data-quality report | Development, workbench | Runs under Harbor: `workbench/README.md` |
 
 ### 5.3 The 103 data-eng-bench tasks
 
@@ -153,3 +156,28 @@ for 8 GB of memory.
 | Self-improving | The brain learns from failed tasks | A learning curve on the test set | data-eng-bench | Proof 4 |
 | Decision making | Choosing an action from findings | Not designed | Not chosen | Later |
 | World models and simulation | Levels 4 and 5 | Needs event data | None in the bank | Open |
+
+## 7. Where each environment lives, and how it is rebuilt
+
+Benchmark material is other people's, with hidden tests and solutions, so it is never
+committed. It sits in folders that git ignores, and this table says how to get it back.
+Our task lists, which hold no test or solution, are in `tasks/`.
+
+| Environment | Where | How it is fetched or built | Pinned at | Task list | Checked here |
+|---|---|---|---|---|---|
+| DABstep | `data/dabstep/` (data, questions, public scores) | Downloaded from Hugging Face; `bh dabstep` builds the database | dataset revision of 2026-12-08 | `tasks/dabstep-splits.json` | the whole benchmark, run |
+| DABstep under Harbor | `external/harbor/dabstep/` | `harbor datasets download dabstep` | Harbor 0.28.0 | 450 tasks | oracle, and our agent |
+| Our build tasks | `workbench/out/dabstep-build/` | `bh build-tasks` | our code | `workbench/README.md` | oracle 11 of 11 |
+| ADE-bench (dbt Labs) | `external/harbor/ade-bench/` | `harbor datasets download ade-bench`; each task's image downloads its DuckDB file from Google Drive at build | Harbor 0.28.0 | `tasks/ade-bench.csv`: 48 (Harbor's snapshot: 39 base tasks and 9 prompt variants; ADE-bench itself has 65, 60 ready, all on DuckDB. Missing: airbnb010–013 and the 17 helixops_saas tasks, see DECISIONS 2026-12-09) tasks, 6 projects, 9 easy, 27 medium, 12 hard | oracle 1 of 1 |
+| data-eng-bench (Snowflake Labs) | `external/data-eng-bench/` | `git clone` without Git LFS; put `data/data-eng-bench/retail.duckdb` in `base-image/database/` (its hash matches the pin); `docker build base-image/ -t ghcr.io/snowflake-labs/data-eng-bench-base:1.0.0` | commit 74d4bcd | `tasks/data-eng-bench.csv`: 103 tasks | oracle 2 of 2 on the fast subset |
+
+**Running data-eng-bench with Harbor 0.28.** Its tasks' compose files expect variables an
+older Harbor set. Before `harbor run`, set `DB_TYPE=duckdb` (the compose default is
+Snowflake), `TEST_DIR=/tests`, and `HOST_VERIFIER_LOGS_PATH`, `ENV_VERIFIER_LOGS_PATH`,
+`HOST_AGENT_LOGS_PATH`, `ENV_AGENT_LOGS_PATH` to a scratch folder and two unused container
+paths. Each task asks for 2 CPUs and 8 GB, so on this laptop they run one at a time.
+
+**dbt** is installed inside each benchmark's image, not on this machine: data-eng-bench's
+image has dbt-core 1.10 with DuckDB 1.2.2 and the 504 MB warehouse at
+`/app/database/retail.duckdb`; ADE-bench's has dbt-core 1.10.11 with DuckDB 1.3.0. Harbor
+starts a container for each task and removes it when the task ends.

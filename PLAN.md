@@ -1,4 +1,37 @@
-# Plan — event build (talk + live demo)
+# Plan
+
+## The experiment programme (from 2026-12-09, *proposed*)
+
+One question runs through all of it: **how much does a checked semantic layer, with a context layer beside it, help agents answer and build, as an estate grows from a few tables to thousands, and how do we discover that layer when it does not exist?**
+
+Every experiment changes one thing, runs its arms side by side from one frozen copy, uses only tasks whose reference solution passes in our setup, and scores layers that pass rule 23. Mechanisms are read from development traces only. Designs: `DESIGN.md` sections 22 (two layers, three scales) and 23 (MADS).
+
+| # | Experiment | Benchmark, estate | One change (arms) | Measures | Trace study | Status, result |
+|---|---|---|---|---|---|---|
+| E1 | Does a checked layer help answering? | DABstep, 5 tables | none → layer (read, compiled) | Exact answers | Queries per question, share exploring, misread rules | **Done: 43% → 64–80%** |
+| E2 | Does it help small models more? | DABstep test set | none → layer, three small models | Same | Where small models misread the fee rule | **Done: +33 to +38 points** |
+| E3 | Can the layer improve itself from traces? | DABstep, 90 learning questions | start → learned | Held-out answers | Which notes the loop adds | **Done: +7.9 points** |
+| E4 | Is the ADE signal real? Noise floor and mechanisms | ADE-bench, first protocol | the same agent against itself | Paired intervals, flip rate | Commands before first edit, edit size, silent failures | **Done: the agent moved ±12 against itself; every failure silent** |
+| E5 | Does a layer help dbt building? | ADE-bench, 39 tasks (48 entries) | none → documented → Sol one-time layer, 4 attempts | Pass rate, paired | Layer reads, first edit, failure kinds | **Running**; attempt 1: Sol +8.3 [−4.2, +20.8] |
+| E6 | Choose among attempts with the layer's checks (A19) | ADE-bench | single attempt → best of k by checks | Pass rate at equal cost | Which check picked the winner | Gate from E5: pass@4 against pass@1 |
+| E7 | Does the dbt-native bridge help (A20)? | ADE-bench | Ossie describe → Ossie via MetricFlow | Pass rate; MetricFlow calls | Calls to MetricFlow where a metric applies | Module built; agent tools next |
+| E8 | Update and validate the layer while building | ADE-bench | none → the agent adds its model to Ossie and passes rule 23 before "done" | Pass rate; silent failures caught | Gate failures that changed the agent's work | Planned |
+| E9 | Does a layer help on 100+ tables? | KramaBench legal, 131 tables | none → code layer → MADS layer | Exact answers (23 tasks), all 30 | Files opened, describe calls, which file was used | **Running** |
+| E10 | Does the context layer's format matter? | KramaBench legal | MADS notes in Ossie → the same notes as an OKF bundle | Same | Concepts opened via the index | Planned |
+| E11 | Does context content help, and resolve conflicts? | KramaBench legal; DABstep with its manual | Ossie+OKF → plus conventions, canonical choices, described metrics | Answers; conflicts resolved to the canonical source; requests rejected by surfaces | Where the agent met a conflict and what it followed | Planned |
+| E12 | How good is MADS discovery, stage by stage? | Golden discovery set (gold facts in OKF) | code only → + exploration → + context → + critic | Facts recovered, false facts, cost per stage | Proposer–critic debates: what was refuted and why | Planned; who reviews the gold is open |
+| E13 | Does the gain grow with the estate (H3)? | DABstep 5 → ADE ~60 → Krama 131 → a larger healthy benchmark → NYC 2,516 | estate size | Gain with intervals at each size | Navigation cost against size | Planned; the larger benchmark is not chosen yet (BEAVER is gated) |
+| E14 | Is every layer a semantic layer (rule 23)? | All layers | — | Loads, validator, converts | — | **Running** (`bh layer-check`) |
+| E15 | Does a layer help discover insights that hold? | DABstep, then Krama | none → layer | Claims recomputed and true; false claims | Which claims went through the layer | Planned |
+| — | Small models on large estates | — | — | — | — | Waits for OpenRouter money |
+
+**Later, not now:** an ontology or typed system for the largest estates (actions, types), and the brain that holds all three layers (`BRAIN.md`).
+
+## The event build (2026-11-13 to 2026-12-09)
+
+> **2026-12-08:** the dates below have passed and none of the gates was met. The current
+> structure for the talk is in [presentation/structure.md](presentation/structure.md). This
+> file is kept as the first plan.
 
 **Event:** 2026-12-07 (24 days from 2026-11-13) · talk + live demo · 50–100 attendees, mainly
 ML/AI engineers and data engineers/analysts.

@@ -278,5 +278,6 @@ found none for a model of data. Search summaries only.
 2. Are the statement types enough to hold a published semantic layer and a published ontology (claim C12)?
 3. Which environment could ever test levels 4 and 5?
 4. Which sources in sections 6 and 7 do we read in full first?
+5. An action type, and a test for it that is not a query on today's data ([FRAMING.md](FRAMING.md) section 11, alpha A15).
 
 Sources and their read status are also listed in [REFERENCES.md](REFERENCES.md).

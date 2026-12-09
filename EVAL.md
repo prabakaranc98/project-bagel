@@ -41,6 +41,22 @@ Three sets, fixed before anything is built.
 - Frozen on: not yet. Freezing means recording the three lists and the benchmark revision.
 - Known weakness: every task shares one warehouse. A fact about the warehouse learned from a development failure may help a held-out task. That is intended. A fact about a ticket is leakage.
 
+**DABstep, scale 1** (*proposed*, in use for development only since 2026-12-08)
+
+| Set | Use | DABstep |
+|---|---|---|
+| Development | What we look at while iterating | 36 questions: the benchmark's 10 with its own answers, and 26 with inferred answers, one for each question template |
+| Test | Frozen | 120 questions, 20 easy and 100 hard: a seeded draw from the 413, written to `tasks/dabstep-splits.json` on 2026-12-08 before any of them was run |
+| Held-out | Untouched until the final run of a frozen setting | 293 questions. Run once on 2026-12-08, with the setting that was frozen for the test set, so that the whole benchmark could be set beside outside numbers. Read as totals only |
+
+- The benchmark does not publish answers for its 450 questions. We use the answers that MotherDuck's open project inferred from public submissions, and leave out the 5 it found to be wrong. On the 6 questions that also have an official answer, the inferred answer scores as correct.
+- Harbor's DABstep dataset takes its answers another way, from public submissions the benchmark itself marked correct. Section 6 records how often the two judges agree.
+- **The benchmark's own verdicts are the measure we report.** The benchmark publishes every scored submission. We folded 2,331 of them, about a million scored answers, into one table (`data/dabstep/official/`). Where a public submission gave the same answer as one of ours, its score is the benchmark's verdict on ours. Where none did, the verdict is not known, and we say how many answers that is.
+- Our judge with inferred answers is lenient: it never fails an answer the benchmark passed, and of the answers it passes whose verdict is known, the benchmark failed about one in seven. Harbor's verifier agrees with ours on 239 of 240 answers, so it is as lenient.
+- The judge is the benchmark's own scorer, unchanged (`harness/adapters/dabstep_scorer.py`). An expected answer is read only inside the judge and is never written to a record or a trace.
+- Known weakness: held-out questions are other instances of the same 26 templates. Anything tuned on the development questions carries to them by construction. A high score after tuning on development says little about a new kind of question.
+- Known weakness: 33 of the 36 development questions are hard ones, and 30 of those 33 are about fees. The split says little about simple aggregation, which is where a compiled query would be used.
+
 ## 3. Rules
 
 1. **No test item in a prompt.** No task statement, solution or check appears in any prompt or example.
@@ -100,6 +116,24 @@ Three sets, fixed before anything is built.
 - For any setting with a brain: which statements were delivered, which were used, and whether a used statement was wrong.
 - The cost of an error to the person relying on the result: a pipeline that runs but is wrong at the edges earns no credit here, which matches the real cost.
 
+### 5.1 How the learning experiment is judged
+
+This protocol for `runs/learn-dabstep-1` was written while its evaluation was running, before round 3 or the hand-made reference had been scored.
+
+1. **Learning and evaluation share no question.** There are 3 learning batches of 30 and an evaluation set of 323, drawn once with a seed. Their overlap is checked: it is 0.
+2. **One change.** Every layer version is scored on the same 323 questions with the same harness version, data fingerprint, prompt, tools and limits. `changed(round-0, round-k)` lists only `brain`.
+3. **Paired.** A difference is taken question by question, on the questions both runs answered, with a 95% interval from resampling questions.
+4. **A range for the judge.** The low end counts only answers the benchmark itself scored right. The high end adds answers of unknown official verdict that our judge passes. A gain is claimed only if the low end's interval is above zero, so that a layer cannot gain by moving answers to where no official verdict is known.
+5. **The noise floor comes from repeats.** The starting layer is run three times:
+   - twice at the start;
+   - once at the same time as the later rounds, to catch a model service that drifts over the hours.
+
+   Each round is compared with the mean of the repeats, and a gain must exceed the spread between them (rule 7). The final round is also run three times (rule 3).
+6. **Infrastructure errors are re-run, not scored.** A run that a dropped connection ended is run again under the same code, and only its rerun counts.
+7. **Leakage is read, not assumed.** The admitted notes are read for answers, numbers or names tied to one question. On 2026-12-08 none was found: every note states a rule.
+8. **Within-template transfer is reported apart.** Many DABstep questions repeat a template with other parameters. The gain is split by whether a question's template, with its numbers and names masked, appeared in a learning batch. These are totals only (rule 22).
+9. **Against a reference.** The hand-improved layer (version 3) is scored on the same 323 questions, so that learning is compared with what a person did by hand from development traces.
+
 ## 6. Results log
 
 Benchmark results only. Results on synthetic data are kept in
@@ -107,6 +141,37 @@ Benchmark results only. Results on synthetic data are kept in
 
 | Date | Proof | Setting | Primary | Beside it | Notes |
 |------|-------|---------|---------|-----------|-------|
+| 2026-12-09 | P4, self-improving (alpha A14) | DABstep, 323 questions from the test and held-out sets that the improver never read; `gpt-6-luna`; harness `6218b2a0`; the starting layer v0 and the layer after round 3, each run three times | Round 3 minus the start, by known official verdicts: +6.5 points, interval +4.1 to +9.0. The three start runs differ by 0.9 to 2.2 points | With our judge where the verdict is unknown: +12.2 (+8.8 to +15.5). Round 2, one run: +7.9 low, +13.7 high. Hand-made v3, one run: +5.5 low, +11.2 high. On question types absent from learning, round 2: +13.8 low | Protocol in section 5.1, written before round 3 was scored. `runs/learn-dabstep-1`, `notebooks/04-dabstep-learning.ipynb`. Every run that a rate limit ended was run again on the same code |
+
+A row needs a frozen setting, at least three runs (rule 3) and questions outside development.
+
+### 6.2 Test-set measurements, one attempt
+
+Questions outside development, a frozen setting, and one attempt. Not yet a row above,
+because rule 3 asks for three runs.
+
+| Date | Environment | Setting | Primary | Beside it | Notes |
+|------|-------------|---------|---------|-----------|-------|
+| 2026-12-08 | DABstep, frozen test set of 120 (20 easy, 100 hard) | `gpt-6-luna`; no layer against the layer read; layer `semantic:51db4d1797c6` | 54 and 87 of 120 by the benchmark's verdict where known. Read minus none: +0.28, interval +0.17 to +0.38 | By our lenient judge: 59 and 95 | `runs/dabstep-test-v1`, `notebooks/03-dabstep-test-set.ipynb` |
+| 2026-12-08 | DABstep, the whole benchmark: 445 of 450 questions | The same | No layer 42.0% to 43.1%. Layer 58.7% to 69.0%. Difference +0.17 to +0.26 | Hard, of 374: 128 to 133, and 200 to 246. Easy, of 71: 59 and 61. No run failed | The low figure counts answers the benchmark scored right; the high one adds 5 and 46 answers of unknown verdict that our judge passes. `runs/dabstep-heldout-v1` with the two above |
+| 2026-12-09 | DABstep, frozen test set of 120 | Qwen 4 35B and Inkling Mini, no layer against layer v3 read; one attempt | Qwen 52 and 92 of 120; Inkling Mini 54 and 99, by our judge. Where the benchmark's verdict is known: Qwen 48 and 85, +0.31 (interval +0.21 to +0.41); Inkling Mini 53 and 93, +0.33 (+0.24 to +0.43) | gpt-6-luna on the same questions: 59 of 120 without the layer and 99 of 119 with v2. Runs stopped by a limit, without and with: Qwen 17 and 3, Inkling Mini 44 and 3. `runs/dabstep-test-models-v3`; trace totals in `notebooks/trace-patterns/small_models_layer.py` |
+| 2026-12-09 | ADE-bench under Harbor, 48 tasks | `gpt-6-luna`; no layer, the layer found by code at setup, the documented layer, the agent-built layer, and the learned layer (33 evaluation tasks); mean pass over valid attempts | No layer 57% (115 trials). Against it, paired by task: found by code +5.7 (interval −3.6 to +15.3), documented +4.3 (−4.9 to +13.9), agent-built +2.3 (−6.6 to +12.0), learned +3.3 (−9.3 to +17.2) | No layer helped measurably. 8 of 48 tasks flip between attempts with no layer. 101 trials lost to a sleeping laptop are left out; the documented, built and learned layers have one attempt. `runs/ade-v1`, `notebooks/trace-patterns/ade_attempts.py` |
+
+### 6.1 Development measurements
+
+These are not results. They are what we looked at while building, on development
+questions, and they are here so that a later result can be traced back.
+
+| Date | Environment | What was compared | Numbers | Notes |
+|------|-------------|-------------------|---------|-------|
+| 2026-12-08 | DABstep, 36 development questions | No layer, layer read, layer read and compiled; `gpt-6-luna`; one attempt | 13, 26 and 26 of 36. Read minus none: +0.36, interval +0.17 to +0.56 | Second pass, judged again after a fix to how a final reply is read. `runs/dabstep-dev-v1`, `notebooks/01-dabstep-semantic-layer.ipynb` |
+| 2026-12-08 | The same | The layer-read condition on the plain loop and on Deep Agents | 26 and 26 of 36; a third more input tokens on Deep Agents | Its own tools were never called |
+| 2026-12-08 | The same, first pass | The same three conditions, before three harness fixes | 13, 24 and 26 of 36, judged again | `runs/dabstep-dev-v0`. 6 of 36 verdicts differ from the second pass in each condition |
+| 2026-12-08 | DABstep under Harbor | Harbor's verifier against our judge, on the answers our runs gave | Agree on 93 of 96 | The 3 are one question, `dabstep-2762` |
+| 2026-12-08 | DABstep, 36 development questions | `qwen/qwen4-35b-a3b`, no layer against the layer read | 15 and 23 of 36 by our judge; +0.22, interval +0.08 to +0.39. By the benchmark's verdict where known: 14 and 19 | 12 of 72 runs were stopped by the money limit for one question. About twice the tokens of `gpt-6-luna` |
+| 2026-12-08 | DABstep, 36 development questions | Three small models, no layer against layer v3 read | By our judge: Nemotron 3 Nano 6 and 16 of 36; Qwen 4 35B 13 and 26; Inkling Mini 11 and 30. On the 26 with an official verdict where known: 3 and 9 (+0.23, interval +0.04 to +0.42); 8 and 19 (+0.42, +0.23 to +0.62); 8 and 21 (+0.50, +0.31 to +0.69) | `runs/dabstep-dev-models-v3`. Runs stopped by a limit, without and with the layer: 12 and 4, 9 and 2, 17 and 1. Only Inkling Mini read the layer first in most runs (33 of 36); Qwen did in 14, Nemotron in 7. Trace patterns in `notebooks/trace-patterns/` |
+| 2026-12-08 | ADE-bench under Harbor, 10 tasks | Engineer agent, `gpt-6-luna`, no layer | 7 of 10, $0.12 in all | `ana-eng001` passed after one model call, so its check may pass without any work. `runs/ade-baseline-v0` |
+| 2026-12-08 | data-eng-bench under Harbor, 5 tasks from its development subset | Engineer agent, `gpt-6-luna`, no layer | 4 of 4 finished tasks passed (easy, two medium, very hard); 15.2 model calls and $0.10 a task | The hard task, `cohort-retention-matrix`, was lost to a dropped connection that the kit did not retry. With no failures to fix, these 5 tasks leave little room for a layer to raise the pass rate. `runs/deb-baseline-v0` |
 
 ## 7. Primitives and adapters
 

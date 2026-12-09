@@ -717,8 +717,58 @@ def fig15():
     f.save()
 
 
+def fig16():
+    f = Fig("fig16-the-whole-idea", 1100, 760, "The whole idea: from sources to clean execution",
+            "A stack read from the bottom. Sources: tables and data lakes, ERP and other application systems, "
+            "code, documents, logs and traces. Discover extracts four kinds of statement from them: structure, "
+            "meaning, logic and policy, actions and dynamics. The engine has three parts: a representation, "
+            "which is the brain; a runtime with no model inside that checks, compiles, guards, acts and "
+            "refreshes; and serving. Agents, pipelines, and workflows and apps use the engine through three "
+            "contracts: read what things mean, compute from tested logic, act through a guard.")
+    f.text(40, 84, "Four kinds of statement are extracted. One engine holds and runs them. Everything else works through it.",
+           14, fill=MUTE, anchor="start")
+
+    f.text(40, 118, "Who uses it", 14.5, bold=True, anchor="start")
+    users = [["Agents", "ours, and other people's"], ["Pipelines", "scheduled jobs and their tests"],
+             ["Workflows and apps", "with people in the loop"]]
+    for k, rows in enumerate(users):
+        x = 40 + k * 350
+        f.box(x, 130, 320, 66, rows, PLAIN, size=13.5)
+        f.arrow(x + 160, 198, x + 160, 250, 1)
+
+    f.rect(40, 252, 1020, 216, OFFWHITE, "#7E8378", 10, 1.4)
+    f.text(60, 278, "The engine", 15, bold=True, anchor="start")
+    f.text(1040, 278, "three ways in:  read what things mean  ·  compute from tested logic  ·  act through a guard",
+           13, bold=True, fill=DARK_GREEN, anchor="end")
+    f.box(60, 292, 310, 158, ["Representation", "typed statements, each with", "evidence and a test;",
+                              "graph and pages built from them", "state: the core exists"], BRAIN, size=13)
+    f.box(395, 292, 310, 158, ["Runtime", "check · compile · guard", "act · refresh",
+                               "no model inside", "state: check only"], BRAIN_SOFT, size=13)
+    f.box(730, 292, 310, 158, ["Serving", "Python calls, agent tools,", "files, a tool server,",
+                               "standard exports", "state: Python calls only"], PLAIN, size=13)
+
+    f.text(40, 512, "What Discover extracts", 14.5, bold=True, anchor="start")
+    kinds = [(["Structure", "schema, metadata, lineage"], DISC),
+             (["Meaning", "entities, codes, joins"], DISC),
+             (["Logic and policy", "metrics, rules, permissions"], DISC),
+             (["Actions and dynamics", "what can be done; what changes"], ENG)]
+    for k, (rows, style) in enumerate(kinds):
+        f.box(40 + k * 260, 524, 240, 70, rows, style, size=13)
+    f.arrow(215, 522, 215, 470, 1)
+    f.text(227, 500, "statements", 13, bold=True, fill=DARK_GREEN, anchor="start")
+    f.text(940, 614, "new: not in the brain yet", 12.5, fill=OLIVE, bold=True)
+    f.text(40, 614, "the first three are tested by a query that returns no rows", 12.5, fill=MUTE, anchor="start")
+
+    f.arrow(550, 654, 550, 598, 4)
+    f.text(562, 638, "Discover reads and never writes", 12.5, fill=MUTE, anchor="start")
+    f.rect(40, 656, 1020, 46, OFFWHITE, "#7E8378", 10, 1.4)
+    f.text(550, 684, "tables and data lakes   ·   ERP and other application systems   ·   code   ·   documents   ·   logs and traces", 13.5)
+    f.text(550, 736, "The brain stays knowledge only. Connections and actions live in the runtime.", 14.5, bold=True)
+    f.save()
+
+
 if __name__ == "__main__":
-    for fn in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10, fig11, fig12, fig13, fig14, fig15):
+    for fn in (fig1, fig2, fig3, fig4, fig5, fig6, fig7, fig8, fig9, fig10, fig11, fig12, fig13, fig14, fig15, fig16):
         fn()
     for w in WARNINGS:
         print("WARN", w)
