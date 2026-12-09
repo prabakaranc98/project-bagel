@@ -238,6 +238,10 @@ the Apache Ossie format). The last column says what the experiments showed about
 | Harbor agents | `src/brainharness/harness/harbor_agent.py` | Our agents and builder inside Harbor's containers, under each condition | `harbor run ... -a brainharness.harness.harbor_agent:BrainEngineer` | Same setup as the benchmark's own runs |
 | Records, money and layers | `budget.py`, `layers.py`, `bh harbor-collect`, `bh results` | Every trial's record, its cost against the caps, and the layer version it used | `bh layers`, `bh results NAME` | Lets two settings be compared only when one thing differs |
 | Results page | `results/make_results.py` | Every experiment's result on one page, read from `runs/` | `uv run python results/make_results.py` | |
+| Lake discovery | `src/brainharness/harness/discover/lake.py`, `bh lake-build` | A folder of files as a layer: header rows found, numbers parsed, a reading recipe per file; agents add meaning with `--agents` | `bh lake-build data/kramabench/legal brains/kramabench/legal --agents` | 131 files in under a second by code; agents found pitfalls code cannot (source-note rows) |
+| dbt bridge | `src/brainharness/harness/bridge/dbt_yaml.py`, `bh dbt-emit` | An Ossie layer as dbt semantic models and metrics for MetricFlow | `bh dbt-emit LAYER PROJECT OUT` | All six Sol layers parse; MetricFlow accepts them |
+| The gate (rule 23) | `src/brainharness/harness/layer_check.py`, `bh layer-check` | Loads, Apache's validator, converts; a pass or a draft | `bh layer-check LAYER --project P` or `--lake DIR` | One of four layers checked passes all three steps |
+| Experiments | `experiments/` | Launchers that run arms side by side from one frozen copy, and their index | `experiments/README.md` | The clean protocol removed a 12-point swing from timing |
 
 ## Getting started
 

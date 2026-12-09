@@ -35,6 +35,9 @@ uv run bh ade-build                            # agents build each ADE project's
 uv run bh ade-learn --job built-a1             # improve those layers from learning tasks' traces; costs money
 uv run bh dbt-emit LAYER PROJECT OUT            # an Ossie layer as dbt semantic models and metrics (MetricFlow); no model
 uv run bh layer-check LAYER [--project DBT_PROJECT | --lake DATA_DIR] [--json OUT]   # rule 23: loads, validates, converts; dbt and MetricFlow run in a throwaway uv environment; no model
+uv run bh lake-build DATA_DIR OUT [--agents]           # a data lake's layer: code discovery, then MADS agents with --agents (costs money)
+experiments/ade-clean.sh 1 4                   # E5: ADE-bench arms side by side from one frozen copy (Docker; costs money)
+experiments/krama-realistic.sh 1 2             # E9: KramaBench legal, 131 files, realistic harness (Docker; costs money)
 ```
 
 ## Read first, in this order
@@ -145,5 +148,6 @@ tasks/                            task lists
 ```
 
 Ignored by git: `runs/` (records and traces), `data/` (benchmark data and task files) and
-`external/` (benchmark checkouts, such as Harbor's DABstep tasks). Planned and not yet
-present: `envs/`, `agents/`, `experiments/`.
+`external/` (benchmark checkouts, such as Harbor's DABstep tasks). `experiments/` holds the
+launchers for each experiment and an index (`experiments/README.md`). Planned and not yet
+present: `envs/`, `agents/`.

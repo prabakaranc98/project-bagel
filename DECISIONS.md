@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-09 — Runs interrupted by restarts; Docker's networks ran out; the code put in place
+- Found: three restarts of our working session stopped the runs it had launched, twice. The partial attempts were set aside (`runs/ade-v2/partial*`, `runs/krama-v4/partial*`) so the arms stay balanced, and the runs were started again detached from the session. Their cost stays in the ledger.
+- Found: Docker ran out of network address space ("all predefined address pools have been fully subnetted"). 12 networks left by the stopped runs held it. Trials failed at container start, before any model call.
+  - Decided (by us): remove exactly those 12 networks, named after our trials, with no container attached. Nothing in use and nothing of other projects was touched.
+  - Every trial since has started cleanly.
+  - The trials that failed are rerun at the end, so every arm covers the same tasks.
+- Found, our own mistake: the script that writes the KramaBench no-shortlist variant was run once against the live variant folder during a run. It rewrote identical files: a fresh copy matches the live one byte for byte. It now refuses to overwrite an existing task folder without `--force`.
+- Done, the code put in place:
+  - `bh lake-build` (a lake's code layer, then MADS agents with `--agents`), with a test;
+  - `experiments/`, the launchers of E5 and E9 made independent of where the repository lives, a shared `freeze.sh`, the variant script, and an index;
+  - `tasks/ade-48.txt`;
+  - three unused imports removed. 166 tests pass.
+
 ## 2026-12-09 — ADE-bench, clean protocol, interim after 2 of 4 attempts
 - Measured (`runs/ade-v2`, frozen copy 9, 48 entries, arms side by side; `ade_attempts.py --runs ade-v2`, `ade_variance.py --runs ade-v2`):
   - no layer: 59.4% (96 trials);

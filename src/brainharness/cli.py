@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from . import __version__
-from .config import KEY_NAMES, ROLE_VARS, ROOT, ConfigError, key_status, load_env, model_for
+from .config import ROLE_VARS, ROOT, ConfigError, key_status, load_env, model_for
 
 PACKAGES = (
     "langgraph", "langchain", "langchain_openai", "langchain_openrouter",
@@ -712,6 +712,62 @@ def cmd_curve(args) -> int:
     return 0
 
 
+def cmd_lake_build(args) -> int:
+    """A data lake's layer: code discovery always, then our agents when --agents is given (MADS stages 0 to 4).
+
+    The lake is read in place; for the agents it is copied into one DuckDB file with the same reader, so the
+    layer's datasets and the files match. Built once per lake, never from a task."""
+    import json
+
+    import yaml
+
+    from .harness.discover.lake import lake_layer, open_lake
+
+    lake, out = Path(args.lake), Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    name = args.name or lake.name
+    doc = lake_layer(lake, name, mount=args.mount)
+    (out / "code.yaml").write_text(yaml.safe_dump(doc, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    print(f"code: {len(doc.get('datasets', []))} datasets -> {out / 'code.yaml'}")
+    if not args.agents:
+        return 0
+    from .harness.budget import spent
+    from .harness.discover.builder import build
+    from .models import make_model, price_of
+
+    model_name = args.model_name or "gpt-6-luna"
+    prices = price_of(model_name)
+    if prices is None:
+        print(f"no price known for {model_name}")
+        return 1
+    if spent(Path(args.runs), model_name) + 1.0 > args.budget:
+        print(f"stopped: budget ${args.budget:.2f} for {model_name}")
+        return 1
+    db = out / f"{name}.duckdb"
+    if not db.exists():  # the lake as tables, read exactly as the layer reads it
+        con, views, _ = open_lake(lake)
+        con.execute(f"attach '{db}' as lakedb")
+        for view in views:
+            con.execute(f'create table lakedb."{view}" as select * from "{view}"')
+        con.close()
+    _, views, _ = open_lake(lake)
+    trace = Path(args.runs) / f"lake-build-{name}"
+    record = build(lake, db, out, make_model(model_name, timeout=120, max_retries=2), prices[0], prices[1],
+                   trace_dir=trace, programs=True, name="built", slice_size=args.slice, agent_usd=args.agent_usd)
+    (trace / "record.json").write_text(json.dumps({"setting": {"models": {"build": model_name}},
+                                                   "cost": {"usd": record["usd"]}}) + "\n")
+    built = yaml.safe_load((out / "built.yaml").read_text(encoding="utf-8"))
+    for ds in built.get("datasets", []):  # so the agent can go from a dataset to its file
+        path = views.get(ds["name"])
+        if path is not None and f"{args.mount}/" not in (ds.get("description") or ""):
+            ds["description"] = f"File {args.mount}/{path.relative_to(lake).as_posix()}. " + (ds.get("description") or "")
+    (out / "built.yaml").write_text(yaml.safe_dump(built, sort_keys=False, allow_unicode=True), encoding="utf-8")
+    db.unlink(missing_ok=True)  # a copy of the data; the lake stays the source
+    print(f"agents: {len(record['parts'])} parts proposed, {record['refuted']} refuted, {record['kept']} kept; "
+          f"${record['usd']:.3f} -> {out / 'built.yaml'}")
+    return 0
+
+
 def cmd_ade_build(args) -> int:
     """Build ADE-bench layers with agents, once per project, from the project as shipped (alpha A17)."""
     import json
@@ -1057,6 +1113,19 @@ def main(argv: list[str] | None = None) -> int:
     ab.add_argument("--agent-usd", type=float, default=None, help="dollar limit for each agent")
     ab.add_argument("--runs", default=str(ROOT / "runs"))
     ab.set_defaults(fn=cmd_ade_build)
+
+    lb = sub.add_parser("lake-build", help="a data lake's layer: code discovery, then agents with --agents (costs money)")
+    lb.add_argument("lake", help="the folder of files, e.g. data/kramabench/legal")
+    lb.add_argument("out", help="where the layers go, e.g. brains/kramabench/legal")
+    lb.add_argument("--name", default="", help="the layer's name; default: the folder's name")
+    lb.add_argument("--mount", default="/app/data", help="where the agent will find the files")
+    lb.add_argument("--agents", action="store_true", help="add the multi-agent build after the code layer")
+    lb.add_argument("--model-name", default="", help="the builder's model; default gpt-6-luna")
+    lb.add_argument("--budget", type=float, default=55.0)
+    lb.add_argument("--slice", type=int, default=40, help="datasets an agent works on at once")
+    lb.add_argument("--agent-usd", type=float, default=0.39, help="dollar limit for each agent")
+    lb.add_argument("--runs", default=str(ROOT / "runs"))
+    lb.set_defaults(fn=cmd_lake_build)
 
     rejudge = sub.add_parser("rejudge", help="judge recorded runs again from their traces; calls no model")
     rejudge.add_argument("label")

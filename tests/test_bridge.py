@@ -6,7 +6,7 @@ import pytest
 
 from brainharness.brain.compile import CompileError, Filter, compile_query
 from brainharness.brain.semantic import load_model, outline
-from brainharness.harness.bridge import describe, make_semantic_tools, tables_read, usage
+from brainharness.harness.bridge import describe, tables_read, usage
 from brainharness.harness.adapters import DabstepAdapter, DuckDBAdapter, dabstep
 from brainharness.harness.adapters.dabstep_scorer import question_scorer
 from brainharness.harness.connect import ReadOnlyDuckDB

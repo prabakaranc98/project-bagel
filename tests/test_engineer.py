@@ -3,7 +3,6 @@
 import json
 import subprocess
 
-import pytest
 
 from brainharness.brain.semantic import load_model
 from brainharness.harness.bridge import usage

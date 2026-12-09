@@ -39,3 +39,14 @@ def test_a_plain_csv_keeps_its_first_line_as_header(tmp_path):
     from brainharness.harness.discover.lake import header_row
     (tmp_path / "plain.csv").write_text("id,name\n1,a\n2,b\n")
     assert header_row(tmp_path / "plain.csv") == 0
+
+
+def test_lake_build_writes_the_code_layer_without_calling_a_model(tmp_path):
+    from brainharness.cli import main
+    lake = tmp_path / "lake"
+    lake.mkdir()
+    (lake / "states.csv").write_text("state_id,name\n1,Ohio\n2,Iowa\n")
+    out = tmp_path / "out"
+    assert main(["lake-build", str(lake), str(out)]) == 0
+    text = (out / "code.yaml").read_text()
+    assert "File /app/data/states.csv." in text and "built.yaml" not in [p.name for p in out.iterdir()]
