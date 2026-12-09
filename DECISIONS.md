@@ -2,6 +2,17 @@
 
 Newest first.
 
+## 2026-12-09 — Our traces go public on Hugging Face
+- Decided (by us): every run's records and traces are published as a public Hugging Face dataset, `prabakaranchandran/brain-harness-traces`, under CC BY 4.0. This is the hosted service rule 11 asks us to log. The upload waits for one last look at the export.
+- Left out, by `experiments/export_traces.py`:
+  - Harbor's `verifier/` folders (grader output);
+  - every per-question trace and answer of DABstep's 413 test and held-out questions, kept as pass, score and cost only. DABstep does not publish these answers, and rule 22 reads them as totals. A question counts as closed wherever it ran, so the learning loop's three batches (drawn from the 413) and the improver's reading trace are left out too. Its layer versions, its edits and its plan stay;
+  - folders of answers kept for checking our judge, and Harbor's job-level logs for closed questions;
+  - local paths, replaced by `<repo>`, `<home>` and `<user>`. Archive headers carry no owner.
+- Checked: `--check` reads the export back and fails on any of the above. It passed on 44 runs, 22,917 files and 8,693 records (31 MB). A search for our name, email and user name found only a public package's author line, inside the ADE containers.
+- Found: our catalog's "KramaBench (MIT)" named the institute, not a licence; the repository lists none. Corrected in the catalog. ADE-bench's project databases also state no licence; the card says both.
+- The card (`experiments/traces-card.md`) asks that the traces not be used to train models evaluated on these benchmarks.
+
 ## 2026-12-09 — ADE clean protocol: four attempts complete
 - Measured, `runs/ade-v2`, frozen copy 9, 48 entries, 192 trials an arm; attempt 4 had no failed starts:
   - no layer 60.9%, documented 64.1%, Sol's one-time layer 63.5%;

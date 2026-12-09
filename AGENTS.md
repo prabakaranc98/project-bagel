@@ -38,6 +38,7 @@ uv run bh layer-check LAYER [--project DBT_PROJECT | --lake DATA_DIR] [--json OU
 uv run bh lake-build DATA_DIR OUT [--agents]           # a data lake's layer: code discovery, then MADS agents with --agents (costs money)
 experiments/ade-clean.sh 1 4                   # E5: ADE-bench arms side by side from one frozen copy (Docker; costs money)
 experiments/krama-realistic.sh 1 2             # E9: KramaBench legal, 131 files, realistic harness (Docker; costs money)
+uv run python experiments/export_traces.py OUT [--check]   # runs/ as the public traces dataset: scrubbed, no grader output, DABstep test as totals; no model
 ```
 
 ## Read first, in this order
