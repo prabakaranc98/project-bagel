@@ -17,7 +17,7 @@ footer: "Semantic Layers and the Agentic Data Stack"
 ## For data and analytics engineering at enterprise scale
 
 <div class="meta">
-<div><b>Prabakaran Chandran</b></div>
+<div><b>Prabakaran Chandran</b><br>pracha.me</div>
 </div>
 
 <!--
