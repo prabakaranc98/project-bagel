@@ -2,6 +2,33 @@
 
 Newest first.
 
+## 2026-12-10 — Rule 23 on the DABstep layers; the deck names each layer by its version
+- Measured, `bh layer-check` with no model. The five DuckDB tables were exported to Parquet as a lake, so a dbt project could be generated over them:
+  - version 3 (`brains/dabstep/semantic_model.yaml`): loads, passes Apache's validator, and converts; MetricFlow accepts 5 semantic models and 7 metrics with 0 errors. A semantic layer by rule 23.
+  - versions 0 and 2, and the learning loop's rounds (round 2 checked): drafts. They load and validate (version 2 with 3 non-portable extensions), but MetricFlow gets no metrics, because their measures have no time dimension.
+- Which layer each result used:
+  - DABstep 43% → 64–80%: version 2.
+  - Small models: version 3.
+  - Learning loop: version 0 and the rounds built on it; the hand-made row is version 3.
+  - Our build tasks (v2 runs): version 3.
+- Decided (by us, applying rule 23): the deck names a draft by its version ("our layer, v2"), never "the semantic layer". Slide 18 says which versions pass the gate. Version 3 is version 2's definitions moved into portable Ossie, recorded as giving the same results, but the 445-question run was not repeated with it.
+- Done, from an independent review of the 25 slides:
+  - a clipped label on slide 4;
+  - the counts on slide 16 (80 proposed, 6 refuted, 74 kept), and 48 tasks and 131 files on slide 23;
+  - "Three rounds" and "+5 to +8 points" for the learning loop, not the best round alone;
+  - what the 64–80% range means, and where the public agents' scores come from;
+  - DABstep described on slide 18;
+  - MADS, OKF, S and C spelled out; "rule 23" put in plain words;
+  - repository paths taken out of the source lines;
+  - contact details on the closing slide;
+  - reference names matched to the source lines;
+  - six missing read statuses added to `presentation/REFERENCES.md`.
+- Left as they are, for us to decide: moving slide 13 (after AGI) and slide 17 (hundreds of tables); headers on slides 8, 9 and 11 that name a topic rather than state a claim; fern on label text; the off-palette greys.
+
+## 2026-12-10 — The shared deck is 25 slides, and its references are plain links
+- Decided (by us): the deck we share is exactly 25 slides, 24 plus references. "Five things we learned" left it, since the closing slide's three ideas say the same. The appendix (64 slides) moved to `presentation/appendix.md`, so nothing is lost.
+- Decided: the references slide lists author, year, title and link only, and the source lines on slides drop "read in part" and similar notes. Read status stays where rule 4 needs it, in `REFERENCES.md` and `presentation/REFERENCES.md`. The list now matches what the 24 slides cite, and it adds our code and our traces.
+
 ## 2026-12-09 — The talk's title says analytics, not stack
 - Decided (by us): the title is now "Semantic Layers and Agentic Data Analytics", replacing "Semantic Layers and the Agentic Data Stack". The subtitle is unchanged. Changed on the title slide, the footer, the closing slide, the storyboard and both worldview posters.
 

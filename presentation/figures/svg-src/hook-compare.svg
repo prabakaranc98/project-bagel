@@ -23,8 +23,8 @@
 <path d="M 848 121 C 869.0 121 869.0 121 890 121" fill="none" stroke="#2F6B2E" stroke-width="1.8" stroke-linecap="round" marker-end="url(#fs)"/>
 <rect x="894" y="97" width="222" height="48" rx="24.0" fill="#2F6B2E" stroke="#2F6B2E" stroke-width="1.6"/>
 <text x="1005.0" y="128.2" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Semantic layer</text>
-<text x="894" y="172" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">every matching fee rule,</text>
-<text x="894" y="196" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">summed; tested on the data</text>
+<text x="862" y="172" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">every matching fee rule,</text>
+<text x="862" y="196" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">summed; tested on the data</text>
 <path d="M 1005 210 C 1005 250 850 236 850 268" fill="none" stroke="#2F6B2E" stroke-width="1.8" stroke-linecap="round" marker-end="url(#fs)"/>
 <text x="732" y="318" font-size="46" font-weight="800" fill="#2F6B2E" text-anchor="start" font-family="Open Sans, Helvetica Neue, Arial, sans-serif">€666.71</text>
 <text x="940" y="300" font-size="20" font-weight="700" fill="#2F6B2E" text-anchor="start">right</text>

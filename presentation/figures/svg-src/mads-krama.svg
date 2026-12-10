@@ -16,12 +16,12 @@
 <text x="276" y="160" font-size="19" font-weight="700" fill="#1F2420" text-anchor="middle">0 → 138 integers</text>
 <circle cx="468" cy="70" r="12" fill="#2F6B2E"/>
 <text x="468" y="40" font-size="21" font-weight="800" fill="#2F6B2E" text-anchor="middle">Context</text>
-<text x="468" y="112" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">agents wrote</text>
-<text x="468" y="136" font-size="19" font-weight="700" fill="#1F2420" text-anchor="middle">74 notes</text>
+<text x="468" y="112" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">agents proposed</text>
+<text x="468" y="136" font-size="19" font-weight="700" fill="#1F2420" text-anchor="middle">80 parts</text>
 <circle cx="660" cy="70" r="12" fill="#2F6B2E"/>
 <text x="660" y="40" font-size="21" font-weight="800" fill="#2F6B2E" text-anchor="middle">Test</text>
 <text x="660" y="112" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">the critic refuted</text>
-<text x="660" y="136" font-size="19" font-weight="700" fill="#1F2420" text-anchor="middle">6 of 80 parts</text>
+<text x="660" y="136" font-size="19" font-weight="700" fill="#1F2420" text-anchor="middle">6; 74 kept</text>
 <circle cx="852" cy="70" r="12" fill="#FFFFFF" stroke="#2B2F28" stroke-width="1.8"/>
 <text x="852" y="40" font-size="21" font-weight="800" fill="#1F2420" text-anchor="middle">Promote</text>
 <text x="852" y="112" font-size="19" font-weight="700" fill="#1F2420" text-anchor="middle">one Ossie file</text>

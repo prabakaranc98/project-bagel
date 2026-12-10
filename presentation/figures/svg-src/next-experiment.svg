@@ -34,24 +34,23 @@
 <text x="740.0" y="122.84" font-size="19" font-weight="700" fill="#1F2420" text-anchor="middle">C</text>
 <rect x="792" y="96" width="80" height="40" rx="10" fill="#2B2F28" stroke="#2B2F28" stroke-width="1.6"/>
 <text x="832.0" y="122.84" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">S+C</text>
-<text x="896" y="70" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">same agent,</text>
-<text x="896" y="94" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">paired by task,</text>
-<text x="896" y="118" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">four attempts</text>
+<text x="896" y="70" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">S: semantic layer</text>
+<text x="896" y="94" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">C: context layer</text>
+<text x="896" y="118" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">same agent, by task</text>
 <text x="700" y="166" font-size="19" font-weight="700" fill="#6B4F36" text-anchor="start">fails if S+C's interval includes zero</text>
 <line x1="700" y1="236" x2="1146" y2="236" stroke="#C9CCC4" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 4"/>
-<circle cx="736" cy="236" r="7" fill="#FFFFFF" stroke="#2F6B2E" stroke-width="1.8"/>
-<text x="736" y="288" font-size="20" font-weight="700" fill="#1F2420" text-anchor="middle">DABstep</text>
-<text x="736" y="314" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">5 tables, a</text>
-<text x="736" y="338" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">manual; answer</text>
-<circle cx="884" cy="236" r="13" fill="#FFFFFF" stroke="#2F6B2E" stroke-width="1.8"/>
-<text x="884" y="288" font-size="20" font-weight="700" fill="#1F2420" text-anchor="middle">ADE-bench</text>
-<text x="884" y="314" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">7 dbt projects,</text>
-<text x="884" y="338" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">60 tasks; build</text>
-<circle cx="1066" cy="236" r="21" fill="#2F6B2E" stroke="#2F6B2E" stroke-width="1.8"/>
-<text x="1066" y="288" font-size="20" font-weight="700" fill="#1F2420" text-anchor="middle">KramaBench</text>
-<text x="1066" y="314" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">legal: 131 tables;</text>
-<text x="1066" y="338" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">no shortlist;</text>
-<text x="1066" y="362" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">answer</text>
+<circle cx="744" cy="236" r="7" fill="#FFFFFF" stroke="#2F6B2E" stroke-width="1.8"/>
+<text x="744" y="288" font-size="20" font-weight="700" fill="#1F2420" text-anchor="middle">DABstep</text>
+<text x="744" y="314" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">5 tables;</text>
+<text x="744" y="338" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">answer</text>
+<circle cx="890" cy="236" r="13" fill="#FFFFFF" stroke="#2F6B2E" stroke-width="1.8"/>
+<text x="890" y="288" font-size="20" font-weight="700" fill="#1F2420" text-anchor="middle">ADE-bench</text>
+<text x="890" y="314" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">7 dbt projects,</text>
+<text x="890" y="338" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">48 tasks; build</text>
+<circle cx="1064" cy="236" r="21" fill="#2F6B2E" stroke="#2F6B2E" stroke-width="1.8"/>
+<text x="1064" y="288" font-size="20" font-weight="700" fill="#1F2420" text-anchor="middle">KramaBench</text>
+<text x="1064" y="314" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">131 files;</text>
+<text x="1064" y="338" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">answer</text>
 <text x="1146" y="206" font-size="19" font-weight="600" fill="#1F2420" text-anchor="end">estate grows →</text>
 <text x="1146" y="394" font-size="19" font-weight="600" fill="#1F2420" text-anchor="end">then a larger estate</text>
 </svg>

@@ -45,7 +45,7 @@
 <text x="1066" y="188" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">with provenance:</text>
 <text x="1066" y="212" font-size="19" font-weight="600" fill="#1F2420" text-anchor="middle">what it used</text>
 <circle cx="10" cy="366" r="9" fill="#FFFFFF" stroke="#2B2F28" stroke-width="1.8"/>
-<text x="28" y="372" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">the model: judgement</text>
+<text x="28" y="372" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">the model: judgment</text>
 <circle cx="266" cy="366" r="9" fill="#2F6B2E"/>
 <text x="284" y="372" font-size="19" font-weight="600" fill="#1F2420" text-anchor="start">code: computation</text>
 <circle cx="486" cy="366" r="9" fill="#FFFFFF" stroke="#2B2F28" stroke-width="1.8"/>

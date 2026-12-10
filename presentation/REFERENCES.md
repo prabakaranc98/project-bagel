@@ -2,6 +2,20 @@
 
 Each source carries its read status. Numbers are the source's own unless we say we checked them.
 
+## Links added to the deck's reference slide, 2026-12-10
+
+Since 2026-12-10 the reference slide lists author, title and link only. Read status stays here. These six links had
+no row of their own; each status comes from the note named.
+
+| Source | URL | Status | Recorded in |
+|---|---|---|---|
+| BEAVER | https://beaverbench.github.io/ | Read in part: paper (v2 and v3 HTML), README, site, collection page | `scout/benchmarks-evaluation.md`, row 11 |
+| LiveSQLBench | https://livesqlbench.ai/ | Read in part: site and README | `scout/benchmarks-evaluation.md`, row 14 |
+| TACO | https://huggingface.co/datasets/Akanezora/TACO-Benchmark | Read in part: paper (first 100,000 characters of the HTML) and dataset card; its data downloaded and used | `scout/benchmarks-evaluation.md`, row 30 |
+| Cube, AI context layer | https://cube.dev/product/ai-context-layer | Read: product page and one article | `scout/industry-practice.md`, row 53 |
+| dbt MetricFlow | https://github.com/dbt-labs/metricflow | Read: the announcement and the repository page. Also used: its validator runs in our gate | `scout/industry-practice.md`, row 16 |
+| Open Knowledge Format (OKF) | https://github.com/open-knowledge-format/open-knowledge-format | Read in part: README, spec v0.2 and its Ossie use case | `DECISIONS.md`, 2026-12-09; `scout/unified-context-research-2026-12-09.md` |
+
 ## Status of every source cited in the deck
 
 Read in full or in part means we read it ourselves. It does not mean anyone else checked it.

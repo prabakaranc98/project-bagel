@@ -649,8 +649,8 @@ def hook_compare():
         if right:
             s.bez(x0 + 248, 121, x0 + 290, 121, FERN, w=1.8)
             s.node(x0 + 294, 97, 222, 48, "pill", "Semantic layer", 20)
-            lab(s, x0 + 294, 172, "every matching fee rule,", G1)
-            lab(s, x0 + 294, 196, "summed; tested on the data", G1)
+            lab(s, x0 + 262, 172, "every matching fee rule,", G1)
+            lab(s, x0 + 262, 196, "summed; tested on the data", G1)
             s.curve(f"M {x0 + 405} 210 C {x0 + 405} 250 {x0 + 250} 236 {x0 + 250} 268", FERN, 1.8, marker="fs")
         else:
             s.bez(x0 + 248, 121, x0 + 290, 121, CHARCOAL)
@@ -669,7 +669,7 @@ def neuro_symbolic():
     s = Svg("neuro-symbolic", W, H, "One request passes between the model and code: the model decides, code computes.")
     LM, LC = 136, 236                  # the two lanes
     lab(s, 0, LM - 4, "The model", CHARCOAL, size=22, weight=700)
-    lab(s, 0, LM + 22, "judgement", G1)
+    lab(s, 0, LM + 22, "judgment", G1)
     lab(s, 0, LC - 4, "Code and rules", FERN, size=22, weight=700)
     lab(s, 0, LC + 22, "computation", G1)
     for y, c in ((LM, G3), (LC, "#B7CDB0")):
@@ -866,7 +866,7 @@ def _axis(s, x, lo, hi, ticks, top, base, fmt):
 def dabstep_result():
     rows = [("Baseline, GPT-5.4", 32.1, 32.1, "outside"), ("Ours, manual only (context)", 42.0, 43.1, "base"),
             ("Public agent, Hermes", 54.2, 54.2, "outside"), ("Ours, manual + layer v0", 58.7, 69.0, "ours"),
-            ("Ours, manual + semantic layer", 63.8, 80.4, "focal"), ("Public agent, Haiku 4.5", 75.1, 75.1, "outside")]
+            ("Ours, manual + layer v2", 63.8, 80.4, "focal"), ("Public agent, Haiku 4.5", 75.1, 75.1, "outside")]
     W, H, left, right, top, row = 760, 400, 322, 604, 14, 52
     s = Svg("dabstep-result", W, H, "DABstep, 445 questions: share answered right; every arm has the manual as text; ours as "
                                     "ranges from known verdicts to our judge, outside agents as points.")
@@ -1195,14 +1195,14 @@ def next_experiment():
     cells = [("none", 0, 0, "outline"), ("S", 1, 0, "pill"), ("C", 0, 1, "accent"), ("S+C", 1, 1, "filled")]
     for label, cx, cy, style in cells:
         s.node(X0 + cx * 92, 44 + cy * 52, 80, 40, style, label, 19)
-    lab(s, X0 + 196, 70, "same agent,", G1, size=19)
-    lab(s, X0 + 196, 94, "paired by task,", G1, size=19)
-    lab(s, X0 + 196, 118, "four attempts", G1, size=19)
+    lab(s, X0 + 196, 70, "S: semantic layer", G1, size=19)
+    lab(s, X0 + 196, 94, "C: context layer", G1, size=19)
+    lab(s, X0 + 196, 118, "same agent, by task", G1, size=19)
     lab(s, X0, 166, "fails if S+C's interval includes zero", BARK, size=19, weight=700)
     # ---- right, bottom: three scales as marks of growing size ----
-    scales = [(736, 7, "DABstep", ["5 tables, a", "manual; answer"]),
-              (884, 13, "ADE-bench", ["7 dbt projects,", "60 tasks; build"]),
-              (1066, 21, "KramaBench", ["legal: 131 tables;", "no shortlist;", "answer"])]
+    scales = [(744, 7, "DABstep", ["5 tables;", "answer"]),
+              (890, 13, "ADE-bench", ["7 dbt projects,", "48 tasks; build"]),
+              (1064, 21, "KramaBench", ["131 files;", "answer"])]
     base = 236
     s.line(X0, base, 1146, base, G3, 1.1, dash="2 4")
     for x, r, name, lines in scales:
@@ -1374,7 +1374,7 @@ def mads():
     # the lane and its eight stations
     Y, xs = 214, [170 + k * 132 for k in range(8)]
     stations = [("code", "provenance", "and schema"), ("mix", "explore", "and profile"), ("agent", "context", "and search"),
-                ("agent", "test:", "a critic"), ("code", "promote", "to Ossie"), ("gate", "gate:", "rule 23"),
+                ("agent", "test:", "a critic"), ("code", "promote", "to Ossie"), ("gate", "gate:", "it converts"),
                 ("person", "surfaces", "people sign"), ("code", "freshness", "re-runs")]
     built = [True, True, True, True, True, True, False, False]
     s.line(96, Y, xs[0] - 16, Y, CHARCOAL, 1.4, marker="cs")
@@ -1401,12 +1401,16 @@ def mads():
     # what graduates: the Ossie layer, through the gate
     s.curve(f"M {xs[5]} {Y + 80} C {xs[5]} {Y + 110} {xs[5] - 20} {Y + 120} {xs[5] - 40} {Y + 130}", FERN, 1.8, marker=None)
     s.node(xs[4] - 120, Y + 112, 230, 44, "pill", "the Ossie layer", 20)
-    lab(s, xs[4] + 130, Y + 140, "only if all three checks pass", CHARCOAL, size=19)
+    lab(s, xs[4] + 130, Y + 140, "only if it validates and converts", CHARCOAL, size=19)
     # legend
     s.tick(150, Y + 136, CHARCOAL, 1.0)
     lab(s, 164, Y + 142, "built", CHARCOAL, size=19)
     s.circle(240, Y + 136, 6, WHITE, CHARCOAL, 1.4)
     lab(s, 254, Y + 142, "to build", CHARCOAL, size=19)
+    s.circle(372, Y + 136, 8, FERN)
+    lab(s, 386, Y + 142, "agents", CHARCOAL, size=19)
+    s.circle(466, Y + 136, 8, WHITE, CHARCOAL, 1.6)
+    lab(s, 480, Y + 142, "code", CHARCOAL, size=19)
     s.save()
 
 
@@ -1485,7 +1489,7 @@ def architecture():
     s = Svg("architecture", W, H, "Our system left to right: data; MADS discovers a layer; the rule-23 gate checks it; the "
                                   "bridge serves it; the agent works in Harbor's sandbox; the benchmark judges.")
     cols = [(82, "Data", ["tables and files"]), (262, "MADS", ["discovers: OKF", "draft to Ossie"]),
-            (462, "The gate", ["rule 23: validator", "and MetricFlow"]), (652, "The bridge", ["describe a part,", "compute a metric"]),
+            (462, "The gate", ["Ossie validator,", "then MetricFlow"]), (652, "The bridge", ["describe a part,", "compute a metric"]),
             (856, "The agent", ["in Harbor's", "sandbox"]), (1052, "The benchmark", ["judges the", "work"])]
     for x, name, lines in cols:
         lab(s, x, 30, name, CHARCOAL, "middle", 22, 800)
@@ -1598,7 +1602,7 @@ def agentic_loop():
     # legend
     y = 372
     s.circle(10, y - 6, 9, WHITE, CHARCOAL, 1.8)
-    lab(s, 28, y, "the model: judgement", CHARCOAL, size=19)
+    lab(s, 28, y, "the model: judgment", CHARCOAL, size=19)
     s.circle(266, y - 6, 9, FERN)
     lab(s, 284, y, "code: computation", CHARCOAL, size=19)
     s.circle(486, y - 6, 9, WHITE, CHARCOAL, 1.8)
@@ -1675,8 +1679,8 @@ def mads_krama():
     Y, xs = 70, [84, 276, 468, 660, 852, 1044]
     stations = [("code", "Provenance", ["131 files"]),
                 ("code", "Explore", ["header found,", "“1,299” parsed:", "0 → 138 integers"]),
-                ("agent", "Context", ["agents wrote", "74 notes"]),
-                ("agent", "Test", ["the critic refuted", "6 of 80 parts"]),
+                ("agent", "Context", ["agents proposed", "80 parts"]),
+                ("agent", "Test", ["the critic refuted", "6; 74 kept"]),
                 ("code", "Promote", ["one Ossie file"]),
                 ("gate", "Gate", ["draft: no time", "column for", "MetricFlow"])]
     for a, b in zip(xs, xs[1:]):
@@ -1874,7 +1878,7 @@ def streamhouse():
     notes = [(0, BARK, "Freshness", ["Streams change the data continuously;", "both layers must keep up"],
               ["our benchmarks were snapshots:", "not tested by us"]),
              (430, FERN, "Context layer", ["“origin, ownership, meaning", "and permitted uses” (IBM)"],
-              ["ours: OKF notes with a source,", "a trust tier, a stale_after date"]),
+              ["ours: notes in the Open Knowledge", "Format (OKF), with a trust tier"]),
              (800, FERN, "Semantic layer", ["“consistent business", "definitions” (IBM)"],
               ["ours: one Ossie file; the agent", "names, the layer computes"])]
     for x, colour, title, theirs, ours in notes:

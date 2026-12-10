@@ -20,7 +20,7 @@
 <text x="308" y="202.0" font-size="19" font-weight="600" fill="#1F2420" text-anchor="end">Ours, manual + layer v0</text>
 <line x1="480.39" y1="196.0" x2="528.8" y2="196.0" stroke="#2B2F28" stroke-width="12" stroke-linecap="round"/>
 <text x="624" y="202.0" font-size="19" font-weight="700" fill="#1F2420" text-anchor="start">59–69%</text>
-<text x="308" y="254.0" font-size="19" font-weight="700" fill="#1F2420" text-anchor="end">Ours, manual + semantic layer</text>
+<text x="308" y="254.0" font-size="19" font-weight="700" fill="#1F2420" text-anchor="end">Ours, manual + layer v2</text>
 <line x1="504.36" y1="248.0" x2="582.38" y2="248.0" stroke="#2F6B2E" stroke-width="12" stroke-linecap="round"/>
 <text x="624" y="254.0" font-size="19" font-weight="700" fill="#2F6B2E" text-anchor="start">64–80%</text>
 <text x="308" y="306.0" font-size="19" font-weight="600" fill="#1F2420" text-anchor="end">Public agent, Haiku 4.5</text>
