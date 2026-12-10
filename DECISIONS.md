@@ -2,6 +2,19 @@
 
 Newest first.
 
+## 2026-12-10 — Further work, proposed: an opinionated ontology and a neuro-symbolic brain
+- Proposed, not decided: our next research direction. An ontology as a typed spine of the brain, holding only what must be exact and nothing else holds: identity across sources, rules that compile to SQL, and permissions for actions. Metrics stay in Ossie and prose stays in OKF. The model proposes and chooses; the ontology, a compiler and checks decide.
+- Open for debate, six decisions:
+  1. a thin spine or a full one;
+  2. the formalism (a SQL-compilable subset of Datalog that round-trips to Ossie, against OWL/RDF);
+  3. bounded planning, or a free agent with a verifier;
+  4. who builds it: machines propose, code checks, people sign decisions;
+  5. self-reference as a read-only view over provenance, trust and versions, never self-grading;
+  6. truth under change, tracked through the usage meter's dependencies.
+- Proposed research question: does the value of explicit semantics shrink as models get stronger, and does it level off where definitions are decisions? On DABstep the layer added 31–33 points for small models and 21.5 for gpt-6-luna, on different question sets and judges, so this is only a hint.
+- Kept as references (REFERENCES.md, neuro-symbolic systems): AWS's ARc (arXiv 2511.09008, read in part), the Neuro-Symbolic AI Group's EMNLP 2025 tutorial (landing page only; slides not read) and its talks index.
+- Next, when we take it up: read the tutorial's slides and the neuro-symbolic position papers, then write A21 in ALPHA.md with the closest work and a test that can fail.
+
 ## 2026-12-10 — Slide 17 shows the bridge
 - Done: slide 17 now shows how an agent uses the layer. It has three blocks:
   - the brain: the Ossie file, the check against the data, and the compiler;
