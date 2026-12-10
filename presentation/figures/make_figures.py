@@ -1891,9 +1891,79 @@ def streamhouse():
     s.save()
 
 
+def bridge_anatomy():
+    """The brain (one Ossie file and two pieces of code, no connection), the semantic bridge (our modules and the
+    agent's tools), the agent, and the data. From src/brainharness/brain and harness/bridge; the proposed modules are
+    DESIGN.md sections 22-23 (OKF notes, signed surfaces, freshness)."""
+    W, H = 1150, 432
+    s = Svg("bridge-anatomy", W, H, "How an agent uses a semantic layer: the Ossie file and its checker and compiler, "
+                                    "the bridge's modules and tools, the agent, and the data; proposed modules dashed.")
+
+    def block(x, y, w, h, title, sub):
+        s.rect(x, y, w, h, TINT, rx=12)
+        lab(s, x + 16, y + 32, title, CHARCOAL, size=21, weight=800)
+        lab(s, x + 16, y + 57, sub, CHARCOAL, size=18)
+
+    block(0, 0, 280, H, "The brain", "one file; no connection")
+    block(320, 0, 472, H, "The semantic bridge", "our code, between file and agent")
+    block(832, 0, 318, 238, "The agent", "a lean LangGraph loop")
+    block(832, 272, 318, 160, "The data", "in Harbor's sandbox")
+
+    # the brain: the Ossie file, then the two pieces of code that read it
+    s.file_glyph(16, 74, 248, 148, ["semantic_model.yaml", "datasets:", "  fields, keys, time", "relationships:",
+                                    "metrics:", "ai_context:"], size=14, fold=16, inks={0: FERN})
+    lab(s, 16, 246, "Apache Ossie format", CHARCOAL, size=19, weight=700)
+    s.node(16, 262, 248, 42, "outline", "check against the data", 18)
+    s.node(16, 316, 248, 42, "accent", "compile: names → SQL", 18)
+    lab(s, 16, 386, "refuses unknown names", CHARCOAL, size=18)
+    lab(s, 16, 410, "and fan-out joins", CHARCOAL, size=18)
+
+    # the bridge: what the agent sees (tools in fern), what it is given, what watches it
+    rows = [("outline", "outline", "a map, sent first"),
+            ("semantic_describe", "pill", "reads named parts"),
+            ("semantic_query", "pill", "names in; SQL runs"),
+            ("semantic_compile", "pill", "SQL out, for code"),
+            ("views", "outline", "layer queries as tables"),
+            ("usage meter", "outline", "what each run touched")]
+    for k, (name, style, what) in enumerate(rows):
+        y = 70 + k * 40
+        s.node(336, y, 200, 32, style, name, 18)
+        lab(s, 550, y + 23, what, CHARCOAL, size=19)
+    s.node(336, 318, 214, 36, "outline", "emit to MetricFlow", 18)
+    s.node(562, 318, 214, 36, "outline", "gate: it converts", 18)
+    s.parts.append(f'<rect x="336" y="366" width="440" height="56" rx="10" fill="none" stroke="{FERN}" '
+                   f'stroke-width="1.5" stroke-dasharray="6 5"/>')
+    lab(s, 352, 389, "+ more modules, proposed:", FERN, size=18, weight=700)
+    lab(s, 352, 412, "OKF notes · signed surfaces · freshness", CHARCOAL, size=18)
+
+    # the agent: it names what it needs and gets rows with the SQL that made them
+    s.agent(862, 96, 11)
+    lab(s, 884, 103, "calls tools by name;", CHARCOAL, size=19, weight=700)
+    lab(s, 884, 129, "gets rows and the SQL", CHARCOAL, size=19)
+    lab(s, 884, 153, "that made them", CHARCOAL, size=19)
+    lab(s, 850, 194, "never sees all 8,347 columns:", FERN, size=18, weight=700)
+    lab(s, 850, 218, "only the outline", FERN, size=18, weight=700)
+
+    # the data: tables in the task's sandbox
+    for k in range(3):
+        s.table_glyph(852 + k * 9, 346 + k * 8, 58, 40, rows=3, cols=3)
+    lab(s, 944, 366, "DuckDB tables,", CHARCOAL, size=19)
+    lab(s, 944, 392, "one sandbox a task", CHARCOAL, size=19)
+
+    # the connections
+    s.line(268, 150, 318, 150, CHARCOAL, 1.6, marker="cs")            # the bridge loads the file
+    s.line(268, 337, 318, 337, CHARCOAL, 1.6, marker="cs")            # and calls the compiler
+    s.line(830, 104, 794, 104, FERN, 1.8, marker="fs")                # the agent calls a tool
+    s.line(794, 128, 830, 128, FERN, 1.8, marker="fs")                # rows and SQL come back
+    s.line(794, 352, 830, 352, CHARCOAL, 1.6, marker="cs")            # compiled SQL runs on the data
+    s.line(990, 240, 990, 270, CHARCOAL, 1.4, dash="4 3", marker="cs")  # raw SQL stays open
+    lab(s, 1000, 262, "raw sql", CHARCOAL, size=18)
+    s.save()
+
+
 if __name__ == "__main__":
     for make in (stack, decodes, lifecycle, propose_check, neuro_symbolic, dabstep_result, dabstep_delta,
                  bridge_in_harbor, layer_map, small_models, trace_work, small_models_test, learning_delta,
-                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama, intro_timeline, layer_tree, formats_anatomy, streamhouse):
+                 build_pipeline, walk_hook, ade_delta, bridge_flow, build_flow, hook_compare, three_words, accuracy, worldview_stack, next_experiment, anatomy, built_used, scale_answer, mads, ade_clean, krama_check, architecture, industry, agentic_loop, case_studies, after_agi, mads_krama, intro_timeline, layer_tree, formats_anatomy, streamhouse, bridge_anatomy):
         make()
     print("wrote", len(list(OUT.glob("*.svg"))), "figures in", OUT)

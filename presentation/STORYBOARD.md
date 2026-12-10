@@ -294,3 +294,35 @@ Rewritten 2026-12-08 from our runs. Every number is ours unless the source says 
 | Tasks and grades | What can be asked, and how hard is each task? | The benchmark's own tasks and grades | To choose |
 | Evaluation | Who judges, and on what? | The benchmark's hidden checks; our records and traces | Primitives built |
 | Scales | What runs where? | Small on this laptop; the benchmark on a VM | Small only |
+
+## The shared deck, 2026-12-10
+
+Exactly 25 slides, references included; the appendix is `appendix.md`. Slide 17 is new: the bridge, replacing "At hundreds of tables", which moved to the appendix.
+
+| # | Part | Header | Figure |
+|---|---|---|---|
+| 1 | — | Semantic Layers and Agentic Data Analytics | text |
+| 2 | About me | From decision science to foundation models and LLMs | intro-timeline |
+| 3 | Agenda | Six parts, from why to what comes next | text |
+| 4 | Why | Clean SQL, no error, and still the wrong number | hook-compare |
+| 5 | Why | Agents fail on meaning, not on SQL | accuracy |
+| 6 | What | A semantic layer is what the agent computes through | anatomy |
+| 7 | What | Many formats, one anatomy | formats-anatomy |
+| 8 | What | Anatomy of agentic data analytics | agentic-loop |
+| 9 | What | Three words, three questions: number, meaning, action | three-words |
+| 10 | What | In a live data stack, context and definitions travel with the data | streamhouse |
+| 11 | What | Case studies: four teams, four designs | case-studies |
+| 12 | What | Five nuances decide whether a layer helps | text |
+| 13 | What | Analytics after AGI: agents take over, step by step | after-agi |
+| 14 | Our system | Discover once, check, then compute on every task | architecture |
+| 15 | Our system | MADS: agents discover the layer, code admits it | mads |
+| 16 | Our system | MADS at work on one real lake: KramaBench legal | mads-krama |
+| 17 | Our system | The bridge is how an agent uses the layer: by name, through tools | bridge-anatomy |
+| 18 | Results | On DABstep, our layer helped three ways | text |
+| 19 | Results | Prose context is not enough; the layer computes the rule | dabstep-result |
+| 20 | Results | With the layer, small models come within 7 points | small-models-test |
+| 21 | Results | The layer learned from its own traces: +5 to +8 points | learning-delta |
+| 22 | Scaling up, work in progress | Scaling up: from 5 tables to thousands, in progress | text |
+| 23 | Learnings | Next: both layers, for answering and for building | next-experiment |
+| 24 | Learnings | Three ideas to keep | text |
+| 25 | References | References | text |

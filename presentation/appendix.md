@@ -34,6 +34,22 @@ footer: "Semantic Layers and Agentic Data Analytics"
 
 ---
 
+# At hundreds of tables, structure prunes the search
+
+## How an agent works with thousands of columns, measured without a model
+
+<div class="grid" style="grid-template-columns:1fr">
+<div class="cell fig"><img src="figures/svg-src/scale-answer.svg"></div>
+</div>
+
+<p class="take">The agent never sees all 8,347 columns: it holds an outline and asks for what the question names.</p>
+
+<p class="src">Our measurements, no model, 2026-12-09</p>
+
+<!-- Footnote detail: Our measurements, no model: DECISIONS.md 2026-12-09 and DESIGN.md 21.2 · TACO's questions were too noisy to score (8 of 40 sampled Seattle questions name Chinese places); we used its database only · KramaBench legal timed at 3.1 to 4.5 s KramaBench legal code discovery timed at 1.4 to 15.8 s on a heavily loaded machine (load average above 100), 2026-12-09. -->
+
+---
+
 # What a semantic layer looks like: one file, a tree of meaning
 
 ## Our DABstep layer: its files, and what the file holds

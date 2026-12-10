@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-10 — Slide 17 shows the bridge
+- Done: slide 17 now shows how an agent uses the layer. It has three blocks:
+  - the brain: the Ossie file, the check against the data, and the compiler;
+  - the semantic bridge: the outline, `semantic_describe`, `semantic_query`, `semantic_compile`, views, the usage meter, the MetricFlow emitter and the gate;
+  - the agent and the data.
+- The proposed modules from DESIGN.md sections 22–23 (OKF notes, signed surfaces, freshness) are drawn dashed.
+- "At hundreds of tables" moved to `presentation/appendix.md`. Its point, that the agent holds an outline and never all 8,347 columns, is now on the bridge slide. The deck stays at 25.
+
 ## 2026-12-10 — Rule 23 on the DABstep layers; the deck names each layer by its version
 - Measured, `bh layer-check` with no model. The five DuckDB tables were exported to Parquet as a lake, so a dbt project could be generated over them:
   - version 3 (`brains/dabstep/semantic_model.yaml`): loads, passes Apache's validator, and converts; MetricFlow accepts 5 semantic models and 7 metrics with 0 errors. A semantic layer by rule 23.

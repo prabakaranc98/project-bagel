@@ -299,19 +299,19 @@ A 4 KB document of measures adds 17 to 23 points.
 
 ---
 
-# At hundreds of tables, structure prunes the search
+# The bridge is how an agent uses the layer: by name, through tools
 
-## How an agent works with thousands of columns, measured without a model
+## One Ossie file, our bridge's modules, and the agent's tools
 
 <div class="grid" style="grid-template-columns:1fr">
-<div class="cell fig"><img src="figures/svg-src/scale-answer.svg"></div>
+<div class="cell fig"><img src="figures/svg-src/bridge-anatomy.svg"></div>
 </div>
 
-<p class="take">The agent never sees all 8,347 columns: it holds an outline and asks for what the question names.</p>
+<p class="take">The agent names what it needs; code writes the SQL, runs it, and records what was used.</p>
 
-<p class="src">Our measurements, no model, 2026-12-09</p>
+<p class="src">Our code, 2026-12-10; on slide 25 · dashed: proposed modules, not yet built</p>
 
-<!-- Footnote detail: Our measurements, no model: DECISIONS.md 2026-12-09 and DESIGN.md 21.2 · TACO's questions were too noisy to score (8 of 40 sampled Seattle questions name Chinese places); we used its database only · KramaBench legal timed at 3.1 to 4.5 s KramaBench legal code discovery timed at 1.4 to 15.8 s on a heavily loaded machine (load average above 100), 2026-12-09. -->
+<!-- The brain holds no connection: the Ossie file, a check of every part against the data, and the compiler, which turns names into one SQL statement and refuses unknown names, names that fit two datasets, and joins that would repeat rows. The bridge is harness code: the outline goes into the first message; semantic_describe reads named parts; semantic_query compiles and runs; semantic_compile hands the SQL back to an agent that writes code (the Engineer in dbt); views expose the datasets the layer defines as queries; the usage meter records which datasets, fields and metrics each run touched, through the layer or around it. The emitter writes the layer as dbt semantic models for MetricFlow; the gate (rule 23) checks that it loads, validates and converts. Proposed, DESIGN.md sections 22-23: OKF context notes, person-signed surfaces, freshness re-runs. The 8,347 columns are data-eng-bench's 579 source tables; the agent holds an outline and describes on demand (measurements moved to the appendix). -->
 
 ---
 
