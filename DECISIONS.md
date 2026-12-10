@@ -2,6 +2,25 @@
 
 Newest first.
 
+## 2026-12-10 — Field study done; five candidate contributions proposed
+- Decided (by us): the new direction starts from the field, not from our project's structure. Design and contributions come after the field is understood.
+- Done: five scouts mapped the field. Their notes are in `field-study/`: neuro-symbolic AI (65 sources, with the EMNLP 2025 tutorial's slide text), ontologies and knowledge graphs (45), autoformalization and verification (45), reasoning, evals and trust (40), and applications in eleven domains (100). Most sources are abstract only. The key ones are in REFERENCES.md.
+- Synthesis (`field-study/MAP.md`): seven threads cut across the areas:
+  - translating into formal form is the bottleneck;
+  - a check is only as good as its specification and its harness;
+  - soundness costs coverage;
+  - where knowledge and logic should live;
+  - agreement is the expensive part of meaning;
+  - whether evals measure what they claim is unsolved;
+  - domains differ in how cheaply truth can be checked.
+- Proposed, for debate: five candidate contributions, each with its closest work and a test that can fail:
+  - C1, the faithfulness of formalized business meaning, judged by comparing how definitions behave on the data;
+  - C2, measuring the checker by planting faults;
+  - C3, the verifier tax as a curve, with abstention scored honestly;
+  - C4, designing for agreement rather than automation;
+  - C5, structure against scale, where truth can be executed.
+- Next: the citation verifier checks the key sources; we read twelve of them in full; we confirm three gaps the scouts reported as absent (LLMs with Datalog; faithfulness metrics beyond mathematics and law; structure against scale in data domains). Then we choose.
+
 ## 2026-12-10 — Further work, proposed: an opinionated ontology and a neuro-symbolic brain
 - Proposed, not decided: our next research direction. An ontology as a typed spine of the brain, holding only what must be exact and nothing else holds: identity across sources, rules that compile to SQL, and permissions for actions. Metrics stay in Ossie and prose stays in OKF. The model proposes and chooses; the ontology, a compiler and checks decide.
 - Open for debate, six decisions:

@@ -194,8 +194,47 @@ public listing.
 | Source | What we take from it | Read status |
 |---|---|---|
 | An, C., Bayless, S., Cook, B., et al. (30 authors; Amazon Web Services, with UCL, Toronto and Queen Mary). *A Neurosymbolic Approach to Natural Language Formalization and Verification*. arXiv 2511.09008; v1 12 Nov 2025, v2 13 Jul 2026. https://arxiv.org/abs/2511.09008 | Automated Reasoning checks (ARc). Offline, LLMs turn a natural-language policy into a policy model in SMT-LIB, with typed variables. People vet it by linting, inspection and tests. At answer time, k LLMs translate the answer and an SMT solver checks it; agreement among the translations gives a confidence score. It trades recall for soundness: "false approvals are far more costly than false rejections". Abstract: "exceeds 99% soundness". On ConditionalQA-logic, precision 94.4 and recall 14.9 (from the summarized part). Close to our design: discover once and check on every task; a formal model that refuses what it cannot cover. No ontology, SQL or agents in the text read | Read in part through a fetch tool: abstract, sections 1–3 and the start of 4. The rest only through the tool's summary. The PDF did not extract |
-| Freitas, A., Valentino, M., and Carvalho, D. S. *Neuro-Symbolic Natural Language Processing*. Tutorial, EMNLP 2025, 8 November 2025, Suzhou. https://neuro-symbolic-ai.net/talks-and-tutorials/2025-emnlp-neuro-symbolic-nlp/ | The landing page only: title, presenters, venue, and a link to 181 slides | Landing page read. Slides not read: the 14 MB PDF is too large for our fetch tool; to read it, download it and read it locally |
+| Freitas, A., Valentino, M., and Carvalho, D. S. *Neuro-Symbolic Natural Language Processing*. Tutorial, EMNLP 2025, 8 November 2025, Suzhou. https://neuro-symbolic-ai.net/talks-and-tutorials/2025-emnlp-neuro-symbolic-nlp/ | The landing page only: title, presenters, venue, and a link to 181 slides | Landing page read. Slide text read in full on 2026-12-10, from a local text extraction of the 14 MB PDF; figures not seen. Summary in `field-study/01-neuro-symbolic.md`, section 2 |
 | Neuro-Symbolic AI Group (Idiap Research Institute and The University of Manchester). Talks and tutorials. https://neuro-symbolic-ai.net/talks-and-tutorials/ | An index of the group's material. For us: "Autoformalization & Mathematical Reasoning" (EMNLP 2026 tutorial); "Biomedical knowledge graphs meet language models" ([BC]² 2025); "Formal Semantic Controls over Language Models" (LREC-COLING 2024); "Agentic Reasoning: Principles, Limits and the Role of Formal Methods" (20 Nov 2026); "Controlling Agentic Reasoning" (27 May 2026). No page names ontologies | Index read in full; the items listing only |
+
+**Field study, 2026-12-10: ontologies, neuro-symbolic AI, autoformalization and verification, reasoning, evals, trust, and applications.**
+
+We studied the field on its own terms, not from our project's point of view. There are five notes, each with a full table of sources and their read status:
+- [01 neuro-symbolic AI](field-study/01-neuro-symbolic.md), 65 sources;
+- [02 ontologies and knowledge graphs](field-study/02-ontologies-knowledge-graphs.md), 45;
+- [03 autoformalization and verification](field-study/03-autoformalization-verification.md), 45;
+- [04 reasoning, evals and trust](field-study/04-reasoning-evals-trust.md), 40;
+- [05 applications](field-study/05-applications.md), 100.
+
+The synthesis is [field-study/MAP.md](field-study/MAP.md). Those tables belong to this reference list. Most entries are abstract only, and quotes came through a fetch tool that summarises pages, so the citation verifier checks them before any is published.
+
+The key sources:
+
+| Source | What we take from it | Read status |
+|---|---|---|
+| Kautz, *The Third AI Summer*, AI Magazine 43(1), 2022. https://ojs.aaai.org/index.php/aimagazine/article/view/19122 | Six designs for neuro-symbolic systems | Read in part |
+| Garcez and Lamb, *Neurosymbolic AI: The 3rd Wave*, AI Review 56, 2023. https://arxiv.org/abs/2012.05876 | Types 1–6; three challenges, among them sound knowledge extraction at scale | Read in part |
+| Marra et al., *From Statistical Relational to Neurosymbolic AI: a Survey*, AIJ 328, 2024. https://arxiv.org/abs/2108.11451 | Seven dimensions for describing neuro-symbolic systems | Abstract only |
+| Hamilton et al., *Is Neuro-Symbolic AI Meeting its Promise in NLP?*, Semantic Web, 2022. https://arxiv.org/abs/2202.12205 | Critical review: of the designs reviewed, logic compiled into the network met the most stated goals | Abstract only |
+| Yang et al., *Neuro-Symbolic AI: Towards Improving the Reasoning Abilities of LLMs*, IJCAI 2025. https://arxiv.org/abs/2508.13678 | Survey for the LLM era: Symbolic→LLM, LLM→Symbolic, LLM+Symbolic | Abstract only |
+| Freitas, Valentino, Carvalho, *Neuro-Symbolic NLP*, EMNLP 2025 tutorial (181 slides) | Outline, classification and open problems: real-world autoformalization, material plus formal reasoning, evaluation beyond gold standards | Slide text read in full, from a local text extraction; figures not seen |
+| Hogan, Dong, Vrandečić, Weikum, *LLMs, Knowledge Graphs and Search Engines: A Crossroads*, 2025. https://arxiv.org/abs/2501.06699 | Where each technology is strong; filling gaps in knowledge graphs without polluting them | Read in part |
+| Pan, Razniewski, Kalo et al., *LLMs and KGs: Opportunities and Challenges*, 2023. https://arxiv.org/abs/2308.06374 | Open: disambiguation, long tail, provenance; unifying knowledge editing with retrieval | Read in part |
+| Allen, Stork, Groth, *Knowledge Engineering using LLMs*, 2023. https://arxiv.org/abs/2310.00637 | "How do we evaluate knowledge systems with LLM components?" | Read in part |
+| Hogan, *The Semantic Web: Two Decades On*, Semantic Web 11(1), 2020. https://semantic-web-journal.net/content/semantic-web-two-decades-0 | What was adopted, what failed, and why | Read in part |
+| Neuhaus and Hastings, *The Illusionary Goal of Automating Ontology Development*, FOIS 2024 | Ontology work is building consensus, which LLMs cannot automate | Read in part |
+| Dalrymple, Bengio, Russell, Tegmark et al., *Towards Guaranteed Safe AI*, 2024. https://arxiv.org/abs/2405.06624 | World model, safety specification, verifier; compositional verification without compositional specifications | Read in part |
+| Yang, Poesia, He et al., *Formal Mathematical Reasoning: A New Frontier in AI*, 2024. https://arxiv.org/abs/2412.16075 | Open: scaling autoformalization; automatic metrics for its faithfulness | Read in part |
+| Lahiri, *Intent Formalization: A Grand Challenge*, 2026. https://arxiv.org/abs/2603.17150 | "No oracle for specification correctness other than the user" | Abstract only |
+| *Beyond Compilation*, 2026. https://arxiv.org/abs/2606.31002 | 87.2% of Lean statements compile; 57.7% are judged faithful | Abstract only |
+| Kapoor et al., *AI Agents That Matter*, 2024. https://arxiv.org/abs/2407.01502 | Accuracy-only evaluation, cost, and weak holdouts | Abstract only |
+| Zhu et al., *Agentic Benchmark Checklist*, 2025. https://arxiv.org/abs/2507.02825 | Flaws in a benchmark's setup misstate agent performance by up to 100% relative | Abstract only |
+| Kambhampati et al., *LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks*, ICML 2024. https://arxiv.org/abs/2402.01817 | LLMs need external verifiers in a two-way loop | Abstract only |
+| Korbak et al., *Chain of Thought Monitorability*, 2025. https://arxiv.org/abs/2507.11473 | "A new and fragile opportunity" for safety | Abstract only |
+| Nasr, Carlini, Tramèr et al., *The Attacker Moves Second*, 2025. https://arxiv.org/abs/2510.09023 | Adaptive attacks bypass 12 recent defenses | Abstract only |
+| Sequeda, Allemang, Jacob, *A Benchmark to Understand the Role of Knowledge Graphs on LLM Accuracy for Question Answering on Enterprise SQL Databases*, 2023. https://arxiv.org/abs/2311.07509; and Allemang and Sequeda, *Ontologies to the Rescue!*, 2024. https://arxiv.org/abs/2405.11706 | GPT-4: 16% on SQL, 54% over a knowledge graph, 72% with an ontology check and repair (their own benchmark) | Abstract only |
+| Colelough and Regli, *Neuro-Symbolic AI in 2024: A Systematic Review*, 2025. https://arxiv.org/abs/2501.05435 | Explainability, trust and meta-cognition are under-explored | Abstract only |
+| Dantas, Cordeiro, Nowroozi, Tihanyi, *Toward Safe LLM Agents: Specification, Verification, and Enforcement*, 2026. https://arxiv.org/abs/2608.14590 | "Specification is the bottleneck": 24.8–34.2% of NL-to-PDDL translations are semantically correct | Abstract only |
 
 **Agent harnesses.** Read on 2026-12-06 for the lean agent kit ([DESIGN.md](DESIGN.md) section 18).
 

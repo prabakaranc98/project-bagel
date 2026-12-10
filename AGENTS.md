@@ -139,6 +139,7 @@ src/brainharness/workbench/       code that builds synthetic environments, and o
                                   tasks on the DABstep data with their check
 workbench/                        synthetic environments; generated files go to workbench/out/
 presentation/                     the talk: abstract, storyboard, the Marp deck, references, scout notes
+field-study/                      the field study (2026-12-10): five notes with sources, and MAP.md
 .claude/skills/talk-deck/         the house deck system: design rules, theme, scripts
 .claude/agents/                   literature-scout, citation-verifier, deck-reviewer
 .claude/workflows/deck-review.js  the slide-by-slide review
