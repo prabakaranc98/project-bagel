@@ -6,7 +6,7 @@ Newest first.
 - Decided (by us): the title is now "Semantic Layers and Agentic Data Analytics", replacing "Semantic Layers and the Agentic Data Stack". The subtitle is unchanged. Changed on the title slide, the footer, the closing slide, the storyboard and both worldview posters.
 
 ## 2026-12-09 — Our traces go public on Hugging Face
-- Decided (by us): every run's records and traces are published as a public Hugging Face dataset, `prabakaranchandran/brain-harness-traces`, under CC BY 4.0. This is the hosted service rule 11 asks us to log. The upload waits for one last look at the export.
+- Decided (by us): every run's records and traces are published as a public Hugging Face dataset, `prabakaranchandran/brain-harness-traces`, under CC BY 4.0. This is the hosted service rule 11 asks us to log. Uploaded 2026-12-09 after a last look: https://huggingface.co/datasets/prabakaranchandran/brain-harness-traces (commit 2b2db11, 47 files; every file's size and hash checked against the local export).
 - Left out, by `experiments/export_traces.py`:
   - Harbor's `verifier/` folders (grader output);
   - every per-question trace and answer of DABstep's 413 test and held-out questions, kept as pass, score and cost only. DABstep does not publish these answers, and rule 22 reads them as totals. A question counts as closed wherever it ran, so the learning loop's three batches (drawn from the 413) and the improver's reading trace are left out too. Its layer versions, its edits and its plan stay;

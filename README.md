@@ -356,6 +356,7 @@ They are now two parts of one system. Idea 2 fills the brain. Idea 1 is the brai
 - `tasks/dabstep-splits.json`: the ids of DABstep's test set, drawn once with a seed. It is frozen.
 - `.env.example`: names of the keys the project needs. `.env` is never committed.
 - Ignored by git: `runs/` (records and traces of every run), `data/` (benchmark data and task files), `external/` (benchmark checkouts) and `workbench/out/` (generated files).
+- Published: `runs/` up to 2026-12-09, as the public dataset [prabakaranchandran/brain-harness-traces](https://huggingface.co/datasets/prabakaranchandran/brain-harness-traces). Grader output and DABstep's test and held-out answers and traces are left out (`experiments/export_traces.py`).
 - `PLAN.md`: a plan written 2026-11-13 for a talk on 2026-12-07. Superseded. `POSTMORTEM.md`: unfilled template.
 
 ## Decisions
