@@ -5,6 +5,9 @@ paginate: true
 size: 16:9
 math: katex
 footer: "Semantic Layers and Agentic Data Analytics"
+title: "Semantic Bagel: Semantics and Agents"
+description: "Semantic Layers and Agentic Data Analytics"
+author: "Prabakaran Chandran"
 ---
 
 <!-- _class: title hero -->

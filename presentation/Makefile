@@ -2,6 +2,7 @@
 # make DECK=x.md    build another deck in this folder
 # make watch        live preview
 # make show         the slideshow in a browser (build/slides.html)
+# make share        the PDF to send: build/Semantic Bagel - Semantics and Agents.pdf
 export CHROME_PATH ?= /Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 DECK ?= slides.md
 MARP := npx marp --no-stdin --config marp.config.cjs
@@ -35,9 +36,14 @@ show:
 	$(MARP) $(DECK) --bespoke.progress true -o build/$(basename $(DECK)).html
 	@echo "open build/$(basename $(DECK)).html"
 
+SHARE := build/Semantic Bagel - Semantics and Agents.pdf
+share: $(PDF)
+	cp "$(PDF)" "$(SHARE)"
+	@echo "$(SHARE)"
+
 watch:
 	$(MARP) -w -p $(DECK)
 
 clean:
 	rm -rf build/* figures/svg/*
-.PHONY: all figures notes html watch clean
+.PHONY: all figures notes html show share watch clean
